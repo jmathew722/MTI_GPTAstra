@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "solidflow.material_sidecar",
+  "stl": {
+    "name": "115 C_ir.stl",
+    "sha256": "4f160971185963c5ae704ea751b50de4d70d9f41e5b7385f5ba128a55060cd54",
+    "bytes": 90384,
+    "units": "unspecified (STL is unitless)"
+  },
+  "native": {
+    "name": "115C_ir.SLDPRT",
+    "sha256": "605417a5dfda0d13a08e8133447301857d84adeeed4dc83139bdab9c6b48cc20",
+    "configuration": ""
+  },
+  "material": {
+    "verified": false,
+    "status": "unmatched",
+    "name": null,
+    "label": null,
+    "classification": null,
+    "catalog_id": null,
+    "database_sha256": null,
+    "database_name": null,
+    "density_kg_m3": null,
+    "selection_source": null,
+    "readback": {
+      "after_assign": {
+        "name": "",
+        "database": ""
+      },
+      "after_reopen": null,
+      "reopen_verified": false,
+      "mass_kg": null
+    }
+  },
+  "appearance": {
+    "color": "#9AA0A8",
+    "metalness": 0.2,
+    "roughness": 0.6,
+    "transparency": 0.0,
+    "source": "neutral",
+    "fallback": false,
+    "optical": {},
+    "shaders": [],
+    "caption": "Preview only: the material is not verified on the native part, so the model is shown in neutral grey."
+  },
+  "per_body": null,
+  "note": "STL carries geometry only. This sidecar is the material record; the colour is an appearance approximation of the swatch."
+}

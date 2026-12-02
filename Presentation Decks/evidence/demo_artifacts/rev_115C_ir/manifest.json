@@ -1,0 +1,186 @@
+{
+  "schema_version": 2,
+  "job_id": "r3d_65d0d89e23a29785",
+  "part_id": "115C_ir",
+  "source_name": "115C_ir.sldprt",
+  "source_sha256": "605417a5dfda0d13a08e8133447301857d84adeeed4dc83139bdab9c6b48cc20",
+  "source_unchanged": true,
+  "configuration": "Default",
+  "solidworks": {
+    "revision": "33.5.0",
+    "major": 33,
+    "service_pack": "SP5.0",
+    "is_2025": true
+  },
+  "template": {
+    "id": "stock-default",
+    "name": "SOLIDWORKS stock drawing template",
+    "sha256": "22b0f578f4d2b3b8731e3c55f2995a06f7a4879e3f1bb32fece61ba8222fb273",
+    "own_sheet_format": false
+  },
+  "profile": "us_third_angle_inch",
+  "units": "inch",
+  "projection": "third",
+  "scale": {
+    "num": 1,
+    "den": 1,
+    "label": "1:1",
+    "basis": "explicit"
+  },
+  "stl": {
+    "unit": "mm",
+    "transform": "none (the part is exported in its own coordinate system)"
+  },
+  "material": {
+    "name": null,
+    "library": null,
+    "density_kg_m3": null,
+    "mass_kg": null,
+    "source": "native part (SetMaterialPropertyName2 read-back)",
+    "status": "not_specified"
+  },
+  "reference": {
+    "mode": "match",
+    "status": "resolved",
+    "source_kind": "artifact",
+    "filename": "A001171E.PDF",
+    "sha256": "19466ae0017339545a79034cf59622e5b91fdc8f273cbd6e6b3631cfc909d291",
+    "pages": 1,
+    "link": "forward_run",
+    "extraction_cache": "supplemented",
+    "extraction_id": "refx_6057497c86cc1c31",
+    "api_usage": {
+      "tokens": 14078,
+      "input_tokens": 11401,
+      "output_tokens": 2677,
+      "usd": 0.2479,
+      "calls": 1,
+      "incremental": true,
+      "historical_usd": null,
+      "model": "gpt-6-astra"
+    }
+  },
+  "verification_status": "review_required",
+  "stage_seconds": {
+    "preflight": 0.14,
+    "stl_export": 3.52,
+    "reference_resolution": 0.05,
+    "extraction": 88.91,
+    "view_planning": 0.22,
+    "native_drawing": 3.94,
+    "dimensioning_layout": 73.72,
+    "comparison_correction": 138.25,
+    "verification": 12.73,
+    "publish": null
+  },
+  "files": {
+    "model.stl": {
+      "bytes": 90384,
+      "sha256": "ebfeb12d1a8950978856384b978b450d316cb9e657c5dcf1e4f26ecce392cd38"
+    },
+    "drawing.slddrw": {
+      "bytes": 95387,
+      "sha256": "35241410675796554ec1d271f5f83384c5652c912aaf232b31d400fed3323472"
+    },
+    "drawing.pdf": {
+      "bytes": 47229,
+      "sha256": "b2c4a33350e366abb69cf19dfc07bc4cb6d49f8466e8a4b95f3cde9f2f421550"
+    },
+    "inventory.json": {
+      "bytes": 15364,
+      "sha256": "c78b561a867712ffe3f6649fc3321ea40d04d72047ba48f4a9408511496cdc4d"
+    },
+    "drawing_plan.json": {
+      "bytes": 4485,
+      "sha256": "8b2bce81a20a547bff9c099557499fdd38902aebcceaa30aae960403102be4cb"
+    },
+    "dimension_coverage.json": {
+      "bytes": 13802,
+      "sha256": "9e1b11e80ce562dea740646ded731496a2880e1c6127720dd402b83a54352281"
+    },
+    "stl_validation.json": {
+      "bytes": 547,
+      "sha256": "108df6d0e07a59647137e7f5dd2fb1a39810d2372d05d2469495b53b1b44bea8"
+    },
+    "pdf_check.json": {
+      "bytes": 273,
+      "sha256": "e63168856e7c76432bf9b3763c3c3cef72f14562e500bff423d137a9bbf5c16e"
+    },
+    "reopen_check.json": {
+      "bytes": 839,
+      "sha256": "d7dc80bede79f6bc884d8750965aa263421b90fb9a626dfa8622f718613f9eda"
+    },
+    "layout_report.json": {
+      "bytes": 23332,
+      "sha256": "455f82adfd3c2b1d3431a3a7a7808f9a55076191186d6bb7de46e2b87e041f92"
+    },
+    "qa.json": {
+      "bytes": 70602,
+      "sha256": "dd71f5cc0518936d056c755eee6d94122c4206095a7b86620b014031f8f63cc0"
+    },
+    "verification.json": {
+      "bytes": 55624,
+      "sha256": "ef090468a295dc7f2c2cfc259f788af7177d4341f36538e55da01ea93192dc6a"
+    },
+    "115C_ir__sfa29785.SLDPRT": {
+      "bytes": 116177,
+      "sha256": "605417a5dfda0d13a08e8133447301857d84adeeed4dc83139bdab9c6b48cc20"
+    },
+    "usage/usage_ledger.jsonl": {
+      "bytes": 614,
+      "sha256": "66bc2c7a0f015e21d8dde0a057e7bb2e397fb3b35c8885c4cd1a3ffc0bd075ac"
+    },
+    "reference/drawing_spec.json": {
+      "bytes": 51804,
+      "sha256": "0aa51f1eddc321a3bded5a6f6b1fe90f124ae58df5d2d3748b3d9b1af42a8ff6"
+    },
+    "reference/geometry_check.json": {
+      "bytes": 304,
+      "sha256": "79c260d26e7126406592d2ed92a3a91ee08045da4c4951cd65aafb277c6fb6e4"
+    },
+    "reference/reference_extraction.json": {
+      "bytes": 25679,
+      "sha256": "639de50961caa5c4acad9c55a572fbb9f1bf89f34957f1743e77e6ea70ab1cb0"
+    },
+    "reference/resolution.json": {
+      "bytes": 1361,
+      "sha256": "79a3a8fd724bd29b31142bc38496678a95eb5a479880302d87942273a459a7d4"
+    },
+    "reference/source.pdf": {
+      "bytes": 289947,
+      "sha256": "19466ae0017339545a79034cf59622e5b91fdc8f273cbd6e6b3631cfc909d291"
+    },
+    "comparison/collisions-overlay.png": {
+      "bytes": 163921,
+      "sha256": "dd296fcceda7557654ca216983d5b081126a2b4821a91cb877aeef9c4697d4cc"
+    },
+    "comparison/comparison.json": {
+      "bytes": 29575,
+      "sha256": "2e29b9fed87e605979cd3497171eaa0d8e73f906c0711c2557bad043bda2a4e7"
+    },
+    "comparison/page-001_diff.png": {
+      "bytes": 34610,
+      "sha256": "5920d90c04075cf7acd6d638fd24ba8f1ddcb096b0b922beaa4e380b9f79b203"
+    },
+    "comparison/page-001_overlay.png": {
+      "bytes": 44412,
+      "sha256": "3e355dcbdc3d4678c401a308c3785c80b316963477e14850b4574ead8555957a"
+    },
+    "comparison/page-001_side_by_side.png": {
+      "bytes": 422673,
+      "sha256": "4a249adf16d566d134bff676d7834b149ca6625dda1a43ac782671390eef3086"
+    },
+    "replication/report.json": {
+      "bytes": 29317,
+      "sha256": "bd2282d675b6bb5d0c6197335d397a570b6601e1ccfd0e60f813c770b3c68349"
+    },
+    "preview/page-001.png": {
+      "bytes": 199071,
+      "sha256": "b5d7971319d9ea3ba936abb9782a7f6b651c3711c2d3c549fc8df67734ebbdce"
+    }
+  },
+  "review_status": "required",
+  "status": "review_required",
+  "draft": true,
+  "note": "Draft output. Not approved for manufacture."
+}

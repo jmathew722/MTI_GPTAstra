@@ -1,0 +1,1037 @@
+{
+  "max_iterations": 3,
+  "history": [
+    {
+      "iteration": 0,
+      "what": "as generated",
+      "collisions": 14,
+      "score": 32.0
+    },
+    {
+      "iteration": 0,
+      "what": "native Auto Arrange",
+      "collisions": 12,
+      "score": 26.0,
+      "accepted": true
+    },
+    {
+      "iteration": 1,
+      "what": "collision-aware moves",
+      "moved": 4,
+      "moves": [
+        {
+          "annotation": "front/RD5",
+          "text": "2.375",
+          "delta_mm": [
+            0.0,
+            12.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "front/RD8",
+          "text": "0.578",
+          "delta_mm": [
+            0.0,
+            -16.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "front/RD9",
+          "text": "0.938",
+          "delta_mm": [
+            -28.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "front/RD11",
+          "text": "1.375",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 8,
+      "score": 14.0
+    },
+    {
+      "iteration": 2,
+      "what": "no free position found for the colliding annotations",
+      "collisions": 8,
+      "score": 14.0
+    }
+  ],
+  "arrange": {
+    "views": [
+      {
+        "view": "front",
+        "dimensions": 11,
+        "selected": 11,
+        "returned": true,
+        "error": null
+      },
+      {
+        "view": "top",
+        "dimensions": 1,
+        "selected": 0,
+        "returned": null,
+        "error": null,
+        "skipped": "fewer than two dimensions: nothing to arrange"
+      },
+      {
+        "view": "right",
+        "dimensions": 3,
+        "selected": 3,
+        "returned": true,
+        "error": null
+      }
+    ],
+    "moved": 14,
+    "integrity": {
+      "ok": true,
+      "lost": [],
+      "added": [],
+      "value_changed": [],
+      "dangling": [],
+      "count_before": 15,
+      "count_after": 15
+    },
+    "collisions_before": 14,
+    "collisions_after": 12,
+    "score_before": 32.0,
+    "score_after": 26.0,
+    "accepted": true,
+    "decision": "kept: measured collisions did not increase and every dimension id, value and attachment is intact",
+    "inventory_before": [
+      {
+        "id": "front/RD1",
+        "value_m": 0.08255,
+        "position_m": [
+          0.191333,
+          0.370749
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD2",
+        "value_m": 0.06985,
+        "position_m": [
+          0.128422,
+          0.314188
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD3",
+        "value_m": 0.01031875,
+        "position_m": [
+          0.254244,
+          0.344
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD4",
+        "value_m": 0.0111125,
+        "position_m": [
+          0.155614,
+          0.257627
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD5",
+        "value_m": 0.060325,
+        "position_m": [
+          0.191333,
+          0.246627
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD6",
+        "value_m": 0.0111125,
+        "position_m": [
+          0.117422,
+          0.284819
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD7",
+        "value_m": 0.047625,
+        "position_m": [
+          0.106422,
+          0.314188
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD8",
+        "value_m": 0.014684375,
+        "position_m": [
+          0.265244,
+          0.320188
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD9",
+        "value_m": 0.0238125,
+        "position_m": [
+          0.161964,
+          0.235627
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD10",
+        "value_m": 0.034925,
+        "position_m": [
+          0.191333,
+          0.224627
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD11",
+        "value_m": 0.034925,
+        "position_m": [
+          0.095422,
+          0.296725
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "top/RD1",
+        "value_m": 0.0381,
+        "position_m": [
+          0.128422,
+          0.218041
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "right/RD1",
+        "value_m": 0.014684375,
+        "position_m": [
+          0.334065,
+          0.320188
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "right/RD2",
+        "value_m": 0.01905,
+        "position_m": [
+          0.283854,
+          0.257627
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "right/RD3",
+        "value_m": 0.034925,
+        "position_m": [
+          0.252693,
+          0.296726
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      }
+    ],
+    "inventory_after": [
+      {
+        "id": "front/RD1",
+        "value_m": 0.08255,
+        "position_m": [
+          0.191333,
+          0.359113
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD2",
+        "value_m": 0.06985,
+        "position_m": [
+          0.122058,
+          0.314188
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD3",
+        "value_m": 0.01031875,
+        "position_m": [
+          0.260608,
+          0.361918
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD4",
+        "value_m": 0.0111125,
+        "position_m": [
+          0.136596,
+          0.251263
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD5",
+        "value_m": 0.060325,
+        "position_m": [
+          0.191333,
+          0.233263
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD6",
+        "value_m": 0.0111125,
+        "position_m": [
+          0.140058,
+          0.265801
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD7",
+        "value_m": 0.047625,
+        "position_m": [
+          0.128058,
+          0.314188
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD8",
+        "value_m": 0.014684375,
+        "position_m": [
+          0.25572,
+          0.28318
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD9",
+        "value_m": 0.0238125,
+        "position_m": [
+          0.161964,
+          0.239263
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD10",
+        "value_m": 0.034925,
+        "position_m": [
+          0.191333,
+          0.269263
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD11",
+        "value_m": 0.034925,
+        "position_m": [
+          0.134058,
+          0.296725
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "top/RD1",
+        "value_m": 0.0381,
+        "position_m": [
+          0.128422,
+          0.218041
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "right/RD1",
+        "value_m": 0.014684375,
+        "position_m": [
+          0.33218,
+          0.346043
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "right/RD2",
+        "value_m": 0.01905,
+        "position_m": [
+          0.283854,
+          0.269263
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "right/RD3",
+        "value_m": 0.034925,
+        "position_m": [
+          0.264329,
+          0.296725
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      }
+    ]
+  },
+  "moves": [
+    {
+      "annotation": "front/RD5",
+      "text": "2.375",
+      "delta_mm": [
+        0.0,
+        12.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD8",
+      "text": "0.578",
+      "delta_mm": [
+        0.0,
+        -16.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD9",
+      "text": "0.938",
+      "delta_mm": [
+        -28.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD11",
+      "text": "1.375",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    }
+  ],
+  "views": {
+    "moved": [],
+    "unresolved": []
+  },
+  "before": {
+    "count": 14,
+    "by_kind": {
+      "text_text": 5,
+      "text_stroke": 8,
+      "clipped": 1
+    },
+    "clearance_mm": 1.5,
+    "items": [
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t21_0",
+        "b": "p1t22_0",
+        "severity": "medium",
+        "a_text": "THIRD ANGLE PROJECTION",
+        "b_text": "DIMENSIONS IN INCHES",
+        "box_a_mm": [
+          442.99,
+          88.95,
+          483.48,
+          91.3
+        ],
+        "box_b_mm": [
+          445.81,
+          85.04,
+          484.67,
+          87.66
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t25_0",
+        "b": "p1t26_0",
+        "severity": "medium",
+        "a_text": "THE INFORMATION HEREON IS THE PROPERTY OF MANUFACTURING",
+        "b_text": "TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER-",
+        "box_a_mm": [
+          433.96,
+          46.1,
+          489.64,
+          47.4
+        ],
+        "box_b_mm": [
+          433.96,
+          43.33,
+          491.33,
+          44.64
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t26_0",
+        "b": "p1t27_0",
+        "severity": "medium",
+        "a_text": "TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER-",
+        "b_text": "MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE",
+        "box_a_mm": [
+          433.96,
+          43.33,
+          491.33,
+          44.64
+        ],
+        "box_b_mm": [
+          433.96,
+          40.18,
+          488.49,
+          41.88
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t27_0",
+        "b": "p1t28_0",
+        "severity": "medium",
+        "a_text": "MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE",
+        "b_text": "EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.",
+        "box_a_mm": [
+          433.96,
+          40.18,
+          488.49,
+          41.88
+        ],
+        "box_b_mm": [
+          433.96,
+          37.42,
+          479.04,
+          39.11
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t28_0",
+        "b": "p1t28_1",
+        "severity": "high",
+        "a_text": "EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.",
+        "b_text": "CHECK BYPASS",
+        "box_a_mm": [
+          433.96,
+          37.42,
+          479.04,
+          39.11
+        ],
+        "box_b_mm": [
+          436.22,
+          34.02,
+          474.35,
+          37.93
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t1_0",
+        "severity": "high",
+        "a_text": "2.750",
+        "box_a_mm": [
+          123.95,
+          307.08,
+          127.41,
+          321.3
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t3_0",
+        "severity": "high",
+        "a_text": "0.438",
+        "box_a_mm": [
+          148.5,
+          258.64,
+          162.73,
+          262.09
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t5_0",
+        "severity": "high",
+        "a_text": "0.438",
+        "box_a_mm": [
+          112.95,
+          277.71,
+          116.41,
+          291.93
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t6_0",
+        "severity": "high",
+        "a_text": "1.875",
+        "box_a_mm": [
+          101.95,
+          307.08,
+          105.41,
+          321.3
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t7_1",
+        "severity": "high",
+        "a_text": "0.578",
+        "box_a_mm": [
+          265.43,
+          318.45,
+          278.36,
+          321.9
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t8_0",
+        "severity": "high",
+        "a_text": "0.938",
+        "box_a_mm": [
+          154.85,
+          236.64,
+          169.08,
+          240.09
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t17_2",
+        "severity": "high",
+        "a_text": "DATE",
+        "box_a_mm": [
+          509.52,
+          100.72,
+          514.7,
+          102.29
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t24_0",
+        "severity": "high",
+        "a_text": "MANUFACTURING TECHNOLOGY INC.",
+        "box_a_mm": [
+          435.66,
+          57.18,
+          550.53,
+          61.88
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "clipped",
+        "page": 1,
+        "a": "p1t30_0",
+        "severity": "medium",
+        "a_text": "CHARPAK LUDLO, MASS. SPH 10732",
+        "box_a_mm": [
+          433.17,
+          5.92,
+          456.9,
+          7.27
+        ],
+        "detail": "text outside the drawing border"
+      }
+    ],
+    "advisory": [],
+    "truncated": 0,
+    "exemptions": [
+      "strokes touching a text box edge (leader tip / extension line) are not collisions",
+      "shaded isometric fills are not strokes",
+      "the template's own title block and border are part of the sheet format"
+    ]
+  },
+  "after": {
+    "count": 8,
+    "by_kind": {
+      "text_text": 5,
+      "text_stroke": 2,
+      "clipped": 1
+    },
+    "clearance_mm": 1.5,
+    "items": [
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t20_0",
+        "b": "p1t21_0",
+        "severity": "medium",
+        "a_text": "THIRD ANGLE PROJECTION",
+        "b_text": "DIMENSIONS IN INCHES",
+        "box_a_mm": [
+          442.99,
+          88.95,
+          483.48,
+          91.3
+        ],
+        "box_b_mm": [
+          445.81,
+          85.04,
+          484.67,
+          87.66
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t24_0",
+        "b": "p1t25_0",
+        "severity": "medium",
+        "a_text": "THE INFORMATION HEREON IS THE PROPERTY OF MANUFACTURING",
+        "b_text": "TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER-",
+        "box_a_mm": [
+          433.96,
+          46.1,
+          489.64,
+          47.4
+        ],
+        "box_b_mm": [
+          433.96,
+          43.33,
+          491.33,
+          44.64
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t25_0",
+        "b": "p1t26_0",
+        "severity": "medium",
+        "a_text": "TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER-",
+        "b_text": "MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE",
+        "box_a_mm": [
+          433.96,
+          43.33,
+          491.33,
+          44.64
+        ],
+        "box_b_mm": [
+          433.96,
+          40.18,
+          488.49,
+          41.88
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t26_0",
+        "b": "p1t27_0",
+        "severity": "medium",
+        "a_text": "MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE",
+        "b_text": "EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.",
+        "box_a_mm": [
+          433.96,
+          40.18,
+          488.49,
+          41.88
+        ],
+        "box_b_mm": [
+          433.96,
+          37.42,
+          479.04,
+          39.11
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t27_0",
+        "b": "p1t27_1",
+        "severity": "high",
+        "a_text": "EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.",
+        "b_text": "CHECK BYPASS",
+        "box_a_mm": [
+          433.96,
+          37.42,
+          479.04,
+          39.11
+        ],
+        "box_b_mm": [
+          436.22,
+          34.02,
+          474.35,
+          37.93
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t16_2",
+        "severity": "high",
+        "a_text": "DATE",
+        "box_a_mm": [
+          509.52,
+          100.72,
+          514.7,
+          102.29
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t23_0",
+        "severity": "high",
+        "a_text": "MANUFACTURING TECHNOLOGY INC.",
+        "box_a_mm": [
+          435.66,
+          57.18,
+          550.53,
+          61.88
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "clipped",
+        "page": 1,
+        "a": "p1t29_0",
+        "severity": "medium",
+        "a_text": "CHARPAK LUDLO, MASS. SPH 10732",
+        "box_a_mm": [
+          433.17,
+          5.92,
+          456.9,
+          7.27
+        ],
+        "detail": "text outside the drawing border"
+      }
+    ],
+    "advisory": [],
+    "truncated": 0,
+    "exemptions": [
+      "strokes touching a text box edge (leader tip / extension line) are not collisions",
+      "shaded isometric fills are not strokes",
+      "the template's own title block and border are part of the sheet format"
+    ]
+  },
+  "best": "correction 1",
+  "iterations_used": 2,
+  "unresolved": [
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t20_0",
+      "b": "p1t21_0",
+      "severity": "medium",
+      "a_text": "THIRD ANGLE PROJECTION",
+      "b_text": "DIMENSIONS IN INCHES",
+      "box_a_mm": [
+        442.99,
+        88.95,
+        483.48,
+        91.3
+      ],
+      "box_b_mm": [
+        445.81,
+        85.04,
+        484.67,
+        87.66
+      ],
+      "detail": "closer than 1.5 mm"
+    },
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t24_0",
+      "b": "p1t25_0",
+      "severity": "medium",
+      "a_text": "THE INFORMATION HEREON IS THE PROPERTY OF MANUFACTURING",
+      "b_text": "TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER-",
+      "box_a_mm": [
+        433.96,
+        46.1,
+        489.64,
+        47.4
+      ],
+      "box_b_mm": [
+        433.96,
+        43.33,
+        491.33,
+        44.64
+      ],
+      "detail": "closer than 1.5 mm"
+    },
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t25_0",
+      "b": "p1t26_0",
+      "severity": "medium",
+      "a_text": "TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER-",
+      "b_text": "MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE",
+      "box_a_mm": [
+        433.96,
+        43.33,
+        491.33,
+        44.64
+      ],
+      "box_b_mm": [
+        433.96,
+        40.18,
+        488.49,
+        41.88
+      ],
+      "detail": "closer than 1.5 mm"
+    },
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t26_0",
+      "b": "p1t27_0",
+      "severity": "medium",
+      "a_text": "MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE",
+      "b_text": "EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.",
+      "box_a_mm": [
+        433.96,
+        40.18,
+        488.49,
+        41.88
+      ],
+      "box_b_mm": [
+        433.96,
+        37.42,
+        479.04,
+        39.11
+      ],
+      "detail": "closer than 1.5 mm"
+    },
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t27_0",
+      "b": "p1t27_1",
+      "severity": "high",
+      "a_text": "EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.",
+      "b_text": "CHECK BYPASS",
+      "box_a_mm": [
+        433.96,
+        37.42,
+        479.04,
+        39.11
+      ],
+      "box_b_mm": [
+        436.22,
+        34.02,
+        474.35,
+        37.93
+      ],
+      "detail": "overlap"
+    },
+    {
+      "kind": "text_stroke",
+      "page": 1,
+      "a": "p1t16_2",
+      "severity": "high",
+      "a_text": "DATE",
+      "box_a_mm": [
+        509.52,
+        100.72,
+        514.7,
+        102.29
+      ],
+      "detail": "a drawn line runs through this text"
+    },
+    {
+      "kind": "text_stroke",
+      "page": 1,
+      "a": "p1t23_0",
+      "severity": "high",
+      "a_text": "MANUFACTURING TECHNOLOGY INC.",
+      "box_a_mm": [
+        435.66,
+        57.18,
+        550.53,
+        61.88
+      ],
+      "detail": "a drawn line runs through this text"
+    },
+    {
+      "kind": "clipped",
+      "page": 1,
+      "a": "p1t29_0",
+      "severity": "medium",
+      "a_text": "CHARPAK LUDLO, MASS. SPH 10732",
+      "box_a_mm": [
+        433.17,
+        5.92,
+        456.9,
+        7.27
+      ],
+      "detail": "text outside the drawing border"
+    }
+  ]
+}

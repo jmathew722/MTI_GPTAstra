@@ -1,0 +1,3 @@
+# Master prompt (as supplied, condensed)
+
+Read `Presentation Decks/CLAUDE.md`; open the current SolidFlow UI in a new visible browser window; start and verify frontend, backend and SolidWorks worker; run the real 2D→3D pipeline on a simple PDF from `Simple parts` through the UI; then the separate 3D→2D workflow on a simple native part; capture complete and close-up screenshots; verify native CAD, STL, SLDDRW and PDF; audit the last 7 days of changes; update the original deck to V2 (Georgia, branding, names preserved), render and review every slide, export a PDF; provide the run report, screenshot manifest, slide evidence map and talking points. Execute, do not plan; do not fabricate; document blockers; leave the browser open on the latest real workspace.

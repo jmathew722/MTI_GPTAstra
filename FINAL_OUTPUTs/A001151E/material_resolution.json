@@ -1,0 +1,130 @@
+{
+  "status": "unmatched",
+  "drawing": {
+    "status": "specified",
+    "raw_text": "1018 steel",
+    "normalized_candidate": "1018 steel",
+    "evidence": [
+      {
+        "page": 1,
+        "region": "title_block",
+        "quote": "1018 steel",
+        "bbox_normalized": null
+      }
+    ],
+    "alternatives": [],
+    "confidence": null,
+    "review_reason": "Read from the pre-upgrade material field; the original drawing text was not re-verified.",
+    "specification": null,
+    "condition_or_temper": null,
+    "coating": null,
+    "heat_treatment": null,
+    "finish": null,
+    "hardness": null,
+    "stock_form": null,
+    "body_scope": null
+  },
+  "label": "1018 steel",
+  "chosen": null,
+  "selection_source": null,
+  "suggestions": [
+    {
+      "id": "mti-usa:AISI 1018",
+      "label": "AISI 1018",
+      "catalog_id": "mti-usa",
+      "source": "company",
+      "similarity": 0.571,
+      "different_grade": false,
+      "different_temper_or_condition": false,
+      "auto_assignable": false
+    },
+    {
+      "id": "mti-usa:1541 STEEL",
+      "label": "1541 STEEL",
+      "catalog_id": "mti-usa",
+      "source": "company",
+      "similarity": 0.8,
+      "different_grade": true,
+      "different_temper_or_condition": false,
+      "auto_assignable": false
+    },
+    {
+      "id": "sw-standard:AISI 1035 Steel (SS)",
+      "label": "AISI 1035 Steel (SS)",
+      "catalog_id": "sw-standard",
+      "source": "standard",
+      "similarity": 0.8,
+      "different_grade": true,
+      "different_temper_or_condition": false,
+      "auto_assignable": false
+    },
+    {
+      "id": "mti-usa:H11 TOOL STEEL",
+      "label": "H11 TOOL STEEL",
+      "catalog_id": "mti-usa",
+      "source": "company",
+      "similarity": 0.667,
+      "different_grade": true,
+      "different_temper_or_condition": false,
+      "auto_assignable": false
+    },
+    {
+      "id": "mti-usa:A11 TOOL STEEL",
+      "label": "A11 TOOL STEEL",
+      "catalog_id": "mti-usa",
+      "source": "company",
+      "similarity": 0.667,
+      "different_grade": true,
+      "different_temper_or_condition": false,
+      "auto_assignable": false
+    }
+  ],
+  "standard_candidates": [],
+  "override": null,
+  "review_required": true,
+  "review_reasons": [
+    "The company library has no entry for this material; choose one explicitly or fix the library."
+  ],
+  "assignable": false,
+  "catalogs": [
+    {
+      "catalog_id": "mti-usa",
+      "source": "company",
+      "path": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\FINAL_UI\\data\\materials\\mti\\MTI USA Materials.sldmat",
+      "sha256": "58f238ca54368371941da287d5b60a0b5d03129b1fa6dc077c05ea0aba4ec515",
+      "entries": 139,
+      "classes": 11,
+      "rejected": 0,
+      "files": [
+        "MTI USA Materials.sldmat"
+      ]
+    },
+    {
+      "catalog_id": "solidflow-demo",
+      "source": "demo",
+      "path": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\2D-3D-CAD-Test-Generation\\config\\materials\\solidflow-demo.json",
+      "sha256": "70ec8f33e0db7f708a43dec2669bb7ab799e86f7aa6180f2e68a837b8ecec223",
+      "entries": 3,
+      "classes": 0,
+      "rejected": 0,
+      "files": [
+        "solidflow-demo.json"
+      ]
+    },
+    {
+      "catalog_id": "sw-standard",
+      "source": "standard",
+      "path": "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS\\lang\\english\\sldmaterials\\solidworks materials.sldmat",
+      "sha256": "636ef75ffb10e8abf7529c910a50dc2cb0d73ce5112c9721e7e4de1824cf57c5",
+      "entries": 259,
+      "classes": 15,
+      "rejected": 0,
+      "files": [
+        "solidworks materials.sldmat"
+      ]
+    }
+  ],
+  "resolved_at": "2026-12-02T07:25:31+00:00",
+  "catalog_warnings": [],
+  "strict_release": false
+}

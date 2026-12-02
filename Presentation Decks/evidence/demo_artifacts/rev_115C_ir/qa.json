@@ -1,0 +1,2325 @@
+{
+  "part": "115C_ir",
+  "issues": [
+    {
+      "id": "115C_ir-BLIND_DEPTH_REVIEW-001",
+      "severity": "medium",
+      "code": "BLIND_DEPTH_REVIEW",
+      "message": "H001: blind depth 60.325 mm is carried by the callout/hidden geometry; confirm or add a section view",
+      "source_ref": "",
+      "view": "right",
+      "sheet": null,
+      "observed": "60.325 mm",
+      "expected": "",
+      "next_action": "Confirm the depth on the drawing or add a section view.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-BLIND_DEPTH_REVIEW-002",
+      "severity": "medium",
+      "code": "BLIND_DEPTH_REVIEW",
+      "message": "H004: blind depth 28.575 mm is carried by the callout/hidden geometry; confirm or add a section view",
+      "source_ref": "",
+      "view": "front",
+      "sheet": null,
+      "observed": "28.575 mm",
+      "expected": "",
+      "next_action": "Confirm the depth on the drawing or add a section view.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COUNTERBORE_REVIEW-003",
+      "severity": "medium",
+      "code": "COUNTERBORE_REVIEW",
+      "message": "H004: counterbore dia 25.451 mm x 2.819 mm needs a section view",
+      "source_ref": "",
+      "view": "front",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Add a section view through the hole and dimension the counterbore.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-BOSSES_REVIEW-004",
+      "severity": "medium",
+      "code": "BOSSES_REVIEW",
+      "message": "4 cylindrical bosses/shafts need diameters and axial lengths",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Dimension revolved features.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-DESIGN_INTENT-005",
+      "severity": "info",
+      "code": "DESIGN_INTENT",
+      "message": "Tolerances, surface finish, thread specifications and datum scheme/GD&T are not in the part geometry and were not invented.",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Add them from the source design intent before release.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-006",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: THIRD ANGLE PROJECTION DIMENSIONS IN INCHES closer than 1.5 mm",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-007",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: THE INFORMATION HEREON IS THE PROPERTY OF MANUFACTURING TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER- closer than 1.5 mm",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-008",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER- MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE closer than 1.5 mm",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-009",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED. closer than 1.5 mm",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-010",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED. CHECK BYPASS overlap",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-011",
+      "severity": "high",
+      "code": "COLLISION_TEXT_STROKE",
+      "message": "text_stroke: DATE  a drawn line runs through this text",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-012",
+      "severity": "high",
+      "code": "COLLISION_TEXT_STROKE",
+      "message": "text_stroke: MANUFACTURING TECHNOLOGY INC.  a drawn line runs through this text",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_CLIPPED-013",
+      "severity": "high",
+      "code": "COLLISION_CLIPPED",
+      "message": "clipped: CHARPAK LUDLO, MASS. SPH 10732  text outside the drawing border",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-REFERENCE_VALUE_DIFFERS-014",
+      "severity": "high",
+      "code": "REFERENCE_VALUE_DIFFERS",
+      "message": ".50: the reference prints 0.5 inch but the model's true value is 0.4375 inch; the true value is shown, nothing was overridden; the printed text is also reproduced verbatim as a source note",
+      "source_ref": "A007",
+      "view": "",
+      "sheet": null,
+      "observed": "0.4375 inch",
+      "expected": "0.5 inch",
+      "next_action": "The drawing shows the model's true value. Confirm which is right (the model or the reference).",
+      "history": []
+    },
+    {
+      "id": "115C_ir-SOURCE_ONLY_CALLOUTS-015",
+      "severity": "medium",
+      "code": "SOURCE_ONLY_CALLOUTS",
+      "message": "4 source callout(s) were reproduced as editable non-associative notes (hole / GD&T / finish / unmatched dimensions); an engineer must confirm them against the model.",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Review comparison/comparison.json (status source_note).",
+      "history": []
+    },
+    {
+      "id": "115C_ir-REFERENCE_TOLERANCES_NOT_APPLIED-016",
+      "severity": "medium",
+      "code": "REFERENCE_TOLERANCES_NOT_APPLIED",
+      "message": "The source prints tolerances; tolerances are never invented or applied automatically (the printed text is on the sheet as a note).",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "An engineer applies tolerances deliberately.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-REFERENCE_MATERIAL_UNASSIGNED-017",
+      "severity": "medium",
+      "code": "REFERENCE_MATERIAL_UNASSIGNED",
+      "message": "The reference prints a material but the model has none assigned; the drawing title block says NOT SPECIFIED (never guessed).",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "",
+      "history": []
+    },
+    {
+      "id": "115C_ir-REFERENCE_LAYOUT_DEVIATION-018",
+      "severity": "low",
+      "code": "REFERENCE_LAYOUT_DEVIATION",
+      "message": "Sheet format ANSI_C was chosen from the reference page proportions (aspect 1.306); the requested profile used ANSI_B.",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "",
+      "history": []
+    },
+    {
+      "id": "115C_ir-REFERENCE_LAYOUT_DEVIATION-019",
+      "severity": "low",
+      "code": "REFERENCE_LAYOUT_DEVIATION",
+      "message": "Blank stock sheet used (not a Solid Flow template): source page 559.2 x 428.3 mm matches ANSI C.",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-020",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: 2X .50 closer than 1.5 mm",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in verification.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-021",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: 0.938 .111 +.002/\u2212.000 DP. (2) HL'S. overlap",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in verification.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-022",
+      "severity": "high",
+      "code": "COLLISION_TEXT_STROKE",
+      "message": "text_stroke: EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.  a drawn line runs through this text",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in verification.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-023",
+      "severity": "high",
+      "code": "COLLISION_TEXT_STROKE",
+      "message": "text_stroke: .50  a drawn line runs through this text",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in verification.json.",
+      "history": []
+    }
+  ],
+  "coverage": {
+    "covered": 19,
+    "applicable": 30,
+    "percent": 63.333333333333336,
+    "by_status": {
+      "covered": 19,
+      "review_required": 11
+    },
+    "excluded": [],
+    "note": "Diagnostic only: geometric coverage is not manufacturing completeness or approval."
+  },
+  "hard_failures": [
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-006",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: THIRD ANGLE PROJECTION DIMENSIONS IN INCHES closer than 1.5 mm",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-007",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: THE INFORMATION HEREON IS THE PROPERTY OF MANUFACTURING TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER- closer than 1.5 mm",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-008",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER- MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE closer than 1.5 mm",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-009",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED. closer than 1.5 mm",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-010",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED. CHECK BYPASS overlap",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-011",
+      "severity": "high",
+      "code": "COLLISION_TEXT_STROKE",
+      "message": "text_stroke: DATE  a drawn line runs through this text",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-012",
+      "severity": "high",
+      "code": "COLLISION_TEXT_STROKE",
+      "message": "text_stroke: MANUFACTURING TECHNOLOGY INC.  a drawn line runs through this text",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_CLIPPED-013",
+      "severity": "high",
+      "code": "COLLISION_CLIPPED",
+      "message": "clipped: CHARPAK LUDLO, MASS. SPH 10732  text outside the drawing border",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in layout_report.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-020",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: 2X .50 closer than 1.5 mm",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in verification.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-021",
+      "severity": "high",
+      "code": "COLLISION_TEXT_TEXT",
+      "message": "text_text: 0.938 .111 +.002/\u2212.000 DP. (2) HL'S. overlap",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in verification.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-022",
+      "severity": "high",
+      "code": "COLLISION_TEXT_STROKE",
+      "message": "text_stroke: EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.  a drawn line runs through this text",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in verification.json.",
+      "history": []
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-023",
+      "severity": "high",
+      "code": "COLLISION_TEXT_STROKE",
+      "message": "text_stroke: .50  a drawn line runs through this text",
+      "source_ref": "",
+      "view": "",
+      "sheet": null,
+      "observed": "",
+      "expected": "",
+      "next_action": "Move the annotation manually; evidence is in verification.json.",
+      "history": []
+    }
+  ],
+  "pdf": {
+    "exists": true,
+    "pages": 1,
+    "expected_pages": 1,
+    "nonblack_text": [],
+    "nonblack_strokes": 0,
+    "color_fills": 0,
+    "text_overlaps": [],
+    "text_clipped": [],
+    "vector": true,
+    "errors": [],
+    "ok": true
+  },
+  "review_required": true,
+  "verification": {
+    "status": "review_required",
+    "coverage": {
+      "matched": 15,
+      "total": 20,
+      "unresolved": [
+        {
+          "id": "L003t",
+          "ref_id": "A003",
+          "kind": "tolerance",
+          "text": "\u00b1.005",
+          "required": true,
+          "status": "tolerance_not_applied",
+          "native_id": "front/RD7",
+          "reason": "the reference prints a tolerance; tolerances are never invented or applied automatically, the printed text is kept for review",
+          "severity": "medium"
+        },
+        {
+          "id": "L006t",
+          "ref_id": "A005",
+          "kind": "tolerance",
+          "text": "\u00b1.005",
+          "required": true,
+          "status": "tolerance_not_applied",
+          "native_id": "front/RD5",
+          "reason": "the reference prints a tolerance; tolerances are never invented or applied automatically, the printed text is kept for review",
+          "severity": "medium"
+        },
+        {
+          "id": "L009",
+          "ref_id": "A007",
+          "kind": "linear",
+          "text": ".50",
+          "required": true,
+          "status": "value_differs",
+          "native_id": "front/RD4",
+          "expected": "0.5 inch",
+          "observed": "0.4375 inch",
+          "reason": "the reference prints 0.5 inch but the model's true value is 0.4375 inch; the true value is shown, nothing was overridden; the printed text is also reproduced verbatim as a source note",
+          "severity": "high"
+        },
+        {
+          "id": "L015",
+          "ref_id": "A013",
+          "kind": "hole_callout",
+          "text": "13/32 DR. THRU.\n(4) PL'S.",
+          "required": true,
+          "status": "source_note",
+          "expected": "13 inch",
+          "reason": "reproduced verbatim as an editable native note at its source position; it is NOT an associative dimension / symbol, so an engineer must confirm it against the model",
+          "severity": "medium"
+        },
+        {
+          "id": "L016",
+          "ref_id": "A014",
+          "kind": "hole_callout",
+          "text": "37/64 DRILL 1.12 DP. &\n1.002 +.010/\u2212.000 DIA. C'BORE\n.111 +.002/\u2212.000 DP. (2) HL'S.",
+          "required": true,
+          "status": "source_note",
+          "expected": "37 inch",
+          "reason": "reproduced verbatim as an editable native note at its source position; it is NOT an associative dimension / symbol, so an engineer must confirm it against the model",
+          "severity": "medium"
+        },
+        {
+          "id": "L017",
+          "ref_id": "A015",
+          "kind": "hole_callout",
+          "text": "37/64 DR. 2.38 DP.\n3/8-18 NPTF THD.",
+          "required": true,
+          "status": "source_note",
+          "expected": "37 inch",
+          "reason": "reproduced verbatim as an editable native note at its source position; it is NOT an associative dimension / symbol, so an engineer must confirm it against the model",
+          "severity": "medium"
+        },
+        {
+          "id": "L018",
+          "ref_id": "A016",
+          "kind": "finish",
+          "text": "GR. FLAT",
+          "required": true,
+          "status": "source_note",
+          "reason": "reproduced verbatim as an editable native note at its source position; it is NOT an associative dimension / symbol, so an engineer must confirm it against the model",
+          "severity": "medium"
+        }
+      ],
+      "basis": "required reference items (dimensions, hole callouts, notes) vs the generated drawing"
+    },
+    "collisions": {
+      "count": 10,
+      "by_kind": {
+        "text_text": 6,
+        "text_stroke": 3,
+        "clipped": 1
+      },
+      "clearance_mm": 1.5,
+      "items": [
+        {
+          "kind": "text_text",
+          "page": 1,
+          "a": "p1t7_0",
+          "b": "p1t31_0",
+          "severity": "medium",
+          "a_text": "2X",
+          "b_text": ".50",
+          "box_a_mm": [
+            242.61,
+            265.44,
+            250.62,
+            268.9
+          ],
+          "box_b_mm": [
+            234.6,
+            262.25,
+            241.44,
+            265.91
+          ],
+          "detail": "closer than 1.5 mm"
+        },
+        {
+          "kind": "text_text",
+          "page": 1,
+          "a": "p1t8_0",
+          "b": "p1t33_2",
+          "severity": "high",
+          "a_text": "0.938",
+          "b_text": ".111 +.002/\u2212.000 DP. (2) HL'S.",
+          "box_a_mm": [
+            126.85,
+            240.28,
+            141.08,
+            243.73
+          ],
+          "box_b_mm": [
+            56.78,
+            239.21,
+            128.72,
+            244.29
+          ],
+          "detail": "overlap"
+        },
+        {
+          "kind": "text_text",
+          "page": 1,
+          "a": "p1t21_0",
+          "b": "p1t22_0",
+          "severity": "medium",
+          "a_text": "THIRD ANGLE PROJECTION",
+          "b_text": "DIMENSIONS IN INCHES",
+          "box_a_mm": [
+            445.29,
+            88.03,
+            485.78,
+            90.38
+          ],
+          "box_b_mm": [
+            446.25,
+            84.13,
+            485.11,
+            86.74
+          ],
+          "detail": "closer than 1.5 mm"
+        },
+        {
+          "kind": "text_text",
+          "page": 1,
+          "a": "p1t25_0",
+          "b": "p1t26_0",
+          "severity": "medium",
+          "a_text": "THE INFORMATION HEREON IS THE PROPERTY OF MANUFACTURING",
+          "b_text": "TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER-",
+          "box_a_mm": [
+            459.83,
+            47.15,
+            515.51,
+            48.45
+          ],
+          "box_b_mm": [
+            459.83,
+            44.38,
+            517.2,
+            45.69
+          ],
+          "detail": "closer than 1.5 mm"
+        },
+        {
+          "kind": "text_text",
+          "page": 1,
+          "a": "p1t26_0",
+          "b": "p1t27_0",
+          "severity": "medium",
+          "a_text": "TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER-",
+          "b_text": "MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE",
+          "box_a_mm": [
+            459.83,
+            44.38,
+            517.2,
+            45.69
+          ],
+          "box_b_mm": [
+            459.83,
+            41.23,
+            514.35,
+            42.92
+          ],
+          "detail": "closer than 1.5 mm"
+        },
+        {
+          "kind": "text_text",
+          "page": 1,
+          "a": "p1t27_0",
+          "b": "p1t28_0",
+          "severity": "medium",
+          "a_text": "MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE",
+          "b_text": "EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.",
+          "box_a_mm": [
+            459.83,
+            41.23,
+            514.35,
+            42.92
+          ],
+          "box_b_mm": [
+            459.83,
+            38.47,
+            504.91,
+            40.16
+          ],
+          "detail": "closer than 1.5 mm"
+        },
+        {
+          "kind": "text_stroke",
+          "page": 1,
+          "a": "p1t24_0",
+          "severity": "high",
+          "a_text": "MANUFACTURING TECHNOLOGY INC.",
+          "box_a_mm": [
+            433.76,
+            55.48,
+            548.63,
+            60.18
+          ],
+          "detail": "a drawn line runs through this text"
+        },
+        {
+          "kind": "text_stroke",
+          "page": 1,
+          "a": "p1t28_0",
+          "severity": "high",
+          "a_text": "EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.",
+          "box_a_mm": [
+            459.83,
+            38.47,
+            504.91,
+            40.16
+          ],
+          "detail": "a drawn line runs through this text"
+        },
+        {
+          "kind": "text_stroke",
+          "page": 1,
+          "a": "p1t31_0",
+          "severity": "high",
+          "a_text": ".50",
+          "box_a_mm": [
+            234.6,
+            262.25,
+            241.44,
+            265.91
+          ],
+          "detail": "a drawn line runs through this text"
+        },
+        {
+          "kind": "clipped",
+          "page": 1,
+          "a": "p1t30_0",
+          "severity": "medium",
+          "a_text": "CHARPAK LUDLO, MASS. SPH 10732",
+          "box_a_mm": [
+            434.16,
+            5.37,
+            457.89,
+            6.72
+          ],
+          "detail": "text outside the drawing border"
+        }
+      ],
+      "advisory": [],
+      "truncated": 0,
+      "exemptions": [
+        "strokes touching a text box edge (leader tip / extension line) are not collisions",
+        "shaded isometric fills are not strokes",
+        "the template's own title block and border are part of the sheet format"
+      ],
+      "texts": 49,
+      "strokes": 1113
+    },
+    "comparison": {
+      "semantic": {
+        "counts": {
+          "matched": 9,
+          "matched_shared": 3,
+          "preserved_note": 18,
+          "source_note": 4,
+          "tolerance_not_applied": 2,
+          "value_differs": 1
+        },
+        "material": {
+          "reference": "1018",
+          "native": null,
+          "status": "reference_only",
+          "note": "The reference prints a material but the model has none assigned; the drawing title block says NOT SPECIFIED (never guessed)."
+        },
+        "views": [
+          {
+            "ref_view": "V1",
+            "type": "Front",
+            "reference_scale": "",
+            "present": true,
+            "native_roles": [
+              "front"
+            ],
+            "note": ""
+          },
+          {
+            "ref_view": "V2",
+            "type": "Bottom",
+            "reference_scale": "",
+            "present": true,
+            "native_roles": [
+              "top"
+            ],
+            "note": ""
+          },
+          {
+            "ref_view": "V3",
+            "type": "Right",
+            "reference_scale": "",
+            "present": true,
+            "native_roles": [
+              "right"
+            ],
+            "note": ""
+          }
+        ]
+      },
+      "spatial": {
+        "views_compared": 3,
+        "views_within_target": 3,
+        "view_median_mm": 0.4,
+        "annotations_compared": 12,
+        "annotations_within_target": 6,
+        "annotation_median_mm": 43.1,
+        "annotation_max_mm": 421.2,
+        "targets_note": "Spatial targets (1 mm views, 2 mm annotations) are drafting-comparison targets, not manufacturing tolerances. Positions from a scan are OCR/model estimates with the stated position_source; the reference page proportions may differ from the supported sheet formats (see sheet deviation)."
+      }
+    },
+    "iterations": {
+      "used": 2,
+      "max": 3,
+      "best": 1,
+      "history": [
+        {
+          "iteration": 0,
+          "view_dev_max_mm": 0.43,
+          "annotation_dev_median_mm": 110.66,
+          "annotation_dev_max_mm": 410.99,
+          "collisions": 10,
+          "objective": 1966.19,
+          "notes_shifted": 23,
+          "views_moved": [],
+          "views_locked": [],
+          "annotation_placement": {
+            "baseline": {
+              "collisions": 10,
+              "score": 18.0
+            },
+            "after": {
+              "collisions": 10,
+              "score": 18.0
+            },
+            "accepted": true,
+            "decision": null,
+            "moved": 7,
+            "displaced": 0,
+            "skipped": 5
+          }
+        },
+        {
+          "iteration": 1,
+          "view_dev_max_mm": 0.43,
+          "annotation_dev_median_mm": 41.98,
+          "annotation_dev_max_mm": 420.66,
+          "collisions": 10,
+          "objective": 1334.09,
+          "notes_shifted": 0,
+          "views_moved": [],
+          "views_locked": [],
+          "annotation_placement": {
+            "baseline": {
+              "collisions": 10,
+              "score": 18.0
+            },
+            "after": {
+              "collisions": 11,
+              "score": 21.0
+            },
+            "accepted": false,
+            "decision": "source positions rejected: measured collision score 21.0 would be worse than the generated layout's 18.0; positions restored. Every annotation keeps its generated position and is reported as a position deviation.",
+            "moved": 1,
+            "displaced": 1,
+            "skipped": 5
+          }
+        },
+        {
+          "iteration": 2,
+          "view_dev_max_mm": 0.43,
+          "annotation_dev_median_mm": 41.98,
+          "annotation_dev_max_mm": 420.66,
+          "collisions": 10,
+          "objective": 1334.09,
+          "notes_shifted": 0,
+          "rejected": "no measured improvement; the best earlier revision was restored"
+        }
+      ],
+      "stop_reason": "no_improvement",
+      "layout": {
+        "max_iterations": 3,
+        "iterations_used": 2,
+        "best": "correction 1",
+        "history": [
+          {
+            "iteration": 0,
+            "what": "as generated",
+            "collisions": 14,
+            "score": 32.0
+          },
+          {
+            "iteration": 0,
+            "what": "native Auto Arrange",
+            "collisions": 12,
+            "score": 26.0,
+            "accepted": true
+          },
+          {
+            "iteration": 1,
+            "what": "collision-aware moves",
+            "moved": 4,
+            "moves": [
+              {
+                "annotation": "front/RD5",
+                "text": "2.375",
+                "delta_mm": [
+                  0.0,
+                  12.0
+                ],
+                "kind": "dimension"
+              },
+              {
+                "annotation": "front/RD8",
+                "text": "0.578",
+                "delta_mm": [
+                  0.0,
+                  -16.0
+                ],
+                "kind": "dimension"
+              },
+              {
+                "annotation": "front/RD9",
+                "text": "0.938",
+                "delta_mm": [
+                  -28.0,
+                  0.0
+                ],
+                "kind": "dimension"
+              },
+              {
+                "annotation": "front/RD11",
+                "text": "1.375",
+                "delta_mm": [
+                  0.0,
+                  4.0
+                ],
+                "kind": "dimension"
+              }
+            ],
+            "collisions": 8,
+            "score": 14.0
+          },
+          {
+            "iteration": 2,
+            "what": "no free position found for the colliding annotations",
+            "collisions": 8,
+            "score": 14.0
+          }
+        ]
+      }
+    },
+    "standards": {
+      "iso_shaded_with_edges": null,
+      "iso_shading_in_pdf": null,
+      "black_text": true,
+      "broken_leaders": {
+        "applied": 3,
+        "failed": 0,
+        "not_applicable": 12,
+        "note": "No leadered notes are generated: broken leaders do not exist for notes in the 2025 API."
+      },
+      "arrange": {
+        "accepted": true,
+        "decision": "kept: measured collisions did not increase and every dimension id, value and attachment is intact",
+        "moved": 14,
+        "integrity": {
+          "ok": true,
+          "lost": [],
+          "added": [],
+          "value_changed": [],
+          "dangling": [],
+          "count_before": 15,
+          "count_after": 15
+        },
+        "collisions_before": 14,
+        "collisions_after": 12
+      },
+      "licence_watermark": true
+    },
+    "replication": {
+      "schema": "ReplicationReport/1",
+      "pages": [],
+      "status": "needs_review",
+      "status_label": "Needs Review",
+      "reason": "1 unresolved critical mismatch(es); 3 text item(s) were read with low confidence and need a check against the source; 1 item(s) sit at the source's own page edge (clipping inherited from the source, reproduced faithfully); annotation anchor deviation up to 420.7 mm (limit 1.0 mm) ...",
+      "spec": {
+        "schema": "drawingspec/1",
+        "pages": 1,
+        "pages_extracted": 1,
+        "extraction_reuse": "supplemented",
+        "completeness": 1.0
+      },
+      "sheets": [
+        {
+          "page": 1,
+          "source": {
+            "width_mm": 559.15,
+            "height_mm": 428.27,
+            "rotation": 0,
+            "scale": "1=1"
+          },
+          "generated": {
+            "width_mm": 558.8,
+            "height_mm": 431.8,
+            "name": "ANSI C",
+            "scale": "1:1",
+            "title_block_scale": "1=1"
+          },
+          "view_count": {
+            "source": 3,
+            "generated": 3
+          },
+          "annotations": {
+            "source": 17,
+            "generated": 12,
+            "matched": 12,
+            "source_notes": 4,
+            "missing": 0,
+            "extra": 0,
+            "mismatched": 1
+          }
+        }
+      ],
+      "scales": {
+        "sheet": {
+          "source": "1:1",
+          "generated": "1:1",
+          "title_block": "1=1",
+          "match": true,
+          "basis": "explicit"
+        },
+        "views": [
+          {
+            "role": "front",
+            "ref_view": "V1",
+            "source_scale": "1:1",
+            "source_scale_origin": "sheet scale",
+            "generated_decimal": 1.0,
+            "read_error": null,
+            "generated_scale": "1",
+            "match": true
+          },
+          {
+            "role": "top",
+            "ref_view": "V2",
+            "source_scale": "1:1",
+            "source_scale_origin": "sheet scale",
+            "generated_decimal": 1.0,
+            "read_error": null,
+            "generated_scale": "1",
+            "match": true
+          },
+          {
+            "role": "right",
+            "ref_view": "V3",
+            "source_scale": "1:1",
+            "source_scale_origin": "sheet scale",
+            "generated_decimal": 1.0,
+            "read_error": null,
+            "generated_scale": "1",
+            "match": true
+          }
+        ]
+      },
+      "iterations": {
+        "used": 2,
+        "max": 3,
+        "best": 1,
+        "stop_reason": "no_improvement"
+      },
+      "thresholds": {
+        "view_center_mm": 1.0,
+        "annotation_anchor_mm": 1.0,
+        "scale_ratio_pct_inferred": 0.5,
+        "notes_verbatim": "exact",
+        "scale_explicit": "exact",
+        "max_unintended_clipping": 0,
+        "max_unresolved_critical": 0
+      },
+      "metrics": {
+        "view_center_dev_mm": {
+          "median": 0.28,
+          "max": 0.43
+        },
+        "annotation_anchor_dev_mm": {
+          "median": 41.98,
+          "max": 420.66
+        },
+        "notes_verbatim": {
+          "matched": 23,
+          "total": 23
+        },
+        "unintended_clipping": 0,
+        "critical_mismatches": 1,
+        "source_clipped_items": 1,
+        "placeholder_notes": 0,
+        "pixel_similarity_diagnostic_only": 0.1604
+      },
+      "displacements": 1,
+      "displacement_records": [
+        {
+          "native": "front/RD7",
+          "ref_id": "A017",
+          "text": "UNLESS OTHERWISE SPECIFIED:\n2 PLACE DIM. \u00b1.03\n3 PLACE DIM. \u00b1.010\nANGULAR DIM. \u00b11\u00b0",
+          "displacement_mm": 36.0,
+          "delta_mm": [
+            -36.0,
+            0.0
+          ],
+          "reason": "text_text collision (measured) at the source position: 1.875 / THIRD ANGLE PROJECTION"
+        }
+      ],
+      "issues": [
+        {
+          "id": "R001",
+          "kind": "view_missing",
+          "severity": "medium",
+          "page": 1,
+          "text": "source Front view stands in as a plain Top view",
+          "detail": "orientation matches; the cut / detail is not reproduced"
+        },
+        {
+          "id": "R002",
+          "kind": "view_missing",
+          "severity": "medium",
+          "page": 1,
+          "text": "source Bottom view stands in as a plain Back view",
+          "detail": "orientation matches; the cut / detail is not reproduced"
+        },
+        {
+          "id": "R003",
+          "kind": "uncertain_text",
+          "severity": "medium",
+          "page": 1,
+          "text": "text read with low confidence (kept exactly as read, not corrected): 'REPLACES C5G-805 CHECK VALVE'",
+          "detail": "OCR / vision flagged this text as uncertain; compare it with the source crop before release"
+        },
+        {
+          "id": "R004",
+          "kind": "uncertain_text",
+          "severity": "medium",
+          "page": 1,
+          "text": "text read with low confidence (kept exactly as read, not corrected): 'CHARPAK LUDLO, MASS. SPH 10732'",
+          "detail": "OCR / vision flagged this text as uncertain; compare it with the source crop before release"
+        },
+        {
+          "id": "R005",
+          "kind": "uncertain_text",
+          "severity": "medium",
+          "page": 1,
+          "text": "text read with low confidence (kept exactly as read, not corrected): \"37/64 DRILL 1.12 DP. & 1.002 +.010/\u2212.000 DIA. C'BO\"",
+          "detail": "OCR / vision flagged this text as uncertain; compare it with the source crop before release"
+        },
+        {
+          "id": "R006",
+          "kind": "position_deviation",
+          "severity": "low",
+          "page": 1,
+          "text": "'.94' is 84.0 mm from its source position",
+          "detail": ""
+        },
+        {
+          "id": "R007",
+          "kind": "position_deviation",
+          "severity": "low",
+          "page": 1,
+          "text": "'.44' is 99.7 mm from its source position",
+          "detail": ""
+        },
+        {
+          "id": "R008",
+          "kind": "position_deviation",
+          "severity": "low",
+          "page": 1,
+          "text": "'1.88' is 101.8 mm from its source position",
+          "detail": ""
+        },
+        {
+          "id": "R009",
+          "kind": "position_deviation",
+          "severity": "low",
+          "page": 1,
+          "text": "'1.50' is 171.7 mm from its source position",
+          "detail": ""
+        },
+        {
+          "id": "R010",
+          "kind": "position_deviation",
+          "severity": "low",
+          "page": 1,
+          "text": "'.75' is 94.2 mm from its source position",
+          "detail": ""
+        },
+        {
+          "id": "R011",
+          "kind": "position_deviation",
+          "severity": "low",
+          "page": 1,
+          "text": "'UNLESS OTHERWISE SPECIFIED:\\n2 ' is 420.7 mm from its source position",
+          "detail": ""
+        },
+        {
+          "id": "R012",
+          "kind": "value_mismatch",
+          "severity": "high",
+          "page": 1,
+          "text": "'.50': value_differs",
+          "detail": "the reference prints 0.5 inch but the model's true value is 0.4375 inch; the true value is shown, nothing was overridden; the printed text is also reproduced verbatim as a source note"
+        },
+        {
+          "id": "R013",
+          "kind": "unresolved_source_item",
+          "severity": "medium",
+          "page": 1,
+          "text": "\"13/32 DR. THRU.\\n(4) PL'S.\": source_note",
+          "detail": "reproduced verbatim as an editable native note at its source position; it is NOT an associative dimension / symbol, so an engineer must confirm it against the model"
+        },
+        {
+          "id": "R014",
+          "kind": "unresolved_source_item",
+          "severity": "medium",
+          "page": 1,
+          "text": "'37/64 DRILL 1.12 DP. &\\n1.002 +.010/\u2212.000': source_note",
+          "detail": "reproduced verbatim as an editable native note at its source position; it is NOT an associative dimension / symbol, so an engineer must confirm it against the model"
+        },
+        {
+          "id": "R015",
+          "kind": "unresolved_source_item",
+          "severity": "medium",
+          "page": 1,
+          "text": "'37/64 DR. 2.38 DP.\\n3/8-18 NPTF THD.': source_note",
+          "detail": "reproduced verbatim as an editable native note at its source position; it is NOT an associative dimension / symbol, so an engineer must confirm it against the model"
+        },
+        {
+          "id": "R016",
+          "kind": "unresolved_source_item",
+          "severity": "medium",
+          "page": 1,
+          "text": "'GR. FLAT': source_note",
+          "detail": "reproduced verbatim as an editable native note at its source position; it is NOT an associative dimension / symbol, so an engineer must confirm it against the model"
+        },
+        {
+          "id": "R017",
+          "kind": "source_clipping",
+          "severity": "medium",
+          "page": 1,
+          "text": "text at the source's own page edge: CHARPAK LUDLO, MASS. SPH 10732",
+          "detail": "the source prints this text against its page edge, so the faithful reproduction touches the edge too; it is reported, not moved or dropped"
+        }
+      ],
+      "images": {
+        "side_by_side": [
+          "comparison/page-001_side_by_side.png"
+        ],
+        "overlay": [
+          "comparison/page-001_overlay.png"
+        ],
+        "difference": [
+          "comparison/page-001_diff.png"
+        ]
+      },
+      "sheet_geometry": {
+        "segments_drawn": 32,
+        "segments_planned": 32,
+        "border": 0,
+        "title_block": 32,
+        "skipped": 36
+      },
+      "reopen": {
+        "opened": true,
+        "sheets": 1,
+        "sheet_scale": [
+          1.0,
+          1.0
+        ],
+        "notes": 0,
+        "dimensions": 15,
+        "sheets_info": [
+          {
+            "name": "Sheet1",
+            "scale": [
+              1.0,
+              1.0
+            ],
+            "size_m": [
+              0.5588,
+              0.4318
+            ]
+          }
+        ]
+      },
+      "view_center_items": [
+        {
+          "role": "front",
+          "ref_view": "V1",
+          "target_m": [
+            0.191333,
+            0.314188
+          ],
+          "actual_m": [
+            0.191333,
+            0.314188
+          ],
+          "dx_mm": -0.0,
+          "dy_mm": -0.0,
+          "distance_mm": 0.0
+        },
+        {
+          "role": "top",
+          "ref_view": "V2",
+          "target_m": [
+            0.191613,
+            0.218041
+          ],
+          "actual_m": [
+            0.191333,
+            0.218041
+          ],
+          "dx_mm": -0.28,
+          "dy_mm": -0.0,
+          "distance_mm": 0.28
+        },
+        {
+          "role": "right",
+          "ref_view": "V3",
+          "target_m": [
+            0.293379,
+            0.31376
+          ],
+          "actual_m": [
+            0.293379,
+            0.314188
+          ],
+          "dx_mm": 0.0,
+          "dy_mm": 0.43,
+          "distance_mm": 0.43
+        }
+      ],
+      "annotation_items": [
+        {
+          "ref_id": "A001",
+          "native": "front/RD2",
+          "text": "2.75",
+          "distance_mm": 0.0,
+          "position_source": "ocr"
+        },
+        {
+          "ref_id": "A002",
+          "native": "front/RD4",
+          "text": ".44",
+          "distance_mm": 0.0,
+          "position_source": "ocr"
+        },
+        {
+          "ref_id": "A003",
+          "native": "front/RD7",
+          "text": "1.875 \u00b1.005",
+          "distance_mm": 0.0,
+          "position_source": "ocr"
+        },
+        {
+          "ref_id": "A004",
+          "native": "front/RD9",
+          "text": ".94",
+          "distance_mm": 83.97,
+          "position_source": "model_estimate"
+        },
+        {
+          "ref_id": "A005",
+          "native": "front/RD5",
+          "text": "2.375 \u00b1.005",
+          "distance_mm": 0.0,
+          "position_source": "ocr"
+        },
+        {
+          "ref_id": "A006",
+          "native": "front/RD4",
+          "text": ".44",
+          "distance_mm": 99.66,
+          "position_source": "model_estimate"
+        },
+        {
+          "ref_id": "A008",
+          "native": "front/RD7",
+          "text": "1.88",
+          "distance_mm": 101.85,
+          "position_source": "model_estimate"
+        },
+        {
+          "ref_id": "A009",
+          "native": "front/RD1",
+          "text": "3.25",
+          "distance_mm": 0.0,
+          "position_source": "ocr"
+        },
+        {
+          "ref_id": "A010",
+          "native": "top/RD1",
+          "text": "1.50",
+          "distance_mm": 171.65,
+          "position_source": "model_estimate"
+        },
+        {
+          "ref_id": "A011",
+          "native": "right/RD2",
+          "text": ".75",
+          "distance_mm": 94.17,
+          "position_source": "model_estimate"
+        },
+        {
+          "ref_id": "A012",
+          "native": "front/RD10",
+          "text": "1.38",
+          "distance_mm": 0.0,
+          "position_source": "ocr"
+        },
+        {
+          "ref_id": "A017",
+          "native": "front/RD7",
+          "text": "UNLESS OTHERWISE SPECIFIED:\n2 PLACE DIM. \u00b1.03\n3 PLACE DIM. \u00b1.010\nANGULAR DIM. \u00b11\u00b0",
+          "distance_mm": 420.66,
+          "position_source": "ocr"
+        }
+      ],
+      "note_records": [
+        {
+          "id": "N001",
+          "source": "note",
+          "kind": "material",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "1018",
+          "height_pt": 16.4,
+          "bbox_pt": [
+            1248.21,
+            881.55,
+            1297.76,
+            903.68
+          ],
+          "target_center_m": [
+            0.44890443055555557,
+            0.115141375
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.4401643611111111,
+            0.11904486111111114
+          ],
+          "measured_center_m": [
+            0.4489044253879123,
+            0.11514137593528959
+          ],
+          "residual_mm": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "N002",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "HEAT TREATMENT",
+          "height_pt": 10.0,
+          "bbox_pt": [
+            1277.78,
+            837.27,
+            1393.65,
+            850.71
+          ],
+          "target_center_m": [
+            0.47103418055555557,
+            0.13229519444444443
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.450596,
+            0.13466586111111112
+          ],
+          "measured_center_m": [
+            0.47103416849772134,
+            0.13229518739612897
+          ],
+          "residual_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "N003",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "MATERIAL",
+          "height_pt": 10.0,
+          "bbox_pt": [
+            1304.15,
+            918.71,
+            1365.68,
+            932.15
+          ],
+          "target_center_m": [
+            0.4707519583333333,
+            0.1035649722222222
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.45989875,
+            0.10593563888888888
+          ],
+          "measured_center_m": [
+            0.4707519505818685,
+            0.10356497465801238
+          ],
+          "residual_mm": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "N004",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "CHG.\nDATE",
+          "height_pt": 6.2,
+          "bbox_pt": [
+            1444.8,
+            917.12,
+            1530.3,
+            933.73
+          ],
+          "target_center_m": [
+            0.5245981944444444,
+            0.10356673611111113
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.5095169444444445,
+            0.10649655555555555
+          ],
+          "measured_center_m": [
+            0.5245981686062283,
+            0.10356672248717147
+          ],
+          "residual_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "N005",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "DATE: JAN.15-77",
+          "height_pt": 13.5,
+          "bbox_pt": [
+            1408.04,
+            932.94,
+            1527.9,
+            951.12
+          ],
+          "target_center_m": [
+            0.5176908055555556,
+            0.09770886111111113
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.49654883333333333,
+            0.1009156111111111
+          ],
+          "measured_center_m": [
+            0.5176907952202691,
+            0.0977088689264986
+          ],
+          "residual_mm": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "N006",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "DRN: D. LING",
+          "height_pt": 11.7,
+          "bbox_pt": [
+            1409.64,
+            952.7,
+            1515.12,
+            968.52
+          ],
+          "target_center_m": [
+            0.5157187777777779,
+            0.09115425
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.4971132777777778,
+            0.09394472222222221
+          ],
+          "measured_center_m": [
+            0.5157187579684788,
+            0.09115423974545797
+          ],
+          "residual_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "N007",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "CHK:",
+          "height_pt": 11.1,
+          "bbox_pt": [
+            1408.84,
+            970.89,
+            1438.4,
+            985.91
+          ],
+          "target_center_m": [
+            0.502045111111111,
+            0.08487833333333335
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.4968310555555555,
+            0.08752769444444446
+          ],
+          "measured_center_m": [
+            0.5020451309204101,
+            0.08487831870513492
+          ],
+          "residual_mm": [
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "N008",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "APP'D:",
+          "height_pt": 12.3,
+          "bbox_pt": [
+            1408.04,
+            988.28,
+            1448.79,
+            1004.88
+          ],
+          "target_center_m": [
+            0.5037366805555554,
+            0.07846483333333336
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.49654883333333333,
+            0.0813928888888889
+          ],
+          "measured_center_m": [
+            0.5037366512722439,
+            0.07846483858844969
+          ],
+          "residual_mm": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "N009",
+          "source": "note",
+          "kind": "general_note",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "THIRD ANGLE PROJECTION",
+          "height_pt": 9.4,
+          "bbox_pt": [
+            1256.21,
+            959.82,
+            1384.06,
+            972.47
+          ],
+          "target_center_m": [
+            0.46553790277777773,
+            0.089201625
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.44298658333333335,
+            0.09143294444444443
+          ],
+          "measured_center_m": [
+            0.4655379062228732,
+            0.08920163238811493
+          ],
+          "residual_mm": [
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "N010",
+          "source": "note",
+          "kind": "general_note",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "DIMENSIONS IN INCHES",
+          "height_pt": 10.0,
+          "bbox_pt": [
+            1264.2,
+            970.1,
+            1376.87,
+            983.54
+          ],
+          "target_center_m": [
+            0.4656790138888888,
+            0.08543572222222225
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.4458052777777778,
+            0.08780638888888888
+          ],
+          "measured_center_m": [
+            0.4656790474785698,
+            0.08543571201478109
+          ],
+          "residual_mm": [
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "N011",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "SCALE 1=1",
+          "height_pt": 14.7,
+          "bbox_pt": [
+            1266.59,
+            1012.79,
+            1339.31,
+            1034.93
+          ],
+          "target_center_m": [
+            0.4594754166666666,
+            0.06884105555555556
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.4466484166666666,
+            0.07274630555555557
+          ],
+          "measured_center_m": [
+            0.459475420973036,
+            0.0688410543342961
+          ],
+          "residual_mm": [
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "N012",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "MANUFACTURING TECHNOLOGY INC.",
+          "height_pt": 18.2,
+          "bbox_pt": [
+            1235.43,
+            1042.83,
+            1550.28,
+            1067.34
+          ],
+          "target_center_m": [
+            0.49119190277777774,
+            0.05782556944444444
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.4356558611111111,
+            0.06214886111111114
+          ],
+          "measured_center_m": [
+            0.49119187435573997,
+            0.05782558909225466
+          ],
+          "residual_mm": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "N013",
+          "source": "note",
+          "kind": "other",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "THE INFORMATION HEREON IS THE PROPERTY OF MANUFACTURING\nTECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER-\nMISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE\nEXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.",
+          "height_pt": 5.3,
+          "bbox_pt": [
+            1230.63,
+            1081.58,
+            1539.89,
+            1110.04
+          ],
+          "target_center_m": [
+            0.4885125555555556,
+            0.04345869444444447
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.43396252777777783,
+            0.048478722222222256
+          ],
+          "measured_center_m": [
+            0.48851255900065105,
+            0.043458700520462454
+          ],
+          "residual_mm": [
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "N014",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "CHECK BYPASS",
+          "height_pt": 15.2,
+          "bbox_pt": [
+            1237.03,
+            1110.83,
+            1386.46,
+            1131.38
+          ],
+          "target_center_m": [
+            0.46257809722222215,
+            0.03453518055555556
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.4362203055555555,
+            0.038159972222222255
+          ],
+          "measured_center_m": [
+            0.46257809549967444,
+            0.03453518960565989
+          ],
+          "residual_mm": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "N015",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": true,
+          "text": "REPLACES C5G-805 CHECK VALVE",
+          "height_pt": 17.0,
+          "bbox_pt": [
+            1233.83,
+            1132.97,
+            1545.48,
+            1155.89
+          ],
+          "target_center_m": [
+            0.49006301388888884,
+            0.026306638888888876
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.4350914166666666,
+            0.03034947222222222
+          ],
+          "measured_center_m": [
+            0.49006302422417536,
+            0.026306632301489514
+          ],
+          "residual_mm": [
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "N016",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "115 C",
+          "height_pt": 18.2,
+          "bbox_pt": [
+            1263.4,
+            1163.01,
+            1327.33,
+            1187.52
+          ],
+          "target_center_m": [
+            0.4567995972222222,
+            0.015428736111111164
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.44552305555555555,
+            0.01975202777777779
+          ],
+          "measured_center_m": [
+            0.4567995722452799,
+            0.015428759419335254
+          ],
+          "residual_mm": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "N017",
+          "source": "note",
+          "kind": "title_block_field",
+          "classification": "source_note",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "MODEL NO.\n90 B",
+          "height_pt": 12.9,
+          "bbox_pt": [
+            1429.61,
+            1155.89,
+            1503.13,
+            1190.68
+          ],
+          "target_center_m": [
+            0.517126361111111,
+            0.01612723611111109
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.5041582499999999,
+            0.02226380555555553
+          ],
+          "measured_center_m": [
+            0.5171263809204101,
+            0.016127246480041067
+          ],
+          "residual_mm": [
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "N018",
+          "source": "note",
+          "kind": "other",
+          "classification": "source_note",
+          "position_source": "model_estimate",
+          "uncertain": true,
+          "text": "CHARPAK LUDLO, MASS. SPH 10732",
+          "height_pt": 4.4,
+          "bbox_pt": [
+            1228.38,
+            1198.22,
+            1301.28,
+            1205.5
+          ],
+          "target_center_m": [
+            0.4460275277777777,
+            0.0060466111111110755
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.4331687777777778,
+            0.007330722222222222
+          ],
+          "measured_center_m": [
+            0.4460271677652995,
+            0.006046172430011968
+          ],
+          "residual_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "A007",
+          "source": "annotation",
+          "kind": "linear",
+          "classification": "source_only_non_associative",
+          "position_source": "model_estimate",
+          "uncertain": false,
+          "text": ".50",
+          "height_pt": 13.5,
+          "bbox_pt": [
+            657.77,
+            461.32,
+            692.64,
+            479.53
+          ],
+          "target_center_m": [
+            0.23802093055555554,
+            0.264080625
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.23187025,
+            0.2672926666666667
+          ],
+          "measured_center_m": [
+            0.2380204844156901,
+            0.26408068550448943
+          ],
+          "residual_mm": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "A013",
+          "source": "annotation",
+          "kind": "hole_callout",
+          "classification": "source_only_non_associative",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "13/32 DR. THRU.\n(4) PL'S.",
+          "height_pt": 13.3,
+          "bbox_pt": [
+            743.17,
+            99.62,
+            852.65,
+            148.64
+          ],
+          "target_center_m": [
+            0.28130852777777776,
+            0.3862458055555555
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.2619974722222222,
+            0.3948923888888889
+          ],
+          "measured_center_m": [
+            0.28130850753784176,
+            0.3862458879283269
+          ],
+          "residual_mm": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "A014",
+          "source": "annotation",
+          "kind": "hole_callout",
+          "classification": "source_only_non_associative",
+          "position_source": "ocr",
+          "uncertain": true,
+          "text": "37/64 DRILL 1.12 DP. &\n1.002 +.010/\u2212.000 DIA. C'BORE\n.111 +.002/\u2212.000 DP. (2) HL'S.",
+          "height_pt": 15.0,
+          "bbox_pt": [
+            146.24,
+            481.49,
+            393.16,
+            550.27
+          ],
+          "target_center_m": [
+            0.0949677777777778,
+            0.2480451111111111
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.051413833333333346,
+            0.2601771388888889
+          ],
+          "measured_center_m": [
+            0.09496750217013888,
+            0.24804549531327352
+          ],
+          "residual_mm": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "A015",
+          "source": "annotation",
+          "kind": "hole_callout",
+          "classification": "source_only_non_associative",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "37/64 DR. 2.38 DP.\n3/8-18 NPTF THD.",
+          "height_pt": 20.3,
+          "bbox_pt": [
+            903.0,
+            485.44,
+            1104.37,
+            540.79
+          ],
+          "target_center_m": [
+            0.35390137499999996,
+            0.24902054166666665
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.31838194444444445,
+            0.25878366666666663
+          ],
+          "measured_center_m": [
+            0.3539013849046495,
+            0.2490209351140658
+          ],
+          "residual_mm": [
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "id": "A016",
+          "source": "annotation",
+          "kind": "finish",
+          "classification": "source_only_non_associative",
+          "position_source": "ocr",
+          "uncertain": false,
+          "text": "GR. FLAT",
+          "height_pt": 15.2,
+          "bbox_pt": [
+            762.35,
+            618.27,
+            868.64,
+            638.82
+          ],
+          "target_center_m": [
+            0.287512125,
+            0.20829940277777775
+          ],
+          "placed": true,
+          "first_xy_m": [
+            0.26876375,
+            0.21192419444444444
+          ],
+          "measured_center_m": [
+            0.287512198638916,
+            0.20829915845860375
+          ],
+          "residual_mm": [
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "fidelity_diagnostics_separate_from_scoring": true,
+      "note": "Drawing-fidelity diagnostics only. scoring.MD (if present) remains the authoritative score; nothing here is a score. PRELIMINARY / FOR REVIEW."
+    },
+    "issues_by_severity": {
+      "high": 13,
+      "info": 1,
+      "low": 2,
+      "medium": 7
+    },
+    "hard_failures": [
+      "COLLISION_TEXT_TEXT",
+      "COLLISION_TEXT_TEXT",
+      "COLLISION_TEXT_TEXT",
+      "COLLISION_TEXT_TEXT",
+      "COLLISION_TEXT_TEXT",
+      "COLLISION_TEXT_STROKE",
+      "COLLISION_TEXT_STROKE",
+      "COLLISION_CLIPPED",
+      "COLLISION_TEXT_TEXT",
+      "COLLISION_TEXT_TEXT",
+      "COLLISION_TEXT_STROKE",
+      "COLLISION_TEXT_STROKE"
+    ],
+    "note": "Software QA is not engineering approval. A reference match is not an approval either; the drawing stays PRELIMINARY / FOR REVIEW."
+  },
+  "reference": {
+    "mode": "match",
+    "status": "resolved",
+    "source_kind": "artifact",
+    "filename": "A001171E.PDF",
+    "sha256": "19466ae0017339545a79034cf59622e5b91fdc8f273cbd6e6b3631cfc909d291",
+    "pages": 1,
+    "link": "forward_run",
+    "confidence": 0.95,
+    "reasons": [
+      "part SHA-256 equals the SLDPRT of forward run 'A001151E', and this drawing is stored in that run folder"
+    ],
+    "extraction_cache": "supplemented",
+    "extraction_id": "refx_6057497c86cc1c31",
+    "extraction_schema": "ref/1",
+    "api_usage": {
+      "tokens": 14078,
+      "input_tokens": 11401,
+      "output_tokens": 2677,
+      "usd": 0.2479,
+      "calls": 1,
+      "incremental": true,
+      "historical_usd": null,
+      "model": "gpt-6-astra"
+    },
+    "warnings": [
+      "Views have no printed labels. View types assigned from the printed third-angle projection and relative placement; these differ from the prior extraction's Top/Front assignments.",
+      "Prior dimensions D021\u2013D028 are not printed dimensions and have not been reported.",
+      "Material is printed only as 1018; the word steel in the prior extraction is not printed.",
+      "Small handwritten mark near the material/date boundary is not legible.",
+      "Some stacked tolerance signs and small administrative text are faint."
+    ],
+    "part_sha256": "605417a5dfda0d13a08e8133447301857d84adeeed4dc83139bdab9c6b48cc20",
+    "candidate_summary": [
+      {
+        "artifact_id": "pdf_19466ae0017339545a79",
+        "filename": "A001151E.pdf",
+        "confidence": 0.95,
+        "link": "forward_run",
+        "needs_confirmation": false
+      },
+      {
+        "artifact_id": "pdf_bd55705bb60d4bdbb860",
+        "filename": "A001151E.PDF",
+        "confidence": 0.6,
+        "link": "name_only",
+        "needs_confirmation": true
+      }
+    ],
+    "matched_runs": [
+      "A001151E"
+    ],
+    "quality": {
+      "ok": true,
+      "views": 3,
+      "annotations": 17,
+      "required_annotations": 17,
+      "located": 17,
+      "located_from_text_evidence": 11,
+      "uncertain": 1,
+      "notes": 18
+    },
+    "revision": {
+      "status": "missing",
+      "value": null
+    },
+    "spec": {
+      "schema": "drawingspec/1",
+      "pages": 1,
+      "completeness": 1.0,
+      "pages_missing": []
+    },
+    "geometry_check": {
+      "status": "compatible",
+      "compared": 15,
+      "matched": 12,
+      "ratio": 0.8,
+      "overall_extents_found": 3,
+      "overall_extents_total": 3,
+      "note": "A mismatch detector, not proof of identity: it checks that printed dimensions exist among the model's sizes, hole diameters and hole positions."
+    }
+  },
+  "note": "Software QA is not engineering approval. This drawing is PRELIMINARY / FOR REVIEW until an authorized engineer dispositions the issues."
+}

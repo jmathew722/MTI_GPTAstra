@@ -1,0 +1,17 @@
+slide,claim,screenshot / source image,log / data / commit evidence,status
+1,Title: both directions (V2),new text,Demo_Run_Report.md section 3,current
+2,"Architecture: budget cap $20 hard, gpt-6-astra, outputs incl. SLDDRW/PDF",config/models.json; pipeline/budget.py; docs,evidence/demo_artifacts/rev_115C_ir/job.json,current config
+3,"Live run frame: Generation stage, 80 s, F002 hole 2 of 7",screenshots/01_2D_to_3D/030d579b4384/_raw_progress_all/03_2d3d_running_20.png,manifest row; fwd2.log,Dec 2 live
+4,2:09 runtime; fidelity 93.2; $0.2394 + $0.2479; 15/20 dims; 1776/68/0 and 181 tests; weld 95/100 $0.00,screenshots/01_2D_to_3D/030d579b4384/04_2d3d_complete_full.png; screenshots/02_3D_to_2D/r3d_65d0d89e23a29785/08_3d2d_complete_full.png; screenshots/03_UI_Changes/10_ui_weldresults_scoring.png,ledger rows 07:26:05Z and 07:32:24Z; verification.json; STATE of pytest runs Dec 2,Dec 2 measured
+4,"36/36, 0.9980, 145/145, 1,018 (historical cards)",V1 slide 4,"STATE.md dated records (Oct 28, Nov 2, Nov 5)","HISTORICAL, not re-run"
+5,Home + Projects current,00_home/01_home_full.png; 03_UI_Changes/10_ui_projects.png,UI_Changes_Last_7_Days.md items 1-2,Dec 2 live
+6,"Completed 2D->3D, material not verified",screenshots/01_2D_to_3D/030d579b4384/04_2d3d_complete_hero.png,"FINAL_OUTPUTs/A001151E/ir_report.json, material_resolution.json",Dec 2 live
+7,Model check values; fidelity 93.2; 4 high hole-depth items,screenshots/01_2D_to_3D/030d579b4384/05_2d3d_results_model_check.png; screenshots/01_2D_to_3D/030d579b4384/05_2d3d_results_scoring_rubric.png,FINAL_OUTPUTs/A001151E/fidelity_score.json,Dec 2 live
+8,Engineering flags example A001921E (not the demo part),screenshots/03_UI_Changes/10_ui_engineering_markup_A001921E.png,FINAL_OUTPUTs/A001151E/engineering_markup.json (status not_needed),"Nov 25 run, shown Dec 2"
+9,Runtime & cost actuals; export panel; downloads match,screenshots/01_2D_to_3D/030d579b4384/10_ui_runtime_cost_after.png; screenshots/01_2D_to_3D/030d579b4384/10_ui_export_after_download.png,"evidence/run_logs/fwd2.log; demo_artifacts/fwd_A001151E (SLDPRT 116,177 B)",Dec 2 live
+10,"3D->2D setup, template, reference match 95%",screenshots/02_3D_to_2D/r3d_65d0d89e23a29785/06_3d2d_setup_template.png; screenshots/02_3D_to_2D/r3d_65d0d89e23a29785/06_3d2d_reference_match_mode.png; screenshots/02_3D_to_2D/r3d_65d0d89e23a29785/08_3d2d_complete_full.png,job.json reference block (sha 19466ae0...),Dec 2 live
+11,"3D->2D result: 5:34, $0.2479, 63.3%, 23 items",screenshots/02_3D_to_2D/r3d_65d0d89e23a29785/08_3d2d_complete_full.png,"demo_artifacts/rev_115C_ir/{job.json,qa.json,reopen_check.json,pdf_check.json}",Dec 2 live
+12,"Reference vs generated: 15/20, .50 vs 0.4375, tolerances kept for review",screenshots/04_Drawing_Comparisons/04_reference_vs_generated_side_by_side.png,demo_artifacts/rev_115C_ir/verification.json,Dec 2 live
+13,"Weldments integrated: run w-69705b71-001, 1:12, 95/100, $0.00",screenshots/03_UI_Changes/10_ui_weldments_complete_full.png; 10_ui_weldresults_*.png,evidence/run_logs/weld_run_id.txt; FINAL_OUTPUTs/weldments/w-69705b71-001,Dec 2 live (plan-file input)
+14,Limits and costs (ledger $2.02 of $20),text,~/.mti-2d-3d/budget_ledger.jsonl; Demo_Run_Report.md section 8,Dec 2
+15,Thank you,unchanged V1,-,-

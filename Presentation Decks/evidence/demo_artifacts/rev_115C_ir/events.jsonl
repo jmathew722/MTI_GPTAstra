@@ -1,0 +1,23 @@
+{"t": "2026-12-02T07:30:39+00:00", "ts": 1796196639.9123547, "job": "r3d_65d0d89e23a29785", "part": "", "kind": "created", "parts": 1, "rejected": 0}
+{"t": "2026-12-02T07:30:41+00:00", "ts": 1796196641.0329437, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_start", "stage": "preflight"}
+{"t": "2026-12-02T07:30:41+00:00", "ts": 1796196641.175847, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_end", "stage": "preflight", "status": "succeeded"}
+{"t": "2026-12-02T07:30:41+00:00", "ts": 1796196641.2252939, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_start", "stage": "stl_export"}
+{"t": "2026-12-02T07:30:44+00:00", "ts": 1796196644.73032, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_end", "stage": "stl_export", "status": "succeeded"}
+{"t": "2026-12-02T07:30:55+00:00", "ts": 1796196655.8971937, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_start", "stage": "reference_resolution"}
+{"t": "2026-12-02T07:30:55+00:00", "ts": 1796196655.9359288, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_end", "stage": "reference_resolution", "status": "succeeded"}
+{"t": "2026-12-02T07:30:55+00:00", "ts": 1796196655.9654717, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_start", "stage": "extraction"}
+{"t": "2026-12-02T07:32:24+00:00", "ts": 1796196744.8827746, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_end", "stage": "extraction", "status": "succeeded"}
+{"t": "2026-12-02T07:32:24+00:00", "ts": 1796196744.9103663, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_start", "stage": "view_planning"}
+{"t": "2026-12-02T07:32:25+00:00", "ts": 1796196745.127974, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_end", "stage": "view_planning", "status": "succeeded"}
+{"t": "2026-12-02T07:32:25+00:00", "ts": 1796196745.1552923, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_start", "stage": "native_drawing"}
+{"t": "2026-12-02T07:32:29+00:00", "ts": 1796196749.099453, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_end", "stage": "native_drawing", "status": "succeeded"}
+{"t": "2026-12-02T07:32:29+00:00", "ts": 1796196749.1347952, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_start", "stage": "dimensioning_layout"}
+{"t": "2026-12-02T07:33:42+00:00", "ts": 1796196822.8394682, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_end", "stage": "dimensioning_layout", "status": "succeeded"}
+{"t": "2026-12-02T07:33:42+00:00", "ts": 1796196822.8786623, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_start", "stage": "comparison_correction"}
+{"t": "2026-12-02T07:36:01+00:00", "ts": 1796196961.1336074, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_end", "stage": "comparison_correction", "status": "succeeded"}
+{"t": "2026-12-02T07:36:01+00:00", "ts": 1796196961.1815205, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_start", "stage": "verification"}
+{"t": "2026-12-02T07:36:13+00:00", "ts": 1796196973.9038055, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_end", "stage": "verification", "status": "warning"}
+{"t": "2026-12-02T07:36:13+00:00", "ts": 1796196973.9421644, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_start", "stage": "publish"}
+{"t": "2026-12-02T07:36:14+00:00", "ts": 1796196974.4023538, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "published", "status": "review_required", "files": 26, "verification": "review_required"}
+{"t": "2026-12-02T07:36:14+00:00", "ts": 1796196974.4023538, "job": "r3d_65d0d89e23a29785", "part": "115C_ir", "kind": "stage_end", "stage": "publish", "status": "succeeded"}
+{"t": "2026-12-02T07:36:14+00:00", "ts": 1796196974.4708734, "job": "r3d_65d0d89e23a29785", "part": "", "kind": "job_done", "state": "review_required"}
