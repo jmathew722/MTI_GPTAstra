@@ -1,0 +1,38 @@
+{
+  "base_revision": 1,
+  "patches": [
+    {
+      "path": "instances[Cross-bar-1].start[0]",
+      "old": -6.0,
+      "new": -4.0,
+      "unit": "inch",
+      "rationale": "native correction test: cross bar moved 2 in",
+      "evidence": null,
+      "at": "2026-12-02T04:50:51.720+00:00",
+      "source": "user_correction"
+    },
+    {
+      "path": "instances[Cross-bar-1].end[0]",
+      "old": -6.0,
+      "new": -4.0,
+      "unit": "inch",
+      "rationale": "native correction test",
+      "evidence": null,
+      "at": "2026-12-02T04:50:51.720+00:00",
+      "source": "user_correction"
+    }
+  ],
+  "invalidation": {
+    "stages": [
+      "ir",
+      "members",
+      "assemble",
+      "native_save",
+      "verify",
+      "publish"
+    ],
+    "full_rebuild": true,
+    "reuse_native": false,
+    "reason": "geometry, profile, unit or member data changed: full rebuild"
+  }
+}

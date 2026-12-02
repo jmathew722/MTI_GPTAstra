@@ -1,0 +1,96 @@
+{
+  "units": "inch",
+  "groups": [
+    {
+      "id": "C1",
+      "members": [
+        "Rail-1",
+        "Rail-2"
+      ],
+      "member_ids": [
+        "RAIL"
+      ],
+      "description": "rectangular tube 4 x 2 x 0.25",
+      "profile": "ansi inch / rectangular tube",
+      "size": "4 x 2 x 0.25",
+      "material": "A500 steel",
+      "quantity": 2,
+      "raw_length": null,
+      "finished_length": 36.0,
+      "units": "inch",
+      "angles": null,
+      "status": "verified",
+      "reason": {
+        "raw_length": "not stated on the drawing"
+      }
+    },
+    {
+      "id": "C2",
+      "members": [
+        "End-1",
+        "End-2",
+        "Cross-bar-1",
+        "Cross-bar-2"
+      ],
+      "member_ids": [
+        "END",
+        "BAR"
+      ],
+      "description": "rectangular tube 4 x 2 x 0.25",
+      "profile": "ansi inch / rectangular tube",
+      "size": "4 x 2 x 0.25",
+      "material": "A500 steel",
+      "quantity": 4,
+      "raw_length": null,
+      "finished_length": 16.0,
+      "units": "inch",
+      "angles": null,
+      "status": "verified",
+      "reason": {
+        "raw_length": "not stated on the drawing"
+      }
+    }
+  ],
+  "native_rows": [
+    {
+      "folder": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25<2>",
+      "bodies": 2,
+      "properties": {
+        "LENGTH": "36",
+        "ANGLE1": "0\u00b0",
+        "ANGLE2": "0\u00b0",
+        "Angle Direction": "-",
+        "Angle Rotation": "-",
+        "DESCRIPTION": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25",
+        "UNIT_OF_MEASURE": "LENGTH",
+        "MATERIAL": "Material <not specified>",
+        "QUANTITY": "2",
+        "TOTAL LENGTH": "136"
+      },
+      "quantity": 2,
+      "length": 36.0,
+      "description": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25",
+      "material": "Material <not specified>"
+    },
+    {
+      "folder": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25<4>",
+      "bodies": 4,
+      "properties": {
+        "LENGTH": "16",
+        "ANGLE1": "0\u00b0",
+        "ANGLE2": "0\u00b0",
+        "Angle Direction": "-",
+        "Angle Rotation": "-",
+        "DESCRIPTION": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25",
+        "UNIT_OF_MEASURE": "LENGTH",
+        "MATERIAL": "Material <not specified>",
+        "QUANTITY": "4",
+        "TOTAL LENGTH": "136"
+      },
+      "quantity": 4,
+      "length": 16.0,
+      "description": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25",
+      "material": "Material <not specified>"
+    }
+  ]
+}

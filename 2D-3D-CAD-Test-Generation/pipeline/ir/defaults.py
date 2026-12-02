@@ -18,7 +18,7 @@ import re
 from typing import Optional
 
 from pipeline.ir.expr import ExprError, evaluate
-from pipeline.ir.model import BuildPlan, EdgeOp, Hole, edge_selector
+from pipeline.ir.model import CSINK_ANGLE_DEFAULT, BuildPlan, EdgeOp, Hole, edge_selector
 
 TINY_BREAK = 0.010          # inch; at or below this an edge break is not modelled (D2)
 TAP_EXTRA_PITCHES = 5       # drill depth beyond the thread (D5): MTI's #10-32 x .38 holes are .536 deep
@@ -91,11 +91,102 @@ def _edge(f: EdgeOp, dims) -> tuple[Optional[EdgeOp], str] | None:
     return None
 
 
-def _hole(f: Hole, dims) -> tuple[Hole, str] | None:
+_CSINK_FOR = re.compile(r"\bFOR\s+(#\s?\d+|\d+/\d+|\d*\.\d+|M\d+(?:\.\d+)?)", re.I)
+_SHCS = re.compile(r"S\.?\s*H\.?\s*C\.?\s*S\b|SOC(?:KET|\.)?\s*HD\.?\s*CAP|SOC(?:KET|\.)?\s*HEAD\s*CAP", re.I)
+
+
+# The planner's own words that a hole's PLACEMENT is still open (start face, centers): D10 fills
+# sizes only, so such a hole stays unresolved (CLAUDE.md rule 6). A050411E (2026-11-02): "which
+# ... countersunk face", "Zero coordinates ... placeholders" for four unlocated holes.
+# A start-face question holds every hole of the same callout (they share the face); a location
+# question holds only its own hole.
+_FACE_Q = re.compile(r"\b(?:which|provisional)\b[^.?]*\b(?:face|side)\b"
+                     r"|\b(?:face|side)\b[^.?]*\b(?:provisional|pending|unknown)\b", re.I)
+_PLACEMENT_Q = re.compile(
+    r"\bunlocated\b|\b(?:locations?|positions?|coordinates?|centers?)\b[^.]*\b(?:placeholders?|unknown|missing)\b"
+    r"|\b(?:provide|missing)\b[^.]*\b(?:locations?|positions?|coordinates?|centers?)\b|" + _FACE_Q.pattern, re.I)
+
+
+def _csink_callout(f) -> str:
+    """The source callout a countersink is "FOR" (the D10 grouping key), or ''."""
+    return next((c for c in f.source_callouts if _CSINK_FOR.search(c)), "")
+
+
+def _csink(f: Hole, dims, units: str, open_callouts: frozenset = frozenset()) -> tuple[Hole, str] | None:
+    """D10: a countersink "FOR" a named screw with no printed diameter ("C'SINK FOR #10 FLAT HD
+    SCR", "DR. & C'SINK FOR .250 FLAT HD. SCR.") gets MTI's countersink diameter for that screw
+    (Std 202.02.0003, local table only; flat head by default, the SHCS column when the callout
+    names a socket head cap screw) and the screw system's standard angle when none is printed.
+    A drill that is no clearance hole for the screw (the planner's placeholder: the screw's own
+    nominal size, or nothing smaller than the countersink) becomes the table's normal clearance.
+    A dimension with a filled value is cited instead of a literal. Sizes only: a hole whose
+    placement the planner flagged as open keeps its sizes filled but stays unresolved.
+    No table or no screw: the question stays."""
+    from pipeline import mti_standards
+    text = _text(f)
+    m = _CSINK_FOR.search(text)
+    if not m:
+        return None
+    head = "shcs" if _SHCS.search(text) else "fhcs"
+    found = mti_standards.csink_for(m.group(1), head)
+    if found is None:
+        return None
+    k = 1.0
+    if (found["system"] == "inch") != (units == "inch"):
+        k = 1 / 25.4 if units == "inch" else 25.4
+
+    def cite(value: float) -> str:
+        value = round(value * k, 6)
+        return next((d for d, v in sorted(dims.items()) if abs(v - value) < 1e-6), f"{value:g}")
+
+    upd = {"csink_d": cite(found["csink_d"])}
+    if f.spec.csink_angle is None:
+        upd["csink_angle"] = f"{CSINK_ANGLE_DEFAULT['inch' if found['system'] == 'inch' else 'mm']:g}"
+    d = _value(f.spec.d, dims)
+    what, size = ("flat-head" if head == "fhcs" else "SHCS"), found["size"]
+    notes = [f"STANDARD-DERIVED {what} countersink for {size} ({mti_standards.SOURCE})"]
+    if found["clearance"] and (d is None or abs(d - found["nominal"] * k) < 1e-6 or d >= found["csink_d"] * k):
+        upd["d"] = cite(found["clearance"])
+        notes.append(f"drill = normal clearance for {size} (the plan's drill was the screw size)")
+    open_q = bool(_PLACEMENT_Q.search(f"{f.rationale} {f.justification}")) or _csink_callout(f) in open_callouts
+    note = f"D10 countersink for {size} {what} screw" + ("; placement still open, left unresolved" if open_q else "")
+    return f.model_copy(update={"status": f.status if open_q else "planned",
+                                "spec": f.spec.model_copy(update=upd),
+                                "justification": _flag(f, "D10", "; ".join(notes))}), note
+
+
+def csink_placeholder(spec, dims) -> bool:
+    """The planner's D10 placeholder: a countersink whose csink_d is the drill expression itself (or
+    no wider than the drill, which no real countersink is). Planned that way for "C'SINK FOR <screw>"
+    with no printed diameter, so D10 fills the size (2026-11-16)."""
+    if spec.type != "csink" or spec.csink_d is None:
+        return False
+    if spec.csink_d.replace(" ", "") == spec.d.replace(" ", ""):
+        return True
+    cd, d = _value(spec.csink_d, dims), _value(spec.d, dims)
+    return cd is not None and d is not None and cd <= d + 1e-9
+
+
+def _unfilled(f: Hole, why: str) -> tuple[Hole, str]:
+    """A placeholder countersink D10 can't fill: it must not build as a zero-width cone, so it
+    becomes (or stays) a question."""
+    why_q = (f.rationale + " " if f.rationale else "") + f"Countersink diameter not printed ({why})."
+    return (f.model_copy(update={"status": "unresolved", "rationale": why_q}),
+            f"D10 not applied: placeholder countersink size left unresolved ({why})")
+
+
+def _hole(f: Hole, dims, units: str = "inch", open_callouts: frozenset = frozenset()) -> tuple[Hole, str] | None:
     text, spec = _text(f), f.spec
     on = f.on.replace(" ", "")
     if not (on.startswith(("face(", "plane(")) or re.fullmatch(r"wall\(F\d+,.+\)", on)):
+        if csink_placeholder(spec, dims):
+            return _unfilled(f, "no drillable start face")
         return None   # only starts the IR can drill from: a radial hole needs wall(F, r) (E031)
+    if spec.type == "csink" and (spec.csink_d is None or csink_placeholder(spec, dims)):
+        res = _csink(f, dims, units, open_callouts)
+        if res is None and csink_placeholder(spec, dims):
+            return _unfilled(f, "no screw size or no MTI screw table for it")
+        return res
     if spec.depth is None:
         m = _TAP_DEPTH.search(text)
         thread = _thread(text)
@@ -111,6 +202,19 @@ def _hole(f: Hole, dims) -> tuple[Hole, str] | None:
         return f.model_copy(update={"status": "planned", "spec": new, "justification": _flag(
             f, "D5", f"drill depth = printed thread depth + {TAP_EXTRA_PITCHES} pitches "
                      f"(literal {pitches} is {TAP_EXTRA_PITCHES} thread pitches)")}), note
+    if spec.type == "tapped" and f.status == "unresolved" and (m := _TAP_DEPTH.search(text)):
+        # D5 when the planner already wrote the printed thread depth as the depth and asked only
+        # for the drill allowance (SB18461 ".500-13 TAP 1.00 DEEP": "only thread depth given";
+        # SB18966 "drill depth beyond full thread awaiting house allowance")
+        thread = _thread(spec.thread or text) or spec.thread
+        pitches = _pitch_expr(thread or "")
+        depth = _value(spec.depth, dims)
+        if pitches and depth is not None and abs(depth - float(m.group(1))) < 1e-6:
+            new = spec.model_copy(update={"depth": f"{spec.depth} + {pitches}", "thread": thread})
+            return f.model_copy(update={"status": "planned", "spec": new, "justification": _flag(
+                f, "D5", f"drill depth = printed thread depth + {TAP_EXTRA_PITCHES} pitches "
+                         f"(literal {pitches} is {TAP_EXTRA_PITCHES} thread pitches)")}), \
+                f"D5 {thread} drill depth = {float(m.group(1)):g} thread + {TAP_EXTRA_PITCHES} pitches"
     if spec.type == "tapped" and "class" in f.rationale.lower():
         thread = _thread(spec.thread or text) or spec.thread
         new = spec.model_copy(update={"thread": thread})
@@ -148,9 +252,19 @@ def _drill_for(f: Hole, out: list, dims: dict[str, float]) -> Optional[int]:
 
 
 def apply_defaults(plan: BuildPlan, dims: dict[str, float]) -> tuple[BuildPlan, list[str]]:
-    if not enabled():
-        return plan, []
+    if not enabled():   # no defaults: a placeholder countersink is a question, never a zero-width cone
+        held = [_unfilled(f, "callout defaults off") if isinstance(f, Hole) and csink_placeholder(f.spec, dims)
+                else (f, None) for f in plan.features]
+        return (plan.model_copy(update={"features": [f for f, _ in held]}),
+                [f"{f.id}: {n}" for f, n in held if n])
     out, applied = [], []
+    # D10 also fills the planner's placeholder countersinks (csink_d = the drill), planned or not
+    pending = {f.id for f in plan.features if isinstance(f, Hole) and csink_placeholder(f.spec, dims)}
+    # D10: a start-face question on one countersink holds every hole of the same callout (they
+    # share the face; A050411E asked "which countersunk face" on the first hole only)
+    open_callouts = frozenset(
+        c for g in plan.features if isinstance(g, Hole) and g.status == "unresolved" and g.spec.type == "csink"
+        and (c := _csink_callout(g)) and _FACE_Q.search(f"{g.rationale} {g.justification}"))
     for f in plan.features:
         res = None
         if f.status == "unresolved" and isinstance(f, Hole) and (i := _pilot_of(f, out)) is not None:
@@ -177,11 +291,11 @@ def apply_defaults(plan: BuildPlan, dims: dict[str, float]) -> tuple[BuildPlan, 
                 "justification": _flag(drill, "D6", f"tapped {thread} (tap {f.id} merged; threads are cosmetic)")})
             applied.append(f"{f.id}: D6 tap {thread} merged into drill {drill.id}")
             continue
-        if f.status == "unresolved":
+        if f.status == "unresolved" or f.id in pending:
             if isinstance(f, EdgeOp):
                 res = _edge(f, dims)
             elif isinstance(f, Hole):
-                res = _hole(f, dims)
+                res = _hole(f, dims, plan.frame.units, open_callouts)
         if res is None:
             out.append(f)
             continue

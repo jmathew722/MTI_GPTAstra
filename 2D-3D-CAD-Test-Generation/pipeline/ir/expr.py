@@ -4,12 +4,16 @@ Every number in a BuildPlan is one of these strings, so each coordinate can be t
 back to the drawing dimensions it came from (PRD A1, NFR traceability).
 
 Grammar: numbers, dimension IDs (``D`` + 3 or more digits), ``+ - * /``, unary
-minus and parentheses. Nothing else. The string is parsed with Python's ``ast`` and
+minus, parentheses, and the one-argument functions ``sin``, ``cos``, ``tan`` (of an angle in
+DEGREES) and ``sqrt``. Nothing else. The functions let a coordinate derived from a printed angle
+stay traceable (``D040 * tan(D013)``, not ``D040 * 0.267949192431``: GPT-6.2 Astra's typed-out
+trig constants failed ``path_grounded`` on A05029E and SB19256, 2026-11-24). The string is parsed with Python's ``ast`` and
 walked against a whitelist. It is never passed to ``eval``.
 """
 from __future__ import annotations
 
 import ast
+import math
 import re
 from dataclasses import dataclass, field
 from typing import Union
@@ -17,6 +21,8 @@ from typing import Union
 _DIM_ID = re.compile(r"^D\d{3,}$")
 _BINOPS = (ast.Add, ast.Sub, ast.Mult, ast.Div)
 GROUNDED_LITERALS = frozenset({0.0, 1.0, 2.0})
+FUNCS = {"sin": lambda d: math.sin(math.radians(d)), "cos": lambda d: math.cos(math.radians(d)),
+         "tan": lambda d: math.tan(math.radians(d)), "sqrt": math.sqrt}
 
 Number = Union[int, float]
 
@@ -44,6 +50,9 @@ def _check(node: ast.AST, src: str) -> None:
         return None
     if isinstance(node, ast.Name) and _DIM_ID.match(node.id):
         return None
+    if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in FUNCS
+            and len(node.args) == 1 and not node.keywords):
+        return _check(node.args[0], src)
     raise ExprError(f"not allowed in a plan expression: {ast.dump(node)[:60]} (in {src!r})")
 
 
@@ -73,6 +82,12 @@ def _eval(node: ast.AST, dims: dict[str, float], used: set[str]) -> float:
     if isinstance(node, ast.UnaryOp):
         v = _eval(node.operand, dims, used)
         return -v if isinstance(node.op, ast.USub) else v
+    if isinstance(node, ast.Call):
+        arg = _eval(node.args[0], dims, used)
+        try:
+            return float(FUNCS[node.func.id](arg))
+        except ValueError as e:
+            raise ExprError(f"{node.func.id}({arg:g}): {e}") from e
     if isinstance(node, ast.BinOp):
         a, b = _eval(node.left, dims, used), _eval(node.right, dims, used)
         if isinstance(node.op, ast.Add):
@@ -96,7 +111,7 @@ def evaluate(expr: Union[str, Number], dims: dict[str, float]) -> Evaluated:
 
 def dim_ids(expr: Union[str, Number]) -> frozenset[str]:
     """Dimension IDs referenced by ``expr`` (no values needed)."""
-    return frozenset(n.id for n in ast.walk(parse(expr)) if isinstance(n, ast.Name))
+    return frozenset(n.id for n in ast.walk(parse(expr)) if isinstance(n, ast.Name) and _DIM_ID.match(n.id))
 
 
 def literals(expr: Union[str, Number]) -> frozenset[float]:

@@ -33,6 +33,17 @@ except ValueError:
     MAX_LONG_EDGE = 2576
 MIN_DIMENSION = 100  # reject anything smaller than 100x100 px
 PDF_DPI = 300
+# Long edge cap for the first render. Converted DWGs can be 86 x 66 in pages (model space at
+# 1:1); at 300 dpi PyMuPDF refuses them ("Overly large image"). The image is cut down to
+# MAX_LONG_EDGE (2576) right after, so capping here loses nothing (E038).
+MAX_RENDER_PX = 8000     # also keeps Pillow under its 89 Mpx "decompression bomb" warning
+
+
+def render_zoom(width_pt: float, height_pt: float) -> float:
+    """Zoom for a PDF page: PDF_DPI, reduced so the long edge stays within MAX_RENDER_PX."""
+    zoom = PDF_DPI / 72.0
+    long_pt = max(width_pt, height_pt)
+    return min(zoom, MAX_RENDER_PX / long_pt) if long_pt > 0 else zoom
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp"}
 PDF_SUFFIXES = {".pdf"}
@@ -89,9 +100,13 @@ def _pdf_to_image(path: Path, page: int) -> Image.Image:
                 raise ImagePrepError(
                     f"PDF page {page} out of range (document has {doc.page_count} pages)"
                 )
-            zoom = PDF_DPI / 72.0  # PDFs are 72 DPI natively
+            pg = doc.load_page(page - 1)
+            zoom = render_zoom(pg.rect.width, pg.rect.height)  # PDFs are 72 DPI natively
+            if zoom < PDF_DPI / 72.0:
+                log.info("Large PDF page (%.0f x %.0f in): rendering at %.0f dpi",
+                         pg.rect.width / 72, pg.rect.height / 72, zoom * 72)
             matrix = fitz.Matrix(zoom, zoom)
-            pix = doc.load_page(page - 1).get_pixmap(matrix=matrix)
+            pix = pg.get_pixmap(matrix=matrix)
             img = Image.open(io.BytesIO(pix.tobytes("png")))
             log.info("Rendered PDF page %d via PyMuPDF (fallback)", page)
             return img

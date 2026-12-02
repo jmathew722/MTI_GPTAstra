@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from pipeline.ir.model import BuildPlan
+from pipeline.ir.model import CSINK_ANGLE_DEFAULT, BuildPlan
 from pipeline.schema import DrawingData, Feature, FeatureType
 
 _PLANES = {"front": "plane(front)", "": "plane(front)", "top": "plane(top)", "bottom": "plane(top)",
@@ -179,7 +179,7 @@ def plan_from_v1(model: DrawingData) -> BuildPlan:
             spec = {"type": {"thru": "thru", "blind": "blind", "counterbore": "cbore",
                              "countersink": "csink", "tapped": "tapped"}.get(h.type.value, "thru"),
                     "d": ctx.expr(h.diameter, fid, "d", prefer)}
-            if spec["type"] == "cbore" and not h.thru and h.depth:
+            if spec["type"] in ("cbore", "csink") and not h.thru and h.depth:
                 spec["depth"] = ctx.expr(h.depth, fid, "depth", prefer)
             if spec["type"] in ("blind", "tapped"):
                 if not h.depth:
@@ -189,10 +189,20 @@ def plan_from_v1(model: DrawingData) -> BuildPlan:
             if spec["type"] == "cbore":
                 spec["cbore_d"] = ctx.expr(h.cbore_diameter, fid, "cbore_d", prefer)
                 spec["cbore_depth"] = ctx.expr(h.cbore_depth, fid, "cbore_depth", prefer)
+            angle_note = ""
             if spec["type"] == "csink":
-                unresolved(f, "countersinks are not compiled yet")
-                continue
-            spec_note = _justify(ctx, fid)      # untraced spec values (e.g. STANDARD-DERIVED sizes)
+                if not h.csink_diameter or h.csink_diameter <= h.diameter:
+                    unresolved(f, "countersink has no diameter larger than the hole")
+                    continue
+                spec["csink_d"] = ctx.expr(h.csink_diameter, fid, "csink_d", prefer)
+                units = "inch" if model.units.value == "inch" else "mm"
+                if h.csink_angle:
+                    spec["csink_angle"] = repr(round(float(h.csink_angle), 6))
+                else:
+                    spec["csink_angle"] = f"{CSINK_ANGLE_DEFAULT[units]:g}"
+                    angle_note = (f"countersink angle not printed: {CSINK_ANGLE_DEFAULT[units]:g} deg "
+                                  f"flat-head standard ({'ASME B18.3' if units == 'inch' else 'ISO 10642'})")
+            spec_note = "; ".join(s for s in (_justify(ctx, fid), angle_note) if s)   # untraced spec values
             ctx.untraced.pop(fid, None)
             for n, (x, y) in enumerate(pts):
                 hid = fid if n == 0 else ctx.new_id()

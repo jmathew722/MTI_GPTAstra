@@ -12,8 +12,10 @@ alignment is kept, and the scores are:
 * ``holes``: the multiset of measured hole diameters, matched within tolerance.
 * ``unresolved`` / ``gate1_errors``: how honest and how well-formed the plan is.
 
-This is a dev-set tool. The benchmark's headline scores (PRD C2) use MTI reference
-STEP, not golden plans.
+This is a dev-set tool, not the benchmark. The score is ``bench.score`` (feature level, against
+signed answer keys; spec 2026-11-09). The geometry helpers here (alignment, fuzzy booleans,
+surface deviation) stay as a library for mti_discrepancy.py, mti_markup.py and the optional
+IoU diagnostic (mti_score.py, ``demo.py --iou``).
 """
 from __future__ import annotations
 
@@ -56,17 +58,40 @@ def inter_volume(a: cq.Shape, b: cq.Shape) -> float:
     """Volume of a ∩ b, checked: it must lie in [0, min volume]. No single OpenCascade mode is
     reliable on every part (E033, E034: parallel was non-deterministic; serial fuzzy once returned
     an intersection 21% LARGER than the part, A00173E), so modes are tried in turn until one gives a
-    possible answer: serial fuzzy, serial exact, CadQuery (parallel) fuzzy, CadQuery exact."""
+    possible answer: serial fuzzy, serial exact, CadQuery (parallel) fuzzy, CadQuery exact.
+
+    ``a`` made of several disjoint solids (a weldment whose members don't all touch, fused by
+    :func:`one_solid`) is intersected one solid at a time and summed: the fuzzy common of the
+    whole kept only one solid's overlap, a possible-looking answer 62% low, so SB18966 aligned
+    the wrong way round (IoU 0.66 instead of 0.96; E050)."""
+    parts = a.Solids() if hasattr(a, "Solids") else []
+    if len(parts) > 1:
+        return sum(inter_volume(s, b) for s in parts)
     cap = min(a.Volume(), b.Volume()) * (1 + 1e-6)
     tries = (lambda: boolean("common", a, b, FUZZY_MM), lambda: boolean("common", a, b, None),
              lambda: a.intersect(b, tol=FUZZY_MM), lambda: a.intersect(b))
+    # An empty result is suspect when the two boxes overlap a lot: fuzzy modes returned 0 for
+    # NIST MTC_BOX against a build that fills most of its box (exact: 319,219 mm3), so every
+    # alignment scored 0 (2026-11-16). Zero is accepted only if no mode finds an overlap.
+    ab, bb = a.BoundingBox(), b.BoundingBox()
+    box = 1.0
+    for lo1, hi1, lo2, hi2 in ((ab.xmin, ab.xmax, bb.xmin, bb.xmax), (ab.ymin, ab.ymax, bb.ymin, bb.ymax),
+                               (ab.zmin, ab.zmax, bb.zmin, bb.zmax)):
+        box *= max(0.0, min(hi1, hi2) - max(lo1, lo2))
+    suspect_zero = box > 0.5 * cap
+    zero_seen = False
     for make in tries:
         try:
             v = make().Volume()
         except Exception:
             continue
+        if suspect_zero and v <= 1e-9 * max(cap, 1.0):
+            zero_seen = True
+            continue
         if 0 <= v <= cap:
             return v
+    if zero_seen:
+        return 0.0
     raise ValueError("no boolean mode gave a possible intersection")
 
 
@@ -91,19 +116,33 @@ def _align_candidates(src: cq.Shape, dst: cq.Shape):
     dc = cq.Vector((db.xmin + db.xmax) / 2, (db.ymin + db.ymax) / 2, (db.zmin + db.zmax) / 2)
     centered = src.translate(-sc)
     dext = _ext(db)
-    for name, rots in _PERMS.items():
-        base = centered
-        for axis, ang in rots:
-            base = base.rotate(cq.Vector(0, 0, 0), cq.Vector(*_AXV[axis]), ang)
-        bext = _ext(base.BoundingBox())
-        if any(abs(a - b) > 0.05 * max(b, 1e-9) for a, b in zip(bext, dext)):
-            continue
-        for fx, fy, fz in itertools.product((1, -1), repeat=3):
-            s = base
-            for flip, plane in ((fx, "YZ"), (fy, "XZ"), (fz, "XY")):
-                if flip < 0:
-                    s = s.mirror(plane, (0, 0, 0))
-            yield (name, fx, fy, fz), s.translate(dc)
+    yielded = False
+    for loose in (False, True):
+        if loose and yielded:
+            return
+        for name, rots in _PERMS.items():
+            base = centered
+            for axis, ang in rots:
+                base = base.rotate(cq.Vector(0, 0, 0), cq.Vector(*_AXV[axis]), ang)
+            bext = _ext(base.BoundingBox())
+            if not loose and any(abs(a - b) > 0.05 * max(b, 1e-9) for a, b in zip(bext, dext)):
+                continue
+            for fx, fy, fz in itertools.product((1, -1), repeat=3):
+                s = base
+                for flip, plane in ((fx, "YZ"), (fy, "XZ"), (fz, "XY")):
+                    if flip < 0:
+                        s = s.mirror(plane, (0, 0, 0))
+                yielded = True
+                if not loose:
+                    yield (name, fx, fy, fz), s.translate(dc)
+                    continue
+                # No orientation matches the extents: a partly built part (a weldment missing
+                # members; SB18461 scored 0). Try every orientation, on the box centre and on
+                # the box minimum corner, and mark the key "loose".
+                yield (name, fx, fy, fz, "loose-centre"), s.translate(dc)
+                sb2 = s.BoundingBox()
+                yield ((name, fx, fy, fz, "loose-corner"),
+                       s.translate(cq.Vector(db.xmin - sb2.xmin, db.ymin - sb2.ymin, db.zmin - sb2.zmin)))
 
 
 def aligned(a: cq.Shape, b: cq.Shape, key) -> cq.Shape:
@@ -180,7 +219,26 @@ def surface_deviation(a: cq.Shape, b: cq.Shape, samples: int = 400) -> dict[str,
     return {"max": max(d), "mean": sum(d) / len(d)}
 
 
+def one_solid(shape: cq.Shape) -> cq.Shape:
+    """A multi-solid shape (a weldment: one body per member) fused into one solid. Booleans
+    against a compound of touching solids give wrong volumes: SB18966 scored IoU 0.246 as
+    compounds and 0.713 fused (2026-11-09). A single solid is returned unchanged."""
+    solids = shape.Solids()
+    if len(solids) <= 1:
+        return shape
+    out = solids[0]
+    for s in solids[1:]:
+        out = out.fuse(s)
+    return out.clean()
+
+
+def load_one_solid(path) -> cq.Shape:
+    """A STEP file as one solid (see one_solid)."""
+    return one_solid(cq.importers.importStep(str(path)).val())
+
+
 def iou(a: cq.Shape, b: cq.Shape) -> tuple[float, Any]:
+    a, b = one_solid(a), one_solid(b)
     va = b.Volume()
     best = (0.0, None)
     for key, cand in _align_candidates(a, b):

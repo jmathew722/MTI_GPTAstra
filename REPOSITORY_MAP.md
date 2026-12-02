@@ -35,6 +35,7 @@ The reorganisation request proposed a `frontend/ backend/ pipelines/ solidworks/
 | `pipeline/macro_generator.py`, `solidworks_builder.py` | VBA and COM generation |
 | `pipeline/solidworks_recorder.py`, `solidworks_camera.py` | build recording and camera policy |
 | `pipeline/materials/` | material catalog, resolver, native assignment, cost |
+| `pipeline/weldments/`, `weldment_run.py`, `pipeline/weldment_members.py`, `pipeline/cut_list.py` | weldment run type: IR, store, orchestrator, workers, scoring, corrections, native member builder (docs: `docs/weldments/`) |
 | `pipeline/token_tracker.py`, `budget.py`, `usage_log.py`, `token_report.py` | AI cost tracking and the dollar budget guard |
 | `reverse/` | 3D to 2D: reference matching (`reference.py`), extraction reuse (`refextract.py`), layout, drawing generation, dimensioning, comparison, replication (`replicate.py`, `drawingspec.py`, `srcmap.py`), costs, jobs and service |
 | `bench/` | benchmark data prep and the geometry/practices scoring (`bench.score`, `bench.fidelity`) |

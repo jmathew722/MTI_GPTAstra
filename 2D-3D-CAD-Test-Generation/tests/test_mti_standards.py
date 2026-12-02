@@ -89,8 +89,9 @@ from pipeline.ir.mti_review import review  # noqa: E402
 
 
 def _plan(features):
+    # a material, so these tests see only the hole/edge findings (mti_material: test_materials.py)
     return BuildPlan.model_validate({"part": "P", "frame": {"origin_kind": "corner", "units": "inch"},
-                                     "features": features})
+                                     "features": features, "material": "AISI 1020"})
 
 
 BASE = {"id": "F001", "kind": "prism", "profile": {"shape": "rect", "w": "D001", "h": "D001"}, "depth": "D002"}

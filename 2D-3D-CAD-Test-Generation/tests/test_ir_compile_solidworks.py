@@ -435,3 +435,50 @@ def test_environment_mismatch_in_strict_mode_fails_the_feature(fake_sw, monkeypa
 def test_the_gate_does_not_run_for_apps_without_a_revision_string(fake_sw, monkeypatch):
     sw, spec = _hw_ready(fake_sw, monkeypatch)
     assert sw._hw_environment_failure() is False and sw.report.hole_wizard_preflight is None
+
+
+# --- E041: CreateCenterRectangle snaps to nearby body edges; a taper's own volume is checked --- #
+def test_center_rectangle_only_for_the_base_body():
+    from pipeline.ir.compile_solidworks import center_rectangle
+    assert center_rectangle(True, -0.0508, -0.0762, 0.0508, 0.0762)
+    # MTC_BOX's flange: symmetric, 1.19 mm inside the outline; centered it snapped onto the outline
+    assert not center_rectangle(False, -0.049607, -0.075007, 0.049607, 0.075007)
+    assert not center_rectangle(True, -0.01, -0.02, 0.03, 0.02)          # not centered
+
+
+def test_taper_own_volume_must_match_not_just_the_part_total():
+    from pipeline.ir.compile_solidworks import delta_ok
+    assert not delta_ok(-9.4, -967.6)     # rim chamfer drafted the wrong way: 0.001 of the part, 1% of the feature
+    assert delta_ok(-925.1, -967.6)       # SolidWorks vs OCC where a short edge vanishes: 4.4%
+    assert delta_ok(-7924.95, -7924.95) and delta_ok(5.0, None)
+
+
+def test_reference_delta_follows_build_order(fake_sw):
+    sw, _ = fake_sw({}, ref=9.0)
+    sw.fmap["volume_after"] = {"F001": 100.0, "F002": 90.0, "F003": 87.5}
+    assert (sw.ref_delta("F001"), sw.ref_delta("F002"), sw.ref_delta("F003"), sw.ref_delta("F9")) == \
+        (None, -10.0, -2.5, None)
+
+
+def test_volume_tolerance_scales_with_the_part_before_a_hollowing_cut(fake_sw):
+    # MTC_COVER F1037: the cavity takes the part from 314470 to 91069 mm3; SolidWorks was 97 off
+    sw, doc = fake_sw({}, ref=9.0)
+    sw.k = 1.0
+    sw.fmap["volume_after"] = {"F001": 314470.0, "F002": 91068.66}
+    doc.vol = 91166.10 / 0.0254 ** 3
+    assert sw.check("F002", 1)
+    doc.vol = 91500.0 / 0.0254 ** 3                      # 431 off: more than 0.1% of 314k
+    assert not sw.check("F002", 1)
+
+
+def test_a_failed_feature_does_not_fail_the_ones_after_it(fake_sw):
+    # MTC_BOX run 10: F1002 failed and every later feature failed the part-total check with it
+    sw, doc = fake_sw({}, ref=9.0)
+    sw.k = 1.0
+    sw.fmap["volume_after"] = {"F001": 1000.0, "F002": 900.0, "F003": 890.0}
+    doc.vol = 1000.0 / 0.0254 ** 3        # F002 failed and was undone: still 1000
+    sw.track_drift(["F002"])
+    doc.vol = 990.0 / 0.0254 ** 3         # F003 removed its own 10
+    assert sw.check("F003", 1)
+    doc.vol = 995.0 / 0.0254 ** 3         # ...or only 5: still caught
+    assert not sw.check("F003", 1)

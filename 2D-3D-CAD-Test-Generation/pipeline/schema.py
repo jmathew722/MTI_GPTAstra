@@ -441,7 +441,11 @@ class DrawingData(BaseModel):
     drawing_standard: str = Field(default="", description="ASME/ISO/DIN, or empty if not given")
     units: Units = Field(description="Drawing's declared unit system")
     scale: str = Field(default="", description='e.g. "1:1" or "as shown", or empty if not given')
-    material: str = Field(default="", description="Material, or empty if not given")
+    material: str = Field(
+        default="",
+        description="Title-block MATERIAL text exactly as printed (e.g. \"4140 P.H.T. [R/C 28-34]\", "
+                    "\"1018 C.R.S.\", \"SEE NOTE\"); empty if not given. Never translated or completed",
+    )
     material_extraction: Optional[MaterialExtraction] = Field(
         default=None,
         description=("The drawing's base material with the exact text and page it came from. status is specified | not_specified | ambiguous | "

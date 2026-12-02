@@ -20,8 +20,9 @@ from typing import Any, Optional
 
 from pipeline.ir.expr import evaluate
 from pipeline.ir.model import (
-    BuildPlan, EdgeOp, Hole, Pattern, Prism, Revolve, resolve_edge_query, resolve_ref,
+    BuildPlan, EdgeOp, Hole, Pattern, Prism, Revolve, Structural, resolve_edge_query, resolve_ref,
 )
+from pipeline.ir import sections
 
 CODE_ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -43,6 +44,10 @@ def _fmt(v: float) -> str:
     return s[:-2] if s.endswith(".0") else s
 
 
+def _point(p) -> str:
+    return "(" + ", ".join(_fmt(round(c, 9)) for c in p) + ")"
+
+
 def _profile(p, dims) -> tuple[str, str]:
     """(python dict literal, comment) for a profile."""
     fields = [n for n in type(p).model_fields if n != "shape"]
@@ -51,6 +56,21 @@ def _profile(p, dims) -> tuple[str, str]:
         x = getattr(p, n)
         if n == "anchor":
             vals.append(f"'anchor': '{x}'")
+        elif n == "start":
+            u, v = (_num(x[0], dims), _num(x[1], dims))
+            vals.append(f"'start': ({_fmt(u)}, {_fmt(v)})")
+            notes.append(f"start=({x[0]},{x[1]})")
+        elif n == "segments":
+            segs = []
+            for s in x:
+                to = f"({_fmt(_num(s.to[0], dims))}, {_fmt(_num(s.to[1], dims))})"
+                if s.kind == "arc":
+                    c = f"({_fmt(_num(s.center[0], dims))}, {_fmt(_num(s.center[1], dims))})"
+                    segs.append(f"{{'kind': 'arc', 'to': {to}, 'center': {c}, 'cw': {s.cw}}}")
+                else:
+                    segs.append(f"{{'kind': 'line', 'to': {to}}}")
+            vals.append("'segments': [" + ", ".join(segs) + "]")
+            notes.append(f"{len(x)} segments")
         elif n == "points":
             pts = [(_num(a, dims), _num(b, dims)) for a, b in x]
             vals.append("'points': [" + ", ".join(f"({_fmt(a)}, {_fmt(b)})" for a, b in pts) + "]")
@@ -61,15 +81,31 @@ def _profile(p, dims) -> tuple[str, str]:
     return "{" + ", ".join(vals) + "}", ", ".join(notes)
 
 
+def _taper_side(f, dims) -> str:
+    """Only when set: plans without a taper or an outside cut emit the same script as before."""
+    out = ""
+    t = _num(f.taper, dims)
+    if abs(t) > 1e-12:
+        out += f", taper={_fmt(t)}"
+    if f.side != "inside":
+        out += f", side={f.side!r}"
+    return out
+
+
 def _seed_op(plan: BuildPlan, seed: str) -> str:
     f = plan.feature(seed)
     if isinstance(f, Hole):
         return "cut"
-    if isinstance(f, (Prism, Revolve)):
+    if isinstance(f, (Prism, Revolve, Structural)):
         return f.op
     if isinstance(f, Pattern):
         return _seed_op(plan, f.seed)
     return "add"
+
+
+def _member(f) -> str:
+    """`, member='A'` for a weldment body; nothing otherwise (scripts of plain parts unchanged)."""
+    return f", member={f.member!r}" if getattr(f, "member", "") else ""
 
 
 def emit_script(plan: BuildPlan, dims: dict[str, float], strict: bool = True) -> str:
@@ -91,7 +127,7 @@ def emit_script(plan: BuildPlan, dims: dict[str, float], strict: bool = True) ->
             prof, note = _profile(f.profile, dims)
             depth = "'thru'" if f.depth == "thru" else _fmt(_num(f.depth, dims))
             L.append(f"m.prism({f.id!r}, on={resolve_ref(f.on, dims)!r}, offset={_fmt(_num(f.offset, dims))}, "
-                     f"profile={prof}, depth={depth}, op={f.op!r})"
+                     f"profile={prof}, depth={depth}, op={f.op!r}{_member(f)}{_taper_side(f, dims)})"
                      f"  # {note}; depth={f.depth}; offset={f.offset}")
         elif isinstance(f, Revolve):
             def stations(items):
@@ -101,7 +137,7 @@ def emit_script(plan: BuildPlan, dims: dict[str, float], strict: bool = True) ->
             if f.inner:
                 src += "; inner " + " ".join(f"({s.z},{s.r})" for s in f.inner)
             L.append(f"m.revolve({f.id!r}, outer={stations(f.outer)}, inner={stations(f.inner)}, "
-                     f"op={f.op!r})  # {src}")
+                     f"op={f.op!r}{_member(f)})  # {src}")
         elif isinstance(f, Hole):
             s = f.spec
             spec = {"type": s.type, "d": _num(s.d, dims)}
@@ -119,6 +155,16 @@ def emit_script(plan: BuildPlan, dims: dict[str, float], strict: bool = True) ->
                      f"count2={int(round(_num(f.count2, dims)))}, pitch2={_fmt(_num(f.pitch2, dims))}, dir2={f.dir2!r}, "
                      f"axis={f.axis!r}, step={step}, skip={f.skip!r}, op={_seed_op(plan, f.seed)!r})"
                      f"  # count={f.count}, pitch={f.pitch}")
+        elif isinstance(f, Structural):
+            pr = f.profile
+            sec = sections.in_units(sections.section(pr.standard, pr.shape, pr.size), plan.frame.units)
+            sec_txt = "None" if sec is None else "{" + ", ".join(
+                f"'{n}': {_fmt(getattr(sec, n))}" for n in ("w", "h", "t", "ro", "ri")) + "}"
+            a, b = f.points(dims)
+            label = f"{sections.norm(pr.standard)} / {sections.norm(pr.shape)} / {sections.norm(pr.size)}"
+            L.append(f"m.structural({f.id!r}, start={_point(a)}, end={_point(b)}, plane={f.plane!r}, "
+                     f"profile={label!r}, section={sec_txt}{_member(f)})"
+                     f"  # start=({', '.join(f.start)}); end=({', '.join(f.end)})")
         elif isinstance(f, EdgeOp):
             L.append(f"m.{'edge_op'}({f.id!r}, operation={f.operation!r}, size={_fmt(_num(f.size, dims))}, "
                      f"angle={_fmt(_num(f.angle, dims))}, edges={[resolve_edge_query(q, dims) for q in f.edges]!r})"
@@ -146,7 +192,10 @@ def run_script(script: str, out_dir: Path, timeout: float = 300.0) -> CadQueryRe
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "reference_script.py"
     path.write_text(script, encoding="utf-8")
-    env = {**os.environ, "PYTHONPATH": str(CODE_ROOT), "PYTHONUTF8": "1"}
+    # keep an inherited PYTHONPATH: run_demo_terminal.py passes the venv's packages that way
+    inherited = os.environ.get("PYTHONPATH")
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(CODE_ROOT)] + ([inherited] if inherited else [])),
+           "PYTHONUTF8": "1"}
     proc = subprocess.run([sys.executable, str(path), str(out_dir)], capture_output=True, text=True,
                           timeout=timeout, env=env)
     if proc.returncode != 0:

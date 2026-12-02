@@ -34,7 +34,8 @@ CROSS_TOL = {"inch": 0.0006, "mm": 0.015}
 # Which hole a diameter can be, in priority order (a clearance hole is the common case).
 # A counterbore diameter is matched only as part of a counterbored hole (``cbore_d``).
 ROLES = ("clearance_normal", "clearance_loose", "tap_drill")
-ALL_ROLES = ROLES + ("cbore_d",)
+CSINK_ROLES = ("fhcs_csink_d", "csink_shcs_d")   # matched only as part of a countersunk hole
+ALL_ROLES = ROLES + ("cbore_d",) + CSINK_ROLES
 
 
 @dataclass(frozen=True)
@@ -49,7 +50,8 @@ class HoleMatch:
     @property
     def note(self) -> str:
         what = {"clearance_normal": "clearance (normal)", "clearance_loose": "clearance (loose)",
-                "tap_drill": "tap drill", "cbore_d": "counterbore"}[self.role]
+                "tap_drill": "tap drill", "cbore_d": "counterbore",
+                "fhcs_csink_d": "flat-head countersink", "csink_shcs_d": "SHCS countersink"}[self.role]
         return f"STANDARD-DERIVED: {what} for {self.size} ({self.system}), {SOURCE}"
 
 
@@ -133,6 +135,41 @@ def row(size: str) -> Optional[dict]:
             if r["size"].upper() == key:
                 return r
     return None
+
+
+def size_row(screw: str) -> Optional[tuple[str, dict]]:
+    """(system, row) for a screw named on a drawing: "#10", "1/4", ".250", "M6"."""
+    t = table()
+    if t is None:
+        return None
+    s = screw.replace(" ", "").upper()
+    r = row(s)
+    if r is not None:
+        return ("metric" if s.startswith("M") else "inch"), r
+    try:
+        a, _, b = s.partition("/")
+        nominal = float(a) / float(b) if b else float(s)
+    except ValueError:
+        return None
+    for r in t["inch"]:
+        if abs(r["nominal"] - nominal) <= 0.003:
+            return "inch", r
+    return None
+
+
+def csink_for(screw: str, head: str = "fhcs") -> Optional[dict]:
+    """A countersink "FOR" a screw: ``{"size", "system", "nominal", "csink_d", "clearance"}`` in
+    the table's own units. ``head`` "fhcs" (flat head: ``fhcs_csink_d``) or "shcs"
+    (``csink_shcs_d``). None without the table, the screw, or a countersink for it."""
+    found = size_row(screw)
+    if found is None:
+        return None
+    system, r = found
+    v = r.get("fhcs_csink_d" if head == "fhcs" else "csink_shcs_d")
+    if v is None:
+        return None
+    return {"size": r["size"], "system": system, "nominal": r["nominal"], "csink_d": v,
+            "clearance": r.get("clearance_normal")}
 
 
 def shcs_counterbore_inch(nominal: float) -> Optional[tuple[float, float, float]]:

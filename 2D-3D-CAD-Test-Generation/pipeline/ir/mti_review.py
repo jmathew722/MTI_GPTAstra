@@ -17,6 +17,10 @@ Checks:
 * ``mti_edge_ops_last``: fillets and chamfers belong at the end of the feature tree.
 * ``mti_avoid``: features MTI's feature guide says to avoid (none can be planned in IR
   v2 today; the check keeps it that way as the IR grows).
+* ``mti_material``: every MTI model has a material; a plan with none (no title-block
+  MATERIAL, and no MAT'L on any weldment member) gets an ``info``. Printed text that does
+  not map adds ``material_unmapped``; stand-ins and heat-treat notes add
+  ``material_substitute`` / ``material_note``.
 """
 from __future__ import annotations
 
@@ -50,12 +54,21 @@ def review(plan: BuildPlan, dims: dict[str, float]) -> list[Finding]:
         except Exception:
             continue
         groups[(f.on.replace(" ", ""), f.spec.type, round(d, 6),
-                f.spec.cbore_d and round(_n(f.spec.cbore_d, dims), 6))].append(f.id)
+                f.spec.cbore_d and round(_n(f.spec.cbore_d, dims), 6),
+                f.spec.csink_d and round(_n(f.spec.csink_d, dims), 6))].append(f.id)
         if not mti_standards.available():
+            continue
+        where = f"{f.id}" + (f" (+ pattern {counts[f.id].id})" if f.id in counts else "")
+        if f.spec.type == "csink":   # the compiler picks the screw by the countersink diameter
+            cs = _n(f.spec.csink_d, dims) if f.spec.csink_d else None
+            m = mti_standards.match_hole(cs, units, ("fhcs_csink_d",)) if cs else []
+            out.append(Finding(severity="info", code="mti_hole_wizard", feature=f.id, message=(
+                f"{where}: countersink Ø{cs:g} = {m[0].note} -> Hole Wizard countersink" if m else
+                f"{where}: countersink Ø{cs or 0:g} matches no {mti_standards.SOURCE} flat-head size -> "
+                f"drill + revolved cone cut")))
             continue
         tapped = f.spec.type == "tapped" or bool(f.spec.thread)
         m = mti_standards.match_hole(d, units, ("tap_drill",) if tapped else mti_standards.ROLES)
-        where = f"{f.id}" + (f" (+ pattern {counts[f.id].id})" if f.id in counts else "")
         if m:
             best = m[0]
             msg = (f"{where}: Ø{d:g} = {best.note} -> Hole Wizard "
@@ -98,4 +111,10 @@ def review(plan: BuildPlan, dims: dict[str, float]) -> list[Finding]:
         if f.kind in AVOID_KINDS:
             out.append(Finding(severity="warning", code="mti_avoid", feature=f.id,
                                message=f"{f.id}: {f.kind} is on MTI's 'generally avoid' list"))
+
+    # --- Material --------------------------------------------------------------
+    if not plan.material.strip() and not any(m.material.strip() for m in plan.members):
+        out.append(Finding(severity="info", code="mti_material",
+                           message="no material on the drawing or in the plan: MTI's models always "
+                                   "carry one; set it by hand"))
     return out

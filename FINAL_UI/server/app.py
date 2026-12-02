@@ -45,6 +45,7 @@ import flags as _flags  # noqa: E402  engineering-flag artifacts (Stage 3)
 import estimates as _est  # noqa: E402  run time / cost estimates from finished runs
 import scoring_hub as _sh  # noqa: E402  Scoring tab: methodology, persisted evaluations
 import materials_api as _materials  # noqa: E402  Phase 1 materials: library, review, batch totals
+import weldments_api as _weldments  # noqa: E402  Weldments: separate run type, store and routes (flag MCAGENT_WELDMENTS, default on)
 
 # FINAL_UI/server/app.py. The pipeline repo (main.py + pipeline/ + samples) is
 # external and chosen by the launcher through MCAGENT_REPO.
@@ -112,6 +113,7 @@ VIEW_MAP: dict[str, tuple[int, str]] = {
 
 app = FastAPI(title="MTI 2D->3D Pipeline UI")
 _materials.install(app, sys.modules[__name__])      # Phase 1 materials routes (flat routes: tests that list app.routes keep working)
+_weldments.install(app, sys.modules[__name__])      # Weldments routes (/api/weldments/*); no-op when MCAGENT_WELDMENTS=0
 import reverse_api as _reverse; _reverse.install(app, sys.modules[__name__])  # 3D->2D drawing generation routes + service start/stop hooks
 
 # Static assets: the verbatim photo app (Tab 1) and the vendored 3D-viewer libs.

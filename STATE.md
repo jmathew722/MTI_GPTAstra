@@ -4,6 +4,11 @@
 (independent copy, forked from the original `INDL-AILOT/mti-2d-3d` at `eea7e45` on 2026-11-15)
 **Contributors to date:** Joe Mathew (original pipeline), Brad Sandberg (repo setup), ggould / MalteseWarrior (research direction)
 
+> **2026-12-02: weldments (branch `ImprovementesV9`)** - see `docs/weldments/TEST_REPORT.md`.
+> - Weldment code from the INDL `charming` branch merged selectively; new `pipeline/weldments/` run type (IR, store, orchestrator, mock + SolidWorks workers, scoring, corrections) and `/api/weldments/*`.
+> - **Native evidence:** 27 x 21 in frame (5 members) and 36 x 24 in rectangular-tube frame (6 members) built, saved, reopened, STL exported from the reopened file and parsed; one correction rebuilt a new revision natively.
+> - **Not done / open:** SLDASM output; modeled welds; non-tube profiles; vision extraction on a real weldment drawing (paid; none in the repo); staged large-weldment route and weld-symbol reading not wired. Open decision: adopt the branch's GPT-6.2 pin?
+>
 > **2026-11-18: four-stage reliability program (branch `Improvements`)** — gate reports in `docs/test-reports/2026-11-18-stage{1,2,3}-gate-report.md`.
 > - **Stage 1, truthful telemetry (done, tested):** versioned `[gptastra-event]` stream + `run_events.jsonl`, progress from
 >   observable work units (never time, never backward), per-run/part/session cost scopes from the pipeline ledger, server and UI reducers.

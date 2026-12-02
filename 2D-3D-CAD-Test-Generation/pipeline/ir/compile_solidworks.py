@@ -36,7 +36,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from pipeline.ir.expr import evaluate
-from pipeline.ir.model import BuildPlan, EdgeOp, Hole, Pattern, Prism, Revolve, parse_ref
+from pipeline.ir.model import BuildPlan, EdgeOp, Hole, Pattern, Prism, Revolve, Structural, parse_ref
 from utils.logger import get_logger
 
 log = get_logger()
@@ -44,19 +44,30 @@ log = get_logger()
 PLANE_NAMES = ("Front Plane", "Top Plane", "Right Plane")
 IR_AXIS_OF = {"front": "Z", "top": "Y", "right": "X"}
 VOL_REL_TOL = 1e-3
+WELD_BODY_ABS_TOL = 0.01   # per weldment body, drawing units^3 (drill points, fuzzy booleans)
+WELD_BOX_REL_TOL = 1e-4    # weldment box after each feature, x the part's largest extent
+MEMBER_AREA_REL_TOL = 1e-3   # structural member: own volume vs section area x length (live 2.5890 vs 2.589049)
 CONVENTIONS = ("mti", "drawing")
 # swEndConditions_e, read from swconst.tlb (SW 2025). Up To Next is 11: HoleWizard5 rejects
 # 2 (swEndCondThroughNext), and 11 is what SolidWorks stores and labels "Up To Next".
 END_THROUGH_ALL, END_UP_TO_NEXT, END_MID_PLANE = 1, 11, 6
+# ISketchManager.CreateArc Direction: +1 counterclockwise, -1 clockwise (SW API help; confirmed
+# live by the volume of a cut lobe, 2026-11-16 path-profile probe)
+ARC_CCW = 1
 
 # Hole Wizard (HoleWizard5, signature and enums read from sldworks.tlb / swconst.tlb and
 # verified live on SW 2025 SP5, 2026-10-11; error log E021).
-HW_TYPE = {"hole": 2, "cbore": 0, "tap": 4}              # swWzdHole, swWzdCounterBore, swWzdTap
+HW_TYPE = {"hole": 2, "cbore": 0, "tap": 4,             # swWzdHole, swWzdCounterBore, swWzdTap
+           "csink": 1}                                    # swWzdCounterSink (swconst.chm)
 HW_STANDARD = {"inch": 0, "metric": 1}                   # swStandardAnsiInch, swStandardAnsiMetric
 HW_FASTENER = {("hole", "inch"): 22, ("hole", "metric"): 40,     # ... ScrewClearances
                ("cbore", "inch"): 9, ("cbore", "metric"): 33,    # ... SocketCapScrew / SocketHeadCapScrew
-               ("tap", "inch"): 27, ("tap", "metric"): 43}       # ... TappedHole
+               ("tap", "inch"): 27, ("tap", "metric"): 43,       # ... TappedHole
+               # swStandardAnsiInchFlatSocket82 / swStandardAnsiMetricFlatSocket82 (swconst.chm,
+               # swWzdHoleStandardFastenerTypes_e): flat socket head cap screws (FHCS)
+               ("csink", "inch"): 13, ("csink", "metric"): 35}
 HW_THREAD_DEPTH, HW_COSMETIC = 0, 6      # Value1 = thread depth, Value7 = swWzdHoleCosmeticThreadTypes_e
+HW_CSINK_D, HW_CSINK_ANGLE, HW_HEAD_CLEARANCE = 0, 1, 2   # countersink: Value1, Value2 (rad), Value3
 COSMETIC_WITH_CALLOUT = 1                # MTI: tap drill + cosmetic thread, never real threads
 DRILL_POINT_DEG = 118.0                  # Hole Wizard blind holes end in a 118 deg drill point
 SW_DISPLAY_COSMETIC_THREADS = 41         # swUserPreferenceToggle_e (MTI ToggleCosmeticThreads macro)
@@ -189,11 +200,15 @@ class SwBuildReport:
     material: Optional[dict] = None
     volume_m3: Optional[float] = None      # exact native volume of the finished part, for the material estimate
     hole_wizard_preflight: Optional[dict] = None   # environment gate result (sw_preflight), path-free; None = not run
+    members_ok: Optional[bool] = None   # weldment: one body per member, each the reference volume (None = not a weldment)
+    rebuild_issues: list[str] = field(default_factory=list)   # SolidWorks' What's Wrong after the last feature (E048)
 
     @property
     def ok(self) -> bool:
-        return bool(self.bbox_ok and self.volume_ok and self.origin_ok is not False and all(
-            f.status in ("built", "skipped") for f in self.features))
+        return bool(self.bbox_ok and self.volume_ok and self.origin_ok is not False
+                    and self.members_ok is not False
+                    and not self.rebuild_issues
+                    and all(f.status in ("built", "skipped") for f in self.features))
 
 
 class _SW:
@@ -209,6 +224,8 @@ class _SW:
         if self.base:
             pmap = pmap.oriented(base_axis(plan, fmap))
             bb = self.base["bbox"]
+            if structural_base(plan, fmap):   # a tube frame: center the whole frame, not its first rail
+                bb = fmap.get("bbox", bb)
             self.shift = tuple((bb[i] + bb[i + 3]) / 2 for i in range(3))  # type: ignore
         self.pm = pmap
         self.doc = create_new_part(sw_app, template)
@@ -220,10 +237,13 @@ class _SW:
         self.feat_obj: dict[str, Any] = {}   # SolidWorks feature built for each IR feature (pattern seeds)
         self._part_axis = None               # reference axis along IR z (circular patterns)
         self.extra_removed = 0.0             # Hole Wizard drill-point cones (drawing units^3)
+        self.drift = 0.0                     # actual - reference volume before the next feature (E041)
         self.layout_drawn = ""               # construction geometry under the last Hole Wizard
         self.sketch_status: dict[str, int] = {}   # MTI: every sketch fully defined (3 = fully)
         self._hw_fid = ""
         self.cosmetic_threads = False
+        self.weldment_feature = None         # the Weldment feature (weldment plans only)
+        self.member_count: dict[str, int] = {}   # bodies named so far per member (B-1, B-2)
 
     # ---------------------------------------------------------------- utils --
     def n(self, expr) -> float:
@@ -399,34 +419,81 @@ class _SW:
         if ref is None:
             return True
         ref -= self.extra_removed + extra
-        ok = abs(got - ref) <= max(VOL_REL_TOL * abs(ref), 1e-6)
+        # Each feature is held to its OWN error: compare from where the part actually stands
+        # (``drift``: differences already accepted, and features that failed). Without it one
+        # failed feature failed every one after it (MTC_BOX run 10: 13 of 26), and a large cut's
+        # accepted 97 mm3 failed the small holes after it (MTC_COVER F8014; E041).
+        got -= self.drift
+        # relative to the part before or after the feature, whichever is larger: a cut that
+        # hollows most of the part (MTC_COVER's cavity, 314k -> 91k mm3) is otherwise held to
+        # 0.1% of what is LEFT, tighter than printed precision on its walls (97 mm3 = 0.01 mm)
+        delta = self.ref_delta(fid)
+        size = max(abs(ref), abs(ref - delta)) if delta is not None else abs(ref)
+        ok = abs(got - ref) <= max(VOL_REL_TOL * size, 1e-6)
         log.info("  %s: SW volume %.6f vs reference %.6f (%s, attempt %d)", fid, got, ref,
                  "ok" if ok else "MISMATCH", attempt)
+        if ok and self.plan.weldment:
+            ok = self.check_weld_step(fid)
         return ok
 
+    def check_weld_step(self, fid: str) -> bool:
+        """Weldment: the total volume can't tell direction. Members stay separate, so a member
+        extruded to the wrong side, or a cut that runs on into the next member (SB18966 F040),
+        keeps the total within tolerance. Compare each body's volume and the overall box
+        after the feature with the reference."""
+        ref = ((self.fmap.get("weldment") or {}).get("after") or {}).get(fid)
+        if ref is None:
+            return True
+        bodies = list(self.doc.GetBodies2(0, False) or ())
+        vols = [float(b.GetMassProperties(1000.0)[3]) / self.k ** 3 for b in bodies]
+        ok, msg = members_match(vols, ref["bodies"], abs_tol=WELD_BODY_ABS_TOL)
+        if ok and bodies:
+            box = parts_box(bodies)
+            want = self.model_box(ref["bbox"])
+            off = max(abs(a - b) for a, b in zip(box, want)) / self.k
+            size = max(ref["bbox"][i + 3] - ref["bbox"][i] for i in range(3))
+            ok = off <= WELD_BOX_REL_TOL * max(1.0, size)
+            msg = f"box off by {off:.4f}" if not ok else msg
+        log.info("  %s: weldment bodies %s", fid, "ok" if ok else f"MISMATCH ({msg})")
+        return ok
+
+    def model_box(self, ir_box: list[float]) -> list[float]:
+        """IR box (drawing units) -> axis-aligned model box (m), through the rigid MTI mapping."""
+        corners = [self.pm.to_model(tuple(c * self.k for c in self.local((x, y, z))))  # type: ignore
+                   for x in (ir_box[0], ir_box[3]) for y in (ir_box[1], ir_box[4]) for z in (ir_box[2], ir_box[5])]
+        return [min(c[i] for c in corners) for i in range(3)] + [max(c[i] for c in corners) for i in range(3)]
+
     def extrude(self, *, cut: bool, reverse: bool, depth: Optional[float], start: float,
-                thru: bool = False, end: Optional[int] = None):
+                thru: bool = False, end: Optional[int] = None, merge: bool = True,
+                side_flip: bool = False, draft: Optional[tuple[bool, float]] = None):
         """``end`` overrides the end condition (Up To Next, Mid Plane); the default is
-        Blind, or Through All when ``thru``."""
+        Blind, or Through All when ``thru``. ``merge=False`` makes a boss its own body (a
+        weldment member); cuts always reach every body (UseAutoSelect). ``side_flip`` removes the
+        material OUTSIDE the profile (FeatureCut4 Flip, "flip side to cut"); ``draft`` =
+        (outward, radians) on direction 1 (Dchk1 / Ddir1 / Dang1; names from sldworks.tlb).
+        SolidWorks drafts from the sketch plane, so a drafted feature is sketched at its start."""
         fm = self.doc.FeatureManager
+        dchk, dout, dang = (True, draft[0], draft[1]) if draft else (False, False, 0.0)
         t0, off, flip = (3, abs(start), start < 0) if abs(start) > 1e-12 else (0, 0.0, False)
         t1 = end if end is not None else (END_THROUGH_ALL if thru else 0)
         if cut:
             # thru = FROM the resolved start face, into the material (Up To Next per MTI,
             # else Through All). Through All - Both from the base plane fails when that
             # plane misses the body (SB11033's holes: r = .781 is empty there; E018).
-            return fm.FeatureCut4(True, False, reverse, t1, 0, depth or 0.0, 0.01,
-                                  False, False, False, False, 0.0, 0.0, False, False, False, False, False,
+            return fm.FeatureCut4(True, side_flip, reverse, t1, 0, depth or 0.0, 0.01,
+                                  dchk, False, dout, False, dang, 0.0, False, False, False, False, False,
                                   True, True, True, True, False, t0, off, flip, False)
-        return fm.FeatureExtrusion3(True, False, reverse, t1, 0, depth, 0.01, False, False, False, False,
-                                    0.0, 0.0, False, False, False, False, True, True, True, t0, off, flip)
+        return fm.FeatureExtrusion3(True, False, reverse, t1, 0, depth, 0.01, dchk, False, dout, False,
+                                    dang, 0.0, False, False, False, False, merge, True, True, t0, off, flip)
 
     def thru_cut(self, fid: str, make):
         """A through cut: Up To Next first (MTI), Through All when the volume says it
         stopped short (a hole crossing a gap or pocket). ``make(flip, end)``."""
         from pipeline.solidworks_builder import _reselect_last_sketch
         modes = [(END_THROUGH_ALL, "Through All")]
-        if self.convention == "mti":
+        # Up To Next stops at the joint between two weldment members (live, 2026-11-09), so a
+        # weldment's through cuts go straight to Through All.
+        if self.convention == "mti" and not self.plan.weldment:
             modes.insert(0, (END_UP_TO_NEXT, "Up To Next"))
         res = None
         for i, (end, label) in enumerate(modes):
@@ -440,8 +507,9 @@ class _SW:
                 return res
         return res
 
-    def with_retry(self, fid: str, make, flippable: bool = True):
-        """make(flip) creates the feature from the closed sketch. Volume-checked, retried flipped."""
+    def with_retry(self, fid: str, make, flippable: bool = True, accept=None):
+        """make(flip) creates the feature from the closed sketch. Volume-checked, retried flipped.
+        ``accept()`` is an extra check on the built feature (a taper's own volume)."""
         from pipeline.solidworks_builder import _reselect_last_sketch
         res = SwFeatureResult(fid, "failed", ref_volume=self.fmap.get("volume_after", {}).get(fid))
         for attempt, flip in enumerate((False, True) if flippable else (False,), start=1):
@@ -449,7 +517,7 @@ class _SW:
                 _reselect_last_sketch(self.doc)
             feat = make(flip)
             res.attempts = attempt
-            if feat is not None and self.check(fid, attempt):
+            if feat is not None and self.check(fid, attempt) and (accept is None or accept()):
                 res.status, res.sw_volume = "built", self.volume()
                 self.flips[fid] = flip
                 self.feat_obj[fid] = feat
@@ -469,7 +537,17 @@ class _SW:
         ai = "XYZ".index(axis)
         coord += shift[ai] - self.shift[ai]
         su, sv = [shift[i] for i in range(3) if i != ai]
-        plane, sign = self.sketch_on(axis)
+        taper = self.n(f.taper)
+        on_start = False
+        if abs(taper) > 1e-12:
+            # draft is measured from the sketch plane: sketch on a plane AT the start depth
+            plane, sign = self.pm.plane_for_ir_axis(axis)
+            err = self.sketch_at(plane, coord * self.k * sign)
+            if err:
+                return SwFeatureResult(f.id, "failed", note=err)
+            on_start = True
+        else:
+            plane, sign = self.sketch_on(axis)
         sm = self.doc.SketchManager
         p = f.profile
         if p.shape == "rect":
@@ -478,8 +556,8 @@ class _SW:
                 u, v = u - w / 2, v - h / 2
             corners = [self.pt(plane, self.in_plane(axis, a, b)) for a, b in ((u, v), (u + w, v + h))]
             (x1, y1), (x2, y2) = corners
-            if self.base and abs(x1 + x2) < 1e-9 and abs(y1 + y2) < 1e-9:
-                sm.CreateCenterRectangle(0, 0, 0, x2, y2, 0)   # centered on the origin (MTI)
+            if center_rectangle(bool(self.base) and f.id == self.base["fid"] and flip is None, x1, y1, x2, y2):
+                sm.CreateCenterRectangle(0, 0, 0, x2, y2, 0)   # the MTI base body, centered on the origin
             else:
                 sm.CreateCornerRectangle(x1, y1, 0, x2, y2, 0)
         elif p.shape == "circle":
@@ -499,6 +577,15 @@ class _SW:
             if not slot:
                 sm.InsertSketch(True)
                 return SwFeatureResult(f.id, "failed", note="CreateSketchSlot refused the slot")
+        elif p.shape == "tube":
+            # Outer and inner rectangle in one sketch: the extrusion is hollow in one feature.
+            w, h, t = self.n(p.w), self.n(p.h), self.n(p.t)
+            u, v = self.n(p.u) + su, self.n(p.v) + sv
+            if p.anchor == "center":
+                u, v = u - w / 2, v - h / 2
+            for (a1, b1), (a2, b2) in (((u, v), (u + w, v + h)), ((u + t, v + t), (u + w - t, v + h - t))):
+                (x1, y1), (x2, y2) = (self.pt(plane, self.in_plane(axis, a, b)) for a, b in ((a1, b1), (a2, b2)))
+                sm.CreateCornerRectangle(x1, y1, 0, x2, y2, 0)
         elif p.shape == "polygon":
             # A closed outline of lines (L-shaped and stepped plates; A00121E/M, 2026-10-26).
             # Drawn like the revolve profile: no inference, exact endpoints; the volume check
@@ -507,6 +594,11 @@ class _SW:
             for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
                 if (x1, y1) != (x2, y2):
                     sm.CreateLine(x1, y1, 0, x2, y2, 0)
+        elif p.shape == "path":
+            err = self.sketch_path(p, plane, axis, su, sv)
+            if err:
+                sm.InsertSketch(True)
+                return SwFeatureResult(f.id, "failed", note=err)
         else:
             sm.InsertSketch(True)
             return SwFeatureResult(f.id, "failed", note=f"profile {p.shape} not compiled for SolidWorks yet")
@@ -516,29 +608,101 @@ class _SW:
         start = coord * self.k * sign
         thru = st.get("thru", False)
         depth = None if thru else self.n(f.depth) * self.k
+        merge = not is_member(f)
+        # FeatureCut4 runs opposite to the sketch normal where FeatureExtrusion3 runs along it,
+        # so a cut needs the other "reverse" for the same direction. Without this the first
+        # attempt of every cut went the wrong way and the volume retry flipped it; when both
+        # directions remove the same volume the wrong one stuck (SB18966 F039 drilled the tube's
+        # lower wall; DIR-PROBE, 2026-11-09, E039).
+        want_reverse = ((d * sign) < 0) != (f.op == "cut")
+
+        side_flip = f.side == "outside"
+        draft_out = [False]
 
         def make(fl, end=None):
-            return self.extrude(cut=f.op == "cut", reverse=((d * sign) < 0) != fl, depth=depth,
-                                start=start, thru=thru, end=end)
+            return self.extrude(cut=f.op == "cut", reverse=want_reverse != fl, depth=depth,
+                                start=0.0 if on_start else start, thru=thru, end=end, merge=merge,
+                                side_flip=side_flip,
+                                draft=(draft_out[0], math.radians(abs(taper))) if on_start else None)
 
         if flip is not None:   # a pattern copy: same direction as the verified seed, checked as a whole
             feat = make(flip)
             return SwFeatureResult(f.id, "built" if feat is not None else "failed", attempts=1)
         if (self.base and f.id == self.base["fid"] and depth
                 and abs(coord + d * self.n(f.depth) / 2) < 1e-9):
-            res = self.mid_plane(f.id, depth)
+            res = self.mid_plane(f.id, depth, merge)
             if res is not None:
                 return res
         if thru and f.op == "cut":
             return self.thru_cut(f.id, make)
+        if on_start:
+            # SolidWorks' draft direction for a flipped-side cut is not documented: inward and
+            # outward are both tried, each volume-checked against the reference (which has the
+            # taper exactly); the note records which one matched. The feature's own volume
+            # must match too: a small taper fits inside the whole-part tolerance either way
+            # (MTC_BOX's 3 mm rim chamfer, about 970 mm3 on a 1e6 mm3 part, E041).
+            from pipeline.solidworks_builder import _reselect_last_sketch
+            res = None
+            want = self.ref_delta(f.id)
+            for i, out in enumerate((False, True)):
+                if i:
+                    _reselect_last_sketch(self.doc)
+                draft_out[0] = out
+                before = self.volume()
+                res = self.with_retry(f.id, make, accept=lambda: delta_ok(self.volume() - before, want))
+                if res.status == "built":
+                    res.note = f"taper {taper:g} deg, draft {'outward' if out else 'inward'}" + \
+                        (", outside of the profile" if side_flip else "")
+                    if want:
+                        res.note += f", own volume {100 * (self.volume() - before) / want:.1f}% of the reference"
+                    return res
+            return res
         return self.with_retry(f.id, make)
 
-    def mid_plane(self, fid: str, depth: float) -> Optional[SwFeatureResult]:
+    def track_drift(self, fids: list[str]) -> None:
+        """After a feature (built or not): how far the part is from the reference state."""
+        after = self.fmap.get("volume_after", {})
+        done = [fid for fid in fids if fid in after]
+        if done:
+            self.drift = self.volume() - (after[done[-1]] - self.extra_removed)
+
+    def ref_delta(self, fid: str) -> Optional[float]:
+        """The reference's volume change for ``fid`` (volume_after is in build order)."""
+        after = self.fmap.get("volume_after", {})
+        keys = list(after)
+        if fid not in after or keys.index(fid) == 0:
+            return None
+        return after[fid] - after[keys[keys.index(fid) - 1]]
+
+    def sketch_at(self, plane: str, offset: float) -> str:
+        """Open a sketch on a reference plane ``offset`` (m, along the base plane's normal) from a
+        base plane; "" when open. InsertRefPlane(Distance [+ OptionFlip], d) on the selected base
+        plane (swRefPlaneReferenceConstraints_e from swconst.tlb: Distance 8, OptionFlip 256)."""
+        from pipeline.solidworks_builder import typed
+        if abs(offset) < 1e-12:
+            self.select_plane(plane)
+            self.doc.SketchManager.InsertSketch(True)
+            return ""
+        self.doc.ClearSelection2(True)
+        self.select_plane(plane)
+        constraint = REFPLANE_DISTANCE | (REFPLANE_FLIP if offset < 0 else 0)
+        if self.doc.FeatureManager.InsertRefPlane(constraint, abs(offset), 0, 0.0, 0, 0.0) is None:
+            return "InsertRefPlane refused the plane at the start depth"
+        ref = typed(self.doc.FeatureByPositionReverse(0), "IFeature")
+        if ref.GetTypeName2() != "RefPlane":
+            return f"expected the new reference plane, got {ref.GetTypeName2()}"
+        self.doc.ClearSelection2(True)
+        ref.Select2(False, 0)
+        self.doc.SketchManager.InsertSketch(True)
+        return ""
+
+    def mid_plane(self, fid: str, depth: float, merge: bool = True) -> Optional[SwFeatureResult]:
         """MTI base body: sketch on the plane through the origin, extrude Mid Plane.
         Returns None (sketch reselected, for the offset-start fallback) if the volume
         does not match."""
         from pipeline.solidworks_builder import _reselect_last_sketch
-        feat = self.extrude(cut=False, reverse=False, depth=depth, start=0.0, end=END_MID_PLANE)
+        feat = self.extrude(cut=False, reverse=False, depth=depth, start=0.0, end=END_MID_PLANE,
+                            merge=merge)
         if feat is not None and self.check(fid, 1):
             self.feat_obj[fid] = feat
             self.flips[fid] = False
@@ -551,6 +715,129 @@ class _SW:
         _reselect_last_sketch(self.doc)
         self.report.conventions.append(f"{fid}: Mid Plane did not match; used an offset start")
         return None
+
+    # ------------------------------------------------------------- weldment --
+    def name_member_body(self, f, bodies_before: list) -> None:
+        """Name the body a member feature just created after its drawing item (the cut list
+        then reads like the drawing's table). Best effort: a name never fails a build."""
+        if self.weldment_feature is None:   # some sessions refuse it on an empty part
+            self.weldment_feature = self.insert_weldment()
+            if self.weldment_feature is not None:
+                self.report.conventions.append(f"weldment: Weldment feature inserted after {f.id}")
+        before = {_body_name(b) for b in bodies_before}
+        new = [b for b in (self.doc.GetBodies2(0, False) or ()) if _body_name(b) not in before]
+        if len(new) != 1:
+            self.report.conventions.append(f"{f.id}: member {f.member} made {len(new)} new bodies (expected 1)")
+            return
+        qty = next((m.qty for m in self.plan.members if m.id == f.member), 1)
+        n = self.member_count.get(f.member, 0) + 1
+        self.member_count[f.member] = n
+        try:
+            from pipeline.solidworks_builder import typed
+            typed(new[0], "IBody2").Name = member_body_name(f.member, qty, n)
+        except Exception as e:  # noqa: BLE001
+            log.warning("could not name the body of %s: %s", f.id, e)
+
+    def insert_weldment(self):
+        """IFeatureManager.InsertWeldmentFeature (sldworks.tlb). Late binding can't reach it
+        ("Member not found"), so it goes through the early-bound interface. None on failure."""
+        from pipeline.solidworks_builder import typed
+        try:
+            return typed(self.doc.FeatureManager, "IFeatureManager").InsertWeldmentFeature()
+        except Exception as e:  # noqa: BLE001
+            log.warning("InsertWeldmentFeature failed: %s", e)
+            return None
+
+    def check_members(self, bodies) -> None:
+        """One SolidWorks body per member, each with its reference volume (CadQuery: the
+        member's add tool as cut by the machining)."""
+        ref = self.fmap.get("weldment") or {}
+        ref_vols = [r["volume"] for r in ref.get("bodies", [])]
+        sw_vols = [float(b.GetMassProperties(1000.0)[3]) / self.k ** 3 for b in bodies]
+        ok, msg = members_match(sw_vols, ref_vols)
+        for o in ref.get("overlaps", []):
+            ok, msg = False, msg + f"; members {o['a']} and {o['b']} overlap by {o['volume']:.4f}"
+        try:
+            from pipeline.solidworks_builder import typed
+            is_weld = bool(typed(self.doc, "IPartDoc").IsWeldment())
+        except Exception:  # noqa: BLE001
+            is_weld = self.weldment_feature is not None
+        if not is_weld:
+            ok, msg = False, msg + "; the part is not a weldment (no Weldment feature)"
+        self.report.members_ok = ok
+        self.report.conventions.append(f"weldment: {msg}")
+
+    def structural(self, f: Structural) -> SwFeatureResult:
+        """A weldment structural member (spec 2026-11-29-structural-members-design.md), the calls
+        verified live in pipeline/weldment_members.py (E046): its layout line alone in a sketch on
+        the base plane normal to its layout plane (a reference plane at the line's offset when it
+        is off the origin, as for tapers), then one Structural Member from SolidWorks' bundled
+        profile library, square-cut. Checked like every feature (part volume after it and, in a
+        weldment, every body and the box against the reference), and its own volume must be the
+        section area x the line's length. A non-square section that fails is retried rotated
+        90 deg about its line (which way SolidWorks turns a rectangular tube is not verified)."""
+        from pipeline import weldment_members as wm
+        from pipeline.ir import sections
+
+        pr = f.profile
+        std, shape, size = sections.norm(pr.standard), sections.norm(pr.shape), sections.norm(pr.size)
+        res = SwFeatureResult(f.id, "failed", ref_volume=self.fmap.get("volume_after", {}).get(f.id))
+        path = wm.profile_path(std, shape)
+        if not path.exists():
+            res.note = f"no profile file {path}"
+            return res
+        try:
+            offered = wm.sizes(self.app, path)
+        except Exception as e:  # noqa: BLE001 - the volume check still guards the size
+            log.warning("could not list the sizes in %s: %s", path.name, e)
+            offered = None
+        if offered is not None and size not in offered:
+            res.note = f"{shape} {size!r} is not in {path.name} (it offers {offered})"
+            return res
+        if self.weldment_feature is None:   # structural members need the Weldment feature first
+            self.weldment_feature = self.insert_weldment()
+        a, b = f.points(self.dims)
+        axis = IR_AXIS_OF[f.plane]
+        ai = "XYZ".index(axis)
+        plane, sign = self.pm.plane_for_ir_axis(axis)
+        err = self.sketch_at(plane, (a[ai] - self.shift[ai]) * self.k * sign)
+        if err:
+            res.note = err
+            return res
+        sm = self.doc.SketchManager
+        (x1, y1), (x2, y2) = self.pt(plane, a), self.pt(plane, b)
+        seg = sm.CreateLine(x1, y1, 0, x2, y2, 0)
+        sm.InsertSketch(True)
+        if seg is None:
+            res.note = "CreateLine refused the layout line"
+            return res
+        sec = sections.in_units(sections.section(std, shape, size), self.plan.frame.units)
+        length = math.dist(a, b)
+        want = sec.area * length if sec is not None else None
+        name = f"{f.id} {f.member}".strip()
+        last = "InsertStructuralWeldment5 returned nothing"
+        for attempt, angle in enumerate(member_rotations(sec), start=1):
+            before = self.volume()
+            feat = wm.insert_member(self.doc, seg, path, size, name=name, angle=angle)
+            res.attempts = attempt
+            if feat is None:
+                continue
+            own = self.volume() - before
+            if want is not None and abs(own - want) > MEMBER_AREA_REL_TOL * want:
+                last = f"member volume {own:.4f}, section x length {want:.4f}"
+            elif self.check(f.id, attempt):
+                res.status, res.sw_volume = "built", self.volume()
+                res.note = (f"Structural Member {shape} {size}, {length:g} long"
+                            + (", profile rotated 90 deg" if angle else ""))
+                self.feat_obj[f.id] = feat
+                return res
+            else:
+                last = "the part does not match the reference after the member"
+            self.doc.EditUndo2(1)
+        res.sw_volume = self.volume()
+        res.status = "mismatch" if last != "InsertStructuralWeldment5 returned nothing" else "failed"
+        res.note = last
+        return res
 
     def holes(self, fid: str, centers: list[list[float]], spec: dict, axis: str, coord: float, d: int,
               layout: Optional[str] = None):
@@ -606,6 +893,8 @@ class _SW:
 
     def _plain_holes(self, fid: str, centers: list[list[float]], spec: dict, axis: str, coord: float, d: int,
                      layout: Optional[str] = None):
+        if spec.type == "csink":
+            return self.csink_cut(fid, centers, spec, axis, coord, d)
         coord -= self.shift["XYZ".index(axis)]
         plane, sign = self.sketch_on(axis)
         sm = self.doc.SketchManager
@@ -646,6 +935,155 @@ class _SW:
             cut=True, reverse=((d * sign) < 0) != flip, depth=self.n(spec.cbore_depth) * self.k, start=start))
         res.note = "drill + counterbore"
         return res
+
+    def sketch_path(self, p, plane: str, axis: str, su: float, sv: float) -> str:
+        """Lines and arcs of a path profile on the open sketch (spec 2026-11-16-ir-path-profile-
+        design.md); "" when drawn, else why not. CreateLine / CreateArc signatures from
+        sldworks.tlb. The arc direction is worked out in SKETCH coordinates from the arc's
+        midpoint, because the (u, v) -> sketch mapping can mirror. No inference (E020): each arc's
+        end points are read back."""
+        from pipeline.ir.cq_runtime import arc_midpoint
+        from pipeline.ir.model import path_points
+        from pipeline.solidworks_builder import typed
+        sm = self.doc.SketchManager
+        start, segs = path_points(p, self.dims)
+
+        def sp(q):
+            return self.pt(plane, self.in_plane(axis, q[0] + su, q[1] + sv))
+        prev = start
+        for i, (kind, end, center, cw) in enumerate(segs):
+            (x1, y1), (x2, y2) = sp(prev), sp(end)
+            if kind == "line":
+                if abs(x1 - x2) > 1e-12 or abs(y1 - y2) > 1e-12:
+                    sm.CreateLine(x1, y1, 0, x2, y2, 0)
+            else:
+                (xc, yc), (xm, ym) = sp(center), sp(arc_midpoint(prev, end, center, cw))
+                cross = (x1 - xc) * (ym - yc) - (y1 - yc) * (xm - xc)
+                direction = ARC_CCW if cross > 0 else -ARC_CCW
+                seg = sm.CreateArc(xc, yc, 0, x1, y1, 0, x2, y2, 0, direction)
+                if seg is None:
+                    return f"segment {i}: CreateArc refused the arc"
+                arc = typed(seg, "ISketchArc")
+                got = [typed(arc.GetStartPoint2(), "ISketchPoint"), typed(arc.GetEndPoint2(), "ISketchPoint")]
+                got = sorted((q.X, q.Y) for q in got)
+                want = sorted([(x1, y1), (x2, y2)])
+                if any(abs(a - b) > 1e-7 for g, w in zip(got, want) for a, b in zip(g, w)):
+                    return f"segment {i}: the arc's end points did not land where they were drawn"
+            prev = end
+        return ""
+
+    def csink_cut(self, fid: str, centers: list[list[float]], spec, axis: str, coord: float,
+                  d: int) -> SwFeatureResult:
+        """Countersunk holes without Hole Wizard (no MTI table size fits, or Hole Wizard did not
+        match the reference volume): ONE cut-extrude for every drill (Up To Next when through,
+        MTI), then per hole a revolved cone cut (RevCut) about the hole axis. Never a chamfer
+        on the hole edge: MTI puts fillets and chamfers last (practices C4), and later cuts
+        would follow it. ``coord`` is the start face in IR units (not yet shifted)."""
+        from pipeline.solidworks_builder import _reselect_last_sketch
+        res = SwFeatureResult(fid, "failed", ref_volume=self.fmap.get("volume_after", {}).get(fid), attempts=1)
+        if not spec.csink_d:
+            res.note = "countersink has no csink_d"
+            return res
+        cd, ang = self.n(spec.csink_d), csink_angle(spec, self.dims, self.plan.frame.units)
+        plane, sign = self.sketch_on(axis)
+        sm = self.doc.SketchManager
+        for c in centers:
+            x, y = self.pt(plane, self.in_plane(axis, c[0], c[1]))
+            sm.CreateCircleByRadius(x, y, 0, self.n(spec.d) * self.k / 2)
+        self.define_sketch(fid)
+        sm.InsertSketch(True)
+        start = (coord - self.shift["XYZ".index(axis)]) * self.k * sign
+        thru = spec.depth is None
+        depth = None if thru else self.n(spec.depth) * self.k
+        end = END_UP_TO_NEXT if (thru and self.convention == "mti") else None
+        before, feat = self.volume(), None
+        for flip in (False, True):
+            if flip:
+                _reselect_last_sketch(self.doc)
+            feat = self.extrude(cut=True, reverse=((d * sign) < 0) != flip, depth=depth, start=start,
+                                thru=thru, end=end)
+            if feat is not None and self.volume() < before - 1e-12:
+                break
+            if feat is not None:
+                self.doc.EditUndo2(1)
+            feat = None
+        if feat is None:
+            res.note = "countersink drill removed no material"
+            res.sw_volume = self.volume()
+            return res
+        self.feat_obj[fid] = feat
+        for i, c in enumerate(centers, start=1):
+            why = self.csink_cone(f"{fid}+csink{i}", (c[0], c[1]), axis, coord, d, cd, ang)
+            if why:
+                res.note, res.sw_volume = why, self.volume()
+                return res
+        res.status = "built" if self.check(fid, 1) else "mismatch"
+        res.sw_volume = self.volume()
+        res.note = (f"countersink fallback: drill{' (Up To Next)' if end else ''} + "
+                    f"{len(centers)} revolved cone cut(s)")
+        self.report.conventions.append(f"{fid}: {res.note}")
+        return res
+
+    def csink_cone(self, tag: str, c: tuple[float, float], axis: str, coord: float, d: int,
+                   cd: float, ang: float) -> str:
+        """One countersink cone as a revolved cut; '' when built, else why not.
+
+        Recipe (every call already verified in this repo: radial_hole and revolve, E028):
+        1. a line on the base plane normal to the hole, from beside the hole to its center
+           (explicit coordinates, end point read back: no inference, E020);
+        2. ``InsertRefPlane(Perpendicular, 0, Coincident, 0, 0, 0)`` with the line (mark 0) and
+           its end point (mark 1): a plane through the hole axis;
+        3. on it, the cone's half-profile triangle and a centerline on the hole axis, points
+           mapped with ``ISketch.ModelToSketchTransform``; the sketch is fully defined;
+        4. ``FeatureRevolve2`` (360 deg, cut) on the still-active sketch (E005/E006)."""
+        from pipeline.solidworks_builder import _g, com_doubles, typed
+        k = self.k
+        tri, (p, q) = csink_profile(c, axis, coord, d, csink_d=cd, angle=ang, extend=cd / 4)
+        sm, fm = self.doc.SketchManager, self.doc.FeatureManager
+        plane, _ = self.sketch_on(axis)
+        far = self.pt(plane, self.in_plane(axis, c[0] + cd, c[1]))
+        ctr = self.pt(plane, self.in_plane(axis, c[0], c[1]))
+        seg = sm.CreateLine(far[0], far[1], 0, ctr[0], ctr[1], 0)
+        end = typed(typed(seg, "ISketchLine").GetEndPoint2(), "ISketchPoint") if seg is not None else None
+        if end is None or abs(end.X - ctr[0]) > 1e-9 or abs(end.Y - ctr[1]) > 1e-9:
+            sm.InsertSketch(True)
+            return "the countersink plane's line did not land where it was drawn"
+        self.define_sketch(tag + "-axis")
+        sm.InsertSketch(True)
+        self.doc.ClearSelection2(True)
+        data = _g(self.doc.SelectionManager, "CreateSelectData")
+        data.Mark = 0
+        typed(seg, "ISketchSegment").Select4(False, data)
+        data.Mark = 1
+        end.Select4(True, data)
+        if fm.InsertRefPlane(REFPLANE_PERPENDICULAR, 0.0, REFPLANE_COINCIDENT, 0.0, 0, 0.0) is None:
+            return "InsertRefPlane refused the plane through the countersink axis"
+        ref = typed(self.doc.FeatureByPositionReverse(0), "IFeature")
+        if ref.GetTypeName2() != "RefPlane":
+            return f"expected the countersink reference plane, got {ref.GetTypeName2()}"
+        self.doc.ClearSelection2(True)
+        ref.Select2(False, 0)
+        sm.InsertSketch(True)
+        xf = typed(sm.ActiveSketch, "ISketch").ModelToSketchTransform
+        mu = typed(_g(self.app, "GetMathUtility"), "IMathUtility")
+
+        def to_sketch(pt):
+            m = self.pm.to_model(tuple(v * k for v in self.local(pt)))  # type: ignore
+            a = typed(typed(mu.CreatePoint(com_doubles(*m)), "IMathPoint").MultiplyTransform(xf),
+                      "IMathPoint").ArrayData
+            return a[0], a[1]
+
+        s = [to_sketch(x) for x in tri]
+        for a, b in zip(s, s[1:] + s[:1]):
+            sm.CreateLine(a[0], a[1], 0, b[0], b[1], 0)
+        (px, py), (qx, qy) = to_sketch(p), to_sketch(q)
+        sm.CreateCenterLine(px, py, 0, qx, qy, 0)
+        self.define_sketch(tag, relations=True)
+        feat = fm.FeatureRevolve2(True, True, False, True, False, False, 0, 0, 2 * math.pi, 0,
+                                  False, False, 0.01, 0.01, 0, 0, 0, True, True, True)
+        if feat is None:
+            return "FeatureRevolve2 refused the countersink cone"
+        return ""
 
     def hole_wizard(self, fid: str, centers: list[list[float]], spec, axis: str, coord: float, d: int,
                     choice: dict, layout: Optional[str] = None) -> Optional[SwFeatureResult]:
@@ -1146,7 +1584,7 @@ class _SW:
         res = SwFeatureResult(f.id, "failed", ref_volume=self.fmap.get("volume_after", {}).get(f.id), attempts=1)
         feat = self.doc.FeatureManager.FeatureRevolve2(
             True, True, False, f.op == "cut", False, False, 0, 0, 2 * math.pi, 0,
-            False, False, 0.01, 0.01, 0, 0, 0, True, True, True)
+            False, False, 0.01, 0.01, 0, 0, 0, not is_member(f), True, True)
         if feat is not None and self.check(f.id, 1):
             res.status = "built"
         else:
@@ -1196,6 +1634,8 @@ class _SW:
         else:
             feat = fm.InsertFeatureChamfer(4, 1, size, math.radians(self.n(f.angle)), 0, 0, 0, 0)
         ok = feat is not None and self.check(f.id, 1)
+        if ok:
+            self.feat_obj[f.id] = feat   # the final rebuild check names a broken fillet by it (E048)
         return SwFeatureResult(f.id, "built" if ok else ("mismatch" if feat is not None else "failed"),
                                sw_volume=self.volume(),
                                ref_volume=self.fmap.get("volume_after", {}).get(f.id), attempts=1,
@@ -1267,7 +1707,7 @@ def hole_wizard_choice(spec, dims: dict[str, float], units: str) -> Optional[dic
         values = [-1.0] * 12
         values[HW_COSMETIC] = float(COSMETIC_WITH_CALLOUT)
         row = mti_standards.row(nominal) or {}
-        tap_depth = row.get("tap_depth")
+        tap_depth = row.get("tap_depth") or row.get("std_tap_depth")   # the table's "STD. TAP DEPTH" column
         if tap_depth:
             if (system == "metric") != (units == "mm"):
                 tap_depth = tap_depth / 25.4 if units == "inch" else tap_depth * 25.4
@@ -1277,6 +1717,8 @@ def hole_wizard_choice(spec, dims: dict[str, float], units: str) -> Optional[dic
         return {"kind": "tap", "type": HW_TYPE["tap"], "standard": HW_STANDARD[system],
                 "fastener": HW_FASTENER[("tap", system)], "size": size, "values": values,
                 "unitless": {HW_COSMETIC}, "label": f"Hole Wizard {size} tapped, cosmetic thread"}
+    if spec.type == "csink":
+        return _csink_choice(spec, dims, units)
     if spec.type not in ("thru", "blind", "cbore"):
         return None
     kind = "cbore" if spec.type == "cbore" else "hole"
@@ -1296,8 +1738,74 @@ def hole_wizard_choice(spec, dims: dict[str, float], units: str) -> Optional[dic
             "label": f"Hole Wizard {best.size} {'SHCS counterbore' if kind == 'cbore' else 'clearance'}"}
 
 
+def csink_angle(spec, dims: dict[str, float], units: str) -> float:
+    """Included countersink angle in degrees (the callout's, else the screw system's standard)."""
+    from pipeline.ir.model import CSINK_ANGLE_DEFAULT
+    return evaluate(spec.csink_angle, dims).value if spec.csink_angle else CSINK_ANGLE_DEFAULT[units]
+
+
+def _csink_choice(spec, dims: dict[str, float], units: str) -> Optional[dict]:
+    """Hole Wizard countersink (MTI: a countersunk screw hole is a bolt hole -> Hole Wizard).
+
+    The screw size comes from MTI Std 202.02.0003: the drawing's countersink diameter must
+    equal a flat-head countersink size (``fhcs_csink_d``), drawing's own system first. The
+    drawing's drill, countersink diameter and angle are always what is built; the size
+    records intent. No table, no matching size or no diameter -> None (plain-cut fallback:
+    drill + revolved cone cut, see ``_SW.csink_cut``).
+
+    HoleWizard5 arguments for ``swWzdCounterSink`` (sldworksapi.chm, IFeatureManager::
+    HoleWizard5 Remarks, "Countersink Holes and Slots"): Value1 near csink diameter (m),
+    Value2 near csink angle (radians), Value3 head clearance (m), Value4 screw fit,
+    Value5 drill angle, Value6/7 far csink, Value8 offset, Value9 head clearance type;
+    -1 = ignored."""
+    from pipeline import mti_standards
+    if not spec.csink_d:
+        return None
+    cd = evaluate(spec.csink_d, dims).value
+    if cd <= evaluate(spec.d, dims).value:
+        return None
+    match = mti_standards.match_hole(cd, units, ("fhcs_csink_d",))
+    if not match:
+        return None
+    best = match[0]
+    values = [-1.0] * 12
+    values[HW_CSINK_D] = cd
+    values[HW_CSINK_ANGLE] = math.radians(csink_angle(spec, dims, units))
+    values[HW_HEAD_CLEARANCE] = 0.0
+    return {"kind": "csink", "type": HW_TYPE["csink"], "standard": HW_STANDARD[best.system],
+            "fastener": HW_FASTENER[("csink", best.system)], "size": best.size, "values": values,
+            "unitless": {HW_CSINK_ANGLE}, "label": f"Hole Wizard {best.size} flat-head countersink"}
+
+
+def csink_profile(center: tuple[float, float], axis: str, coord: float, into: int, *, csink_d: float,
+                  angle: float, extend: float):
+    """IR points of the countersink cone's half-profile, for a revolved cut about the hole axis.
+
+    Returns ``(A, B, C), (P, Q)``: the triangle A (on the axis, ``extend`` outside the start
+    face), B (the cone's rim at A's level: csink_d / 2 + extend x tan(half angle), offset along
+    the second in-plane direction), C (the apex on the axis, csink_d / 2 / tan(half angle) into
+    the material), and the axis line P-Q a little beyond both. Swept 360 deg about P-Q, the
+    triangle is the countersink cone (its part above the face removes nothing)."""
+    ai = "XYZ".index(axis)
+    other = {"Z": 1, "Y": 2, "X": 2}[axis]       # index of in-plane coordinate b (in_plane())
+    a, b = center
+    base = list({"Z": (a, b, 0.0), "Y": (a, 0.0, b), "X": (0.0, a, b)}[axis])
+    half = math.radians(angle / 2)
+    R = csink_d / 2
+
+    def at(t: float, rad: float = 0.0):
+        p = list(base)
+        p[ai] = coord + into * t
+        p[other] += rad
+        return tuple(p)
+
+    h = R / math.tan(half)
+    tri = (at(-extend), at(-extend, R + extend * math.tan(half)), at(h))
+    return tri, (at(-2 * extend), at(h + extend))
+
+
 SLOT_STRAIGHT, SLOT_CENTER_TO_CENTER = 0, 0
-REFPLANE_PERPENDICULAR, REFPLANE_COINCIDENT = 2, 4   # swRefPlaneReferenceConstraints_e (swconst.tlb)   # swSketchSlotCreationType_line, swSketchSlotLengthType_CenterCenter
+REFPLANE_PERPENDICULAR, REFPLANE_COINCIDENT, REFPLANE_DISTANCE, REFPLANE_FLIP = 2, 4, 8, 256   # swRefPlaneReferenceConstraints_e (swconst.tlb)   # swSketchSlotCreationType_line, swSketchSlotLengthType_CenterCenter
 BAD_SKETCH_STATUS = (4, 5, 6)   # swConstrainedStatus_e: over-constrained, no / invalid solution
 FULLY_CONSTRAINED = 3           # swConstrainedStatus_e
 SW_INPUT_DIM_ON_CREATE = 10     # swUserPreferenceToggle_e.swInputDimValOnCreate (swconst.tlb)
@@ -1306,6 +1814,63 @@ SW_INPUT_DIM_ON_CREATE = 10     # swUserPreferenceToggle_e.swInputDimValOnCreate
 # Coincident (checked not to move nearly-aligned geometry, unlike sketch inference).
 AUTODIM_ALL, AUTODIM_BASELINE = 1, 1
 EXACT_RELATIONS = 2 | 4 | 256 | 512
+
+
+TAPER_DELTA_TOL = 0.05   # a taper's own volume vs the reference's (SolidWorks and OCC differ
+                         # where a short edge vanishes along the draft: 4.3% on MTC_BOX's rim)
+
+
+def delta_ok(got: float, want: Optional[float]) -> bool:
+    """A feature's own volume change against the reference's, within TAPER_DELTA_TOL."""
+    if want is None or abs(want) < 1e-9:
+        return True
+    ok = abs(got - want) <= TAPER_DELTA_TOL * abs(want)
+    log.info("    own volume %.3f vs reference %.3f (%s)", got, want, "ok" if ok else "MISMATCH")
+    return ok
+
+
+def check_rebuild(sw) -> None:
+    """After the last feature: rebuild and read SolidWorks' What's Wrong list
+    (``IModelDocExtension.GetWhatsWrong`` -> (ok, features, error codes, is-warning); verified live
+    2026-11-30). A feature that passed its own check when built can break later: a cut through a
+    fillet's edges leaves "Edge for fillet/chamfer does not exist" (code 13) and no fillet in the
+    finished part (SB18461 F040, E048). Each feature in error or warning marks its plan feature
+    failed, and the part is not verified."""
+    from pipeline.solidworks_builder import typed
+    try:
+        sw.doc.ForceRebuild3(False)
+        ext = typed(sw.doc.Extension, "IModelDocExtension")
+        if not ext.GetWhatsWrongCount():
+            return
+        _ok, feats, codes, warns = ext.GetWhatsWrong()
+    except Exception as e:  # noqa: BLE001 - a readback never stops the build
+        log.warning("What's Wrong could not be read: %s", e)
+        return
+    names: dict[str, str] = {}
+    for fid, obj in sw.feat_obj.items():
+        try:
+            names[typed(obj, "IFeature").Name] = fid
+        except Exception:  # noqa: BLE001
+            continue
+    for f, code, warn in zip(feats or (), codes or (), warns or ()):
+        name = typed(f, "IFeature").Name
+        fid = names.get(name, "")
+        kind = "warning" if warn else "error"
+        sw.report.rebuild_issues.append(f"{fid or '?'} {name}: rebuild {kind} {int(code)}")
+        for r in sw.report.features:
+            if fid and r.fid == fid and r.status == "built":
+                r.status = "failed"
+                r.note = f"{r.note}; rebuild {kind} {int(code)} after later features (E048)".lstrip("; ")
+        log.warning("  %s %s: SolidWorks reports a rebuild %s (code %d)", fid or "?", name, kind, int(code))
+
+
+def center_rectangle(is_base: bool, x1: float, y1: float, x2: float, y2: float) -> bool:
+    """CreateCenterRectangle only for the base body. It snaps its corners onto body edges
+    nearby even with AddToDB on: a rectangle 1.19 mm inside the outline came out ON the
+    outline, on the Top plane and on reference planes alike, while CreateCornerRectangle
+    stayed exact (live, 2026-11-16; MTC_BOX's flange taper, E041). The base body is sketched
+    on an empty part, so there is nothing to snap to."""
+    return is_base and abs(x1 + x2) < 1e-9 and abs(y1 + y2) < 1e-9
 
 
 def layout_shapes(pts: list[tuple[float, float]], layout: str) -> list[tuple[str, Any]]:
@@ -1368,6 +1933,52 @@ def hole_signature(f: Hole, dims: dict[str, float]) -> tuple:
         return None if e is None else round(evaluate(e, dims).value, 9)
     return (f.on.replace(" ", ""), sp.type, v(sp.d), v(sp.depth), v(sp.cbore_d), v(sp.cbore_depth),
             v(sp.csink_d), v(sp.csink_angle), sp.thread)
+
+
+def _body_name(body) -> str:
+    try:
+        return str(body.Name)
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def is_member(f) -> bool:
+    """A weldment member body: an add prism/revolve that names its drawing item. It is built
+    with Merge result off, so it stays its own body (and its own cut-list item)."""
+    return bool(getattr(f, "member", "")) and getattr(f, "op", "") == "add"
+
+
+def members_match(sw_volumes: list[float], ref_volumes: list[float],
+                  abs_tol: float = 1e-6) -> tuple[bool, str]:
+    """Weldment check: as many SolidWorks bodies as reference members, and the volumes agree
+    one to one (both sorted; drawing units^3). A machining cut that split a member, or a member
+    merged into another, changes the count. ``abs_tol`` floors the tolerance (Hole Wizard drill
+    points and fuzzy booleans differ by a few thousandths of a cubic inch per body)."""
+    if len(sw_volumes) != len(ref_volumes):
+        return False, f"{len(sw_volumes)} bodies, {len(ref_volumes)} members planned"
+    bad = [(round(a, 4), round(b, 4)) for a, b in zip(sorted(sw_volumes), sorted(ref_volumes))
+           if abs(a - b) > max(VOL_REL_TOL * abs(b), abs_tol)]
+    if bad:
+        return False, f"body volumes differ from the members (SolidWorks, reference): {bad}"
+    return True, f"{len(sw_volumes)} bodies, one per member, volumes match"
+
+
+def member_rotations(sec) -> tuple[float, ...]:
+    """Profile rotations (radians) to try for a structural member: a square (or unknown) section
+    once; a rectangular one also turned 90 deg about its line, in case SolidWorks orients it the
+    other way from the reference (w across the line in the layout plane)."""
+    return (0.0, math.pi / 2) if sec is not None and abs(sec.w - sec.h) > 1e-9 else (0.0,)
+
+
+def structural_base(plan: BuildPlan, fmap: dict[str, Any]) -> bool:
+    """The base body is a structural member: the MTI origin centers the whole frame."""
+    fid = (fmap.get("base") or {}).get("fid")
+    return isinstance(plan.feature(fid) if fid else None, Structural)
+
+
+def member_body_name(member: str, qty: int, n: int) -> str:
+    """Cut-list body name: the item letter, numbered when the drawing calls for several."""
+    return member if qty <= 1 else f"{member}-{n}"
 
 
 def is_radial(f) -> bool:
@@ -1458,6 +2069,10 @@ def compile_solidworks(sw_app, plan: BuildPlan, dims: dict[str, float], fmap: di
             on_ready(sw.doc)
         except Exception as e:     # noqa: BLE001 - a recording problem never fails the build
             log.warning("on_ready hook failed: %s", e)
+    if plan.weldment:   # MTI's weldments start with the Weldment feature (cut list, member bodies)
+        sw.weldment_feature = sw.insert_weldment()
+        sw.report.conventions.append("weldment: Weldment feature inserted" if sw.weldment_feature is not None
+                                     else "weldment: InsertWeldmentFeature returned nothing; retried after the first body")
     skipped = fmap.get("skipped", {})
     features = list(plan.features)
     i = 0
@@ -1482,6 +2097,7 @@ def compile_solidworks(sw_app, plan: BuildPlan, dims: dict[str, float], fmap: di
             else:
                 group += mergeable_holes(features[i:], f, dims, skipped)
             i += len(group) - 1
+        bodies_before = list(sw.doc.GetBodies2(0, False) or ()) if is_member(f) else []
         try:
             if len(group) == 2 and isinstance(group[1], Pattern):
                 res = sw.hole_and_pattern(*group)
@@ -1506,12 +2122,16 @@ def compile_solidworks(sw_app, plan: BuildPlan, dims: dict[str, float], fmap: di
         else:
             sw.report.features.append(res)
         log.info("  %s %s: %s %s", f.id, f.kind, res.status, res.note)
-        if sw.base and f.id == sw.base["fid"] and res.status == "built":
+        sw.track_drift([g.id for g in group])
+        if is_member(f) and res.status == "built":
+            sw.name_member_body(f, bodies_before)
+        if sw.base and f.id == sw.base["fid"] and res.status == "built" and not structural_base(plan, fmap):
             body = (sw.doc.GetBodies2(0, False) or [None])[0]
             sw.report.origin_ok = body is not None and origin_centered(body_box(body))
         if progress is not None:
             progress(f, res)
 
+    check_rebuild(sw)
     vol = sw.volume()
     sw.report.sketches = dict(sw.sketch_status)
     under = [k for k, v in sw.sketch_status.items() if v != FULLY_CONSTRAINED]
@@ -1520,12 +2140,19 @@ def compile_solidworks(sw_app, plan: BuildPlan, dims: dict[str, float], fmap: di
             f"sketches fully defined: {len(sw.sketch_status) - len(under)}/{len(sw.sketch_status)}"
             + (f" (not: {', '.join(under)})" if under else ""))
     ref_vol = fmap["volume"] - sw.extra_removed   # Hole Wizard drill points (exact cones)
-    sw.report.volume_ok = abs(vol - ref_vol) <= max(VOL_REL_TOL * ref_vol, 1e-6)
+    # the same scale each feature was held to: the part at its largest, not what is left after
+    # a hollowing cut (MTC_COVER: 91k mm3 left of 1.1e6; its cavity's accepted 97 mm3, E041)
+    size = max([ref_vol] + [abs(v) for v in fmap.get("volume_after", {}).values()])
+    sw.report.volume_ok = abs(vol - ref_vol) <= max(VOL_REL_TOL * size, 1e-6)
     if sw.cosmetic_threads:   # show them, as MTI's ToggleCosmeticThreads macro does
         sw.doc.Extension.SetUserPreferenceToggle(SW_DISPLAY_COSMETIC_THREADS, 0, True)
     bodies = sw.doc.GetBodies2(0, False)
+    if plan.weldment:
+        sw.check_members(bodies or ())
     if bodies:
         bb = parts_box(bodies)
+        if sw.base and structural_base(plan, fmap):   # a frame: the whole frame centered on the origin
+            sw.report.origin_ok = origin_centered(bb)
         ext = sorted((bb[i + 3] - bb[i]) / sw.k for i in range(3))
         ref = sorted(fmap["bbox"][i + 3] - fmap["bbox"][i] for i in range(3))
         sw.report.bbox_ok = all(abs(a - b) <= 1e-4 * max(1.0, b) for a, b in zip(ext, ref))

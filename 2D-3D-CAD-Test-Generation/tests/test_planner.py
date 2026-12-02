@@ -40,7 +40,15 @@ class Scripted(Planner):
                   stop_reason="tool_use", usage=None)
 
 
-def test_models_are_pinned_in_config():
+def test_models_are_pinned_in_config(monkeypatch):
+    monkeypatch.delenv("PLANNER_MODEL", raising=False)
+    assert pinned("openai")[0] == "gpt-6-astra"
+
+
+def test_planner_model_env_overrides_pin(monkeypatch):
+    monkeypatch.setenv("PLANNER_MODEL", "gpt-6-astra")
+    assert pinned("openai")[0] == "gpt-6-astra"
+    monkeypatch.setenv("PLANNER_MODEL", "  ")
     assert pinned("openai")[0] == "gpt-6-astra"
 
 
@@ -116,3 +124,19 @@ def test_misplaced_and_missing_holes_are_penalized():
     worse["features"][1]["u"] = "D010"                                              # seed moved to x=50
     s = score(BuildPlan.model_validate(worse), dims, BuildPlan.model_validate(plan), dims)
     assert s["iou"] < 0.999 and s["holes_missing"] == 3
+
+
+def test_prompt_states_slot_length_is_center_to_center():
+    """A050211E (official run 2026-10-26): the planner gave a keyhole slot's OVERALL length
+    (6.75 + 2 x .62) where the IR's Slot.length is center-to-center, so the slot ran 0.62 in
+    too far and broke into the bore. The model only sees the prompt, not model.py comments."""
+    from pipeline.planner import SYSTEM_PROMPT
+    text = " ".join(SYSTEM_PROMPT.split()).lower()
+    assert "center-to-center" in text and "slot" in text
+    i = text.index("center-to-center")
+    assert "slot" in text[max(0, i - 200): i + 200]
+
+def test_path_grounding_is_sent_back_for_repair():
+    # 2026-11-24: rejected outright, it cost GPT-6.2 Astra three audit parts
+    from pipeline.planner import STRUCTURAL
+    assert {"path_grounded", "ungrounded_literal", "bad_expr"} <= STRUCTURAL

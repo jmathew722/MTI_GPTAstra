@@ -142,6 +142,9 @@ and honest about uncertainty.
 TITLE BLOCK & STANDARD:
 - Read the title block: part_name, part_number, revision, scale, material, finish,
   and the general tolerance block text (general_tolerance).
+- material: the MATERIAL (or MAT'L) box text EXACTLY as printed, including heat-treat and
+  hardness text ("4140 P.H.T. [R/C 28-34]", "1018 C.R.S.", "SEE NOTE"). Never translate,
+  expand or complete it; empty if the drawing gives none.
 - Identify drawing_standard (ASME/ISO/DIN) and units (inch vs mm; fractional inches
   are still "inch").
 
@@ -224,7 +227,48 @@ INITIAL_USER_TEXT = (
 
 
 class ExtractionError(Exception):
-    """Raised when extraction cannot produce a valid DrawingData object."""
+    """Raised when extraction cannot produce a valid DrawingData object. ``raw`` carries the
+    model's last tool input, when there was one, so the caller can save it (rule 9: a paid
+    extraction is never lost)."""
+
+    def __init__(self, message: str, raw: Optional[dict] = None):
+        super().__init__(message)
+        self.raw = raw
+
+
+def _truncated(response, tool_use) -> bool:
+    """The model's tool call was cut off at the output limit. The OpenAI adapter reports a cut
+    tool call as a tool call whose arguments failed to parse, so both signs are checked."""
+    if getattr(response, "stop_reason", None) == "max_tokens":
+        return True
+    inp = getattr(tool_use, "input", None)
+    return isinstance(inp, dict) and "__unparseable_arguments__" in inp
+
+
+def drop_nonpositive(raw: dict) -> tuple[dict, list[str]]:
+    """Last resort after the repair retry: drop dimensions and hole callouts whose size is zero
+    or negative, which the schema rejects. They are usually ordinate baselines ("0") or
+    unreadable values. Every drop is recorded as a warning. A06496E failed extraction outright
+    over two such zeros (2026-11-09)."""
+    out = dict(raw)
+    notes: list[str] = []
+
+    def bad(x, key) -> bool:
+        v = x.get(key) if isinstance(x, dict) else None
+        return isinstance(v, (int, float)) and v <= 0
+
+    for field, key, what in (("dimensions", "value", "dimension"), ("hole_callouts", "diameter", "hole callout")):
+        items = raw.get(field)
+        if not isinstance(items, list):
+            continue
+        for x in items:
+            if bad(x, key):
+                notes.append(f"dropped {what} {x.get('id', '?')} ({key} {x.get(key)}): "
+                             f"{str(x.get('notes') or x.get('description') or '')[:80]}")
+        out[field] = [x for x in items if not bad(x, key)]
+    if notes:
+        out["warnings"] = list(raw.get("warnings") or []) + [f"extraction cleanup: {n}" for n in notes]
+    return out, notes
 
 
 def _keep_initial(exc: Exception, data: "DrawingData") -> None:
@@ -342,6 +386,13 @@ def _parse(
             f"(stop_details={getattr(response, 'stop_details', None)})."
         )
     tool_use = _find_tool_use(response)
+    if _truncated(response, tool_use):
+        # A repair can't help: asking again hits the same output limit and pays twice
+        # (A06496E, SB18956: 16,000 output tokens on 5 of 8 calls, 2026-11-09).
+        raise ExtractionError(
+            f"Extraction output hit the {MAX_TOKENS}-token limit: the drawing is too large for "
+            "one extraction call (staged extraction, spec 2026-11-09-large-weldment-planning-design)",
+            raw=tool_use.input if isinstance(getattr(tool_use, "input", None), dict) else None)
 
     try:
         return DrawingData.model_validate(tool_use.input), response, tool_use
@@ -368,7 +419,16 @@ def _parse(
         try:
             return DrawingData.model_validate(tool_use2.input), response2, tool_use2
         except ValidationError as e2:
-            raise ExtractionError(f"Tool input failed validation after repair retry: {e2}") from e2
+            cleaned, dropped = drop_nonpositive(tool_use2.input)
+            if dropped:
+                try:
+                    data = DrawingData.model_validate(cleaned)
+                    log.warning("Extraction cleaned up after the repair retry: %s", "; ".join(dropped))
+                    return data, response2, tool_use2
+                except ValidationError:
+                    pass
+            raise ExtractionError(f"Tool input failed validation after repair retry: {e2}",
+                                  raw=tool_use2.input) from e2
 
 
 MULTIVIEW_USER_TEXT = (
@@ -515,8 +575,14 @@ def extract_drawing_data(
     prep_warnings: Optional[list[str]] = None,
     cache_dir: Optional[Union[str, Path]] = None,
     usage_out: Optional[dict[str, int]] = None,
+    user_text: Optional[str] = None,
+    requery: bool = True,
 ) -> dict[str, Any]:
     """Extract structured drawing data from a base64 image.
+
+    ``user_text`` replaces the default instruction (staged extraction: "this is tile k of a
+    larger sheet"); ``requery=False`` skips the low-confidence re-query (a tile is cheap to
+    re-read on its own).
 
     Args:
         image_b64: Base64-encoded image (from :func:`utils.image_prep.prepare_image`).
@@ -558,18 +624,30 @@ def extract_drawing_data(
             "role": "user",
             "content": [
                 _image_block(image_b64, media_type, cache=True),
-                {"type": "text", "text": INITIAL_USER_TEXT},
+                {"type": "text", "text": user_text or INITIAL_USER_TEXT},
             ],
         }
     ]
 
     data, response, tool_use = _parse(client, model, messages, usage)
+    if not requery:
+        _cache_store(cache_dir, key, data.model_dump(mode="json"))
+        if usage_out is not None:
+            for k, v in usage.items():
+                usage_out[k] = usage_out.get(k, 0) + v
+        if prep_warnings:
+            data.warnings.extend(prep_warnings)
+        return data.model_dump(mode="json")
     log.info(
         "Initial extraction: %d dimensions, %d features, confidence=%.2f",
         len(data.dimensions),
         len(data.features),
         data.confidence,
     )
+    # Rule 9: keep the paid first result before anything else can stop the run. MTC_COVER
+    # (2026-11-10) lost a $0.80 extraction when the budget guard stopped its re-query. A
+    # successful re-query overwrites this cache entry with the improved result.
+    _cache_store(cache_dir, key, data.model_dump(mode="json"))
 
     # --- Domain-specific re-query on low confidence (once) ---
     # Only re-query when the model flagged something specific to re-examine

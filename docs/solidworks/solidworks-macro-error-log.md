@@ -955,3 +955,285 @@ The full entry was kept local; add it here.
   (typed wrapper); the preflight now accepts both (`com_value`). The cache file I created was removed.
 - **Tests:** `tests/test_hole_callout_roundtrip.py` (8), `tests/test_hole_adapter_placement_reference.py` (slot references equal the live volumes),
   `tests/test_hole_wizard_matrix_gate.py`, `tests/test_hole_intent_catalog.py`.
+
+---
+
+<!-- Ported 2026-12-02 from branch claude/charming-brahmagupta-p1yjaw (INDL-AILOT/mti-2d-3d) with the weldment work, original E-numbers kept (the branch's E037-E039 are different entries from this log's E037-E039 and were NOT ported; E040-E050 do not collide). Entries that mention pipeline/materials.py describe the branch's own material module, which was not ported (v8 has pipeline/materials/). -->
+
+## E040 — Countersunk holes were built as plain holes
+
+- **Superseded 2026-11-16 (merge of main into feat/openai-extractor-sw2025):** main's
+  countersink work (252ab12) is kept: Hole Wizard countersink first, else one drill cut plus a
+  revolved cone per hole (`csink_cut`, `csink_cone`). The rim-chamfer path below was removed:
+  MTI puts fillets and chamfers last (practice C4), and later cuts would follow a chamfer.
+  The reference cone and `_contained_holes` remain.
+
+- **Symptom:** NIST MTC_PLATE (public demo, 2026-11-12): the drawing's "4X ⌀4.5 THRU ALL,
+  ⌀9.4 X 90°" was extracted and planned as `csink` holes, but SolidWorks and the reference both
+  built plain holes. Visible on the demo render.
+- **Root causes:**
+  - `cq_runtime.hole` had no countersink: a `csink` with a depth raised "not supported", one
+    without was cut as a plain hole.
+  - `compile_solidworks.holes` drilled only the ⌀4.5; `hole_wizard_choice` returns None for
+    `csink`, and the plain-cut path had no cone.
+  - Two zones planned the same hole (the chart's rear cylinder as a blind hole, the callout as a
+    countersunk thru hole). The blind one was built as a Hole Wizard blind hole whose 118° drill
+    point was credited in the volume check; the through drill then removed that point, so the
+    check was 28.7 mm³ off.
+- **Fix:**
+  - Reference: the cone `makeCone(csink_d/2, d/2, (csink_d − d)/2 / tan(angle/2))` at the start
+    face, fused with the drill.
+  - SolidWorks: `_SW.countersink`: after the drill, a chamfer (`InsertFeatureChamfer`, angle-
+    distance) on each hole's rim edge, picked by nearest point and counted (E012), volume-checked;
+    the other angle is tried for a non-90° countersink.
+  - A drafted cut-extrude (`FeatureCut4` Dchk1/Ddir1/Dang1, names read from sldworks.tlb) was
+    tried first and removed 80 % of the cone inward, far too much outward: the draft starts at
+    the sketch plane, not at the offset start face. Not used.
+  - Cohesion: `_contained_holes`: a plain hole whose cut (clipped to the part box) lies inside a
+    coaxial hole from another zone is dropped (kept once).
+- **Generator rule:** a countersink is a drill plus a rim chamfer until a Hole Wizard countersink
+  (HoleWizard5 type and fastener enums) is verified live. Never a drafted cut from an offset
+  sketch plane.
+- **Tests:** `test_countersink_cuts_the_cone[None|10.0]`,
+  `test_hole_inside_another_zones_countersunk_hole_is_kept_once`; live: MTC_PLATE F2008
+  ("drill + countersink 9.4 x 90 deg (chamfer on 4 rim edges)"), IoU 0.953 → 0.963.
+
+## E041 — Tapered features failed, then every later feature failed with them
+
+- **Symptom:** NIST MTC_BOX run 10 (2026-11-16, first run with chart TAPERED rows): the flange
+  flare F1002 ("taper 21.8, outside of the profile", sketched 3 mm below the top) removed 4 144
+  mm³ against the reference's 7 925 in one direction, 909 in the other, and failed. Every
+  feature after it then failed its volume check too (the part total no longer matched), so the
+  box ended `sw_ok: false` with 13 of 26 features missing.
+- **Root causes:**
+  - `CreateCenterRectangle` snaps its corners onto body edges nearby **even with
+    `AddToDB = True`**. The flange's rectangle, 1.19 mm inside the outline, came back ON the
+    outline (±50.8 × ±76.2 read back for ±49.61 × ±75.01 sent). Reproduced in a bare part on the
+    Top plane and on reference planes; `CreateCornerRectangle` with the same corners stayed exact.
+    The compiler used the center rectangle for every symmetric rectangle under the MTI convention.
+  - The whole-part tolerance (0.1 % of the part) is larger than a small feature. The rim
+    chamfer F1003 (968 mm³ on a 1.0e6 mm³ part) passed while removing 9 mm³, drafted the wrong
+    way.
+- **Fix:**
+  - `center_rectangle()`: the center rectangle only for the base body (an empty part, nothing to
+    snap to); every other rectangle is a corner rectangle.
+  - Tapered prisms also check their own volume change against the reference's
+    (`ref_delta`, `delta_ok`, 5 %; SolidWorks and OCC differ where a short edge vanishes along the
+    draft: 95.6 % on the rim chamfer). The note records the share.
+  - Every feature is held to its own error: `check` compares from where the part actually stands
+    (`drift`, updated by `track_drift` after each feature, built or not), so a failed feature no
+    longer fails every feature after it. The tolerance is 0.1 % of the part before or after the
+    feature, whichever is larger (MTC_COVER's cavity takes 314k to 91k mm³ and was 97 mm³ off,
+    about 0.01 mm on its walls), and the final whole-part check uses the part at its largest.
+- **Generator rule:** never `CreateCenterRectangle` on a part that already has a body. A feature
+  much smaller than the part is checked on its own volume, not only the total.
+- **Tests:** `test_center_rectangle_only_for_the_base_body`,
+  `test_taper_own_volume_must_match_not_just_the_part_total`,
+  `test_reference_delta_follows_build_order`,
+  `test_volume_tolerance_scales_with_the_part_before_a_hollowing_cut`,
+  `test_a_failed_feature_does_not_fail_the_ones_after_it`; live: BOXTAPER probe (MTC_BOX
+  F001–F1003) F1002 100.0 %, F1003 95.6 %; MTC_BOX and MTC_COVER rebuilt from their saved plans
+  ($0), both `sw_ok` true.
+
+## E042 — Scores read 0 or a fraction of the truth: OpenCascade booleans fail quietly
+
+- **Symptom:** NIST MTC_BOX (2026-11-16): `mti_score` gave IoU 0 for a build that fills most of
+  NIST's box. Later the demo page's "machining in place" read 0.4 % for a box that is 94 % right,
+  and 20 % then 97 % for the same run-9 box on two calls.
+- **Root cause:** the fuzzy `common` returned an empty solid (no exception), which
+  `inter_volume` accepted as a possible answer. `match_stats` ran three more booleans on the
+  removed material (stock − part); the fuzzy intersect kept 3 060 of 752 156 mm³, and the exact
+  one also failed on another call.
+- **Fix:**
+  - `score.inter_volume`: a zero is suspect when the two bounding boxes overlap by more than
+    half the smaller volume; the next mode is tried, and 0 is returned only if no mode finds an
+    overlap.
+  - `public_demo_page/build.match_stats`: material both remove = stock − V_nist − V_ours +
+    V(NIST ∩ ours), from the one checked `inter_volume`. No booleans on the removed material.
+- **Rule:** a score comes from as few booleans as possible, each checked against what is
+  physically possible; an empty result with overlapping boxes is a failure, not an answer.
+- **Tests:** `tests/test_ir_score.py` (suspect zero); live: run-9 box 97.2 % and run-10 box
+  93.9 %, identical on repeated calls.
+
+## E043 — Drawing views stacked on top of each other: IView.Position from a Python tuple
+
+- **Symptom:** NIST demo drawings on the E sheet (2026-11-16): setting each view's position left
+  the views where SolidWorks first placed them.
+- **Root cause:** `IView.Position` takes a VT_R8 array; a Python tuple was marshalled as
+  something else and ignored without an error. Position is the view outline's centre.
+- **Fix:** `public_demo.layout_views` sets `Position = com_doubles(x, y)`, computed from each
+  view's outline.
+- **Rule:** every double array to COM goes through `com_doubles()` (as for Hole Wizard).
+- **Tests:** live (regenerated MTC_PLATE, MTC_BOX, MTC_COVER drawings); no offline test (COM
+  marshalling).
+
+## E044 — The MTI survey read no materials, no cut-list properties and no member standard
+
+- **Symptom:** first live run of `mti_survey.py` (2026-11-24, 61 MTI models): every part
+  reported no material; `GetMaterialPropertyName2` failed on all of them, `GetNames` on every cut
+  list, and `Standard` / `Type` on every structural member. Each model was also surveyed twice.
+- **Root causes:**
+  - `GetMaterialPropertyName2(config, out database)` is an `IPartDoc` member; called late-bound
+    on the model document it fails. The same out-parameter pattern applies to
+    `IBody2.GetMaterialPropertyName`.
+  - `ICustomPropertyManager.GetNames` / `Get6` fail late-bound; typed they work.
+  - `IStructuralMemberFeatureData` has **no** `Standard` or `Type` member (sldworks.tlb): those
+    two reads were invented. The standard and type are folders of `WeldmentProfilePath`
+    (`<library>\<standard>\<type>\<size>.sldlfp`).
+  - On Windows, `glob("*.SLDPRT")` and `glob("*.sldprt")` return the same files.
+- **Fix:** `typed(doc, "IPartDoc").GetMaterialPropertyName2(config)` → `(name, database)`;
+  `typed(body, "IBody2").GetMaterialPropertyName(config)` (empty = the body uses the part's
+  material); `typed(feat.CustomPropertyManager, "ICustomPropertyManager")`; `Get6(name, False)`
+  → `(ret, raw, resolved, was_resolved, link)`; member standard / type / size from the profile
+  path, plus `CornerTreatmentType` and `TransferMaterial` (both in the type library). One
+  de-duplicated model list.
+- **Verified live:** SB18956-001 (material, database, 2 members' profile paths and corner
+  treatment, cut-list `MATERIAL`) and A001151E (material, database), then the full survey.
+- **Feature type names** checked against MTI's live trees: `WeldmentFeature`, `WeldMemberFeat`,
+  `CutListFolder`, `WeldBeadFeat` as expected; an end cap is **`EndCap`** (not `EndCapFeat`);
+  `CosmeticWeldCutList` added. Trim/extend, gusset, weldment table: not in any MTI model yet.
+- **Rule:** a property not in `sldworks.tlb` is never read; out-parameter calls go through
+  `typed()` on the interface that owns them.
+- **Tests:** `test_summarize_counts_member_profiles_and_corner_treatments`; live: the survey.
+
+## E045 — Reading the cut list recursed without end
+
+- **Symptom:** the new weldment demo step (2026-11-29, SB18966 replay) printed "cut list not
+  read: maximum recursion depth exceeded" after a verified build.
+- **Root cause:** the reader walked a feature's sub-features with `GetNextFeature`. On a
+  sub-feature that call continues at the top level, so every top-level feature was visited
+  again from inside its own sub-tree.
+- **Fix:** `pipeline/cut_list.py`: top level with `IFeature.GetNextFeature`, inside a feature
+  with `GetFirstSubFeature` / `GetNextSubFeature` (both in sldworks.tlb). Cut-list folders sit one
+  level down, under the Solid Bodies folder. `IBodyFolder.UpdateCutList` refreshes the list first,
+  and `GetBodyCount` gives the bodies per item.
+- **Verified live:** SB18966_ir: update True; 3 items, 1 body each, QUANTITY and MATERIAL read.
+- **Rule:** sub-features are walked with `GetNextSubFeature`, never `GetNextFeature`.
+- **Tests:** live only (COM traversal).
+
+## E046 — Structural members: late binding, unconnected lines, and a miter that never applies
+
+- **Symptom:** first live structural-member probe (2026-11-29, synthetic 24 x 18 in frame of
+  3 x 3 x 0.25 square tube): `InsertWeldmentFeature` failed with "Member not found"; with that
+  fixed, a 4-line rectangle group with miter corner treatment built square-cut members (each 24 in
+  member exactly 24 in long, cut-list ANGLE1/2 = 0).
+- **Root causes:**
+  - The weldment calls are not reachable late-bound: they need the typed `IFeatureManager`.
+  - Lines drawn one by one with `AddToDB` on share no sketch points, so they are not connected;
+    `CreateCornerRectangle` gives four connected lines.
+  - The corner treatment set on `IStructuralMemberGroup` (`ApplyCornerTreatment`,
+    `CornerTreatmentType` = 2, `swCornerTreatmentTrim_MiterTrim`) reads back on the group but the
+    inserted feature reports none. Set on `IStructuralMemberFeatureData` and applied with
+    `ModifyDefinition` (+ `ForceRebuild3`) it reads back True / 2, yet the geometry does not change.
+    Not resolved.
+- **Why it does not block:** MTI's own SB18956 has every cut-list ANGLE at 0: its members are
+  square-cut and butt-jointed, one Structural Member feature per member. The builder
+  (`pipeline/weldment_members.py`) does the same: one member per layout line, rails outside to
+  outside, the other members fitted between their inner faces.
+- **Rule:** weldment calls through `typed(doc.FeatureManager, "IFeatureManager")`; one
+  Structural Member feature per member, joints from the layout; never rely on group corner
+  treatment until a recorded macro shows the working call sequence.
+- **Verified live:** 5 members, each volume / length = 2.5890 in2 and extent = layout length;
+  frame 27 x 21 x 3 in; cut list 2 x 27 in, 3 x 15 in (TOTAL LENGTH 99).
+- **Tests:** `test_butt_jointed_frame_layout`, `test_member_checks_catch_a_wrong_area_or_length`;
+  live: `weldment_demo.py`.
+
+## E047 — Materials: per-body assignment reports success and does nothing; mass read
+
+- **Symptom:** first live material assignment (2026-11-29). On a weldment (synthetic two-size tube
+  frame), `IBody2.SetMaterialProperty(config, "SolidWorks Materials", name)` returned 1
+  (`swBodyMaterialApplicationError_NoError`) for every body, yet the mass did not change, every
+  cut-list item still read "Material <not specified>", and `IBody2.GetMaterialPropertyName` read
+  back empty (as it did on every body of MTI's own models in the survey). On a read-only document it
+  returns 2 (ReadOnly) / 5 (InvalidConfigName). Separately, `IModelDocExtension.GetMassProperties2`
+  gave no usable mass through pywin32.
+- **What works (verified live):** `typed(doc, "IPartDoc").SetMaterialPropertyName2(config,
+  "SolidWorks Materials", name)`: reads back (database "SOLIDWORKS Materials"), the mass follows the
+  density (MTC_PLATE 0.0348 kg at the 1000 kg/m3 default → 0.0940 kg as 6061-T6), and on a weldment
+  every cut-list item's MATERIAL becomes the part material (frame: 7.36 → 57.77 kg as ASTM A36).
+  Mass: `IModelDocExtension.CreateMassProperty()` → `IMassProperty.Mass`.
+- **Fix:** `pipeline/materials.py` assigns the part material only; members whose MAT'L differs are
+  reported (`material_per_member`), never a failed build; with no title-block material, the one
+  material the mapped members share is the part's. MTI's weldments each use one material (survey),
+  so this covers their practice.
+- **Rule:** never rely on `IBody2.SetMaterialProperty`'s return code; check mass or the cut list.
+- **Tests:** `test_weldment_member_materials_never_call_the_body_api`,
+  `test_members_sharing_one_material_give_the_part_material`,
+  `test_one_shared_member_material_survives_an_unmapped_member`,
+  `test_nothing_assigned_is_never_reported_as_assigned`; live: `python -m pipeline.materials assign`.
+
+## E048 — A fillet passed its check, then a later cut removed its edges ("Edge for fillet/chamfer does not exist")
+
+- **Symptom:** recording the SB18461 and SB18966 weldment demos (2026-11-30), SolidWorks' What's
+  Wrong box showed "Fillet1: Edge for fillet/chamfer does not exist" (warning, code 13). The part
+  still reported `sw_ok`.
+- **Root cause:** the plan placed the fillet (SB18461 F040) right after the plates it rounds; later
+  cuts (keyways F005–F007) ran through its edges. Each feature is volume-checked when built, so the
+  fillet passed then; on rebuild SolidWorks could no longer find its edges, so the finished part
+  has no fillet. The whole-part volume check is too coarse to see a small fillet.
+- **Fix:**
+  - `pipeline/ir/order.py` `edge_ops_last`: every edge operation, and anything depending on one,
+    moves to the end of the build (MTI practice C4: fillets and chamfers last), before both
+    compilers; recorded in the report ("build order: F040 moved after the cuts").
+  - `compile_solidworks.check_rebuild`: after the last feature, `ForceRebuild3` and
+    `IModelDocExtension.GetWhatsWrong` (→ ok, features, codes, is-warning; verified live): a feature
+    in error or warning is marked failed, listed in `rebuild_issues`, and the part is not verified.
+    Edge operations now record their SolidWorks feature so it can be named.
+- **Result:** both parts rebuild with no What's Wrong entries. SB18461's fillet now fails openly in
+  the reference ("matched no edges": its edge query names a face the later cuts changed) instead of
+  vanishing silently; a selector that survives the cuts is still open.
+- **Rule:** fillets and chamfers last; a part is verified only if SolidWorks' What's Wrong list is
+  empty after the final rebuild.
+- **Tests:** `test_fillet_moves_after_the_cuts`, `test_a_pattern_of_a_fillet_moves_with_it`,
+  `test_already_last_is_unchanged`, `test_rebuild_warning_fails_the_feature_and_the_part`.
+
+## Open watch-list (not yet seen at runtime)
+
+- `SketchManager.AddToDB` is not set by the v1 COM builder or the VBA generator
+  (E020). Low risk with their corner origin; add it when either path is touched.
+- `FullyDefineSketch` argument shape varies by SW version — currently wrapped
+  in `On Error Resume Next`; verify on SW2024.
+- VBA `NN_fillets_chamfers.vba` is still interactive (user pre-selects edges); the
+  COM path now infers edges (E012). Port `_infer_edges` to the VBA generator.
+- Edge inference picks every matching edge. "C1 both sides" works, but a chamfer
+  meant for ONE side of a flange (SB11033 F006) gets all 4 rim edges. It needs edge
+  ids in the IR (Feature IR v2).
+- `swUnitSystem` change after `NewDocument` — confirm it applies to the
+  document and not just detailing options.
+- Counterbore second cut is blind from the same sketch plane — depth direction
+  follows the retry logic, but verify the cbore lands on the correct face.
+
+## E049 — A through counterbore on a weldment cut nothing (CadQuery reference, "Null TopoDS_Shape")
+
+- **Symptom:** SB18461's six "DRILL & C'BORE .12 DEEP FOR .750 SOC. HD. SCR." holes (F009–F012)
+  were skipped in the reference with `ValueError: Null TopoDS_Shape object` (2026-11-30, and again
+  after a paid re-plan on 2026-12-01). The plan was right: plate A lies on the XY plane and the
+  counterbores start on its +Z face. Isolated, the cut removed nothing.
+- **Root cause:** on a weldment, a through hole from a face starts `THRU_LEAD_MM` (0.01 mm) outside
+  the face so it reaches into the material only (2026-11-09). The counterbore cylinder still started
+  exactly on the face. Fused, the tool had two end caps 0.01 mm apart, equal to the fuzzy boolean
+  tolerance `BOOL_FUZZY_MM`, and the fuzzy cut collapsed to a null shape. Single-body parts were
+  not affected (their through tool runs both ways and has no cap near the face).
+- **Fix:** `cq_runtime.hole` starts the counterbore at the drill's own start (`lead`), extended by
+  the same lead, so the tool has one cap.
+- **Result:** SB18461's saved 2026-11-30 plan + D5 builds every feature in the reference: 40
+  planned, 0 open, 0 skipped (was 13 open, 5 skipped).
+- **Rule:** cutting tools that are fused into one must share their start; never leave two caps
+  closer than a few times the fuzzy tolerance.
+- **Test:** `test_through_counterbore_on_a_weldment_cuts`.
+
+## E050 — Weldment IoU aligned the wrong way round (diagnostic scorer, not the part)
+
+- **Symptom:** after SB18966's three ½-13 / ¼-20 taps were built (D5, 2026-12-01), its whole-part IoU
+  vs MTI dropped from 0.964 to 0.658 and every member read 76–229 mm out of place, with member
+  sizes still exact and total volume closer to MTI's than before.
+- **Root cause:** `pipeline.ir.score.iou` fuses our bodies with `one_solid`; SB18966's members don't
+  all touch, so the fused shape has 2 solids. For the correct alignment the serial fuzzy common of
+  that shape kept only one solid's overlap (5.5 M of 14.5 M mm³). That is a *possible* volume, so
+  `inter_volume`'s range check accepted it, and a mirrored alignment won.
+- **Fix:** `inter_volume` intersects each solid of a multi-solid shape on its own and sums them.
+- **Result:** SB18966 0.9653 (members ≤ 1.7 mm). `bench.score` (the official score) doesn't use
+  this function; `mti_score`, `member_score`, `demo --iou` and the public demo page do.
+- **Rule:** a boolean result that is possible is not necessarily right: never intersect a
+  multi-solid shape in one call.
+- **Test:** `test_iou_of_disjoint_members_counts_every_solid`.

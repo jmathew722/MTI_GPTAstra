@@ -1,0 +1,153 @@
+{
+  "kind": "solidworks",
+  "native": {
+    "path": "native/FRAME-27x21_ir.SLDPRT",
+    "type": "SLDPRT",
+    "reopened": true,
+    "bodies": 5,
+    "volume_m3": 0.004200263642203932,
+    "box_m": [
+      -0.3429,
+      -0.0381,
+      -0.2667,
+      0.3429,
+      0.03810000000000002,
+      0.2667
+    ],
+    "sha256": "f1df7ec7b825e5772d92ee55b2b3afe02f7b32a836e4428ce0d31b1dd48e7b7e",
+    "rebuild_issues": [],
+    "features_ok": true,
+    "members_ok": true,
+    "bbox_ok": true,
+    "volume_ok": true,
+    "origin_ok": true,
+    "saved_at": "2026-12-02T04:49:29.254+00:00"
+  },
+  "members": {
+    "Rail-1": {
+      "note": "Structural Member square tube 3 x 3 x 0.25, 27 long",
+      "built": true,
+      "length": 27.0,
+      "extent": 27.0,
+      "volume": 69.90431280879841
+    },
+    "Rail-2": {
+      "note": "Structural Member square tube 3 x 3 x 0.25, 27 long",
+      "built": true,
+      "length": 27.0,
+      "extent": 27.0,
+      "volume": 69.9043128087984
+    },
+    "End-1": {
+      "note": "Structural Member square tube 3 x 3 x 0.25, 15 long",
+      "built": true,
+      "length": 15.0,
+      "extent": 15.0,
+      "volume": 38.83572933822139
+    },
+    "End-2": {
+      "note": "Structural Member square tube 3 x 3 x 0.25, 15 long",
+      "built": true,
+      "length": 15.0,
+      "extent": 15.0,
+      "volume": 38.83572933822139
+    },
+    "Cross-bar-1": {
+      "note": "Structural Member square tube 3 x 3 x 0.25, 15 long",
+      "built": true,
+      "length": 15.0,
+      "extent": 15.0,
+      "volume": 38.835729338221334
+    }
+  },
+  "stl": {
+    "path": "mesh/model.stl",
+    "sha256": "d3cf420a52b02d2ab6551a4cd4d8afdd3a152e5760af78a4ef0e16ccd6abb19d",
+    "native_sha256": "f1df7ec7b825e5772d92ee55b2b3afe02f7b32a836e4428ce0d31b1dd48e7b7e",
+    "units": "mm",
+    "stats": {
+      "triangles": 1600,
+      "finite": true,
+      "degenerate": 0,
+      "bounds_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max": [
+        685.7999877929688,
+        76.20000457763672,
+        533.4000244140625
+      ],
+      "extents": [
+        685.7999877929688,
+        76.20000457763672,
+        533.4000244140625
+      ],
+      "volume": 4195420.254077754,
+      "components": 2,
+      "closed": false
+    },
+    "exported_from": "reopened saved document",
+    "tessellation": "SolidWorks default STL options (unchanged)",
+    "included": "all solid bodies",
+    "orientation": "model axes; SolidWorks translated the mesh to positive space (its default): bounds start at the origin, while the native box is centered",
+    "exported_at": "2026-12-02T04:49:35.014+00:00"
+  },
+  "previews": {
+    "Rail-1": "members/Rail-1.stl",
+    "Rail-2": "members/Rail-2.stl",
+    "End-1": "members/End-1.stl",
+    "End-2": "members/End-2.stl",
+    "Cross-bar-1": "members/Cross-bar-1.stl"
+  },
+  "cut_list": [
+    {
+      "folder": "TUBE, SQUARE 3.00 X 3.00 X 0.25<1>",
+      "bodies": 2,
+      "properties": {
+        "LENGTH": "27",
+        "ANGLE1": "0\u00b0",
+        "ANGLE2": "0\u00b0",
+        "Angle Direction": "-",
+        "Angle Rotation": "-",
+        "DESCRIPTION": "TUBE, SQUARE 3.00 X 3.00 X 0.25",
+        "UNIT_OF_MEASURE": "LENGTH",
+        "MATERIAL": "Material <not specified>",
+        "QUANTITY": "2",
+        "TOTAL LENGTH": "99"
+      },
+      "quantity": 2,
+      "length": 27.0,
+      "description": "TUBE, SQUARE 3.00 X 3.00 X 0.25",
+      "material": "Material <not specified>"
+    },
+    {
+      "folder": "TUBE, SQUARE 3.00 X 3.00 X 0.25<2>",
+      "bodies": 3,
+      "properties": {
+        "LENGTH": "15",
+        "ANGLE1": "0\u00b0",
+        "ANGLE2": "0\u00b0",
+        "Angle Direction": "-",
+        "Angle Rotation": "-",
+        "DESCRIPTION": "TUBE, SQUARE 3.00 X 3.00 X 0.25",
+        "UNIT_OF_MEASURE": "LENGTH",
+        "MATERIAL": "Material <not specified>",
+        "QUANTITY": "3",
+        "TOTAL LENGTH": "99"
+      },
+      "quantity": 3,
+      "length": 15.0,
+      "description": "TUBE, SQUARE 3.00 X 3.00 X 0.25",
+      "material": "Material <not specified>"
+    }
+  ],
+  "notes": [
+    "weldment: Weldment feature inserted",
+    "weldment: 5 bodies, one per member, volumes match"
+  ],
+  "warnings": [
+    "Welds are recorded in the IR and the exports only. Cosmetic or bead weld geometry is not modeled by this build, so it is not in the model or the STL."
+  ]
+}

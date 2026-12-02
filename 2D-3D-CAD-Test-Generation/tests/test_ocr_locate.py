@@ -35,3 +35,13 @@ def test_a_different_number_with_the_same_digits_is_not_a_match():   # A00155E: 
     boxes = [{"text": "7.50", "conf": 1.0, "rect": [130, 120, 160, 130]},
              {"text": "75", "conf": 1.0, "rect": [60, 270, 80, 280]}]
     assert locate([".75"], boxes)[".75"] == [60, 270, 80, 280]
+
+
+def test_ocr_boxes_without_rapidocr_returns_empty_and_does_not_cache(tmp_path, monkeypatch):
+    """No rapidocr build for this Python (3.14): OCR is skipped, the part is not failed."""
+    import sys
+    from pipeline import ocr_locate
+    monkeypatch.setitem(sys.modules, "rapidocr_onnxruntime", None)
+    cache = tmp_path / "ocr.json"
+    assert ocr_locate.ocr_boxes(tmp_path / "missing.pdf", cache) == []
+    assert not cache.exists()

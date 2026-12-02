@@ -1,5 +1,18 @@
 # Changelog
 
+## v9 (2026-12-02, branch `ImprovementesV9`): Weldments
+### Added
+- **Weldment pipeline** (`2D-3D-CAD-Test-Generation/pipeline/weldments/`, `weldment_run.py`): versioned Weldment IR, run / revision store with atomic manifest, orchestrator
+  (state machine, events, cancel, retry), mock and SolidWorks workers, rubric scoring with critical gates, revisioned corrections. Native build = Weldment feature + one Structural
+  Member per layout line, **saved, closed, reopened, interrogated, and the final STL exported from the reopened file**, cut list read back. Docs: `docs/weldments/`.
+- **API** `FINAL_UI/server/weldments_api.py` (`/api/weldments/*`, flag `MCAGENT_WELDMENTS`, default on). Contract: `docs/weldments/API.md`.
+- Weldment code from branch `claude/charming-brahmagupta-p1yjaw` merged selectively (3-way against `eea7e45`): structural-member IR kind, CadQuery reference, SolidWorks compiler handlers,
+  sections table, member scoring, plan self-checks, staged-planning modules, errors E040-E050. See `docs/weldments/MIGRATION_MATRIX.md` for what was NOT ported (GPT-6.2 pin, branch materials module, bench/demo work).
+### Verified
+- Native: 27 x 21 in frame (5 members) and 36 x 24 in rectangular-tube frame (6 members) built, saved, reopened, STL exported and parsed; a correction rebuilt a new revision natively. `docs/weldments/TEST_REPORT.md`.
+### Known limits
+- SLDPRT only (no SLDASM); welds recorded not modeled; ANSI inch square/rectangular tube only; vision extraction of a real weldment drawing not run (paid, no MTI weldment drawings in the repo).
+
 ## v8 reorganisation (2026-11-27, branch `ImprovementsV8`): repository structure only, no feature changes
 
 - Input drawings moved to `data/inputs/` (`drawing_pdfs`, `verified_drawings`, `view_defined_drawings`, `simple_parts`, `mti_test_set.csv`); docs grouped by topic (`product`, `guides`, `mti`, `scoring`, `solidworks`); two legacy extractions and a stray job id moved to `archive/`.

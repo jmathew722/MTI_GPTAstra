@@ -140,8 +140,89 @@ class IRResult:
     hole_wizard_substitutions: list[dict] = field(default_factory=list)   # Hole Wizard -> plain cut, with codes
     mti_review: list[str] = field(default_factory=list)     # advisory MTI modeling-practice findings    # MTI modeling conventions applied / fallen back
     material: dict = field(default_factory=dict)            # Phase 1: material status, review flag and illustrative cost (files: material_*.json, appearance.json)
+    plan_checks: dict = field(default_factory=dict)         # plan self-checks: findings, retry, outcome
     cost_usd: float = 0.0
     error: str = ""
+
+
+@dataclass
+class Built:
+    """A plan after callout defaults, Gate 1 and (if Gate 1 passed) the CadQuery reference."""
+    plan: Any
+    dims: dict
+    defaults: list
+    hard: list
+    cq: Any = None
+
+
+def save_plan(out: Path, dims: dict, refs, plan, name: str = "plan.json") -> None:
+    (out / name).write_text(json.dumps({"dims": dims, "reference_ids": sorted(refs),
+                                        "plan": plan.model_dump(mode="json")}, indent=2), encoding="utf-8")
+
+
+def gate_and_build(plan, dims: dict, raw: dict, refs, out: Path, drawing_material: str = "") -> Built:
+    """Defaults, the drawing's material, build order, nominal fractions, Gate 1; the CadQuery
+    reference only when Gate 1 passes."""
+    from pipeline.ir.compile_cadquery import emit_script, run_script
+    from pipeline.ir.defaults import apply_defaults, nominal_fractions   # after saving: plan.json stays the planner's own
+    from pipeline.ir.order import edge_ops_last
+    plan, defaults = apply_defaults(plan, dims)
+    plan, moved = edge_ops_last(plan)                       # MTI C4: fillets and chamfers last (E048)
+    if moved:
+        defaults.append(f"build order: {', '.join(moved)} moved after the cuts (fillets and chamfers last)")
+    dims, fractions = nominal_fractions(plan, dims, raw)   # D9: two-place prints of 1/16 fractions
+    hard = [f for f in plan.check(dims, refs) if f.severity == "error" and f.code != "unresolved"]
+    b = Built(plan, dims, defaults + fractions, hard)
+    if not hard:
+        b.cq = run_script(emit_script(plan, dims, strict=False), out)
+    return b
+
+
+def self_check(plan0, b: Built, m, dims0: dict, raw: dict, refs, out: Path, replan=None, skip: str = ""):
+    """Plan self-checks (spec 2026-11-23-plan-self-checks-design.md): findings on the planner's own
+    plan; warnings go back ONCE through ``replan(history)`` (None: record only). The retry plan is
+    adopted if it passes Gate 1 and builds; otherwise the first plan stands. Never blocks.
+    Returns (built, report, extra planner completions)."""
+    from pipeline.ir import plan_checks as pc
+    if not pc.enabled():
+        return b, {"enabled": False}, 0
+    if skip:
+        return b, {"enabled": True, "skipped": skip}, 0
+    first = pc.run_checks(plan0, b.dims, m, b.cq.feature_map)
+    rep = {"enabled": True, "first": [f.model_dump() for f in first], "retried": False, "outcome": "", "after": []}
+    worth = pc.retry_worthy(first)
+    if not worth:
+        rep["outcome"] = "no findings to send back" if not first else "info only"
+        return b, rep, 0
+    if replan is None:
+        rep["outcome"] = "recorded only (no re-plan for a reused plan)"
+        return b, rep, 0
+    pr = replan([pc.feedback(plan0, worth)])
+    rep["retried"] = True
+    extra = pr.attempts
+    if pr.plan is None or pr.error:
+        rep["outcome"] = f"kept the first plan: the retry {'gave no plan' if pr.plan is None else 'failed Gate 1'} ({pr.error})"
+        return b, rep, extra
+    try:
+        b2 = gate_and_build(pr.plan, dims0, raw, refs, out / "plan_retry", getattr(m, "material", ""))
+    except Exception as e:   # noqa: BLE001 - a retry that doesn't build never costs the first plan
+        rep["outcome"] = f"kept the first plan: the retry did not build ({type(e).__name__}: {str(e)[:200]})"
+        return b, rep, extra
+    if b2.hard:
+        rep["outcome"] = "kept the first plan: the retry failed Gate 1 (" + "; ".join(
+            f"{f.code}:{f.feature}" for f in b2.hard) + ")"
+        return b, rep, extra
+    after = pc.run_checks(pr.plan, b2.dims, m, b2.cq.feature_map)
+    rep["after"] = [f.model_dump() for f in after]
+    (out / "plan.json").replace(out / "plan_attempt1.json")
+    save_plan(out, dims0, refs, pr.plan)
+    b2 = gate_and_build(pr.plan, dims0, raw, refs, out, getattr(m, "material", ""))   # the adopted reference
+    left = {(f.code, f.feature) for f in pc.retry_worthy(after)}
+    fixed = [f for f in worth if (f.code, f.feature) not in left]
+    rep["outcome"] = f"adopted the retry plan: {len(fixed)} of {len(worth)} finding(s) cleared"
+    import shutil
+    shutil.rmtree(out / "plan_retry", ignore_errors=True)   # rebuilt in the part folder
+    return b2, rep, extra
 
 
 def _tracker_run_id(tracker) -> str:
@@ -219,12 +300,18 @@ def run_part(spec: PartSpec, out_root: Path, reuse: list[Path], sw_app=None, pma
         plan = pr.plan
         (out / "plan.json").write_text(json.dumps({"dims": dims, "reference_ids": sorted(refs),
                                                    "plan": plan.model_dump(mode="json")}, indent=2), encoding="utf-8")
-        from pipeline.ir.defaults import apply_defaults, nominal_fractions   # after saving: plan.json stays the planner's own
-        plan, res.defaults = apply_defaults(plan, dims)
-        dims, fractions = nominal_fractions(plan, dims, raw)   # D9: two-place prints of 1/16 fractions
-        res.defaults += fractions
-        findings = plan.check(dims, refs)
-        hard = [f for f in findings if f.severity == "error" and f.code != "unresolved"]
+        dims0 = dims
+        b = gate_and_build(plan, dims0, raw, refs, out)
+        if not b.hard:
+            replan = None
+            if not (reuse_plan and saved.exists()):
+                def replan(history):   # the checks' single retry: one completion, recorded
+                    with scope(part=spec.part, gate="plan_checks", **run_tags):
+                        return OpenAIPlanner().plan(m, [(label, b64) for label, _, b64 in images], dims0, refs,
+                                                    history=history, max_repairs=0)
+            b, res.plan_checks, extra = self_check(plan, b, m, dims0, raw, refs, out, replan)
+            res.plan_attempts += extra
+        plan, dims, res.defaults, hard = b.plan, b.dims, b.defaults, b.hard
         res.gate1 = "REJECT" if hard else "OK"
         res.planned = sum(1 for f in plan.features if f.status == "planned")
         res.questions = [f"{f.id}: {f.rationale}" for f in plan.features if f.status == "unresolved"]
@@ -238,7 +325,7 @@ def run_part(spec: PartSpec, out_root: Path, reuse: list[Path], sw_app=None, pma
         from pipeline.ir.mti_review import review
         res.mti_review = [f"[{f.code}] {f.message}" for f in review(plan, dims)]
         log.info("[stage] generation_start: building the CadQuery reference for %s", spec.part)
-        cq = run_script(emit_script(plan, dims, strict=False), out)
+        cq = b.cq
         res.reference_step, res.volume, res.cq_skipped = str(cq.step_path), cq.feature_map["volume"], cq.feature_map["skipped"]
         tel.complete(Phase.REFERENCE_BUILD, Op.REFERENCE_FEATURE, label="Reference solid built")
         log.info("[stage] generation_reference: reference built, volume=%s", res.volume)
@@ -334,6 +421,16 @@ def run_part(spec: PartSpec, out_root: Path, reuse: list[Path], sw_app=None, pma
         detach_cost()
         tel.close()
     return res
+
+
+def plan_check_lines(res: IRResult) -> list[str]:
+    """The run printout's plan self-check lines: each warning sent back, then the outcome."""
+    pc = res.plan_checks or {}
+    lines = [f"   PLAN CHECK [{f['code']}] {f['message'][:200]}" for f in pc.get("first", [])
+             if f.get("severity") == "warning"]
+    if pc.get("outcome") and lines:
+        lines.append(f"   PLAN CHECK -> {pc['outcome']}")
+    return lines
 
 
 def connect_sw():

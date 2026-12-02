@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "assembly_id": "FRAME-27x21",
+  "source": {
+    "name": "",
+    "sha256": "",
+    "pages": 0
+  },
+  "units": "inch",
+  "frame": {
+    "origin": "layout (as given)",
+    "handedness": "right",
+    "axes": "x right, y up, z toward viewer"
+  },
+  "native_mode": "auto",
+  "members": [
+    {
+      "id": "RAIL",
+      "profile": {
+        "standard": "ansi inch",
+        "shape": "square tube",
+        "size": "3 x 3 x 0.25"
+      },
+      "material": "A500 steel",
+      "description": "",
+      "qty": 2,
+      "raw_length": null,
+      "finished_length": null,
+      "end_treatment": "",
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    },
+    {
+      "id": "END",
+      "profile": {
+        "standard": "ansi inch",
+        "shape": "square tube",
+        "size": "3 x 3 x 0.25"
+      },
+      "material": "A500 steel",
+      "description": "",
+      "qty": 2,
+      "raw_length": null,
+      "finished_length": null,
+      "end_treatment": "",
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    },
+    {
+      "id": "BAR",
+      "profile": {
+        "standard": "ansi inch",
+        "shape": "square tube",
+        "size": "3 x 3 x 0.25"
+      },
+      "material": "A500 steel",
+      "description": "",
+      "qty": 1,
+      "raw_length": null,
+      "finished_length": null,
+      "end_treatment": "",
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    }
+  ],
+  "instances": [
+    {
+      "instance_id": "Rail-1",
+      "member_id": "RAIL",
+      "start": [
+        -13.5,
+        -9.0,
+        0.0
+      ],
+      "end": [
+        13.5,
+        -9.0,
+        0.0
+      ],
+      "roll_deg": 0.0,
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    },
+    {
+      "instance_id": "Rail-2",
+      "member_id": "RAIL",
+      "start": [
+        -13.5,
+        9.0,
+        0.0
+      ],
+      "end": [
+        13.5,
+        9.0,
+        0.0
+      ],
+      "roll_deg": 0.0,
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    },
+    {
+      "instance_id": "End-1",
+      "member_id": "END",
+      "start": [
+        -12.0,
+        -7.5,
+        0.0
+      ],
+      "end": [
+        -12.0,
+        7.5,
+        0.0
+      ],
+      "roll_deg": 0.0,
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    },
+    {
+      "instance_id": "End-2",
+      "member_id": "END",
+      "start": [
+        12.0,
+        -7.5,
+        0.0
+      ],
+      "end": [
+        12.0,
+        7.5,
+        0.0
+      ],
+      "roll_deg": 0.0,
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    },
+    {
+      "instance_id": "Cross-bar-1",
+      "member_id": "BAR",
+      "start": [
+        0.0,
+        -7.5,
+        0.0
+      ],
+      "end": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "roll_deg": 0.0,
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    }
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "a": "Rail-1",
+      "b": "End-1",
+      "type": "butt",
+      "weld": {
+        "raw": "fillet weld, size not stated on the fixture",
+        "type": "fillet",
+        "size": null,
+        "length": null,
+        "pitch": null,
+        "side": null,
+        "process": null,
+        "field_weld": null,
+        "represent": null,
+        "evidence": {
+          "source": "fixture",
+          "page": null,
+          "bbox": null,
+          "raw_text": "hand-authored fixture",
+          "confidence": null
+        }
+      },
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    },
+    {
+      "id": "J2",
+      "a": "Rail-1",
+      "b": "End-2",
+      "type": "butt",
+      "weld": {
+        "raw": "fillet weld, size not stated on the fixture",
+        "type": "fillet",
+        "size": null,
+        "length": null,
+        "pitch": null,
+        "side": null,
+        "process": null,
+        "field_weld": null,
+        "represent": null,
+        "evidence": {
+          "source": "fixture",
+          "page": null,
+          "bbox": null,
+          "raw_text": "hand-authored fixture",
+          "confidence": null
+        }
+      },
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    },
+    {
+      "id": "J3",
+      "a": "Rail-2",
+      "b": "End-1",
+      "type": "butt",
+      "weld": {
+        "raw": "fillet weld, size not stated on the fixture",
+        "type": "fillet",
+        "size": null,
+        "length": null,
+        "pitch": null,
+        "side": null,
+        "process": null,
+        "field_weld": null,
+        "represent": null,
+        "evidence": {
+          "source": "fixture",
+          "page": null,
+          "bbox": null,
+          "raw_text": "hand-authored fixture",
+          "confidence": null
+        }
+      },
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    },
+    {
+      "id": "J4",
+      "a": "Rail-2",
+      "b": "End-2",
+      "type": "butt",
+      "weld": {
+        "raw": "fillet weld, size not stated on the fixture",
+        "type": "fillet",
+        "size": null,
+        "length": null,
+        "pitch": null,
+        "side": null,
+        "process": null,
+        "field_weld": null,
+        "represent": null,
+        "evidence": {
+          "source": "fixture",
+          "page": null,
+          "bbox": null,
+          "raw_text": "hand-authored fixture",
+          "confidence": null
+        }
+      },
+      "evidence": {
+        "source": "fixture",
+        "page": null,
+        "bbox": null,
+        "raw_text": "hand-authored fixture",
+        "confidence": null
+      }
+    }
+  ],
+  "expected": {
+    "member_count": 5,
+    "overall_box": [
+      3.0,
+      21.0,
+      27.0
+    ],
+    "overall_tol": 0.01,
+    "overall_evidence": {
+      "source": "fixture",
+      "page": null,
+      "bbox": null,
+      "raw_text": "hand-authored fixture",
+      "confidence": null
+    }
+  },
+  "unknowns": [],
+  "warnings": [],
+  "overrides": []
+}

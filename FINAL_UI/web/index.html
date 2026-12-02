@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/static/css/pages.css">
 <link rel="stylesheet" href="/static/css/features.css">
 <link rel="stylesheet" href="/static/css/reverse.css">
+<link rel="stylesheet" href="/static/css/weldments.css">
 </head>
 <body class="app" data-sb="expanded">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -30,6 +31,8 @@
     <li><a class="sb-item" href="#/reverse" data-page="reverse" data-tip="3D to 2D drawings"><span data-icon="files"></span><span class="sb-label">3D &rarr; 2D</span></a></li>
     <li><a class="sb-item" href="#/projects" data-page="projects" data-tip="Projects"><span data-icon="projects"></span><span class="sb-label">Projects</span></a></li>
     <li><a class="sb-item" href="#/results" data-page="results" data-tip="Pipeline Results"><span data-icon="results"></span><span class="sb-label">Pipeline Results</span></a></li>
+    <li><a class="sb-item" href="#/weldments" data-page="weldments" data-tip="Weldments"><span data-icon="layers"></span><span class="sb-label">Weldments</span></a></li>
+    <li><a class="sb-item" href="#/weldresults" data-page="weldresults" data-tip="Weldment Pipeline Results"><span data-icon="files"></span><span class="sb-label">Weldment Pipeline Results</span></a></li>
     <li><a class="sb-item" href="#/scoring" data-page="scoring" data-tip="Scoring"><span data-icon="scoring"></span><span class="sb-label">Scoring</span></a></li>
     <li><a class="sb-item" href="#/recent" data-page="recent" data-tip="Recent Files"><span data-icon="recent"></span><span class="sb-label">Recent Files</span></a></li>
   </ul>
@@ -337,6 +340,9 @@
   <section id="page-reverse" class="page page-rv" data-page="reverse" hidden></section>
 
   <!-- ============ PROJECTS ============ -->
+  <section id="page-weldments" class="page page-wf" data-page="weldments" hidden></section>
+  <section id="page-weldresults" class="page page-wfr" data-page="weldresults" hidden></section>
+
   <section id="page-projects" class="page page-list" data-page="projects" hidden>
     <header class="pg-head"><h1 tabindex="-1">Projects</h1>
       <div class="pg-actions">
@@ -414,6 +420,7 @@
 <script defer src="/static/js/core/store.js"></script>
 <script defer src="/static/js/core/api.js"></script>
 <script defer src="/static/js/core/router.js"></script>
+<script defer src="/static/js/core/weldapi.js"></script>
 <script defer src="/static/js/logic/stages.js"></script>
 <script defer src="/static/js/logic/runstate.js"></script>
 <script defer src="/static/js/logic/selectors.js"></script>
@@ -439,6 +446,7 @@
 <script defer src="/static/js/logic/costview.js"></script>
 <script defer src="/static/js/logic/compareview.js"></script>
 <script defer src="/static/js/logic/registry.js"></script>
+<script defer src="/static/js/logic/weldview.js"></script>
 <script defer src="/static/js/features/run.js"></script>
 <script defer src="/static/js/features/intake.js"></script>
 <script defer src="/static/js/features/markup.js"></script>
@@ -450,6 +458,8 @@
 <script defer src="/static/js/features/scorecache.js"></script>
 <script defer src="/static/js/features/materials.js"></script>
 <script defer src="/static/js/features/viewer3d.js"></script>
+<script defer src="/static/js/features/wfviewer.js"></script>
+<script defer src="/static/js/features/weldrun.js"></script>
 <script defer src="/static/js/ui/toast.js"></script>
 <script defer src="/static/js/ui/dialog.js"></script>
 <script defer src="/static/js/ui/sidebar.js"></script>
@@ -460,11 +470,14 @@
 <script defer src="/static/js/ui/inspector.js"></script>
 <script defer src="/static/js/ui/drawer.js"></script>
 <script defer src="/static/js/ui/results.js"></script>
+<script defer src="/static/js/ui/weldtables.js"></script>
 <script defer src="/static/js/pages/home.js"></script>
 <script defer src="/static/js/pages/workspace.js"></script>
 <script defer src="/static/js/features/pdfpane.js"></script>
 <script defer src="/static/js/pages/reverse-rail.js"></script>
 <script defer src="/static/js/pages/reverse.js"></script>
+<script defer src="/static/js/pages/weldments.js"></script>
+<script defer src="/static/js/pages/weldresults.js"></script>
 <script defer src="/static/js/pages/projects.js"></script>
 <script defer src="/static/js/pages/scoring.js"></script>
 <script defer src="/static/js/pages/resultsPage.js"></script>

@@ -1,0 +1,102 @@
+{
+  "plan": {
+    "ir_version": "2.0",
+    "part": "WELD-DEMO",
+    "frame": {
+      "origin_kind": "corner",
+      "units": "inch",
+      "view_map": {}
+    },
+    "features": [
+      {
+        "id": "F001",
+        "rationale": "",
+        "source_callouts": [],
+        "status": "planned",
+        "justification": "",
+        "kind": "prism",
+        "on": "plane(front)",
+        "offset": "0",
+        "profile": {
+          "shape": "rect",
+          "w": "D001",
+          "h": "D002",
+          "anchor": "corner",
+          "u": "0",
+          "v": "0"
+        },
+        "depth": "D003",
+        "op": "add",
+        "member": "A"
+      },
+      {
+        "id": "F002",
+        "rationale": "",
+        "source_callouts": [],
+        "status": "planned",
+        "justification": "",
+        "kind": "prism",
+        "on": "face(F001,+Z)",
+        "offset": "0",
+        "profile": {
+          "shape": "rect",
+          "w": "D004",
+          "h": "D005",
+          "anchor": "corner",
+          "u": "D004",
+          "v": "D006 * 2"
+        },
+        "depth": "D007",
+        "op": "add",
+        "member": "B"
+      },
+      {
+        "id": "F003",
+        "rationale": "",
+        "source_callouts": [],
+        "status": "planned",
+        "justification": "",
+        "kind": "hole",
+        "on": "face(F002,+Z)",
+        "u": "D008",
+        "v": "D008",
+        "spec": {
+          "type": "thru",
+          "d": "D006",
+          "depth": null,
+          "cbore_d": null,
+          "cbore_depth": null,
+          "csink_d": null,
+          "csink_angle": null,
+          "thread": ""
+        }
+      }
+    ],
+    "notes": [],
+    "weldment": true,
+    "members": [
+      {
+        "id": "A",
+        "qty": 1,
+        "size": "0.50 X 3.00 X 4.00",
+        "material": ""
+      },
+      {
+        "id": "B",
+        "qty": 1,
+        "size": "1.00 X 2.00 X 3.00",
+        "material": ""
+      }
+    ]
+  },
+  "dims": {
+    "D001": 4.0,
+    "D002": 3.0,
+    "D003": 0.5,
+    "D004": 1.0,
+    "D005": 2.0,
+    "D006": 0.25,
+    "D007": 2.0,
+    "D008": 1.5
+  }
+}

@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 
 OCR_DPI = 150
+OCR_MAX_PX = 8000   # long-edge cap for the OCR render (E038)
 _NUM = re.compile(r"\d*\.\d+|\d+")
 
 
@@ -27,13 +28,24 @@ def ocr_boxes(pdf: Path, cache: Path) -> list[dict]:
     """[{text, conf, rect: [x0, y0, x1, y1] in PDF points}] for page 1, cached."""
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))
+    try:
+        from rapidocr_onnxruntime import RapidOCR
+    except ImportError:
+        # rapidocr-onnxruntime has no build for every Python (none for 3.14 as of 2026-11-19).
+        # OCR is a helper (triage density, markup boxes): run without it rather than fail the part.
+        import logging
+        logging.getLogger("pipeline").warning(
+            "OCR unavailable (rapidocr-onnxruntime not installed): continuing without OCR boxes")
+        return []
     import numpy as np
     import pymupdf as fitz
-    from rapidocr_onnxruntime import RapidOCR
-    pix = fitz.open(pdf)[0].get_pixmap(dpi=OCR_DPI)
+    page = fitz.open(pdf)[0]
+    # OCR_DPI, capped like image prep (E038): a converted DWG page can be 317 in long (SB18956)
+    dpi = min(OCR_DPI, OCR_MAX_PX * 72 / max(page.rect.width, page.rect.height))
+    pix = page.get_pixmap(dpi=max(1, int(dpi)))
     img = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)[:, :, :3]
     res, _ = RapidOCR()(img)
-    s = 72 / OCR_DPI
+    s = 72 / max(1, int(dpi))
     out = [{"text": t, "conf": round(float(c), 3),
             "rect": [round(min(p[0] for p in b) * s, 1), round(min(p[1] for p in b) * s, 1),
                      round(max(p[0] for p in b) * s, 1), round(max(p[1] for p in b) * s, 1)]}
@@ -92,3 +104,21 @@ def locate(callouts: list[str], boxes: list[dict]) -> dict[str, list[float]]:
             v = sorted(v, key=lambda b: ((b["rect"][0] + b["rect"][2]) / 2 - cx) ** 2 + ((b["rect"][1] + b["rect"][3]) / 2 - cy) ** 2)
         found[c] = v[0]["rect"]
     return found
+
+
+def text_layer_boxes(pdf: Path, page_no: int = 1) -> list[dict]:
+    """[{text, conf, rect: [x0, y0, x1, y1] in PDF points}] per text line of the PDF's own text
+    layer: exact where a drawing was exported from CAD with real text (the generated public demo
+    drawings). Empty for a scan. On an E-size sheet the OCR render (OCR_DPI, capped) read none of
+    the location chart's small text, so triage missed the chart and the extraction overflowed
+    (NIST MTC_BOX / MTC_COVER, 2026-11-16)."""
+    import pymupdf as fitz
+    out = []
+    with fitz.open(pdf) as doc:
+        page = doc[page_no - 1]
+        for block in page.get_text("dict").get("blocks", []):
+            for line in block.get("lines", []):
+                text = "".join(s.get("text", "") for s in line.get("spans", [])).strip()
+                if text:
+                    out.append({"text": text, "conf": 1.0, "rect": [round(v, 1) for v in line["bbox"]]})
+    return out

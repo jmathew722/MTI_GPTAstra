@@ -291,3 +291,22 @@ Hard rules learned (see `docs/solidflow-upgrades/api_validation.md`):
     (`IView.ScaleDecimal`); build sketch geometry with `SketchManager.AddToDB = True`; clear the selection before `InsertNote`; re-read the title before closing a
     document that was saved as a template. A dimension is `covered` only after its read-back value matches the exact model-space geometry in the view plane.
     Tolerances, finish, threads and datum intent are never invented: they become `review_required` items. Output is always `PRELIMINARY / FOR REVIEW`.
+
+## v9 additions (2026-12-02): weldments
+
+Docs: `docs/weldments/` (README, API, ARCHITECTURE_DECISIONS, MIGRATION_MATRIX, TEST_REPORT). Code: `pipeline/weldments/`, `weldment_run.py`, `FINAL_UI/server/weldments_api.py`.
+
+```bash
+python weldment_run.py --fixture frame --worker mock --out output/weld_runs                       # no SolidWorks, no API cost
+python weldment_run.py --from-ir <plan.json> --worker solidworks --out ../FINAL_OUTPUTs           # real build, Windows + SolidWorks open
+python weldment_run.py --drawing <pdf> --worker solidworks --out ../FINAL_OUTPUTs                 # PAID extraction (budget guard)
+python weldment_run.py --correct <run-id>:<rev> --patch patches.json --worker solidworks --out ../FINAL_OUTPUTs
+```
+
+Rules (extend the hard rules above):
+
+14. **A weldment run type is its own store** (`<root>/weldments/<run-id>/rev-NNN/`); never read or write a part run's folder from it, never fall back to one.
+15. **A revision is never overwritten once terminal.** Corrections and retries create the next revision. Manifest paths are relative, every artifact has sha256 and size, nothing is served unless registered.
+16. **The final STL comes from the REOPENED saved native file** and is `final` only when its recorded native hash equals the saved file's. A mock run is never final and never earns a definitive score.
+17. **Never invent a weldment specification.** Missing profile / endpoints / units pause the run (`needs_input`); a missing weld size stays unknown; contact is not a weld; a weld the drawing requires modeled fails honestly (this build records welds, it does not model them).
+18. **Model pins and the materials module are v8's.** The branch's GPT-6.2 pin and `materials.py` were not ported (see `docs/weldments/MIGRATION_MATRIX.md`).

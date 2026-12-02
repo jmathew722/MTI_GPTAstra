@@ -317,3 +317,22 @@ def test_turned_corner_edges_and_general_note_treatments():
     m.edge_op("F003", operation="fillet", size=0.047, angle=45, edges=["edges(concave)"])
     assert v1 < v0 < m.solid.Volume() + (v0 - v1) and m.solid.Volume() > v1     # chamfers remove, the fillet adds
     assert not m.skipped and len(m.edge_points["F002"]) == 5 and len(m.edge_points["F003"]) == 1
+
+
+# --- NIST MTC_PLATE 2026-11-12: countersunk mounting holes (4.5 thru, 9.4 x 90 deg) --- #
+@pytest.mark.parametrize("depth", [None, 10.0])   # through, and "drill overshoots the plate"
+def test_countersink_cuts_the_cone(depth):
+    import math
+    from pipeline.ir.cq_runtime import Model
+    m = Model("T", origin_kind="corner", units="mm", strict=True)
+    m.prism("F001", on="plane(front)", offset=0, profile={"shape": "rect", "w": 100, "h": 100, "anchor": "corner",
+                                                          "u": 0, "v": 0}, depth=5, op="add")
+    m.hole("F002", on="face(F001,+Z)", u=50, v=50,
+           spec={"type": "csink", "d": 4.5, "depth": depth, "csink_d": 9.4, "csink_angle": 90})
+    assert not m.skipped
+    r, R, t = 2.25, 4.7, 5.0
+    h = (R - r) / math.tan(math.radians(45))                     # 2.45: a 45 deg cone
+    removed = math.pi * r * r * t + math.pi * h / 3 * (R * R + R * r + r * r) - math.pi * r * r * h
+    assert m.feature_map()["volume"] == pytest.approx(100 * 100 * t - removed, rel=1e-6)
+    assert not m.contains(50 + 4.0, 50, 4.9)      # inside the cone's rim at the top face
+    assert m.contains(50 + 4.0, 50, 2.0)          # below the cone: solid again outside the drill

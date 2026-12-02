@@ -63,6 +63,23 @@ def test_d5_tap_with_thread_depth_only_gets_a_drill_depth():   # SB12006 "#10-32
     assert not [x for x in new.check(DIMS) if x.severity == "error"]      # literal is justified
 
 
+def test_d5_tap_whose_depth_is_the_printed_thread_depth():   # SB18461 ".500-13 TAP 1.00 DEEP": the planner
+    hole = {"id": "F002", "kind": "hole", "status": "unresolved", "on": "face(F001,+Z,D002)", "u": "0", "v": "0",
+            "spec": {"type": "tapped", "d": "D007", "depth": "D005", "thread": "#10-32"},   # wrote the thread depth
+            "source_callouts": ["#10-32 TAP .38 DEEP"], "rationale": "only thread depth given"}   # and asked
+    new, applied, f = run(hole)
+    assert f.status == "planned" and f.spec.depth == "D005 + 5 / 32" and "D5" in applied[0]
+    assert not [x for x in new.check(DIMS) if x.severity == "error"]
+
+
+def test_d5_leaves_a_tap_whose_depth_is_not_the_printed_one():
+    hole = {"id": "F002", "kind": "hole", "status": "unresolved", "on": "face(F001,+Z,D002)", "u": "0", "v": "0",
+            "spec": {"type": "tapped", "d": "D007", "depth": "D006", "thread": "#10-32"},
+            "source_callouts": ["#10-32 TAP .38 DEEP"], "rationale": "?"}
+    _, applied, f = run(hole)
+    assert f.status == "unresolved" and applied == []
+
+
 def test_d6_thread_class_never_blocks_geometry():           # 2N2664 "8-32-2A THD .50 DEEP"
     hole = {"id": "F002", "kind": "hole", "status": "unresolved", "on": "face(F001,+Z,D002)", "u": "0", "v": "0",
             "spec": {"type": "tapped", "d": "D007", "depth": "D005", "thread": "8-32-2A THD"},

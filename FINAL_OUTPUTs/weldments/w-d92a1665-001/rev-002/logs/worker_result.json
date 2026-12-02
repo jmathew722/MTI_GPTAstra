@@ -1,0 +1,166 @@
+{
+  "kind": "solidworks",
+  "native": {
+    "path": "native/FRAME-36x24-RECT_ir.SLDPRT",
+    "type": "SLDPRT",
+    "reopened": true,
+    "bodies": 6,
+    "volume_m3": 0.005770057217071597,
+    "box_m": [
+      -0.4572,
+      -0.025399978029,
+      -0.3048,
+      0.4572,
+      0.025399978029000007,
+      0.3048
+    ],
+    "sha256": "7d11108e640040738c8c22de25a47db5905404cf40b544d7ea569a07feb5088f",
+    "rebuild_issues": [],
+    "features_ok": true,
+    "members_ok": true,
+    "bbox_ok": true,
+    "volume_ok": true,
+    "origin_ok": true,
+    "saved_at": "2026-12-02T04:51:30.383+00:00"
+  },
+  "members": {
+    "Rail-1": {
+      "note": "Structural Member rectangular tube 4 x 2 x 0.25, 36 long, profile rotated 90 deg",
+      "built": true,
+      "length": 36.0,
+      "extent": 36.0,
+      "volume": 93.20571927173125
+    },
+    "Rail-2": {
+      "note": "Structural Member rectangular tube 4 x 2 x 0.25, 36 long, profile rotated 90 deg",
+      "built": true,
+      "length": 36.0,
+      "extent": 36.0,
+      "volume": 93.20571927173125
+    },
+    "End-1": {
+      "note": "Structural Member rectangular tube 4 x 2 x 0.25, 16 long, profile rotated 90 deg",
+      "built": true,
+      "length": 16.0,
+      "extent": 16.0,
+      "volume": 41.424764120769424
+    },
+    "End-2": {
+      "note": "Structural Member rectangular tube 4 x 2 x 0.25, 16 long, profile rotated 90 deg",
+      "built": true,
+      "length": 16.0,
+      "extent": 16.0,
+      "volume": 41.42476412076947
+    },
+    "Cross-bar-1": {
+      "note": "Structural Member rectangular tube 4 x 2 x 0.25, 16 long, profile rotated 90 deg",
+      "built": true,
+      "length": 16.0,
+      "extent": 16.0,
+      "volume": 41.424764120769474
+    },
+    "Cross-bar-2": {
+      "note": "Structural Member rectangular tube 4 x 2 x 0.25, 16 long, profile rotated 90 deg",
+      "built": true,
+      "length": 16.0,
+      "extent": 16.0,
+      "volume": 41.42476412076944
+    }
+  },
+  "stl": {
+    "path": "mesh/model.stl",
+    "sha256": "18f5755117e6ee137731692057137ead82e34c2707eb6ca3fcbb733df5e6b2f4",
+    "native_sha256": "7d11108e640040738c8c22de25a47db5905404cf40b544d7ea569a07feb5088f",
+    "units": "mm",
+    "stats": {
+      "triangles": 1920,
+      "finite": true,
+      "degenerate": 0,
+      "bounds_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max": [
+        914.3999633789062,
+        50.79995346069336,
+        609.6000366210938
+      ],
+      "extents": [
+        914.3999633789062,
+        50.79995346069336,
+        609.6000366210938
+      ],
+      "volume": 5763402.460822896,
+      "components": 3,
+      "closed": false
+    },
+    "exported_from": "reopened saved document",
+    "tessellation": "SolidWorks default STL options (unchanged)",
+    "included": "all solid bodies",
+    "orientation": "model axes; SolidWorks translated the mesh to positive space (its default): bounds start at the origin, while the native box is centered",
+    "exported_at": "2026-12-02T04:51:35.039+00:00"
+  },
+  "previews": {
+    "Rail-1": "members/Rail-1.stl",
+    "Rail-2": "members/Rail-2.stl",
+    "End-1": "members/End-1.stl",
+    "End-2": "members/End-2.stl",
+    "Cross-bar-1": "members/Cross-bar-1.stl",
+    "Cross-bar-2": "members/Cross-bar-2.stl"
+  },
+  "cut_list": [
+    {
+      "folder": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25<2>",
+      "bodies": 2,
+      "properties": {
+        "LENGTH": "36",
+        "ANGLE1": "0\u00b0",
+        "ANGLE2": "0\u00b0",
+        "Angle Direction": "-",
+        "Angle Rotation": "-",
+        "DESCRIPTION": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25",
+        "UNIT_OF_MEASURE": "LENGTH",
+        "MATERIAL": "Material <not specified>",
+        "QUANTITY": "2",
+        "TOTAL LENGTH": "136"
+      },
+      "quantity": 2,
+      "length": 36.0,
+      "description": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25",
+      "material": "Material <not specified>"
+    },
+    {
+      "folder": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25<4>",
+      "bodies": 4,
+      "properties": {
+        "LENGTH": "16",
+        "ANGLE1": "0\u00b0",
+        "ANGLE2": "0\u00b0",
+        "Angle Direction": "-",
+        "Angle Rotation": "-",
+        "DESCRIPTION": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25",
+        "UNIT_OF_MEASURE": "LENGTH",
+        "MATERIAL": "Material <not specified>",
+        "QUANTITY": "4",
+        "TOTAL LENGTH": "136"
+      },
+      "quantity": 4,
+      "length": 16.0,
+      "description": "TUBE, RECTANGULAR 4.00 X 2.00 X 0.25",
+      "material": "Material <not specified>"
+    }
+  ],
+  "notes": [
+    "weldment: Weldment feature inserted",
+    "F002: member RAIL made 2 new bodies (expected 1)",
+    "F003: member END made 2 new bodies (expected 1)",
+    "F004: member END made 2 new bodies (expected 1)",
+    "F005: member BAR made 2 new bodies (expected 1)",
+    "F006: member BAR made 2 new bodies (expected 1)",
+    "weldment: 6 bodies, one per member, volumes match"
+  ],
+  "warnings": [
+    "Welds are recorded in the IR and the exports only. Cosmetic or bead weld geometry is not modeled by this build, so it is not in the model or the STL."
+  ]
+}

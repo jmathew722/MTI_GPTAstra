@@ -1,0 +1,11 @@
+{
+  "_comment": "SYNTHETIC example of config/mti/materials.local.json (the real file is MTI-confidential and gitignored). Each entry maps printed MATERIAL text (normalized: case, spaces, AISI/SAE prefixes, C.R.S., heat-treat text) to a material in a SolidWorks material database. 'database' is the database's name as SolidWorks reads it back (or a .sldmat path); an entry may override it.",
+  "database": "Example Shop Materials",
+  "entries": [
+    {"match": ["1020", "1020 HRS"], "name": "Example 1020 Steel"},
+    {"match": ["1018", "1018 CRS", "CRS"], "name": "Example 1018 Steel, Cold Rolled"},
+    {"match": ["MILD STEEL"], "name": "Example Mild Steel"},
+    {"match": ["4140"], "name": "AISI 4140 Steel, normalized", "database": "SolidWorks Materials",
+     "substitute": true, "reason": "example of an entry kept in the standard library"}
+  ]
+}

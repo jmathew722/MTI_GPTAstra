@@ -26,7 +26,7 @@ from typing import Any, Optional
 
 import cadquery as cq
 
-from pipeline.ir.model import edge_selector, parse_edge_query, parse_ref
+from pipeline.ir.model import CSINK_ANGLE_DEFAULT, edge_selector, parse_edge_query, parse_ref
 
 AXES = {"X": (1.0, 0.0, 0.0), "Y": (0.0, 1.0, 0.0), "Z": (0.0, 0.0, 1.0)}
 BOOL_FUZZY_MM = 0.01   # fuzzy tolerance for cuts (10 um, far below any drawing tolerance; E033)
@@ -41,6 +41,7 @@ PLANES = {
 }
 AXIS_PLANE = {"Z": "front", "Y": "top", "X": "right"}
 TOL = 1e-4  # mm
+THRU_LEAD_MM = 0.01    # a through hole from a face starts this far outside it (no coplanar cap)
 
 
 class CompileError(RuntimeError):
@@ -101,6 +102,9 @@ class Model:
         self.starts: dict[str, dict] = {}         # resolved start plane per prism/hole (drawing units)
         self.volume_after: dict[str, float] = {}  # solid volume after each feature (drawing units^3)
         self.base: Optional[dict] = None          # the first body (MTI: the origin centers on it)
+        self.member_of: dict[str, str] = {}       # weldment: add feature id -> member (item) id
+        self.member_bodies: dict[str, cq.Shape] = {}   # weldment: member body as SolidWorks builds it
+        self.weld_after: dict[str, dict] = {}     # weldment: member volumes + box after each feature
 
     # ------------------------------------------------------------------ refs --
     def _start(self, on: str, offset: float) -> tuple[str, float, int]:
@@ -141,12 +145,26 @@ class Model:
     def _apply(self, fid: str, tool: cq.Shape, op: str) -> None:
         self._apply_inner(fid, tool, op)
         self.volume_after[fid] = round(self.solid.Volume() / self.k ** 3, 9)
+        if self.member_bodies:   # weldment: what SolidWorks must match after this feature
+            bb = self.solid.BoundingBox()
+            self.weld_after[fid] = {
+                "bodies": sorted(round(b.Volume() / self.k ** 3, 6) for b in self.member_bodies.values()),
+                "bbox": [round(v / self.k, 6) for v in (bb.xmin, bb.ymin, bb.zmin, bb.xmax, bb.ymax, bb.zmax)]}
 
     def _apply_inner(self, fid: str, tool: cq.Shape, op: str) -> None:
         self.tools[fid] = tool
         self.order.append(fid)
         if op != "add":
             self.cut_ops.add(fid)
+        # Weldment members, as SolidWorks builds them: each member is its own body from the
+        # moment it is added, and every later cut reaches every body (UseAutoSelect). A cut
+        # made before another member is added does not touch that member (SB18966: the saddle
+        # cut in upright D, then tube C sits in it).
+        if fid in self.member_of and op == "add":
+            self.member_bodies[fid] = tool
+        elif op != "add":
+            for mfid, body in self.member_bodies.items():
+                self.member_bodies[mfid] = body.cut(tool, tol=BOOL_FUZZY_MM).clean()
         if self.solid is None:
             if op != "add":
                 raise CompileError(f"{fid}: the first feature must add material")
@@ -172,7 +190,10 @@ class Model:
 
     # -------------------------------------------------------------- prism --
     @_guarded
-    def prism(self, fid: str, *, on: str, offset: float, profile: dict, depth, op: str) -> None:
+    def prism(self, fid: str, *, on: str, offset: float, profile: dict, depth, op: str,
+              member: str = "", taper: float = 0.0, side: str = "inside") -> None:
+        if member:
+            self.member_of[fid] = member
         axis, coord, outward = self._start(on, offset)
         is_face0 = parse_ref(on)[0] == "face"
         self.starts[fid] = {"axis": axis, "coord": round(coord / self.k, 9),
@@ -192,6 +213,29 @@ class Model:
                 (profile["length"] + profile["width"]) * k, profile["width"] * k, profile["angle"])
         elif shape == "polygon":
             wp = wp.polyline([(u * k, v * k) for u, v in profile["points"]]).close()
+        elif shape == "path":
+            # lines and arcs (spec 2026-11-16-ir-path-profile-design.md): each arc through its
+            # midpoint, found from the centre, the start radius and the direction
+            su, sv = profile["start"]
+            wp = wp.moveTo(su * k, sv * k)
+            prev = (su, sv)
+            for seg in profile["segments"]:
+                eu, ev = seg["to"]
+                if seg["kind"] == "arc":
+                    m = arc_midpoint(prev, (eu, ev), seg["center"], seg.get("cw", False))
+                    wp = wp.threePointArc((m[0] * k, m[1] * k), (eu * k, ev * k))
+                else:
+                    wp = wp.lineTo(eu * k, ev * k)
+                prev = (eu, ev)
+            wp = wp.close()
+        elif shape == "tube":
+            w, h, t = profile["w"], profile["h"], profile["t"]
+            if not 0 < 2 * t < min(w, h):
+                raise CompileError(f"{fid}: tube wall {t} doesn't fit a {w} x {h} section")
+            cu, cv = profile["u"], profile["v"]
+            if profile["anchor"] == "corner":
+                cu, cv = cu + w / 2, cv + h / 2
+            wp = wp.center(cu * k, cv * k).rect(w * k, h * k).rect((w - 2 * t) * k, (h - 2 * t) * k)
         else:
             raise CompileError(f"{fid}: unknown profile {shape}")
         # From a face: add goes outward, cut goes into the material. From a base plane
@@ -202,10 +246,23 @@ class Model:
         if depth == "thru":
             if op == "add":
                 raise CompileError(f"{fid}: depth 'thru' is only valid for a cut")
+            if taper:
+                raise CompileError(f"{fid}: a tapered prism needs a depth")
             big = self._big()
             tool = wp.extrude(big, both=True).val()
+            dist = None
         else:
-            tool = wp.extrude(depth * k * direction * ps).val()
+            dist = depth * k * direction * ps
+            # taper: + shrinks the outline going deeper (CadQuery's own sign, along the extrusion)
+            tool = (wp.extrude(dist, taper=taper) if taper else wp.extrude(dist)).val()
+        if side == "outside":
+            if op != "cut":
+                raise CompileError(f"{fid}: side 'outside' is only valid for a cut")
+            # everything over the same depth range that is NOT inside the profile
+            big = self._big()
+            slab = self._workplane(axis, coord).rect(2 * big, 2 * big)
+            slab = (slab.extrude(big, both=True) if dist is None else slab.extrude(dist)).val()
+            tool = slab.cut(tool)
         self._apply(fid, tool, op)
 
     def _point(self, axis: str, coord: float, u: float, v: float) -> tuple[float, float, float]:
@@ -215,9 +272,49 @@ class Model:
             return (u, coord, v)
         return (coord, u, v)
 
+    # --------------------------------------------------------- structural --
+    @_guarded
+    def structural(self, fid: str, *, start: tuple, end: tuple, plane: str, profile: str,
+                   section: Optional[dict], member: str = "") -> None:
+        """A weldment structural member (spec 2026-11-29): the tube section, centered on the line,
+        swept straight from ``start`` to ``end`` (square-cut ends, as SolidWorks builds one
+        Structural Member per line). Section ``w`` across the line in the layout plane, ``h`` along
+        the plane's normal (pipeline/ir/sections.py)."""
+        if section is None:
+            raise CompileError(f"{fid}: no reference cross-section for {profile} "
+                               "(add the size to pipeline/ir/sections.py after reading it in SolidWorks)")
+        k = self.k
+        a, b = cq.Vector(*start) * k, cq.Vector(*end) * k
+        length = (b - a).Length
+        if length < TOL:
+            raise CompileError(f"{fid}: the layout line has zero length")
+        d = (b - a) / length
+        normal = cq.Vector(*AXES[PLANES[plane][0]])
+        if abs(d.dot(normal)) > 1e-9:
+            raise CompileError(f"{fid}: the line leaves the {plane} layout plane")
+        across = normal.cross(d)
+        w, h, t, ro, ri = (section[n] * k for n in ("w", "h", "t", "ro", "ri"))
+        if not 0 < 2 * t < min(w, h):
+            raise CompileError(f"{fid}: tube wall {section['t']} doesn't fit a {section['w']} x {section['h']} section")
+
+        def rounded(sw, sh, r):
+            body = cq.Workplane("XY").rect(sw, sh).extrude(length)
+            return (body.edges("|Z").fillet(r) if r > 0 else body).val()
+
+        local = rounded(w, h, ro).cut(rounded(w - 2 * t, h - 2 * t, ri))
+        # local x = across, y = the layout normal, z = along the line, origin at the start point
+        tool = local.moved(cq.Location(cq.Plane(origin=a, xDir=across, normal=d)))
+        self.member_of[fid] = member or fid
+        ax = PLANES[plane][0]
+        self.starts[fid] = {"axis": ax, "coord": round(start[_idx(ax)], 9), "structural": True,
+                            "length": round(length / k, 9)}
+        self._apply(fid, tool, "add")
+
     # ------------------------------------------------------------ revolve --
     @_guarded
-    def revolve(self, fid: str, *, outer: list, inner: list, op: str) -> None:
+    def revolve(self, fid: str, *, outer: list, inner: list, op: str, member: str = "") -> None:
+        if member:
+            self.member_of[fid] = member
         if self.origin_kind != "axis_end":
             raise CompileError(f"{fid}: revolve about axis(part) needs frame origin_kind 'axis_end'")
         k = self.k
@@ -249,16 +346,43 @@ class Model:
         dvec = [0.0, 0.0, 0.0]
         dvec[_idx(axis)] = float(into)
         dirv = cq.Vector(*dvec)
+        if spec["type"] == "csink" and not spec.get("csink_d"):
+            raise CompileError(f"{fid}: a countersink needs csink_d (the diameter at the face)")
+        lead = 0.0   # how far outside the face the drill starts; a counterbore starts there too
         if spec["type"] == "thru" or spec.get("depth") is None:  # null depth = through (".750-10 TAP THRU")
             big = self._big()
-            tool = cq.Solid.makeCylinder(d / 2, 2 * big, cq.Vector(*start) - dirv * big, dirv)
-        elif spec["type"] in ("blind", "tapped", "cbore"):
+            if self.member_of and parse_ref(on)[0] == "face":
+                lead = THRU_LEAD_MM
+                # Weldments only: from a face, into the material only. Both ways also drilled
+                # the members welded on the face's outer side (SB18966's base holes went up
+                # through the tube). Single-body parts keep the both-ways cut: their plans and
+                # SolidWorks' direction-proof through cuts already agree on it (30 verified
+                # parts changed when this applied to everything, 2026-11-09).
+                tool = cq.Solid.makeCylinder(d / 2, big + THRU_LEAD_MM, cq.Vector(*start) - dirv * THRU_LEAD_MM, dirv)
+            else:
+                tool = cq.Solid.makeCylinder(d / 2, 2 * big, cq.Vector(*start) - dirv * big, dirv)
+        elif spec["type"] in ("blind", "tapped", "cbore", "csink"):
             tool = cq.Solid.makeCylinder(d / 2, spec["depth"] * k, cq.Vector(*start), dirv)
         else:
             raise CompileError(f"{fid}: hole type {spec['type']} is not supported yet")
         if spec["type"] == "cbore":
-            cb = cq.Solid.makeCylinder(spec["cbore_d"] * k / 2, spec["cbore_depth"] * k, cq.Vector(*start), dirv)
+            # from the drill's own start: a counterbore cap on the face, 0.01 mm from the drill's
+            # cap (= the fuzzy tolerance), made the weldment through-counterbore cut a null shape
+            # (SB18461's six .750 SHCS counterbores, E049)
+            cb = cq.Solid.makeCylinder(spec["cbore_d"] * k / 2, spec["cbore_depth"] * k + lead,
+                                       cq.Vector(*start) - dirv * lead, dirv)
             tool = tool.fuse(cb).clean()
+        if spec["type"] == "csink":
+            # a cone of the included angle, csink_d wide at the start face, narrowing into the
+            # material; it starts ``ext`` outside the face so no cone face lies on the part face
+            half = math.radians((spec.get("csink_angle") or CSINK_ANGLE_DEFAULT[self.units]) / 2)
+            R = spec["csink_d"] * k / 2
+            if R <= d / 2:
+                raise CompileError(f"{fid}: countersink diameter is not larger than the hole")
+            ext = R
+            cone = cq.Solid.makeCone(R + ext * math.tan(half), 0.0, R / math.tan(half) + ext,
+                                     cq.Vector(*start) - dirv * ext, dirv)
+            tool = tool.fuse(cone).clean()
         self.axes[fid] = (start, axis)
         self.holes[fid] = [{"center_mm": list(start), "axis": axis, "into": into, "d_mm": d,
                             "spec": spec}]
@@ -518,10 +642,29 @@ class Model:
             out[fid] = rows
         return out
 
+    def weldment_members(self) -> dict[str, Any]:
+        """Weldment bodies for the SolidWorks per-body check: each member's final volume (its
+        add tool as cut by every LATER cut, see _apply_inner) and any overlap between the
+        finished members. Welded members touch but never overlap; an overlap would make
+        SolidWorks' separate bodies sum to more than the fused reference, so it is reported.
+        Edge treatments (fillets, chamfers) are not applied to member bodies."""
+        k3 = self.k ** 3
+        built = [(fid, m) for fid, m in self.member_of.items() if fid in self.member_bodies]
+        rows = [{"fid": fid, "member": m, "volume": round(self.member_bodies[fid].Volume() / k3, 6)}
+                for fid, m in built]
+        overlaps = []
+        for i, (a, _) in enumerate(built):
+            for b, _ in built[i + 1:]:
+                v = self.member_bodies[a].intersect(self.member_bodies[b]).Volume() / k3
+                if v > 1e-6:
+                    overlaps.append({"a": a, "b": b, "volume": round(v, 6)})
+        return {"bodies": rows, "overlaps": overlaps, "after": self.weld_after}
+
     def feature_map(self) -> dict[str, Any]:
         bb = self.solid.BoundingBox()
         k = self.k
-        return {
+        extra = {"weldment": self.weldment_members()} if self.member_of else {}
+        return extra | {
             "part": self.part, "units": self.units, "origin_kind": self.origin_kind,
             "bbox": [round(v / k, 6) for v in (bb.xmin, bb.ymin, bb.zmin, bb.xmax, bb.ymax, bb.zmax)],
             "volume": round(self.solid.Volume() / k ** 3, 6),
@@ -555,3 +698,18 @@ class Model:
                 print(f"warning: could not export prevalidation.stl: {e}", file=sys.stderr)
             (out / "feature_map.json").write_text(json.dumps(fmap, indent=2), encoding="utf-8")
         return fmap
+
+
+def arc_midpoint(start, end, center, cw: bool) -> tuple[float, float]:
+    """The midpoint of the arc from ``start`` to ``end`` about ``center`` (counterclockwise unless
+    ``cw``), at the start's radius. A full turn is not an arc (use a circle)."""
+    a0 = math.atan2(start[1] - center[1], start[0] - center[0])
+    a1 = math.atan2(end[1] - center[1], end[0] - center[0])
+    sweep = (a1 - a0) % (2 * math.pi)
+    if cw:
+        sweep -= 2 * math.pi
+    if abs(sweep) < 1e-12 or abs(abs(sweep) - 2 * math.pi) < 1e-12:
+        raise CompileError(f"arc from {start} to {end} about {center} has no sweep")
+    r = math.dist(start, center)
+    am = a0 + sweep / 2
+    return center[0] + r * math.cos(am), center[1] + r * math.sin(am)

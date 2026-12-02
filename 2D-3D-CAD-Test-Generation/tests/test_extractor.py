@@ -152,11 +152,21 @@ class TestValidationRepair:
 
     def test_repair_failure_raises(self, patch_client):
         bad = make_drawing_dict(0.95)
-        bad["dimensions"][0]["value"] = -5.0
+        bad["dimensions"][0]["value"] = "not a number"     # nothing the cleanup can fix
         client = patch_client([tool_response(bad), tool_response(bad)])
-        with pytest.raises(ExtractionError):
+        with pytest.raises(ExtractionError) as exc:
             extract_drawing_data("ZmFrZQ==")
         assert client.messages.call_count == 2
+        assert exc.value.raw is not None                   # rule 9: kept for the caller to save
+
+    def test_nonpositive_left_after_repair_is_cleaned(self, patch_client):
+        bad = make_drawing_dict(0.95)
+        bad["dimensions"][0]["value"] = -5.0
+        client = patch_client([tool_response(bad), tool_response(bad)])
+        result = extract_drawing_data("ZmFrZQ==")
+        assert client.messages.call_count == 2             # the repair retry still comes first
+        assert all(d["value"] > 0 for d in result["dimensions"])
+        assert any("extraction cleanup" in w for w in result["warnings"])
 
 
 class TestRefusalAndErrors:
@@ -398,3 +408,57 @@ class TestOpenAIAdapter:
         monkeypatch.setenv("EXTRACTION_PROVIDER", "nope")
         with pytest.raises(EnvironmentError, match="EXTRACTION_PROVIDER"):
             extractor._provider()
+
+
+def test_drop_nonpositive_cleans_zero_sizes_and_records_them():
+    """A06496E (2026-11-09): two dimensions read as 0 (ordinate baselines) failed the whole
+    extraction after the repair retry. The last-resort cleanup drops them and says so."""
+    from pipeline.extractor import drop_nonpositive
+
+    raw = {"dimensions": [{"id": "D001", "value": 2.5}, {"id": "D002", "value": 0, "notes": "baseline"}],
+           "hole_callouts": [{"id": "H001", "diameter": 0.0}, {"id": "H002", "diameter": 0.25}],
+           "warnings": ["w0"]}
+    out, notes = drop_nonpositive(raw)
+    assert [d["id"] for d in out["dimensions"]] == ["D001"]
+    assert [h["id"] for h in out["hole_callouts"]] == ["H002"]
+    assert len(notes) == 2 and out["warnings"][0] == "w0" and "D002" in out["warnings"][1]
+    assert raw["dimensions"][1]["id"] == "D002"          # the input is not modified
+
+
+def test_extraction_error_carries_raw_output():
+    from pipeline.extractor import ExtractionError
+
+    e = ExtractionError("bad", raw={"dimensions": []})
+    assert e.raw == {"dimensions": []} and str(e) == "bad"
+
+
+def test_truncated_output_raises_without_a_paid_repair(patch_client):
+    """A cut-off tool call (output limit) is not repaired: the retry would hit the same limit."""
+    client = patch_client([tool_response({"__unparseable_arguments__": "{\"dimensions\": [ ..."}),
+                           tool_response(make_drawing_dict(0.95))])
+    with pytest.raises(ExtractionError, match="token limit"):
+        extract_drawing_data("ZmFrZQ==")
+    assert client.messages.call_count == 1
+
+
+def test_first_result_cached_before_a_requery_that_is_stopped(monkeypatch, tmp_path):
+    """Rule 9 (MTC_COVER, 2026-11-10): the budget guard stopped the low-confidence re-query and
+    the paid first result was lost. It is now cached before the re-query starts."""
+    import json
+
+    from pipeline.budget import BudgetExceeded
+
+    class Stopping(FakeMessages):
+        def create(self, **kwargs):
+            self.call_count += 1
+            if self.call_count == 2:
+                raise BudgetExceeded("cap reached")
+            return tool_response(make_drawing_dict(0.5))
+
+    client = FakeClient([])
+    client.messages = Stopping([])
+    monkeypatch.setattr(extractor, "_build_client", lambda *a, **k: client)
+    with pytest.raises(BudgetExceeded):
+        extract_drawing_data("ZmFrZQ==", cache_dir=tmp_path)
+    cached = list(tmp_path.glob("*.json"))
+    assert len(cached) == 1 and json.loads(cached[0].read_text(encoding="utf-8"))["confidence"] == 0.5
