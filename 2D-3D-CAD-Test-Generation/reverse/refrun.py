@@ -100,7 +100,33 @@ def stage_extraction(r) -> None:
     _w(ex_path, ex)
     if r.spec:
         _w(r.stage_dir / "reference" / "drawing_spec.json", r.spec)
+        ref["revision"] = revision_of(r.spec, ex)
         ref["spec"] = {"schema": r.spec["schema_version"], "pages": r.spec["pages_extracted"], "completeness": r.spec["completeness"], "pages_missing": r.spec["pages_missing"]}
+
+
+def revision_of(spec: Optional[dict], ex: Optional[dict] = None) -> dict:
+    """The matched reference's printed revision, from the drawing spec's title block (and revision-kind notes). ``missing`` when the sheet prints none: never guessed
+    from the filename. Shape: {"status": present | missing | unreadable, "value": text | None}."""
+    texts: list[str] = []
+    uncertain = False
+    for pg in (spec or {}).get("pages", [])[:1]:
+        rv = (pg.get("title_block") or {}).get("revision") or {}
+        val = rv.get("value")
+        if isinstance(val, dict):
+            for k, v in val.items():
+                t = (v.get("text") if isinstance(v, dict) else v) or ""
+                if str(t).strip():
+                    texts.append(f"{k} {t}".strip())
+        elif val:
+            texts.append(str(val))
+        uncertain = uncertain or rv.get("status") == "unreadable"
+    for n in (ex or {}).get("notes", []):
+        if n.get("kind") == "revision" and (n.get("text") or "").strip():
+            texts.append(" ".join(n["text"].split()))
+            uncertain = uncertain or bool(n.get("uncertain"))
+    if not texts:
+        return {"status": "missing", "value": None}
+    return {"status": "unreadable" if uncertain else "present", "value": "; ".join(dict.fromkeys(texts))}
 
 
 # ------------------------------------------------------------------ geometry compatibility (unrelated / wrong reference detection)
@@ -226,7 +252,7 @@ def inv_units(r) -> str:
     return ""
 
 
-# ------------------------------------------------------------------ reference notes (verbatim, provenance, never invented)
+# ------------------------------------------------------------------ reference notes (verbatim only, provenance kept in the records, never invented)
 
 def add_reference_notes(r, dd) -> set:
     """The reference's manufacturing notes, verbatim, in one block in the sheet's notes zone, headed with their provenance. Returns the carried note ids."""
@@ -241,7 +267,9 @@ def add_reference_notes(r, dd) -> set:
     nz = reg["notes"]
     import textwrap
     width_chars = max(20, int((nz.w - 0.008) / 0.0026))          # ~2.6 mm per character at the note font; the zone is narrower than the title block
-    lines = textwrap.wrap(f"REFERENCE NOTES FROM SOURCE DRAWING ({ex['source']['filename']}); FOR REVIEW:", width_chars)
+    # The block holds ONLY the reference's own note text, verbatim. No heading or "see source PDF"-style filler is typed onto the sheet (spec 02: never
+    # substitute a placeholder for the actual notes); provenance lives in reference/resolution.json, the extraction record and the replication report.
+    lines: list[str] = []
     for n in notes:
         lines += textwrap.wrap(" ".join(n["text"].split()), width_chars) or [""]
         carried.add(n["id"])

@@ -172,7 +172,9 @@ class SolidWorksWorker:
         ctx.on_stage("members", "running", f"building {len(ir.instances)} structural member(s) in SolidWorks")
         app, pmap, template = connect_sw()
         template = self.template or template
-        rep = compile_solidworks(app, plan, dims, b.cq.feature_map, native_dir, template, pmap, progress=progress, keep_open=False)
+        material = self._resolve_material(ctx, ir, res)
+        rep = compile_solidworks(app, plan, dims, b.cq.feature_map, native_dir, template, pmap, progress=progress, keep_open=False,
+                                 material=material)
         ctx.check_cancel()
         res.notes += list(rep.conventions)
         stray = native_dir / f"{plan.part}_ir.stl"           # the compiler's own pre-reopen export is not the final STL
@@ -202,6 +204,7 @@ class SolidWorksWorker:
                 ctx.on_stage("native_save", "failed", "the saved model would not reopen")
                 return res
             native["reopened"] = True
+            self._material_readback(app, doc, material, getattr(rep, "material", None), res)
             self._interrogate(app, doc, native, res, ir, ctx)
             ctx.check_cancel()
             # ---- STL from THIS reopened document
@@ -223,6 +226,7 @@ class SolidWorksWorker:
                                            "box is centered" if all(abs(v) < 1e-6 for v in st.bounds_min) else "model coordinates"),
                            "exported_at": now()}
                 (ctx.rev_dir / "mesh" / "model.stl.json").write_text(json.dumps(res.stl, indent=2), encoding="utf-8")
+                self._material_sidecar(stl_path, material, sld, res)
             if sha256_file(sld) != native["sha256"]:
                 res.warnings.append("the saved native file changed while it was reopened for verification")
                 native["rebuild_issues"].append("native file hash changed during verification")
@@ -235,6 +239,76 @@ class SolidWorksWorker:
                 except Exception as e:      # noqa: BLE001
                     res.warnings.append(f"closing the reopened document: {type(e).__name__}")
         return res
+
+    # ----------------------------------------------------------------- materials (MTI library; never flattened across bodies)
+    @staticmethod
+    def _resolve_material(ctx: WorkerContext, ir, res: WorkerResult):
+        """One resolution for the weldment. Members that name DIFFERENT materials are not merged into one grade: nothing is assigned,
+        the conflict is recorded and the per-body read-back shows what the bodies carry."""
+        from pipeline.materials import runner as mr
+        texts = sorted({(m.material or "").strip() for m in ir.members if (m.material or "").strip()})
+        out_dir = ctx.rev_dir / "validation"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            if not texts:
+                resolution = mr.resolve_for_part({}, out_dir)
+            elif len(texts) > 1:
+                resolution = {"status": "ambiguous", "assignable": False, "chosen": None, "review_required": True,
+                              "label": "Members name different materials: " + "; ".join(texts),
+                              "review_reasons": ["Mixed member materials cannot be applied as one part material; SOLIDWORKS 2025 has no body-level "
+                                                 "material setter in its API, so each body's material is reported, not assigned."],
+                              "drawing": {"status": "ambiguous", "raw_text": "; ".join(texts), "alternatives": texts}}
+                mr._atomic_write(out_dir / "material_resolution.json", resolution)
+            else:
+                resolution = mr.resolve_for_part({"material": texts[0]}, out_dir)
+        except Exception as e:      # noqa: BLE001 - material work never fails the build
+            res.warnings.append(f"material resolution failed: {type(e).__name__}: {e}")
+            return None
+        res.material = {"resolution": resolution}
+        if not resolution.get("assignable"):
+            res.warnings.append(f"material not assigned: {resolution.get('label')}")
+        return resolution
+
+    @staticmethod
+    def _material_readback(app, doc, resolution, ver, res: WorkerResult) -> None:
+        """Read the material back from the REOPENED document (name, database) and from each body."""
+        if resolution is None or res.material is None:
+            return
+        try:
+            import contextlib
+            from pipeline.materials import native as nm
+            ch = resolution.get("chosen") or {}
+            ver = dict(ver or {})
+            cm = nm.registered_database(app, ch["sw_database"]) if ch.get("sw_database") and Path(ch["sw_database"]).is_file() else None
+            with (cm if cm is not None else contextlib.nullcontext()):
+                mat = nm.read_material(doc)
+                bodies = nm.body_materials(doc)
+            ver["reopen"] = {"opened": True, "material": mat}
+            if ver.get("status") == "assigned_verified":
+                if mat.get("name") == ch.get("sw_material_name"):
+                    ver["reopen_verified"] = True
+                else:
+                    ver["status"] = "assignment_failed"
+                    ver.setdefault("errors", []).append(f"reopened file reads {mat.get('name')!r}, expected {ch.get('sw_material_name')!r}")
+            ver["bodies"] = bodies
+            res.material["native"] = ver
+        except Exception as e:      # noqa: BLE001
+            res.warnings.append(f"material read-back failed: {type(e).__name__}: {e}")
+
+    @staticmethod
+    def _material_sidecar(stl_path: Path, resolution, sld: Path, res: WorkerResult) -> None:
+        if resolution is None or res.material is None:
+            return
+        try:
+            from pipeline.materials import runner as mr
+            ver = res.material.get("native")
+            side = mr.write_sidecar(stl_path, resolution, ver, sld, (ver or {}).get("config") or "",
+                                    units="unspecified (STL is unitless); see model.stl.json for the inferred unit",
+                                    per_body=(ver or {}).get("bodies"))
+            if side is not None:
+                res.material["sidecar"] = "mesh/" + side.name
+        except Exception as e:      # noqa: BLE001
+            res.warnings.append(f"material sidecar failed: {type(e).__name__}: {e}")
 
     # ----------------------------------------------------------------- helpers
     @staticmethod

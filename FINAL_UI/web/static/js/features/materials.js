@@ -10,7 +10,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var h = function () { return McA.dom.h.apply(null, arguments); };
   var MV = function () { return McA.materialview; };
-  var HELP_FILES = ['material_resolution.json', 'material_native.json', 'material_costing.json', 'appearance.json'];
+  var HELP_FILES = ['material_resolution.json', 'material_native.json', 'appearance.json'];
 
   var S = { settings: null, error: '', busy: false };
   var cache = {};                 // 'session|part' -> {state, data, error, seq}
@@ -87,7 +87,7 @@
     var tbody = h('tbody'), more = h('button', { type: 'button', class: 'btn ghost sm', text: 'Show more' });
     var rej = h('div');
     var wrap = h('div', { class: 'tbl-wrap mat-prev-wrap', tabindex: '0', role: 'region', 'aria-label': 'Materials in this catalog' }, h('table', { class: 'tbl mat-prev' }, h('caption', { class: 'sr-only', text: 'Catalog materials' }),
-      h('thead', null, h('tr', null, ['Material', 'Aliases', 'Density', 'Price per kg', 'Native in SolidWorks'].map(function (c) { return h('th', { scope: 'col', text: c }); }))), tbody));
+      h('thead', null, h('tr', null, ['Material', 'Aliases', 'Density', 'Native in SolidWorks'].map(function (c) { return h('th', { scope: 'col', text: c }); }))), tbody));
     function drawTabs() {
       tabs.replaceChildren();
       sources.forEach(function (s) {
@@ -100,16 +100,15 @@
       tbody.replaceChildren();
       cur.rows.forEach(function (m) {
         tbody.append(h('tr', null,
-          h('td', null, h('strong', { text: m.label }), h('div', { class: 'mono mat-id', text: m.id })),
+          h('td', null, h('strong', { text: m.label }), h('div', { class: 'mono mat-id', text: m.id }), m.needs_confirmation ? h('div', { class: 'reason is-warn', text: 'Needs confirmation: ' + m.confirmation_reason }) : null),
           h('td', { text: (m.aliases || []).join(', ') || '-' }),
           h('td', { class: 'num', text: MV().density(m.density_kg_m3) }),
-          h('td', { class: 'num', text: MV().price(m.price_per_kg, m.currency) }),
           h('td', { text: MV().nativeWord(m, cur.source) })));
       });
-      if (!cur.rows.length && !cur.loading) tbody.append(h('tr', null, h('td', { colspan: '5', class: 'reason', text: cur.error || 'No materials match.' })));
+      if (!cur.rows.length && !cur.loading) tbody.append(h('tr', null, h('td', { colspan: '4', class: 'reason', text: cur.error || 'No materials match.' })));
       var info = cur.info;
       meta.textContent = cur.loading ? 'Loading…' : cur.error ? '' : 'Showing ' + cur.rows.length + ' of ' + cur.total + ' material' + (cur.total === 1 ? '' : 's') + '.';
-      note.textContent = info ? 'Currency ' + info.currency + (info.price_basis ? ' · price basis: ' + String(info.price_basis).replace(/_/g, ' ') : '') + (info.sha256 ? ' · catalog hash ' + String(info.sha256).slice(0, 12) : '') : '';
+      note.textContent = info ? (info.classes ? info.classes + ' classes' : '') + (info.sha256 ? (info.classes ? ' · ' : '') + 'catalog hash ' + String(info.sha256).slice(0, 12) : '') : '';
       more.hidden = cur.rows.length >= cur.total;
       rej.replaceChildren();
       if (info && info.rejected) {
@@ -158,7 +157,6 @@
   function statusChip(info) {
     return h('span', { class: 'badge-c mat-chip ' + (info.kind || ''), 'data-tone': info.tone, 'data-status': info.id || '' }, McA.icons.get(info.icon || 'info', 14), h('span', { text: info.label }));
   }
-  function costChip(text, ill) { return h('span', { class: 'mat-cost' }, h('span', { class: 'mono', text: text }), ill ? h('span', { class: 'mat-ill', text: 'illustrative' }) : null); }
   function btn(label, icon, fn, attrs) {
     var b = h('button', Object.assign({ type: 'button', class: 'btn ghost sm' }, attrs || {}), icon ? McA.icons.get(icon, 14) : null, h('span', { text: label }));
     if (fn) b.addEventListener('click', fn); return b;
@@ -184,8 +182,7 @@
       box.append(h('p', { class: 'reason', text: MV().NOT_EVALUATED_DETAIL }));
       if (d.has_extraction) box.append(btn('Resolve from saved extraction', 'refresh', function () { refreshPart(ctx); }, { class: 'btn secondary sm' }));
     } else {
-      var c = sum.cost;
-      box.append(h('div', { class: 'mat-part-c' }, h('span', { class: 'k', text: 'Material cost' }), c.available ? costChip(c.text, c.illustrative) : h('span', { class: 'mat-unavail', text: MV().UNAVAILABLE })));
+      box.append(h('div', { class: 'mat-part-c' }, h('span', { class: 'k', text: 'Mass' }), h('span', { class: sum.massText === MV().UNAVAILABLE ? 'mat-unavail' : 'mono', text: sum.massText })));
       if (d.from_saved_extraction) box.append(h('p', { class: 'reason', text: 'From the saved extraction, not yet built.' }));
       if (d.stale) box.append(h('p', { class: 'reason is-warn', text: 'The material library changed since this result. Refresh it in Pipeline Results.' }));
     }
@@ -194,7 +191,7 @@
 
   /* ── actions ───────────────────────────────────────────────────────────── */
   function refreshPart(ctx) {
-    return McA.api.refreshPartMaterial(ctx.session, ctx.part).then(function (d) { setData(ctx, d); batch.keys = ''; toast('Material re-read from the saved extraction. Mass and cost are from the last build.', 'ok'); }, function (e) { toast('Could not refresh the material: ' + err(e), 'err'); });
+    return McA.api.refreshPartMaterial(ctx.session, ctx.part).then(function (d) { setData(ctx, d); batch.keys = ''; toast('Material re-read from the saved extraction. Mass is from the last build.', 'ok'); }, function (e) { toast('Could not refresh the material: ' + err(e), 'err'); });
   }
   function applyOverride(ctx, id, catalogId, reason) {
     return McA.api.setMaterialOverride(ctx.session, ctx.part, { material_id: id, catalog_id: catalogId || undefined, reason: reason, user: '' }).then(function (d) { setData(ctx, d); batch.keys = ''; toast('Manual override saved. It takes effect on the next run.', 'ok'); return true; },
@@ -235,14 +232,16 @@
     box.append(sub('Catalog match'));
     if (!ch) { box.append(h('p', { class: 'reason', text: 'No catalog material is selected.' })); return box; }
     box.append(row('Material', ch.label), row('Catalog entry', ch.material_id, 'mono'), row('Catalog', (ch.catalog_id || '') + ' (' + (ch.catalog_source || 'unknown source') + ')'),
-      row('Catalog hash', ch.catalog_sha256 ? String(ch.catalog_sha256).slice(0, 12) : '', 'mono'), row('Density', MV().density(ch.density_kg_m3)), row('Price', MV().price(ch.price_per_kg, ch.currency, ch.price_basis)),
+      row('Catalog hash', ch.catalog_sha256 ? String(ch.catalog_sha256).slice(0, 12) : '', 'mono'), row('Density', MV().density(ch.density_kg_m3)),
       row('SolidWorks material', ch.sw_material_name || 'assigned at build'));
+    if (ch.confirmation_reason) box.append(h('p', { class: 'reason is-warn', text: 'Needs confirmation: ' + ch.confirmation_reason }));
     if (d.stale) box.append(h('div', { class: 'banner is-warn', role: 'status' }, McA.icons.get('warn', 18), h('span', { text: 'Out of date: ' + (d.stale_reasons || []).join(' ') + ' Use Refresh to re-read the material with the current library.' })));
     return box;
   }
   function nativeBlock(d) {
     var nv = d.native, box = h('div', { class: 'mat-block' });
     box.append(sub('Native read-back (SolidWorks)'));
+    if (nv && nv.reopen_verified) box.append(row('Saved file re-read', 'verified after reopening'));
     if (!nv) { box.append(h('p', { class: 'reason', text: 'Not built yet: nothing was read back from SolidWorks.' })); return box; }
     var rq = nv.requested || {}, ac = nv.actual || {};
     box.append(row('Status', nv.status), row('Requested material', rq.name), row('Requested library', rq.database), row('Actual material', ac.name), row('Actual library', ac.database),
@@ -251,19 +250,21 @@
     box.append(h('p', { class: 'reason', text: 'From the last SolidWorks build.' }));
     return box;
   }
-  function costBlock(d) {
-    var box = h('div', { class: 'mat-block' }), c = d.costing, ci = MV().costInfo(c), nv = d.native || {}, ms = nv.mass || {};
-    box.append(sub('Mass and material cost'));
-    if (!c) { box.append(h('p', { class: 'reason', text: 'No mass or cost yet. They are measured on the SolidWorks part during a build.' })); box.append(h('div', { class: 'mat-line' }, h('span', { class: 'k', text: 'Net material cost' }), h('span', { class: 'mat-unavail', text: MV().UNAVAILABLE }))); return box; }
-    var disp = c.display || {};
-    box.append(row('Volume', disp.volume || (ms.volume_m3 ? fnum(ms.volume_m3 * 1e6, 'cm³', 4) : '')), row('Mass', disp.mass || (ms.mass_kg ? fnum(ms.mass_kg, 'kg', 4) : '')),
-      row('Price per kg', MV().price(c.inputs && c.inputs.price_per_kg, c.currency, c.price_basis)));
-    box.append(h('div', { class: 'ov-line mat-net' }, h('span', { class: 'k', text: 'Net material cost' }), ci.available ? costChip(ci.text, ci.illustrative) : h('span', { class: 'mat-unavail', text: MV().UNAVAILABLE })));
-    if (!ci.available) box.append(h('p', { class: 'reason', text: ci.reason }));
-    if (ci.available && c.stock_cost !== null && c.stock_cost !== undefined) box.append(row('Stock cost (with yield)', disp.stock_cost));
-    if (ci.label) box.append(h('p', { class: 'mat-ill-label', text: ci.label }));
-    box.append(h('p', { class: 'reason', text: c.excludes || MV().CAVEAT }));
-    (c.warnings || []).forEach(function (w) { box.append(h('p', { class: 'reason is-warn', text: w })); });
+  function massBlock(d, ctx) {
+    var box = h('div', { class: 'mat-block' }), nv = d.native || {}, ms = nv.mass || {}, sc = d.sidecar;
+    box.append(sub('Mass and model appearance'));
+    if (!d.native) { box.append(h('p', { class: 'reason', text: 'No mass yet. It is measured on the SolidWorks part during a build.' })); return box; }
+    box.append(row('Volume', ms.volume_m3 ? fnum(ms.volume_m3 * 1e6, 'cm³', 4) : ''), row('Mass', ms.mass_kg ? fnum(ms.mass_kg, 'kg', 4) : ''));
+    (nv.bodies || []).length > 1 && box.append(h('p', { class: 'reason', text: 'Multi-body part: the material is applied to the part; each body is read back below. SolidWorks 2025 has no body-level material setter, so bodies are never assigned separately.' }));
+    (nv.bodies || []).forEach(function (bd) { box.append(row('Body ' + (bd.name || '?'), bd.material ? (bd.material.name || 'none') : (bd.error || 'not read'))); });
+    if (sc) {
+      var ap = sc.appearance || {};
+      box.append(row('Model colour', (ap.color || '') + (ap.fallback ? ' (class fallback: this record has no swatch)' : ' (swatch)')),
+        row('Sidecar matches STL', sc.stl_matches ? 'yes' : 'no: it belongs to a different STL file'));
+      if (ctx && sc.file) box.append(h('p', { class: 'row2' }, h('a', { class: 'btn ghost sm', href: McA.api.partFileURL(ctx.session, ctx.part, sc.file), download: sc.file, 'aria-label': 'Download the material sidecar' }, McA.icons.get('download', 14), 'Download sidecar (' + sc.file + ')'),
+        h('a', { class: 'btn ghost sm', href: McA.api.partStlURL(ctx.session, ctx.part), download: ctx.part + '.stl', 'aria-label': 'Download the STL' }, McA.icons.get('download', 14), 'Download STL')));
+    } else box.append(h('p', { class: 'reason', text: 'No STL sidecar yet.' }));
+    (nv.errors || []).forEach(function (w) { box.append(h('p', { class: 'reason is-warn', text: w })); });
     box.append(h('p', { class: 'reason', text: 'From the last SolidWorks build.' }));
     return box;
   }
@@ -293,8 +294,8 @@
     });
     ensureOptions().then(function (rs) {
       rs.forEach(function (r) {
-        var g = h('optgroup', { label: r.source === 'company' ? 'Company library: ' + (r.label || r.catalog_id) : 'Demo catalog (synthetic prices)' });
-        r.materials.forEach(function (m) { g.append(h('option', { value: m.id, 'data-cat': r.catalog_id, text: m.label + ' (' + m.id + ')' + (m.price_per_kg === null ? ' - no price' : '') })); });
+        var g = h('optgroup', { label: r.source === 'company' ? 'Company library: ' + (r.label || r.catalog_id) : 'Generic demo catalog' });
+        r.materials.forEach(function (m) { g.append(h('option', { value: m.id, 'data-cat': r.catalog_id, text: m.label + (m.needs_confirmation ? ' [needs confirmation]' : '') + ' (' + m.id + ')' })); });
         sel.append(g);
       });
       if (!rs.length) sel.append(h('option', { value: '', disabled: true, text: 'Catalogs could not be loaded' }));
@@ -348,9 +349,9 @@
     var res = d.resolution;
     body.append(h('div', { class: 'mat-head' }, statusChip(st), h('strong', { class: 'mat-title', text: MV().titleOf(d) }),
       res.selection_source === 'manual_override' ? h('span', { class: 'badge-c warn', text: 'Manual override' }) : null));
-    if (d.from_saved_extraction) body.append(h('div', { class: 'banner' }, McA.icons.get('info', 18), h('span', { text: 'Resolved from the saved extraction, not yet built. Native read-back, mass and cost appear after the next run.' })));
-    else body.append(h('p', { class: 'reason', text: 'Native read-back, mass, cost and colour are from the last build.' }));
-    body.append(evidenceBlock(res), catalogBlock(d), nativeBlock(d), costBlock(d), overrideBlock(ctx, d, body), filesBlock(d, ctx));
+    if (d.from_saved_extraction) body.append(h('div', { class: 'banner' }, McA.icons.get('info', 18), h('span', { text: 'Resolved from the saved extraction, not yet built. Native read-back and mass appear after the next run.' })));
+    else body.append(h('p', { class: 'reason', text: 'Native read-back, mass and colour are from the last build.' }));
+    body.append(evidenceBlock(res), catalogBlock(d), nativeBlock(d), massBlock(d, ctx), overrideBlock(ctx, d, body), filesBlock(d, ctx));
     (res.catalog_warnings || []).forEach(function (w) { body.append(h('p', { class: 'reason is-warn', text: w })); });
   }
 
@@ -365,23 +366,17 @@
   }
   function compactOf(key) { return batch.data && batch.data.parts ? batch.data.parts[key] || null : null; }
 
-  /* Table cells: material (status chip with icon + name) and material cost, kept apart from the run (API) cost. */
+  /* Table cell: material (status chip with icon + name). Material prices were removed; the run (API) cost lives in Pipeline Results. */
   function materialCell(key) {
     var c = compactOf(key);
     if (!c) return h('span', { class: 'reason', text: batch.state === 'error' ? 'unavailable' : 'Loading…' });
     var i = MV().compactInfo(c);
     return h('span', { class: 'mat-cell' }, statusChip({ id: c.status || 'not_evaluated', label: i.label, icon: i.icon, tone: i.tone, kind: i.kind }), i.evaluated ? h('span', { class: 'mat-cell-t', text: i.title }) : null);
   }
-  function costCell(key) {
-    var c = compactOf(key);
-    if (!c) return h('span', { class: 'reason', text: batch.state === 'error' ? 'unavailable' : 'Loading…' });
-    var i = MV().compactInfo(c);
-    return i.costText === MV().UNAVAILABLE ? h('span', { class: 'mat-unavail', text: MV().UNAVAILABLE }) : costChip(i.costText, i.illustrative);
-  }
   function batchLine(keys) {
     var d = batchFor(keys);
-    if (!d) return batch.state === 'error' ? 'Material totals unavailable.' : '';
-    var t = MV().batchText(d), api = d.api_cost && d.api_cost.parts_with_cost ? ' Run (API) cost for these parts is reported separately in Pipeline Results > Cost.' : '';
+    if (!d) return batch.state === 'error' ? 'Material status unavailable.' : '';
+    var t = MV().batchText(d), api = d.api_cost && d.api_cost.parts_with_cost ? ' Actual API cost for these parts is in Pipeline Results > Cost.' : '';
     return t ? t + api : '';
   }
   function runCatalogNode() {
@@ -396,7 +391,7 @@
 
   McA.materials = {
     cached: cached, entry: entry, load: loadPart, onChange: function (fn) { listeners.push(fn); }, batchFor: batchFor, compactOf: compactOf, renderSection: renderSection,
-    openCatalog: openCatalog, materialCell: materialCell, costCell: costCell, batchLine: batchLine, runCatalogNode: runCatalogNode, focusControl: focusControl, settings: function () { return S.settings; }, statusChip: statusChip,
+    openCatalog: openCatalog, materialCell: materialCell, batchLine: batchLine, runCatalogNode: runCatalogNode, focusControl: focusControl, settings: function () { return S.settings; }, statusChip: statusChip,
     reloadSettings: loadSettings,
     libError: function () { var l = S.settings && S.settings.library; return S.error || (l && l.error) || ''; },
     init: function () {

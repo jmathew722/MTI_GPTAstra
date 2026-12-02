@@ -14,7 +14,8 @@ from typing import Optional
 from pipeline.materials.catalog import Catalog, MaterialRecord
 from pipeline.materials.extraction import MaterialExtraction, normalize, summary_line
 
-STATUSES = ("matched", "not_specified", "unmatched", "ambiguous", "override_pending", "assigned_verified", "assignment_failed")
+STATUSES = ("matched", "not_specified", "unmatched", "ambiguous", "override_pending", "assigned_verified", "assignment_failed",
+            "existing_native", "not_in_library", "conflict")
 _DASHES = dict.fromkeys(map(ord, "‐‑‒–—−"), "-")
 _GRADE_TOKEN = re.compile(r"\b(?:[a-z]{0,2}\d{2,5}[a-z]?(?:\.\d+)?|t\d{1,4}|h\d{2}|o|sae|aisi|astm)\b")
 _NUM_TOKEN = re.compile(r"\d{2,5}(?:\.\d+)?")
@@ -80,14 +81,29 @@ def suggestions(query: str, catalogs: list[Catalog], limit: int = 5) -> list[dic
 
 def _chosen(rec: MaterialRecord, cat: Catalog) -> dict:
     return {"material_id": rec.id, "label": rec.label, "catalog_id": cat.catalog_id, "catalog_source": cat.source, "catalog_path": cat.path,
-            "catalog_sha256": cat.sha256, "density_kg_m3": rec.density_kg_m3, "price_per_kg": rec.price_per_kg, "currency": rec.currency,
-            "price_basis": rec.price_basis, "sw_material_name": rec.sw_material_name, "sw_database": rec.sw_database,
-            "appearance": rec.appearance, "classification": rec.classification}
+            "catalog_sha256": cat.sha256, "density_kg_m3": rec.density_kg_m3,
+            "sw_material_name": rec.sw_material_name, "sw_database": rec.sw_database,
+            "appearance": rec.appearance, "classification": rec.classification, "swatch": rec.swatch,
+            "confirmation_reason": rec.confirmation_reason}
+
+
+def _needs_confirmation(res: dict, rec: MaterialRecord) -> bool:
+    """A placeholder / alternative / generic-stock name is never assigned from the drawing text alone."""
+    if not rec.confirmation_reason:
+        return False
+    res.update(status="ambiguous", review_required=True, assignable=False, selection_source=None)
+    res["review_reasons"].append(f"'{rec.label}' is in the library but {rec.confirmation_reason}; choose the actual material explicitly.")
+    res["needs_confirmation"] = {"id": rec.id, "label": rec.label, "reason": rec.confirmation_reason}
+    return True
 
 
 def resolve(extraction: Optional[MaterialExtraction], *, company: Optional[Catalog] = None, demo: Optional[Catalog] = None,
-            standard: Optional[Catalog] = None, override: Optional[dict] = None, legacy_text: str = "") -> dict:
-    """Return the material resolution record (JSON-serialisable). ``override`` = {"material_id", "catalog_id"?, "reason", "user"?}."""
+            standard: Optional[Catalog] = None, override: Optional[dict] = None, legacy_text: str = "",
+            existing_native: Optional[dict] = None) -> dict:
+    """Return the material resolution record (JSON-serialisable). ``override`` = {"material_id", "catalog_id"?, "reason", "user"?}.
+    Precedence (spec 03): explicit user choice > verified existing native material (model-driven conversion, ``existing_native`` =
+    {"name", "database"}) > the drawing's material > unambiguous approved alias.  A conflict between the existing native material and the
+    drawing is reported with both values, never resolved silently."""
     me = normalize(extraction, legacy_text)
     catalogs = [c for c in (company, demo, standard) if c is not None]
     res: dict = {
@@ -135,6 +151,31 @@ def resolve(extraction: Optional[MaterialExtraction], *, company: Optional[Catal
                            (f" (drawing: {me.raw_text})" if me.raw_text else " (the drawing names no material)") + ".")
         return res
 
+    if existing_native and (existing_native.get("name") or "").strip():
+        ex_name = existing_native["name"]
+        hit = None
+        for c in catalogs:
+            hit = next((r for r in c.records if (r.sw_material_name or "") == ex_name or norm(r.label) == norm(ex_name)), None)
+            if hit is not None:
+                hit_cat = c
+                break
+        res["existing_native"] = {"name": ex_name, "database": existing_native.get("database") or ""}
+        if hit is not None and company is not None and hit_cat is not company:
+            hit = None      # found only in the SOLIDWORKS standard / demo library: not one of MTI's materials
+        if hit is None:
+            res.update(status="not_in_library", label=f"Existing material {ex_name!r} is not in the active library",
+                       review_required=True, assignable=False)
+            reasons.append("The part already carries a material that is not in the company (MTI) library; it is preserved, not replaced, unless you choose a replacement.")
+            return res
+        draw_hits = exact_matches(me.normalized_candidate or me.raw_text or "", hit_cat) if me.status == "specified" else []
+        if me.status == "specified" and draw_hits and all(h.id != hit.id for h in draw_hits):
+            res.update(status="conflict", review_required=True, assignable=False, chosen=_chosen(hit, hit_cat), selection_source="existing_native")
+            reasons.append(f"Conflict: the part carries {hit.label!r} but the reference drawing says {me.raw_text!r}. Choose one explicitly.")
+            return res
+        res.update(status="existing_native", chosen=_chosen(hit, hit_cat), selection_source="existing_native", assignable=True,
+                   label=hit.label)
+        return res
+
     if me.status == "not_specified":
         res["status"] = "not_specified"
         res["label"] = "No material specified on drawing"
@@ -159,6 +200,7 @@ def resolve(extraction: Optional[MaterialExtraction], *, company: Optional[Catal
         hits = exact_matches(query, company)
         if len(hits) == 1:
             res.update(status="matched", chosen=_chosen(hits[0], company), selection_source="drawing", assignable=True)
+            _needs_confirmation(res, hits[0])
             return res
         if len(hits) > 1:
             res.update(status="ambiguous", review_required=True)
@@ -181,8 +223,10 @@ def resolve(extraction: Optional[MaterialExtraction], *, company: Optional[Catal
         hits = exact_matches(query, cat)
         if len(hits) == 1:
             res.update(status="matched", chosen=_chosen(hits[0], cat), selection_source="drawing", assignable=True)
+            if _needs_confirmation(res, hits[0]):
+                return res
             if cat.source == "demo":
-                reasons.append("Matched a generic demo entry (illustrative prices); not an approved company material.")
+                reasons.append("Matched a generic demo entry (generic, not a company grade); not an approved company material.")
             return res
         if len(hits) > 1:
             res.update(status="ambiguous", review_required=True)

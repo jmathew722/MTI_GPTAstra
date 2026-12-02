@@ -35,6 +35,7 @@ def isolated(monkeypatch):
     for d in ("final", "parts", "data"):
         (root / d).mkdir()
     monkeypatch.setattr(catmod, "find_standard_library", lambda: None)   # never parse the 25 MB installed library
+    monkeypatch.setenv("MTI_MATERIALS_PATH", "__none__")                  # the confidential MTI library is opt-in for tests
     mat._CACHE.clear()
     yield root
 
@@ -62,18 +63,17 @@ def up(name, data):
 def test_settings_roundtrip_and_validation():
     r = client.get("/api/materials/settings").json()
     assert r["settings"]["use_demo"] is True and r["library"]["active"] is False and r["active_source"] == "demo"
-    assert client.put("/api/materials/settings", json={"yield_fraction": 0.8, "strict": True}).json()["settings"]["yield_fraction"] == 0.8
-    assert client.put("/api/materials/settings", json={"yield_fraction": 1.5}).status_code == 400
-    assert client.put("/api/materials/settings", json={"clear_yield": True}).json()["settings"]["yield_fraction"] is None
+    s = client.put("/api/materials/settings", json={"yield_fraction": 0.8, "strict": True}).json()["settings"]   # legacy key: accepted, ignored
+    assert s["strict"] is True and "yield_fraction" not in s
     saved = json.loads(mat.settings_path().read_text())
-    assert saved["strict"] is True and "catalog_path" in saved
+    assert saved["strict"] is True and "catalog_path" in saved and "yield_fraction" not in saved
     assert mat.env_for_runs()["SOLIDFLOW_MATERIAL_SETTINGS"] == str(mat.settings_path())
 
 
 def test_catalog_preview_demo_search_and_paging():
     r = client.get("/api/materials/catalog?source=demo").json()
     assert r["total"] == 3 and {m["id"] for m in r["materials"]} == {"demo-steel", "demo-copper", "demo-pla"}
-    assert all(m["price_per_kg"] is not None and m["currency"] == "USD" for m in r["materials"])
+    assert all("price_per_kg" not in m and "currency" not in m for m in r["materials"])      # material prices were removed
     assert client.get("/api/materials/catalog?source=demo&q=copper").json()["total"] == 1
     assert len(client.get("/api/materials/catalog?source=demo&limit=1").json()["materials"]) == 1
     assert client.get("/api/materials/catalog?source=company").status_code == 404
@@ -162,11 +162,10 @@ def test_part_material_composes_files_and_flags_stale(isolated):
     out = add_part("P1")
     write_resolution(out)
     (out / "material_native.json").write_text(json.dumps({"status": "assigned_verified", "actual": {"name": "x"}}))
-    (out / "material_costing.json").write_text(json.dumps({"available": True, "net_material_cost": 1.5, "currency": "USD", "display": {"net_material_cost": "1.50 USD"},
-                                                           "label": "Illustrative material estimate - not a supplier quote"}))
+    (out / "material_costing.json").write_text(json.dumps({"available": True, "net_material_cost": 1.5, "currency": "USD"}))   # an OLD run's file
     r = client.get(f"/api/parts/{SESSION}/P1/material").json()
     assert r["evaluated"] and r["native"]["status"] == "assigned_verified" and r["from_saved_extraction"] is False and r["stale"] is False
-    assert r["demo_prices"] is True
+    assert r["demo_catalog"] is True and "costing" not in r and "material_costing.json" not in r["files"]    # old cost files are never read
     d = library(isolated)                                          # a company library appears after the result was produced -> stale
     client.post("/api/materials/library", json={"path": str(d)})
     r = client.get(f"/api/parts/{SESSION}/P1/material").json()
@@ -206,7 +205,7 @@ def test_refresh_without_solidworks_uses_saved_extraction():
     j = r.json()
     assert j["evaluated"] and j["from_saved_extraction"] is True and j["has_extraction"]
     assert j["resolution"]["status"] == "matched" and j["resolution"]["chosen"]["material_id"] == "demo-steel"
-    assert j["costing"] is None and j["native"] is None                # nothing is invented without a build
+    assert "costing" not in j and j["native"] is None                  # nothing is invented without a build
 
 
 def test_refresh_keeps_last_build_verdict():
@@ -221,20 +220,33 @@ def test_refresh_keeps_last_build_verdict():
     assert j["resolution"]["status"] == "assigned_verified"
 
 
-def test_batch_totals_unknown_is_not_zero():
+def test_batch_reports_status_and_api_cost_but_no_material_price():
     a, b = add_part("B1"), add_part("B2")
     add_part("B3")
     for o in (a, b):
         write_resolution(o)
-    (a / "material_costing.json").write_text(json.dumps({"available": True, "net_material_cost": 2.0, "currency": "USD"}))
-    (b / "material_costing.json").write_text(json.dumps({"available": False, "reason": "No material is verified", "net_material_cost": None, "currency": "USD"}))
+    (a / "material_costing.json").write_text(json.dumps({"available": True, "net_material_cost": 2.0, "currency": "USD"}))   # old run file: ignored
     r = client.get("/api/materials/batch", params={"parts": [f"{SESSION}|B1", f"{SESSION}|B2", f"{SESSION}|B3"]}).json()
-    assert r["priced_parts"] == 1 and r["unpriced_parts"] == 2 and r["partial"] is True
-    assert r["totals"]["USD"]["value"] == 2.0 and r["evaluated_parts"] == 2 and r["total_parts"] == 3
-    assert r["parts"][f"{SESSION}|B3"]["evaluated"] is False
-    assert "separately" in r["api_cost"]["note"] and "api_cost_usd" in r["parts"][f"{SESSION}|B1"]
-    r2 = client.get("/api/materials/batch", params={"parts": [f"{SESSION}|B3"]}).json()     # nothing priced: no totals, never a zero total
-    assert r2["totals"] == {} and r2["priced_parts"] == 0 and r2["unpriced_parts"] == 1
+    assert r["evaluated_parts"] == 2 and r["total_parts"] == 3 and r["parts"][f"{SESSION}|B3"]["evaluated"] is False
+    assert not any(k in r for k in ("priced_parts", "unpriced_parts", "totals", "partial"))
+    assert "cost" not in r["parts"][f"{SESSION}|B1"] and "api_cost_usd" in r["parts"][f"{SESSION}|B1"]
+    assert "material prices are not estimated" in r["api_cost"]["note"]
+
+
+def test_mti_library_is_the_default_company_library_when_present(monkeypatch):
+    p = catmod.MTI_LIB_DEFAULT
+    if not p.is_file():
+        p = Path(__file__).resolve().parents[3] / "SolidFlow_Implementation" / "inputs" / catmod.MTI_LIB_NAME
+    if not p.is_file():
+        pytest.skip("MTI USA Materials.sldmat is not on this machine")
+    monkeypatch.setenv("MTI_MATERIALS_PATH", str(p))
+    mat._CACHE.clear()
+    r = client.get("/api/materials/settings").json()
+    assert r["library"]["active"] and r["library"]["origin"] == "mti" and r["library"]["entries"] == 139 and r["library"]["classes"] == 11
+    cat = client.get("/api/materials/catalog?source=company&limit=200").json()
+    assert cat["total"] == 139 and cat["path"] == "" and all("price_per_kg" not in m for m in cat["materials"])
+    ph = next(m for m in cat["materials"] if m["label"] == "PURCHASED")
+    assert ph["needs_confirmation"] and ph["confirmation_reason"]
 
 
 def test_appearance_404_then_hash_guard():

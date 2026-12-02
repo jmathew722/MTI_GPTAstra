@@ -150,7 +150,7 @@
   /** The top key-bar cost for the SELECTED part: live telemetry while it runs, the pipeline ledger otherwise. */
   function costKey(state) {
     var sel = state.parts && state.parts.selected;
-    var empty = { state: 'empty', status: 'unpriced', text: 'Part cost ' + DASH, partText: DASH, runText: DASH, source: null,
+    var empty = { state: 'empty', status: 'unpriced', text: 'API cost ' + DASH, partText: DASH, runText: DASH, source: null,
                   title: 'No cost recorded for this part yet' };
     if (!sel) return empty;
     var run = state.run || {};
@@ -169,8 +169,8 @@
     var text;
     if (running) {
       var unavailable = part && part.s === 'unpriced' && (!runFig || runFig.s === 'unpriced') && cost;
-      text = unavailable ? 'Part cost unavailable' : 'This run ' + (runTxt || DASH) + ' · Part ' + (partTxt || DASH);
-    } else text = part.s === 'unpriced' ? 'Part cost unavailable' : 'Part cost ' + partTxt;
+      text = unavailable ? 'API cost unavailable' : 'This run ' + (runTxt || DASH) + ' · Part ' + (partTxt || DASH);
+    } else text = part.s === 'unpriced' ? 'API cost unavailable' : 'API cost ' + partTxt;
     var title = (part ? 'Part total ' + (part.v === null || part.v === undefined ? 'unavailable' : part.v + ' USD') + ' (' + statusNote(part.s) + ')' : 'Part total not recorded yet') +
       (runFig ? '. This run ' + (runFig.v === null || runFig.v === undefined ? 'unavailable' : runFig.v + ' USD') + ' (' + statusNote(runFig.s) + ')' : '') +
       (cost && cost.as_of ? '. Updated ' + cost.as_of : '');

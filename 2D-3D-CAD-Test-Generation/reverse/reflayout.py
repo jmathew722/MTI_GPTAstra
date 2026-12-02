@@ -112,7 +112,7 @@ def apply_reference(plan: dict, ref: dict, ext: dict, frame=None, replicate: boo
     roles = [r_ for r_ in ("front", "top", "right") if r_ in rects and plan["views"].get(r_)]
 
     def role_aspect(role: str) -> float:
-        hd, vd = planner._view_dims(plan["views"][role], ext)
+        hd, vd = planner.role_dims(plan["views"], role, ext)
         return hd / vd
 
     def ref_aspect(v: dict) -> float:
@@ -145,7 +145,13 @@ def apply_reference(plan: dict, ref: dict, ext: dict, frame=None, replicate: boo
                     fc, vc = byid[fid]["center_norm"], byid[vid]["center_norm"]
                     dx, dy = vc[0] - fc[0], vc[1] - fc[1]
                     third = plan.get("projection", "third") == "third"
-                    ok = (abs(dy) <= abs(dx) and (dx > 0) == third) if role == "right" else (abs(dx) < abs(dy) and (dy < 0) == third)
+                    in_band = abs(dy) <= abs(dx) if role == "right" else abs(dx) < abs(dy)
+                    on_side = (dx > 0) == third if role == "right" else (dy < 0) == third
+                    # The projected view takes its orientation from where it is placed (SOLIDWORKS unfolds it from the base), so a source that puts the
+                    # depth view BELOW a plan base (a front elevation under the plan) is reproduced by placing it there. The side only matters when the two
+                    # projected views are told apart by it alone (identical silhouettes).
+                    same_shape = abs(math.log(role_aspect("top") / role_aspect("right"))) < 0.03 if "top" in roles and "right" in roles else False
+                    ok = in_band and (on_side or not same_shape)
                     cost += 0.0 if ok else 2.0
         if cost < best_cost - 1e-9:
             best_cost, best_assign, runner = cost, perm, best_cost

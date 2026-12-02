@@ -14,19 +14,20 @@ from pathlib import Path
 from typing import Optional
 
 from pipeline.materials import catalog as cat
-from pipeline.materials import costing, native, resolver
+from pipeline.materials import mass as massmod, native, resolver
 from pipeline.materials.extraction import MaterialExtraction, normalize, validate_citations
 
 log = logging.getLogger(__name__)
 
-SETTINGS_ENV = "SOLIDFLOW_MATERIAL_SETTINGS"       # path of the JSON the UI/server writes: {"catalog_path", "use_demo", "yield_fraction", "strict"}
+SETTINGS_ENV = "SOLIDFLOW_MATERIAL_SETTINGS"       # path of the JSON the UI/server writes: {"catalog_path", "use_demo", "use_standard", "strict"}
 OVERRIDE_FILE = "material_override.json"           # written next to a part's outputs by the review UI
-FILES = ("material_resolution.json", "material_native.json", "material_costing.json", "appearance.json")
+FILES = ("material_resolution.json", "material_native.json", "appearance.json")
+LEGACY_FILES = ("material_costing.json",)          # written by builds before 2026-12; never read for prices any more
 NEUTRAL = {"color": "#9AA0A8", "metalness": 0.2, "roughness": 0.6}
 
 
 def load_settings() -> dict:
-    s = {"catalog_path": "", "use_demo": True, "use_standard": True, "yield_fraction": None, "strict": False}
+    s = {"catalog_path": "", "use_demo": True, "use_standard": True, "strict": False}
     p = os.environ.get(SETTINGS_ENV)
     if p and Path(p).is_file():
         try:
@@ -46,7 +47,12 @@ def build_catalogs(settings: Optional[dict] = None, native_dir: Optional[Path] =
             out["warnings"] += out["company"].errors
         except cat.CatalogError as e:
             out["warnings"].append(f"Company material library not usable ({e}); falling back to the demo catalog.")
-    if s.get("use_demo", True) or out["company"] is None:
+    if out["company"] is None:
+        try:
+            out["company"] = cat.load_mti_library(native_dir or _native_dir())
+        except cat.CatalogError as e:
+            out["warnings"].append(f"MTI material library not usable ({e}).")
+    if out["company"] is None or s.get("use_demo", True):
         try:
             out["demo"] = cat.load_demo()
             try:
@@ -112,32 +118,102 @@ def resolve_for_part(raw_extraction: dict, out: Path, *, page_texts: Optional[di
     return res
 
 
+def _sha(path) -> Optional[str]:
+    try:
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest() if path and Path(path).is_file() else None
+    except OSError:
+        return None
+
+
 def appearance_for(resolution: dict, verification: Optional[dict], stl: Optional[Path], run_id: str = "", config: str = "") -> dict:
-    """Viewer appearance sidecar. Verified assignment -> the record's colour; anything else -> neutral and labelled a preview."""
+    """Viewer appearance. Verified assignment -> the record's swatch colour (or its labelled class fallback); anything else -> neutral
+    grey labelled a preview. Never derived from UI colour: the material must be verified on the native part first."""
     ch = resolution.get("chosen") or {}
     verified = bool(verification and verification.get("status") == "assigned_verified")
-    sha = hashlib.sha256(Path(stl).read_bytes()).hexdigest() if stl and Path(stl).is_file() else None
+    sha = _sha(stl)
     app = ch.get("appearance") or {}
     use = verified and bool(app.get("color"))
-    return {"schema_version": 1, "artifact": Path(stl).name if stl else None, "artifact_sha256": sha, "job_id": run_id, "configuration": config,
+    swatch = ch.get("swatch") or {}
+    fallback = bool(use and (swatch.get("fallback") or app.get("source") == "class_fallback"))
+    if use and fallback:
+        caption = "This MTI record has no swatch colour: a neutral colour for its material class is shown (appearance only)."
+    elif use:
+        caption = "Colour from the material's own swatch (appearance only, not a finish specification)."
+    else:
+        caption = "Preview only: the material is not verified on the native part, so the model is shown in neutral grey."
+    return {"schema_version": 2, "artifact": Path(stl).name if stl else None, "artifact_sha256": sha, "job_id": run_id, "configuration": config,
             "material_id": ch.get("material_id") if verified else None, "material_label": ch.get("label") if verified else None,
             "status": "assigned_verified" if verified else (resolution.get("status") or "unmatched"), "verified": verified,
             "color": app["color"] if use else NEUTRAL["color"], "metalness": app["metalness"] if use else NEUTRAL["metalness"],
-            "roughness": app["roughness"] if use else NEUTRAL["roughness"],
-            "source": "catalog" if use else "neutral",
-            "caption": ("Illustrative appearance, not a finish specification." if use else
-                        "Preview only: the material is not verified on the native part, so the model is shown in neutral grey."),
-            "per_body": None}
+            "roughness": app["roughness"] if use else NEUTRAL["roughness"], "transparency": app.get("transparency", 0.0) if use else 0.0,
+            "source": ("swatch" if not fallback else "class_fallback") if use else "neutral", "fallback": fallback,
+            "optical": swatch.get("optical") if use else {}, "shaders": (swatch.get("shaders") or [])[:6] if use else [],
+            "caption": caption, "per_body": None}
+
+
+def write_sidecar(stl: Path, resolution: dict, verification: Optional[dict], native_file: Optional[Path], config: str = "",
+                  units: str = "unspecified (STL is unitless)", per_body: Optional[list] = None) -> Optional[Path]:
+    """``<model>.material.json`` next to the STL, bound to the STL's SHA-256 and the native file's, so a stale or swapped STL is detected.
+    Returns the sidecar path (None without an STL)."""
+    stl = Path(stl) if stl else None
+    if stl is None or not stl.is_file():
+        return None
+    ch = resolution.get("chosen") or {}
+    ver = verification or {}
+    verified = ver.get("status") == "assigned_verified"
+    appr = appearance_for(resolution, verification, stl, config=config)
+    db = ch.get("sw_database")
+    side = {
+        "schema_version": 1, "kind": "solidflow.material_sidecar",
+        "stl": {"name": stl.name, "sha256": _sha(stl), "bytes": stl.stat().st_size, "units": units},
+        "native": {"name": Path(native_file).name if native_file else None, "sha256": _sha(native_file), "configuration": config},
+        "material": {"verified": verified, "status": appr["status"], "name": ch.get("sw_material_name") if verified else None,
+                     "label": ch.get("label") if verified else None, "classification": ch.get("classification") if verified else None,
+                     "catalog_id": ch.get("catalog_id"), "database_sha256": ch.get("catalog_sha256"),
+                     "database_name": Path(db).name if db else None, "density_kg_m3": ch.get("density_kg_m3") if verified else None,
+                     "selection_source": resolution.get("selection_source"),
+                     "readback": {"after_assign": ver.get("actual"), "after_reopen": (ver.get("reopen") or {}).get("material"),
+                                  "reopen_verified": bool(ver.get("reopen_verified")), "mass_kg": (ver.get("mass") or {}).get("mass_kg")}},
+        "appearance": {k: appr[k] for k in ("color", "metalness", "roughness", "transparency", "source", "fallback", "optical", "shaders", "caption")},
+        "per_body": per_body,
+        "note": "STL carries geometry only. This sidecar is the material record; the colour is an appearance approximation of the swatch.",
+    }
+    out = stl.with_suffix(".material.json")
+    _atomic_write(out, side)
+    return out
+
+
+def apply_to_output_copy(sw_app, sldprt_copy, out_dir: Path, *, existing: Optional[dict] = None, reference_text: str = "",
+                         override: Optional[dict] = None, settings: Optional[dict] = None, catalogs: Optional[dict] = None,
+                         authorize_write: bool = False) -> dict:
+    """The 3D->2D hook (spec 03): resolve the material of an EXISTING part and, when authorised, assign it on an output COPY.
+
+    * ``existing`` = the material read from the source part ({"name","database"}); with a reference drawing's ``reference_text`` a
+      mismatch is a ``conflict`` (reported, nothing changed);
+    * a non-MTI existing material is preserved (``not_in_library``) unless an explicit ``override`` is given;
+    * ``sldprt_copy`` must be an output COPY: the source part is never opened for writing here.
+    Writes material_resolution.json / material_native.json in ``out_dir`` and returns {"resolution", "native"}."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cs = catalogs or build_catalogs(settings)
+    me = normalize(None, str(reference_text or ""))
+    res = resolver.resolve(me, company=cs["company"], demo=cs["demo"], standard=cs["standard"], override=override, existing_native=existing)
+    res["catalog_warnings"] = cs["warnings"]
+    ver = None
+    if authorize_write and res.get("assignable") and (res.get("chosen") or {}).get("sw_database") and res.get("selection_source") != "existing_native":
+        ver = native.apply_on_copy(sw_app, sldprt_copy, res["chosen"])
+    _atomic_write(out_dir / "material_resolution.json", res)
+    _atomic_write(out_dir / "material_native.json", ver or {"status": res.get("status"), "note": "No native material step ran."})
+    return {"resolution": res, "native": ver}
 
 
 def finalize(out: Path, resolution: Optional[dict], sw_report, *, run_id: str = "", settings: Optional[dict] = None, sw_app=None) -> dict:
-    """After the build: write the native verification, costing and appearance files and fold the final status back into the resolution.
-    Returns the summary stored in ir_report.json. Never raises."""
+    """After the build: write the native verification, mass, appearance and STL sidecar files and fold the final status back into the
+    resolution. Returns the summary stored in ir_report.json. Never raises."""
     out = Path(out)
     try:
         if resolution is None:
             return {}
-        s = settings or load_settings()
         ver = getattr(sw_report, "material", None) if sw_report is not None else None
         status = resolution.get("status")
         if ver and ver.get("status") in ("assigned_verified", "assignment_failed"):
@@ -158,21 +234,17 @@ def finalize(out: Path, resolution: Optional[dict], sw_report, *, run_id: str = 
         _atomic_write(out / "material_native.json", ver or {"status": status, "note": "No native material step ran."})
         ch = resolution.get("chosen") or {}
         verified = bool(ver and ver.get("status") == "assigned_verified")
-        mass = (ver or {}).get("mass") or {}
-        est = costing.estimate(volume_m3=getattr(sw_report, "volume_m3", None), density_kg_m3=(ver or {}).get("density_kg_m3") or ch.get("density_kg_m3"),
-                               price_per_kg=ch.get("price_per_kg") if verified else None, currency=ch.get("currency") or "USD",
-                               native_mass_kg=mass.get("mass_kg"), density_verified=verified, yield_fraction=s.get("yield_fraction"),
-                               price_basis=ch.get("price_basis") or "", catalog_version=str(ch.get("catalog_sha256") or "")[:12],
-                               demo=(ch.get("catalog_source") == "demo"))
-        if not verified and not est.get("reason"):
-            est["reason"] = "No material is verified on the native part, so the cost is unavailable."
-        _atomic_write(out / "material_costing.json", est)
+        nm = (ver or {}).get("mass") or {}
+        mi = massmod.mass_info(volume_m3=getattr(sw_report, "volume_m3", None), density_kg_m3=(ver or {}).get("density_kg_m3") or ch.get("density_kg_m3"),
+                               native_mass_kg=nm.get("mass_kg"), density_verified=verified)
         stl = Path(sw_report.stl) if sw_report is not None and getattr(sw_report, "stl", None) else None
-        _atomic_write(out / "appearance.json", appearance_for(resolution, ver, stl, run_id, (ver or {}).get("config") or ""))
+        cfg = (ver or {}).get("config") or ""
+        _atomic_write(out / "appearance.json", appearance_for(resolution, ver, stl, run_id, cfg))
+        side = write_sidecar(stl, resolution, ver, getattr(sw_report, "sldprt", None), cfg) if stl else None
         return {"status": status, "label": resolution.get("label"), "material_id": ch.get("material_id") if verified else None,
                 "selection_source": resolution.get("selection_source"), "review_required": bool(resolution.get("review_required")) or (
-                    ch and not verified), "cost_available": bool(est.get("available")), "net_material_cost": est.get("net_material_cost"),
-                "currency": est.get("currency"), "mass_kg": est.get("mass_kg"), "files": list(FILES)}
+                    ch and not verified), "mass_kg": mi.get("mass_kg"), "mass_available": bool(mi.get("available")),
+                "sidecar": side.name if side else None, "files": list(FILES)}
     except Exception as e:      # noqa: BLE001
         log.warning("Material finalize failed: %s", e)
         return {"status": "assignment_failed", "error": f"{type(e).__name__}: {e}"}
@@ -182,8 +254,7 @@ def load_summary(part_dir: Path) -> dict:
     """What the UI shows for a part: the four JSON files that exist, plus a compact header. Missing files are simply absent."""
     part_dir = Path(part_dir)
     out: dict = {}
-    for name, key in (("material_resolution.json", "resolution"), ("material_native.json", "native"), ("material_costing.json", "costing"),
-                      ("appearance.json", "appearance")):
+    for name, key in (("material_resolution.json", "resolution"), ("material_native.json", "native"), ("appearance.json", "appearance")):
         p = part_dir / name
         if p.is_file():
             try:

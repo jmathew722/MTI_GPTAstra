@@ -59,7 +59,7 @@
       h('div', { class: 'pcard-m' }, statusChip(p, batch), p.has_output && McA.scorecache ? McA.scorecache.badge(McA.scorecache.get(p.name)) : null, h('span', { class: 'badge-c', text: sheets }),
         p.has_overview ? h('span', { class: 'badge-c', text: 'Overview' }) : null, p.has_marked ? h('span', { class: 'badge-c', text: 'Marked' }) : null,
         p.source_format ? h('span', { class: 'badge-c mono', text: String(p.source_format).toUpperCase() }) : null),
-      p.has_output && McA.materials ? h('div', { class: 'pcard-mat' }, McA.materials.materialCell(sess + '|' + p.name), h('span', { class: 'mat-cell-c' }, h('span', { class: 'k', text: 'Material cost ' }), McA.materials.costCell(sess + '|' + p.name))) : null,
+      p.has_output && McA.materials ? h('div', { class: 'pcard-mat' }, McA.materials.materialCell(sess + '|' + p.name)) : null,
       h('div', { class: 'pcard-a' },
         h('button', { class: 'btn act act-open', type: 'button', text: 'Open', onclick: function () { McA.openPart(sess, p.name); } }),
         p.has_output ? h('button', { class: 'btn act act-gold', type: 'button', text: 'Results', onclick: function () { McA.openPart(sess, p.name, 'results'); } }) : null)));
@@ -73,7 +73,6 @@
         h('td', { class: 'num', text: r.timestamp || McA.dom.fmtTime(r.epoch) }),
         h('td', null, McA.scorecache ? McA.scorecache.badge(McA.scorecache.get(r.part)) : null),
         h('td', null, McA.materials ? McA.materials.materialCell(r.session + '|' + r.part) : null),
-        h('td', null, McA.materials ? McA.materials.costCell(r.session + '|' + r.part) : null),
         h('td', null, h('span', { class: 'pres', 'aria-label': 'Files present' }, keys.map(function (k) { return h('span', { class: 'p' + (pres[k[0]] ? ' on' : ''), title: pres[k[0]] ? 'Present' : 'Not present', text: k[1] }); }))),
         h('td', null, h('div', { class: 'acts' },
           h('button', { class: 'btn act act-open', type: 'button', text: 'Open', onclick: function () { McA.openPart(r.session, r.part); } }),
@@ -81,7 +80,7 @@
     });
     return h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl' },
       h('caption', { class: 'sr-only', text: 'All runs' }),
-      h('thead', null, h('tr', null, ['Part', 'Run time', 'Fidelity score', 'Material', 'Material cost (estimate)', 'Files', 'Actions'].map(function (t) { return h('th', { scope: 'col', text: t }); }))),
+      h('thead', null, h('tr', null, ['Part', 'Run time', 'Fidelity score', 'Material', 'Files', 'Actions'].map(function (t) { return h('th', { scope: 'col', text: t }); }))),
       h('tbody', null, rows)));
   }
 

@@ -126,9 +126,9 @@ test.describe('v6: workspace accordions and results drawer', () => {
     await accSet(page, 'mat', true);
     for (const id of ['mat-lib-lbl', 'mat-lib-line', 'mat-lib-view', 'mat-lib-refresh', 'mat-lib-clear', 'mat-lib-why', 'mat-part']) await expect(page.locator('#' + id), id).toBeVisible();
     await expect(page.locator('#mat-lib-path-box summary')).toBeVisible();
-    // material cost row in Runtime & cost is separate from OpenAI cost
+    // the material row in Runtime & cost is mass only (no price)
     await accSet(page, 'rt', true);
-    await expect(page.locator('#rt-material')).toHaveText(/N\/A|estimate unavailable|\$/);
+    await expect(page.locator('#rt-material')).toHaveText(/N\/A|unavailable|kg/);
     // collapse / expand repeatedly: the same selection comes back each time
     for (let i = 0; i < 4; i++) {
       await accSet(page, 'mat', false); await expect(sum).toHaveText('Steel 1018');

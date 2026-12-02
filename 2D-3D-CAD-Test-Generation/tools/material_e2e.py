@@ -32,7 +32,24 @@ SCENARIOS = {
                    "evidence": [{"page": 1, "region": "title_block", "quote": "MATERIAL: COMPANY ALLOY X"}]},
     "standard": {"status": "specified", "raw_text": "MATERIAL: PLAIN CARBON STEEL", "normalized_candidate": "Plain Carbon Steel",
                  "evidence": [{"page": 1, "region": "title_block", "quote": "MATERIAL: PLAIN CARBON STEEL"}]},
+    # MTI USA Materials.sldmat (needs config/mti/MTI USA Materials.sldmat or $MTI_MATERIALS_PATH): explicit grades, a no-swatch grade,
+    # a different grade on the SAME geometry (M05), and the cases that must NOT assign anything (M04)
+    "mti_1018": {"status": "specified", "raw_text": "MATERIAL: AISI 1018", "normalized_candidate": "AISI 1018",
+     "evidence": [{"page": 1, "region": "title_block", "quote": "MATERIAL: AISI 1018"}]},
+    "mti_6061": {"status": "specified", "raw_text": "MATERIAL: 6061-T6", "normalized_candidate": "6061-T6",
+     "evidence": [{"page": 1, "region": "title_block", "quote": "MATERIAL: 6061-T6"}]},
+    "mti_a36": {"status": "specified", "raw_text": "MATERIAL: ASTM A36 STEEL", "normalized_candidate": "ASTM A36 STEEL",
+     "evidence": [{"page": 1, "region": "title_block", "quote": "MATERIAL: ASTM A36 STEEL"}]},
+    "mti_316": {"status": "specified", "raw_text": "MATERIAL: 316 STAINLESS STEEL", "normalized_candidate": "316 STAINLESS STEEL",
+     "evidence": [{"page": 1, "region": "title_block", "quote": "MATERIAL: 316 STAINLESS STEEL"}]},
+    "mti_placeholder": {"status": "specified", "raw_text": "MATERIAL: PURCHASED", "normalized_candidate": "PURCHASED",
+     "evidence": [{"page": 1, "region": "title_block", "quote": "MATERIAL: PURCHASED"}]},
+    "mti_alternative": {"status": "specified", "raw_text": "MATERIAL: 4130 OR 8620", "normalized_candidate": "4130 OR 8620",
+     "evidence": [{"page": 1, "region": "title_block", "quote": "MATERIAL: 4130 OR 8620"}]},
+    "mti_unknown": {"status": "specified", "raw_text": "MATERIAL: UNOBTAINIUM 9000", "normalized_candidate": "UNOBTAINIUM 9000",
+     "evidence": [{"page": 1, "region": "title_block", "quote": "MATERIAL: UNOBTAINIUM 9000"}]},
 }
+MTI_SCENARIOS = [k for k in SCENARIOS if k.startswith("mti_")]
 
 
 def main() -> int:
@@ -41,8 +58,11 @@ def main() -> int:
     ap.add_argument("--src", type=Path, default=CODE.parent / "FINAL_OUTPUTs", help="folder holding <part>/<part>_extraction.json and plan.json")
     ap.add_argument("--drawing", type=Path, default=None, help="drawing PDF/PNG (images are only used for the saved-plan path's prompts)")
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--scenarios", nargs="*", default=list(SCENARIOS))
+    ap.add_argument("--scenarios", nargs="*", default=[k for k in SCENARIOS if not k.startswith("mti_")])
+    ap.add_argument("--mti", action="store_true", help="run the MTI library scenarios (mti_*)")
     a = ap.parse_args()
+    if a.mti:
+        a.scenarios = list(MTI_SCENARIOS)
 
     from pipeline.ir_pipeline import PartSpec, connect_sw, run_part
     drawing = a.drawing or (CODE.parent / "data" / "inputs" / "drawing_pdfs" / f"{a.part}.PDF")
@@ -66,8 +86,8 @@ def main() -> int:
         if name == "failassign":     # a company catalog whose native database does not exist: the assignment must FAIL and the geometry must survive
             lib = root / "company_lib"
             lib.mkdir(parents=True, exist_ok=True)
-            (lib / "materials.json").write_text(json.dumps({"schema_version": 1, "catalog_id": "co", "currency": "USD", "price_basis": "quote", "materials": [
-                {"id": "alloy-x", "label": "Company Alloy X", "aliases": [], "density_kg_m3": 8000, "price_per_kg": 5.0,
+            (lib / "materials.json").write_text(json.dumps({"schema_version": 1, "catalog_id": "co", "materials": [
+                {"id": "alloy-x", "label": "Company Alloy X", "aliases": [], "density_kg_m3": 8000,
                  "sw_database": "missing.sldmat", "sw_material_name": "Alloy X"}]}), encoding="utf-8")
             (lib / "missing.sldmat").write_bytes(b"")          # present but empty -> the native assignment cannot succeed
             sf = root / "settings.json"
@@ -76,23 +96,28 @@ def main() -> int:
         try:
             r = run_part(PartSpec(a.part, drawing), root, [root], *( [app] if not isinstance(sw, tuple) else list(sw)), reuse_plan=True)
             row.update(sw_ok=r.sw_ok, sldprt=bool(r.sldprt), stl=bool(r.stl), error=r.error, material=r.material, secs=round(time.time() - t0, 1))
-            for f in ("material_resolution.json", "material_native.json", "material_costing.json", "appearance.json"):
+            for f in ("material_resolution.json", "material_native.json", "appearance.json"):
                 p = pd / f
                 row[f] = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+            side = sorted(pd.glob("*.material.json"))
+            row["sidecar"] = json.loads(side[0].read_text(encoding="utf-8")) if side else None
+            row["sidecar_file"] = side[0].name if side else None
         except Exception as e:      # noqa: BLE001
             row.update(error=f"{type(e).__name__}: {e}", secs=round(time.time() - t0, 1))
         rows.append(row)
         m = row.get("material") or {}
-        print(f"[{name}] sw_ok={row.get('sw_ok')} material={m.get('status')} cost={m.get('net_material_cost')} err={row.get('error')}", flush=True)
+        print(f"[{name}] sw_ok={row.get('sw_ok')} material={m.get('status')} mass={m.get('mass_kg')} err={row.get('error')}", flush=True)
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "summary.json").write_text(json.dumps(rows, indent=2, default=str), encoding="utf-8")
-    lines = ["| scenario | SolidWorks built | material status | native material | density kg/m3 | mass kg | cost | note |", "|---|---|---|---|---|---|---|---|"]
+    lines = ["| scenario | SolidWorks built | material status | native material | reopen verified | density kg/m3 | mass kg | colour (source) | note |", "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         nat = r.get("material_native.json") or {}
-        cst = r.get("material_costing.json") or {}
+        mass = (nat.get('mass') or {}).get('mass_kg')
+        ap = (r.get("sidecar") or {}).get("appearance") or {}
         lines.append(f"| {r['scenario']} | {r.get('sw_ok')} | {(r.get('material') or {}).get('status')} | {(nat.get('actual') or {}).get('name')} | "
-                     f"{nat.get('density_kg_m3')} | {cst.get('mass_kg')} | {cst.get('display', {}).get('net_material_cost') or 'unavailable'} | "
-                     f"{(cst.get('reason') or r.get('error') or '')[:90]} |")
+                     f"{nat.get('reopen_verified')} | {nat.get('density_kg_m3')} | {mass if mass is not None else 'unavailable'} | "
+                     f"{ap.get('color')} ({ap.get('source')}) | "
+                     f"{('; '.join(nat.get('errors') or []) or r.get('error') or '')[:90]} |")
     (a.out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return 0 if all(r.get("sw_ok") for r in rows) else 1

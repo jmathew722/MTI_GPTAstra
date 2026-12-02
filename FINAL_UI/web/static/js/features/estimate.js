@@ -128,12 +128,12 @@
     u.notes.forEach(function (n) { box.append(h('p', { class: 'est-detail', text: n })); });
   }
 
-  /* Material cost of the selected part: its own row, never merged with the OpenAI figures above. */
+  /* Mass of the selected part (material PRICES were removed; this row is physical data only). */
   function renderMaterialRow(sl) {
     var M = McA.materials, MV = McA.materialview, t = 'N/A';
     if (sl && M && MV) {
       var d = M.cached({ kind: 'part', session: sl.session, part: sl.part });
-      if (d && d.evaluated) { var c = MV.costInfo(d.costing); t = c.available ? c.text + (c.illustrative ? ' (illustrative)' : '') : MV.UNAVAILABLE; }
+      if (d && d.evaluated) t = MV.mass(d.native);
     }
     setText('rt-material', t);
   }

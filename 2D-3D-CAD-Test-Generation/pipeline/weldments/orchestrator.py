@@ -280,6 +280,12 @@ class Orchestrator:
                             meta={"units": res.stl.get("units"), "native_sha256": res.stl.get("native_sha256")})
                 if (rd / "mesh" / "model.stl.json").is_file():
                     st.register(run_id, rev, "log", "mesh/model.stl.json", producer="native_save", id="stl-info")
+                if (rd / "mesh" / "model.material.json").is_file():
+                    st.register(run_id, rev, "log", "mesh/model.material.json", producer="native_save", id="material-sidecar")
+                if res.material:
+                    (rd / "validation").mkdir(parents=True, exist_ok=True)
+                    (rd / "validation" / "material.json").write_text(json.dumps(res.material, indent=2, default=str), encoding="utf-8")
+                    st.register(run_id, rev, "log", "validation/material.json", producer="native_save", id="material-readback")
         ev = st.events_path(run_id, rev)
         if ev.is_file():
             pass

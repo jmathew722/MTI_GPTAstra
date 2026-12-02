@@ -151,6 +151,7 @@
     var rows = [['Status', refStatusInfo(ref).label], ['Source', SOURCE_KIND[ref.source_kind] || '']];
     if (ref.filename) rows.push(['File', ref.filename + (pagesText(ref.pages) ? ' (' + pagesText(ref.pages) + ')' : '')]);
     if (ref.sha256) rows.push(['SHA-256', shortHash(ref.sha256)]);
+    if (ref.revision && typeof ref.revision === 'object') rows.push(['Revision', ref.revision.status === 'present' ? String(ref.revision.value) : (ref.revision.status === 'unreadable' ? 'Unreadable on the reference' + (ref.revision.value ? ': ' + String(ref.revision.value) : '') : 'Not printed on the reference')]);
     if (ref.link) rows.push(['Linked by', LINK_WORD[ref.link] || ref.link]);
     if (isNum(ref.confidence)) rows.push(['Confidence', Math.round(ref.confidence * 100) + '%']);
     if (ref.extraction_cache) rows.push(['Extraction', CACHE_WORD[ref.extraction_cache] || ref.extraction_cache]);

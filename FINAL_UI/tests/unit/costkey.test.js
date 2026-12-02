@@ -33,7 +33,7 @@ test('no part, or nothing recorded: an em dash, never $0.00', () => {
 test('idle/completed shows the selected part total from the ledger', () => {
   const k = SEL.costKey(state({ ledger: ledger('P1', 'priced', '2.992104') }));
   assert.equal(k.state, 'idle');
-  assert.equal(k.text, 'Part cost $2.99');
+  assert.equal(k.text, 'API cost $2.99');
   assert.equal(k.status, 'priced');
   assert.match(k.title, /2\.992104/);
 });
@@ -52,18 +52,18 @@ test('a running part before the first model call shows a dash for the run and ke
 
 test('partial is prefixed Est. and explained; unpriced says unavailable and is never zero', () => {
   const p = SEL.costKey(state({ ledger: ledger('P1', 'partial', '1.50') }));
-  assert.equal(p.text, 'Part cost Est. $1.50');
+  assert.equal(p.text, 'API cost Est. $1.50');
   assert.equal(p.status, 'partial');
   assert.match(p.title, /partial/i);
   const u = SEL.costKey(state({ ledger: ledger('P1', 'unpriced', null) }));
-  assert.equal(u.text, 'Part cost unavailable');
+  assert.equal(u.text, 'API cost unavailable');
   assert.equal(u.status, 'unpriced');
   assert.ok(!/\$/.test(u.text));
 });
 
 test('tiny priced costs never round down to $0.00; an explicit priced zero does show $0.00', () => {
-  assert.equal(SEL.costKey(state({ ledger: ledger('P1', 'priced', '0.004') })).text, 'Part cost <$0.01');
-  assert.equal(SEL.costKey(state({ ledger: ledger('P1', 'priced', '0') })).text, 'Part cost $0.00');
+  assert.equal(SEL.costKey(state({ ledger: ledger('P1', 'priced', '0.004') })).text, 'API cost <$0.01');
+  assert.equal(SEL.costKey(state({ ledger: ledger('P1', 'priced', '0') })).text, 'API cost $0.00');
 });
 
 test('retries: the part total keeps accumulating while the run total restarts', () => {
@@ -82,7 +82,7 @@ test('partial/unpriced live statuses are honoured', () => {
   const k = SEL.costKey(state({ run: live({ run_cost_usd: '1.0', part_total_cost_usd: '1.0', pricing_status: 'partial', part_pricing_status: 'partial' }) }));
   assert.equal(k.text, 'This run Est. $1.00 \u00b7 Part Est. $1.00');
   const u = SEL.costKey(state({ run: live({ run_cost_usd: null, part_total_cost_usd: null, pricing_status: 'unpriced', part_pricing_status: 'unpriced' }) }));
-  assert.equal(u.text, 'Part cost unavailable');
+  assert.equal(u.text, 'API cost unavailable');
 });
 
 /* ---- progress presentation helpers (Stage 2, task 2.1) ---- */

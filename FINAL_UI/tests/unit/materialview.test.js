@@ -36,40 +36,36 @@ test('saved-extraction results are labelled as such', () => {
   assert.equal(M.statusInfo(part('matched', { from_saved_extraction: true })).label, 'Matched from saved extraction');
 });
 
-test('cost: unknown is never zero, illustrative prices carry the label', () => {
-  assert.equal(M.costInfo(null).text, 'estimate unavailable');
-  assert.equal(M.costInfo({ available: false, reason: 'No material is verified' }).reason, 'No material is verified');
-  assert.equal(M.costInfo({ available: true, net_material_cost: null }).available, false);
-  const c = M.costInfo({ available: true, net_material_cost: 1.5, currency: 'USD', display: { net_material_cost: '1.50 USD' }, label: 'Illustrative material estimate — not a supplier quote' });
-  assert.equal(c.text, '1.50 USD'); assert.equal(c.illustrative, true); assert.equal(c.label, M.ILLUSTRATIVE);
-  assert.ok(!/^0(\.0+)? /.test(M.costInfo({ available: false }).text));
-  assert.equal(M.costInfo({ available: true, net_material_cost: 0, currency: 'USD' }).available, true);
+test('mass: unknown is unavailable, never zero; no cost or price API remains', () => {
+  assert.equal(M.mass(null), 'unavailable');
+  assert.equal(M.mass({ mass: { mass_kg: 0 } }), 'unavailable');
+  assert.equal(M.mass({ mass: { mass_kg: 0.785 } }), '0.785 kg');
+  for (const k of ['costInfo', 'price', 'ILLUSTRATIVE', 'CAVEAT']) assert.equal(M[k], undefined, k + ' was removed with material pricing');
 });
 
-test('price and density never invent values', () => {
-  assert.equal(M.price(null, 'USD'), 'price not set'); assert.equal(M.price(undefined), 'price not set');
-  assert.equal(M.price(4, 'USD', 'quote_2026'), '4.00 USD/kg (quote 2026)');
+test('density never invents a value', () => {
   assert.equal(M.density(7850), '7,850 kg/m³'); assert.equal(M.density(null), 'density not stated');
 });
 
-test('batch text: unpriced parts are named, currencies are not summed, nothing priced is not a total', () => {
+test('batch text names how many parts were evaluated and never mentions money', () => {
   const t = (o) => M.batchText(o);
-  assert.equal(t({ total_parts: 3, priced_parts: 1, unpriced_parts: 2, totals: { USD: { value: 2, display: '2.00 USD' } } }),
-    'Material cost: 2.00 USD for 1 priced part; estimate unavailable for 2 (not counted as zero).');
-  assert.match(t({ total_parts: 2, priced_parts: 2, unpriced_parts: 0, totals: { USD: { value: 3, display: '3.00 USD' }, EUR: { value: 1, display: '1.00 EUR' } } }), /3\.00 USD \+ 1\.00 EUR for 2 priced parts\.$/);
-  assert.equal(t({ total_parts: 2, priced_parts: 0, unpriced_parts: 2, totals: {} }), 'Material cost: estimate unavailable for 2 of 2 parts.');
-  assert.equal(t(null), ''); assert.equal(t({ total_parts: 0, priced_parts: 0, unpriced_parts: 0, totals: {} }), '');
+  assert.equal(t({ total_parts: 3, evaluated_parts: 1 }), 'Materials evaluated for 1 of 3 parts.');
+  assert.equal(t({ total_parts: 1, evaluated_parts: 0 }), 'Materials evaluated for 0 of 1 part.');
+  assert.equal(t(null), ''); assert.equal(t({ total_parts: 0, evaluated_parts: 0 }), '');
+  assert.ok(!/cost|price|USD/i.test(t({ total_parts: 3, evaluated_parts: 1, totals: { USD: { value: 2 } }, priced_parts: 1 })));
 });
 
 test('compact record for tables', () => {
-  assert.equal(M.compactInfo({ evaluated: false }).costText, 'estimate unavailable');
-  const c = M.compactInfo({ evaluated: true, status: 'assigned_verified', material_label: 'Steel', cost: { available: true, display: '1.50 USD', label: 'Illustrative material estimate — not a supplier quote' } });
-  assert.equal(c.title, 'Steel'); assert.equal(c.costText, '1.50 USD'); assert.equal(c.illustrative, true); assert.equal(c.icon, 'check');
-  assert.equal(M.compactInfo({ evaluated: true, status: 'unmatched', cost: { available: false } }).costText, 'estimate unavailable');
+  assert.equal(M.compactInfo({ evaluated: false }).evaluated, false);
+  const c = M.compactInfo({ evaluated: true, status: 'assigned_verified', material_label: 'Steel', mass_kg: 1.25, cost: { available: true, display: '1.50 USD' } });
+  assert.equal(c.title, 'Steel'); assert.equal(c.icon, 'check'); assert.equal(c.massText, '1.25 kg');
+  assert.equal(c.costText, undefined); assert.equal(c.illustrative, undefined);          // a stale server payload cannot bring prices back
+  assert.equal(M.compactInfo({ evaluated: true, status: 'unmatched' }).massText, 'unavailable');
+  assert.match(M.compactInfo({ evaluated: true, status: 'conflict' }).label, /Conflict/);
 });
 
 test('library and run-catalog lines', () => {
-  assert.equal(M.libraryLine({ active: false }), 'No company library. Using the demo catalog.');
+  assert.equal(M.libraryLine({ active: false }), 'No company library. Using the generic demo catalog.');
   assert.equal(M.libraryLine({ active: true, name: 'Acme', entries: 12, rejected: 1 }), 'Acme · 12 materials · 1 rejected');
   assert.equal(M.libraryLine({ active: true, name: 'A', entries: 1, rejected: 0 }), 'A · 1 material');
   assert.match(M.libraryLine({ active: false, error: 'boom' }), /not usable: boom/);
@@ -81,7 +77,7 @@ test('library and run-catalog lines', () => {
 test('viewer appearance: applied only when the server says it matches and is verified', () => {
   const ok = { viewer_apply: true, color: '#A5ABB4', metalness: 0.8, roughness: 0.35, material_label: 'Steel' };
   const d = M.appearanceDecision(ok);
-  assert.equal(d.apply, true); assert.equal(d.caption, 'Illustrative appearance, not a finish specification');
+  assert.equal(d.apply, true); assert.equal(d.caption, 'Appearance only (swatch colour), not a finish specification');
   const no = Object.assign({}, ok, { viewer_apply: false, stl_matches: false });
   assert.equal(M.appearanceDecision(no).apply, false);
   assert.match(M.appearanceDecision(no).caption, /different model/);

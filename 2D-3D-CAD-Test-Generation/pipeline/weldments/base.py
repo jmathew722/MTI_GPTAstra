@@ -39,6 +39,7 @@ class WorkerResult:
     cut_list: list = field(default_factory=list)    # native cut-list rows: {description, quantity, length, ...}
     notes: list = field(default_factory=list)
     warnings: list = field(default_factory=list)
+    material: Optional[dict] = None                 # {resolution, native (assign + reopen read-back), bodies, sidecar}; never flattened
 
 
 class Worker(Protocol):

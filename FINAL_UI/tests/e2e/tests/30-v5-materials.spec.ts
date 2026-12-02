@@ -173,11 +173,8 @@ test.describe('v5: materials', () => {
     await expect(sec).toContainText('Native read-back');
     await expect(sec).toContainText('Requested material');
     await expect(sec).toContainText('0.6594 kg');
-    await expect(sec).toContainText('0.99 USD');
-    await expect(sec).toContainText('Illustrative material estimate — not a supplier quote');
-    await expect(sec).toContainText('Material only');
+    expect(await sec.innerText()).not.toMatch(/cost|price|USD|illustrative/i);             // material pricing was removed
     await expect(sec).toContainText('From the last SolidWorks build');
-    await expect(sec).toContainText('material_costing.json');
     await expect(sec).toContainText('appearance.json');
     expect(await sec.innerText()).not.toMatch(/hidden[\\/]server/);                  // absolute server paths never reach the page
     await expect(page.locator('#res-root .res-link[data-sec="material"]')).toHaveAttribute('data-tone', 'green');
@@ -202,9 +199,6 @@ test.describe('v5: materials', () => {
     await shot(page, 'results-material-ambiguous-1440x900.png');
     await resultsMaterial(page, sid, P.nocost);
     sec = page.locator('#res-pane [data-sec="material"]');
-    await expect(sec).toContainText('estimate unavailable');
-    await expect(sec).toContainText('no price');
-    await expect(sec).not.toContainText('Illustrative material estimate');
     await resultsMaterial(page, sid, P.legacy);
     sec = page.locator('#res-pane [data-sec="material"]');
     await expect(sec).toContainText('Not evaluated yet');
@@ -246,18 +240,15 @@ test.describe('v5: materials', () => {
     expect(after.live).toBe(before.live);
   });
 
-  test('99 Projects and Recent: material and material cost are their own columns; unknown is never zero', async ({ page }) => {
+  test('99 Projects and Recent: material column only; no material cost column or price text', async ({ page }) => {
     await useSession(page, sid, P.ok, '#/projects');
     const line = page.locator('#proj-mat-line');
-    await expect(line).toContainText('estimate unavailable', { timeout: 15_000 });
-    await expect(line).toContainText('not counted as zero');
-    await expect(page.locator('#proj-body table th', { hasText: 'Material cost (estimate)' })).toBeVisible();
+    await expect(line).toContainText('Materials evaluated for', { timeout: 15_000 });
+    await expect(page.locator('#proj-body table th', { hasText: 'Material cost' })).toHaveCount(0);
     const row = page.locator('#proj-body tbody tr', { hasText: P.ok });
     await expect(row).toContainText('Verified on part');
-    await expect(row).toContainText('0.99 USD');
     const legacy = page.locator('#proj-body tbody tr', { hasText: P.legacy });
     await expect(legacy).toContainText('Not evaluated yet');
-    await expect(legacy).toContainText('estimate unavailable');
     await expect(page.locator('#proj-body')).not.toContainText(/\b0\.00 USD/);
     await shot(page, 'projects-material-1440x900.png');
     expect(serious(await new AxeBuilder({ page }).include('#page-projects').analyze())).toEqual([]);

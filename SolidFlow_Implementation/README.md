@@ -1,0 +1,5 @@
+# SolidFlow — drawing fidelity and MTI materials upgrade
+
+Start with `MASTER_CLAUDE_PROMPT.md` in Claude Code opened at the actual SolidFlow repository root. Place this package in a separate requirements folder in the repository (do not replace existing source). The numbered docs are mandatory implementation contracts, not claims that changes have already been made. The supplied database is copied unchanged under `inputs/`; a generated inventory is included for audit. Never commit API keys or customer drawings to a public repository.
+
+Priority: preserve existing working pipelines; repair 3D→2D drawing output; integrate one material service across all flows; remove material pricing only; execute end-to-end tests on the Windows machine with SolidWorks open. No repository, live SolidWorks session, reference drawings or API key were accessible to the author of this package; Claude Code must discover those locally and report any unavailable prerequisites. Exact reference replication is a target, not a guarantee for drawings with unreadable or absent information.

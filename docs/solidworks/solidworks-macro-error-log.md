@@ -1237,3 +1237,30 @@ The full entry was kept local; add it here.
 - **Rule:** a boolean result that is possible is not necessarily right: never intersect a
   multi-solid shape in one call.
 - **Test:** `test_iou_of_disjoint_members_counts_every_solid`.
+
+## E060 — 3D->2D: the side view was planned transposed, and a replication source with the elevation BELOW the plan lost two of its three views
+
+- **Symptom (2026-12-02, A001151E, `115C_ir`, Match-reference replication):** `source view V1 (Front) / V2 (Right) / V3 (Bottom) was not reproduced`; the generated sheet had the plan view in the lower-left corner, the 3.25 x 1.5 elevation squeezed above it, no side view, and every source note floating at its source position with nothing under it. In Standard mode the same part's side view (SOLIDWORKS projects it 1.5 wide x 2.75 tall) overlapped the isometric: the planner had sized it 2.75 x 1.5.
+- **Root cause (two):** (1) `planner` took each projected view's size from the *standard-named* view (`*Right` = z by y). A view unfolded from a `*Top` base to the right is the base's neighbour in projection (width = depth, height = the base's height), so for any base that is not `*Front` the rectangle was transposed. (2) `reflayout.apply_reference` (replication) charged a +2 cost when the "top" role was not ABOVE the base (third angle). The source here puts the 3.25 x 1.5 elevation BELOW the plan, which is where SOLIDWORKS unfolds the front elevation of a plan base, so the correct assignment (front=V1, top=V3, right=V2) lost to "front = none".
+- **Fix:** `planner.role_dims` (base axes; above/below keeps the base width and shows the depth; beside keeps the base height and shows the depth) used by `_ortho_rects` and by the reference matcher. In replication the side of a projected view only matters when the two projected views have the same silhouette; position, not the label, decides orientation.
+- **Result:** all three source views are reproduced (view centre deviation max 0.43 mm); unintended clipping and verbatim-note mismatches fall (see `outputs/solidflow_upgrade/after*/`).
+- **Rule:** a projected view's size comes from its base, never from the name of the standard view on that side.
+- **Tests:** `test_projected_view_dims_follow_the_base_not_the_standard_view_names`, `test_replication_reproduces_all_three_source_views_with_the_elevation_below_the_plan` (`tests/test_reverse_v9.py`).
+
+## E061 — `IDrawingDoc.AutoDimension` is not a drawing-view auto dimension (probe, no code uses it)
+
+- **Probe (2026-12-02, SOLIDWORKS 2025 SP5, `tools/probe_autodim.py`, a COPY of a generated drawing):** `IDrawingDoc.AutoDimension(swAutodimEntitiesAll, Baseline, Below, Baseline, Right)` with a view selected returns `swAutodimStatusSuccess (0)` and adds no dimension (15 display dimensions before and after, per view unchanged). The status codes (`NoActiveSketch`, `SketchIsEmpty`, `SketchIsOverDefined`, ...) and the parameters show it dimensions an active (drawing) sketch, not a model view.
+- **Decision:** the drawing's "auto dimension" is the feature-aware dimensioner (geometry-derived, read-back verified) plus `InsertModelAnnotations3` when the part carries marked dimensions; "auto arrange" is `IModelDocExtension.AlignDimensions(swAlignDimensionType_AutoArrange)` (E-less, validated 2025-11). `AutoDimension` is not wired anywhere: it would report success while doing nothing.
+- **Rule:** never treat `Success` from `AutoDimension` as dimensions created; count dimensions before and after.
+
+## E062 — Reference notes were headed with a placeholder line typed onto the sheet
+
+- **Symptom:** Match-reference runs without replication put `REFERENCE NOTES FROM SOURCE DRAWING (<file>); FOR REVIEW:` at the top of the notes block (spec 02: never substitute a placeholder or summary for the actual notes).
+- **Fix:** the block holds only the source's note text, verbatim; provenance stays in `reference/resolution.json`, the extraction and the replication report. `replicate.placeholder_notes` scans every placed note (all sheets) for placeholder wording and fails the part as `needs_review` (a phrase the source itself prints is its own text and is not flagged).
+- **Tests:** `test_reference_notes_block_has_only_the_source_text_no_heading`, `test_placeholder_wording_is_flagged_but_the_sources_own_text_is_not`, `test_placeholder_note_blocks_a_verified_status`.
+
+## E063 — A scan label was set too large for its box and ran off the sheet ("MODEL No. 90 B")
+
+- **Symptom:** the title block's `MODEL No. 90 B` note rendered past the right page edge (`clipped / off-sheet text`, R-clipping high). `note_height_pt` sized notes from the OCR box HEIGHT only; a scan's lettering box is taller than the sheet font is wide.
+- **Fix:** also fit the longest line into the source box width (glyph ~0.55 x height; 3 pt floor). Text the SOURCE prints at its own page edge (e.g. CHARTPAK LEEDS, MASS. SPH 10732) is reported as `source_clipping` (inherited, medium) and still blocks `verified`, never silently passed or moved.
+- **Tests:** `test_note_font_is_fitted_into_the_source_box_width_so_a_border_label_is_not_clipped`, `test_text_at_the_sources_own_page_edge_is_an_inherited_clip_not_a_defect`.

@@ -1,5 +1,11 @@
 # Changelog
 
+## v9 (2026-12-02, branch `ImprovementsV9`): 3D -> 2D drawing fidelity (live-run fixes)
+- **Views:** projected views are sized from their base (`planner.role_dims`), and replication accepts the depth view below a plan base: A001151E now reproduces 3 of 3 source views (centre dev <= 0.43 mm; before: 1 of 3). E060.
+- **Notes:** no placeholder/heading text typed onto the sheet (E062, `placeholder_notes` guard); note font fitted to the source box width so border labels are not clipped (E063); text at the source's own page edge is reported as `source_clipping`; low-confidence text is surfaced as `uncertain_text` and kept exactly as read.
+- **Reference:** printed revision shown with the match (`reference.revision`, never from the filename).
+- **API check:** `IDrawingDoc.AutoDimension` does nothing in a drawing view (E061); not wired. Report: `docs/solidflow-upgrades/V9_FIDELITY_REPORT.md`; tools `tools/v9_accept.py`, `v9_report.py`, `v9_render_check.py`, `probe_autodim.py`. No run reached `verified`.
+
 ## v9 (2026-12-02, branch `ImprovementesV9`): Weldments
 ### Added
 - **Weldment pipeline** (`2D-3D-CAD-Test-Generation/pipeline/weldments/`, `weldment_run.py`): versioned Weldment IR, run / revision store with atomic manifest, orchestrator

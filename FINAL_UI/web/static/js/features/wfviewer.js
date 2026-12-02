@@ -144,6 +144,18 @@
         V.mode = 'final'; paint(); frame(false); if (done) done(null);
       }, undefined, function () { if (pending.final === u) delete pending.final; if (done) done(new Error('The final model could not be loaded.')); });
     };
+    /* Material appearance of the verified final model: a colour from the sidecar's swatch, applied only by the caller after the
+       sidecar's STL hash matched. null restores the default look. Appearance only, never a finish specification. */
+    V.paintFinal = function (a) {
+      var e = meshes.final; if (!e) return;
+      var m = e.mesh.material;
+      if (a && /^#[0-9a-fA-F]{6}$/.test(String(a.color || ''))) {
+        m.color.set(a.color);
+        if (typeof a.metalness === 'number') m.metalness = Math.min(1, Math.max(0, a.metalness));
+        if (typeof a.roughness === 'number') m.roughness = Math.min(1, Math.max(0, a.roughness));
+      } else { m.color.set(new THREE.Color(token('--ink-2'))); m.metalness = 0.35; m.roughness = 0.5; }
+      m.userData.base = m.color.clone(); m.needsUpdate = true; paint();
+    };
     V.setMembers = function (items, done) {
       if (!V.ok) return;
       if (V.mode === 'final') return;                                  // a final model is never replaced by previews

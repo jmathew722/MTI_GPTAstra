@@ -302,3 +302,83 @@ def write_traceability_properties(doc, props: dict, config: str = "") -> list[st
     except Exception as e:           # noqa: BLE001
         errs.append(f"custom property manager: {e}")
     return errs
+
+
+# ---------------------------------------------------------------- bodies, output copies (spec 03: never flatten, never touch the source)
+
+def body_materials(doc, config: str = "") -> list[dict]:
+    """Per-body read-back: [{"name": body name, "material": {"name","database"} | None}]. Read-only: SOLIDWORKS 2025's IBody2 has
+    GetMaterialPropertyName but no setter (verified on the installed type library), so per-body ASSIGNMENT is not offered and is
+    never claimed; a multi-body part carries the part-level material and every body is read back to prove it."""
+    from pipeline.solidworks_builder import typed
+    out: list[dict] = []
+    try:
+        bodies = typed(doc, "IPartDoc").GetBodies2(0, False) or []     # swSolidBody = 0
+    except Exception as e:      # noqa: BLE001
+        return [{"name": None, "material": None, "error": f"{type(e).__name__}: {e}"}]
+    cfg = config or active_config(doc)
+    for b in bodies:
+        rec: dict = {"name": None, "material": None}
+        try:
+            bb = typed(b, "IBody2")
+            rec["name"] = str(bb.Name)
+            res = bb.GetMaterialPropertyName(cfg, "")
+            if isinstance(res, tuple):
+                n, d = (res + ("", ""))[:2]
+            else:
+                n, d = res, ""
+            rec["material"] = {"name": n or "", "database": d or ""}
+        except Exception as e:      # noqa: BLE001
+            rec["error"] = f"{type(e).__name__}: {e}"
+        out.append(rec)
+    return out
+
+
+def apply_on_copy(sw_app, sldprt_copy, rec_info: dict) -> dict:
+    """Open an OUTPUT COPY silently, assign + verify the material, save it, close it, then reopen from disk and read back.
+    A copy only: the caller makes it (the source part is never opened for writing here). A document that is already open in
+    SOLIDWORKS is refused rather than modified or closed."""
+    from pipeline.solidworks_builder import typed
+    path = str(Path(sldprt_copy).resolve())
+    ver = {"status": "assignment_failed", "errors": [], "requested": {"name": rec_info.get("sw_material_name"), "database": rec_info.get("sw_database")},
+           "file": Path(path).name}
+    try:
+        if sw_app.GetOpenDocumentByName(path) is not None:
+            ver["errors"].append("The copy is already open in SOLIDWORKS; it was not modified.")
+            return ver
+    except Exception:       # noqa: BLE001
+        pass
+    doc = None
+    try:
+        res = typed(sw_app, "ISldWorks").OpenDoc6(path, 1, 1, "", 0, 0)
+        doc = res[0] if isinstance(res, tuple) else res
+        if doc is None:
+            raise NativeMaterialError(f"could not open the copy (errors={res[1] if isinstance(res, tuple) else '?'})")
+        ver = assign_and_verify_app(sw_app, doc, rec_info)
+        ver["file"] = Path(path).name
+        ver["bodies"] = body_materials(doc)
+        if ver.get("status") == "assigned_verified":
+            m = typed(doc, "IModelDoc2")
+            r = m.Save3(1, 0, 0)                  # swSaveAsOptions_Silent
+            saved = r[0] if isinstance(r, tuple) else r
+            if not saved:
+                ver["status"] = "assignment_failed"
+                ver.setdefault("errors", []).append("the copy could not be saved")
+    except Exception as e:      # noqa: BLE001
+        ver["status"] = "assignment_failed"
+        ver.setdefault("errors", []).append(f"{type(e).__name__}: {e}")
+    finally:
+        if doc is not None:
+            try:
+                sw_app.CloseDoc(str(typed(doc, "IModelDoc2").GetTitle()))
+            except Exception as e:      # noqa: BLE001
+                ver.setdefault("errors", []).append(f"close: {e}")
+    if ver.get("status") == "assigned_verified":
+        ro = reopen_and_read(sw_app, path, rec_info.get("sw_database"))
+        ver["reopen"] = ro
+        if not ro.get("opened") or (ro.get("material") or {}).get("name") != rec_info.get("sw_material_name"):
+            ver["status"] = "assignment_failed"
+            ver.setdefault("errors", []).append(f"the saved copy does not carry the material after reopening (read back {(ro.get('material') or {}).get('name')!r})")
+        else:
+            ver["reopen_verified"] = True
+    return ver

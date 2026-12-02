@@ -228,7 +228,8 @@ class TokenTracker:
         merged = {**(ctx if active is self else {}), **fields}
         merged.pop("role", None)
         tokens = {k: int(norm.get(k, 0) or 0) for k in _RATE_KEYS}
-        cost = 0.0 if cache_hit else self.pricing.cost(provider, model, tokens)
+        # a response with no usage block is UNKNOWN spend (never a false $0): it is recorded unpriced
+        cost = 0.0 if cache_hit else (None if merged.get("usage_missing") else self.pricing.cost(provider, model, tokens))
         rec = UsageRecord(
             ts=datetime.now(timezone.utc).isoformat(timespec="seconds"),
             run_id=str(merged.pop("run_id", None) or self.run_id),

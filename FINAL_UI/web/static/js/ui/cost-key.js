@@ -1,4 +1,4 @@
-/* Top key-bar "Part cost" chip. Pure presentation of McA.selectors.costKey: live telemetry while a run
+/* Top key-bar "API cost" chip. Pure presentation of McA.selectors.costKey: live telemetry while a run
    is active, the pipeline ledger otherwise. Holds no prices; an unpriced part says so, it is never $0.00. */
 (function () {
   'use strict';
@@ -8,8 +8,8 @@
   function render() {
     if (!chip) return;
     var k = McA.selectors.costKey(McA.store.get());
-    /* the chip shows only the figures; the label "Part cost" is its caption */
-    var shown = k.text.replace(/^Part cost\s*/, '');
+    /* the chip shows only the figures; the label "API cost" is its caption */
+    var shown = k.text.replace(/^API cost\s*/, '');
     if (shown === 'unavailable') shown = 'Unavailable';
     val.textContent = shown;
     chip.setAttribute('data-state', k.state);

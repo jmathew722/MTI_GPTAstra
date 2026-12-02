@@ -268,7 +268,7 @@
     var s = snap(), key = curKey();
     if (key !== S.viewKey) {                                   // another run or revision: the old mesh is never shown under the new one
       if (viewer) viewer.clear();
-      S.viewKey = key; S.loadedFinal = ''; S.loadedPrev = ''; S.modelErr = ''; S.probe = null; S.selMember = '';
+      S.viewKey = key; S.material = null; S.loadedFinal = ''; S.loadedPrev = ''; S.modelErr = ''; S.probe = null; S.selMember = '';
       S.swap = false; S.finalSeenLive = false;
       if (s && V().isDone(s.state) && hasFinal()) S.swap = !!S.swapPref;     // a finished run opened fresh keeps the remembered layout
       else S.swapPending = !!S.swapPref;
@@ -280,7 +280,7 @@
       var url = McA.weldapi.modelURL(s.run_id, s.revision) + '&v=' + encodeURIComponent((fin.sha256 || '').slice(0, 12));
       if (v && S.loadedFinal !== url) {
         S.loadedFinal = url; S.modelErr = '';
-        v.setFinal(url, function (err) { if (err) { S.modelErr = err.message; S.loadedFinal = ''; } renderModelState(); });
+        v.setFinal(url, function (err) { if (err) { S.modelErr = err.message; S.loadedFinal = ''; } else loadMaterial(s, fin, url); renderModelState(); });
         if (V().isDone(s.state) && S.swapPending === true) { toast('Final STL ready. Use Swap viewers to put it on the left.', 'ok'); S.swapPending = false; announce('Final STL ready'); }
       }
     } else if (v && V().previewItems(s).length) {
@@ -293,6 +293,21 @@
     }
     renderModelState();
   }
+  /* Material of the verified final STL: read the registered sidecar, paint only when it names THIS STL's hash and is verified. */
+  function loadMaterial(s, fin, url) {
+    S.material = null;
+    var art = (s.artifacts || []).filter(function (a) { return a.id === 'material-sidecar'; })[0];
+    if (!art) { S.material = { state: 'none' }; return; }
+    McA.weldapi.text(McA.weldapi.artifactURL(s.run_id, art.id, s.revision)).then(function (t) {
+      if (S.loadedFinal !== url) return;                               // another model is on screen now
+      var d = null; try { d = JSON.parse(t); } catch (e) { d = null; }
+      var ok = d && d.material && d.material.verified === true && d.stl && fin && d.stl.sha256 === fin.sha256;
+      S.material = ok ? { state: 'verified', label: d.material.label || d.material.name, caption: (d.appearance || {}).caption || '' }
+                      : { state: 'unverified', label: d && d.material && d.material.label || '', caption: d && d.stl && fin && d.stl.sha256 !== fin.sha256 ? 'The material record belongs to a different STL.' : 'The material is not verified on the native model.' };
+      if (viewer && viewer.paintFinal) viewer.paintFinal(ok ? d.appearance : null);
+      renderModelState();
+    }, function () { S.material = { state: 'none' }; renderModelState(); });
+  }
   function modelMode() {
     var s = snap();
     if (!s) return 'none';
@@ -302,7 +317,8 @@
   }
   function renderModelState() {
     var s = snap(), mode = modelMode(), loaded = !!(viewer && viewer.count());
-    R.modelBadge.textContent = mode === 'final' ? 'Final STL (verified)' : mode === 'preview' ? 'Preview: not final' : 'No model';
+    R.modelBadge.textContent = mode === 'final' ? 'Final STL (verified)' + (S.material && S.material.state === 'verified' ? ' · ' + S.material.label : S.material && S.material.state === 'unverified' ? ' · material not verified' : '') : mode === 'preview' ? 'Preview: not final' : 'No model';
+    R.modelBadge.title = mode === 'final' && S.material && S.material.caption ? S.material.caption : '';
     R.modelBadge.className = 'badge-c ' + (mode === 'final' ? 'ok' : mode === 'preview' ? 'warn' : 'steel');
     R.canvas.hidden = !(viewer && !S.viewerFailed);
     var msg = null;

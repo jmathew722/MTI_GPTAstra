@@ -165,3 +165,20 @@ def test_budget_blocks_new_call_when_projected_exceeds_remaining(monkeypatch, tm
     except budget.BudgetExceeded:
         raised = True
     assert raised
+
+
+def test_missing_usage_is_recorded_unpriced_never_a_false_zero(tmp_path):
+    """C02: a completion with no usage block is unknown spend; retries and failures are separate rows and still counted."""
+    tr = tt.TokenTracker(tmp_path / "l.jsonl")
+    with tr.activate(part="P"):
+        tt.record_completion(SimpleNamespace(id="a", usage=None), model="gpt-6-astra", provider="openai", role="extractor")
+        tt.record_completion(SimpleNamespace(id="b", usage=SimpleNamespace(input_tokens=100, output_tokens=10)), model="gpt-6-astra", provider="openai",
+                             role="extractor", ok=False, note="validation failed, retried", attempt=0)
+        tt.record_completion(SimpleNamespace(id="c", usage=SimpleNamespace(input_tokens=100, output_tokens=10)), model="gpt-6-astra", provider="openai",
+                             role="extractor", attempt=1)
+    rows = [json.loads(x) for x in (tmp_path / "l.jsonl").read_text().splitlines()]
+    assert rows[0]["priced"] is False and rows[0]["cost_usd"] is None            # unknown, not 0
+    assert rows[1]["priced"] and rows[1]["ok"] is False and rows[1]["cost_usd"] > 0     # a failed attempt that was billed still counts
+    u = costs.aggregate(costs.read_rows(tmp_path / "l.jsonl"), part="P")
+    assert u["calls"] == 3 and u["cost_status"] == "partial" and u["unknown_usage_calls"] == 1
+    assert u["cost_usd"] == float(2 * costs.request_cost(100, 0, 10, costs.load_rate("gpt-6-astra")))

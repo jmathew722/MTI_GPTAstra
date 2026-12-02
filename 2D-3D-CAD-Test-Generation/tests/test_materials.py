@@ -1,4 +1,4 @@
-"""Phase 1 material upgrade: catalogs, extraction contract, resolver, costing, appearance. No SolidWorks needed (live checks: tools/material_e2e.py)."""
+"""Phase 1 material upgrade: catalogs, extraction contract, resolver, mass, appearance, sidecar. No SolidWorks needed (live checks: tools/material_e2e.py)."""
 from __future__ import annotations
 
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from pipeline.materials import catalog as cat
-from pipeline.materials import costing, resolver, runner
+from pipeline.materials import mass as massmod, resolver, runner
 from pipeline.materials.extraction import (MaterialEvidence, MaterialExtraction, from_legacy_text, is_absent_text, normalize,
                                           not_specified, validate_citations)
 
@@ -22,8 +22,8 @@ def ex(text, status="specified", **kw):
 def test_demo_catalog_matches_the_spec_manifest():
     d = cat.load_demo()
     assert [r.id for r in d.records] == ["demo-steel", "demo-copper", "demo-pla"]
-    assert d.currency == "USD" and d.price_basis == "synthetic_demo_usd_per_kg" and not d.rejected
-    assert d.by_id("demo-pla").density_kg_m3 == 1240 and d.by_id("demo-pla").price_per_kg == 25.0
+    assert not d.rejected
+    assert d.by_id("demo-pla").density_kg_m3 == 1240 and not hasattr(d.by_id("demo-pla"), "price_per_kg")   # prices were removed
     assert d.snapshot()["sha256"] and d.snapshot()["entries"] == 3
 
 
@@ -40,13 +40,12 @@ def rec(i, **kw):
 
 
 def test_company_folder_loads_and_rejects_bad_records_with_reasons(tmp_path):
-    write_manifest(tmp_path, [rec("a"), rec("a"), rec("bad-density", density_kg_m3=-5), rec("bad-price", price_per_kg=-1),
-                              rec("nan", density_kg_m3="abc"), rec("cur", currency="usd1"), rec("noprice", price_per_kg=None)])
+    write_manifest(tmp_path, [rec("a"), rec("a"), rec("bad-density", density_kg_m3=-5), rec("nan", density_kg_m3="abc"), rec("noprice", price_per_kg=None)])
     c = cat.load_folder(tmp_path)
     assert {r.id for r in c.records} == {"a", "noprice"}
     reasons = {x["id"]: x["reason"] for x in c.rejected}
-    assert "duplicate" in reasons["a"] and "density" in reasons["bad-density"] and "price" in reasons["bad-price"]
-    assert c.by_id("noprice").price_per_kg is None                       # a missing price is None, never 0
+    assert "duplicate" in reasons["a"] and "density" in reasons["bad-density"]
+    assert "price" not in c.by_id("noprice").public() and "price_per_kg" not in c.by_id("a").public()   # legacy price keys are ignored
 
 
 def test_unsupported_schema_version_and_malformed_json_are_clear_errors(tmp_path):
@@ -78,7 +77,7 @@ def test_csv_needs_explicit_density_units(tmp_path):
         cat.load_folder(tmp_path)
     (tmp_path / "m.csv").write_text("id,label,density_kg_m3,price_per_kg,aliases\nx,X,7800,1.25,foo;bar\n", encoding="utf-8")
     c = cat.load_folder(tmp_path)
-    assert c.by_id("x").aliases == ["foo", "bar"] and c.by_id("x").price_per_kg == 1.25
+    assert c.by_id("x").aliases == ["foo", "bar"]      # the legacy price column is read and ignored
 
 
 def test_sldmat_with_entities_or_doctype_is_refused_not_expanded(tmp_path):
@@ -116,7 +115,6 @@ def test_standard_library_loads_when_installed():
     if s is None:
         pytest.skip("SOLIDWORKS material library not installed")
     assert len(s.records) > 200 and any(r.label == "Plain Carbon Steel" and r.density_kg_m3 == 7800 for r in s.records)
-    assert all(r.price_per_kg is None for r in s.records)               # the library states no prices
 
 
 # ------------------------------------------------------------------ extraction contract
@@ -269,51 +267,38 @@ def test_normalisation_is_conservative():
     assert resolver.norm("6061-T6") != resolver.norm("6061")
 
 
-# ------------------------------------------------------------------ costing (the spec's worked fixtures)
+# ------------------------------------------------------------------ mass (material price estimation was removed)
 
-@pytest.mark.parametrize("dens,price,mass,disp", [(7850, 1.5, 0.785, "1.18"), (8960, 10.0, 0.896, "8.96"), (1240, 25.0, 0.124, "3.10")])
-def test_worked_fixtures_100_cm3(dens, price, mass, disp):
-    e = costing.estimate(volume_m3=1e-4, density_kg_m3=dens, price_per_kg=price, density_verified=True, demo=True)
-    assert e["available"] and e["mass_kg"] == pytest.approx(mass) and costing.money(e["net_material_cost"]) == disp
-    assert e["label"] == costing.ILLUSTRATIVE and "machining" in e["excludes"]
-
-
-def test_steel_net_is_1_1775_and_rounds_half_up_to_1_18():
-    e = costing.estimate(volume_m3=1e-4, density_kg_m3=7850, price_per_kg=1.5, density_verified=True)
-    assert e["net_material_cost"] == pytest.approx(1.1775) and e["display"]["net_material_cost"] == "1.18 USD"
+@pytest.mark.parametrize("dens,mass", [(7850, 0.785), (8960, 0.896), (1240, 0.124)])
+def test_worked_fixtures_100_cm3(dens, mass):
+    e = massmod.mass_info(volume_m3=1e-4, density_kg_m3=dens, density_verified=True)
+    assert e["available"] and e["mass_kg"] == pytest.approx(mass) and e["source"] == "density_x_volume"
+    assert not any("cost" in k or "price" in k for k in e)              # no money anywhere in the payload
 
 
 @pytest.mark.parametrize("kw,word", [(dict(density_kg_m3=None), "density"), (dict(density_verified=False), "not verified"),
-                                     (dict(volume_m3=0), "volume"), (dict(volume_m3=None), "volume"), (dict(price_per_kg=None), "no price")])
+                                     (dict(volume_m3=0), "volume"), (dict(volume_m3=None), "volume")])
 def test_unknowns_are_unavailable_never_zero(kw, word):
-    base = dict(volume_m3=1e-4, density_kg_m3=7850, price_per_kg=1.5, density_verified=True)
+    base = dict(volume_m3=1e-4, density_kg_m3=7850, density_verified=True)
     base.update(kw)
-    e = costing.estimate(**base)
-    assert not e["available"] and e["net_material_cost"] is None and word in e["reason"]
+    e = massmod.mass_info(**base)
+    assert not e["available"] and e["mass_kg"] is None and word in e["reason"]
 
 
-def test_native_mass_is_authoritative_within_tolerance_and_rejected_beyond_it():
-    ok = costing.estimate(volume_m3=1e-4, density_kg_m3=7850, price_per_kg=1.5, density_verified=True, native_mass_kg=0.7855)
-    assert ok["available"] and ok["mass_kg"] == 0.7855
-    bad = costing.estimate(volume_m3=1e-4, density_kg_m3=7850, price_per_kg=1.5, density_verified=True, native_mass_kg=0.9)
-    assert not bad["available"] and "disagree" in bad["reason"]
+def test_native_mass_is_authoritative_and_a_disagreement_is_a_warning():
+    ok = massmod.mass_info(volume_m3=1e-4, density_kg_m3=7850, density_verified=True, native_mass_kg=0.7855)
+    assert ok["available"] and ok["mass_kg"] == 0.7855 and not ok["warnings"] and ok["source"] == "solidworks_mass_properties"
+    bad = massmod.mass_info(volume_m3=1e-4, density_kg_m3=7850, density_verified=True, native_mass_kg=0.9)
+    assert bad["available"] and bad["warnings"] and bad["cross_check_kg"] == pytest.approx(0.785)
 
 
-def test_yield_is_optional_and_validated():
-    e = costing.estimate(volume_m3=1e-4, density_kg_m3=7850, price_per_kg=1.5, density_verified=True, yield_fraction=0.5)
-    assert e["stock_cost"] == pytest.approx(2.355)
-    none = costing.estimate(volume_m3=1e-4, density_kg_m3=7850, price_per_kg=1.5, density_verified=True)
-    assert none["stock_cost"] is None                                   # no default waste assumption
-    assert costing.estimate(volume_m3=1e-4, density_kg_m3=7850, price_per_kg=1.5, density_verified=True, yield_fraction=1.5)["stock_cost"] is None
-
-
-def test_batch_totals_count_unpriced_and_never_mix_currencies():
-    a = costing.estimate(volume_m3=1e-4, density_kg_m3=7850, price_per_kg=1.5, density_verified=True)
-    b = costing.estimate(volume_m3=1e-4, density_kg_m3=8960, price_per_kg=10, density_verified=True, currency="EUR")
-    u = costing.estimate(volume_m3=1e-4, density_kg_m3=None, price_per_kg=None)
-    t = costing.batch_totals([a, b, u])
-    assert t["priced_parts"] == 2 and t["unpriced_parts"] == 1 and t["partial"]
-    assert set(t["totals"]) == {"USD", "EUR"} and t["totals"]["USD"]["display"] == "1.18 USD"
+def test_costing_module_and_material_costing_file_are_gone(tmp_path):
+    with pytest.raises(ImportError):
+        from pipeline.materials import costing    # noqa: F401
+    assert "material_costing.json" not in runner.FILES
+    res = runner.resolve_for_part({"material": "STEEL"}, tmp_path, settings={"use_standard": False})
+    runner.finalize(tmp_path, res, None, run_id="r1")
+    assert not (tmp_path / "material_costing.json").exists()
 
 
 # ------------------------------------------------------------------ appearance sidecar + runner
@@ -347,12 +332,10 @@ def test_override_file_is_picked_up(tmp_path):
     assert res["status"] == "override_pending" and res["chosen"]["material_id"] == "demo-pla"
 
 
-def test_finalize_without_solidworks_leaves_cost_unavailable_not_zero(tmp_path):
+def test_finalize_without_solidworks_leaves_mass_unavailable_not_zero(tmp_path):
     res = runner.resolve_for_part({"material": "STEEL"}, tmp_path, settings={"use_standard": False})
     summary = runner.finalize(tmp_path, res, None, run_id="r1")
-    assert summary["cost_available"] is False
-    est = json.loads((tmp_path / "material_costing.json").read_text())
-    assert est["available"] is False and est["net_material_cost"] is None and est["reason"]
+    assert summary["mass_available"] is False and summary["mass_kg"] is None and "cost_available" not in summary
     app = json.loads((tmp_path / "appearance.json").read_text())
     assert app["verified"] is False
 

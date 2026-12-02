@@ -1,13 +1,13 @@
 """Phase 1 material upgrade: HTTP surface for the material library, per-part material review and batch totals.
 
-The pipeline half lives in <repo>/pipeline/materials (catalog, resolver, costing, runner). This module only
+The pipeline half lives in <repo>/pipeline/materials (catalog, resolver, mass, runner). This module only
   * persists the user's choice (<data>/material_settings.json) and hands its path to every pipeline run
     (SOLIDFLOW_MATERIAL_SETTINGS),
   * previews catalogs (read-only),
   * lets the user point at / upload a company library folder,
   * composes what the UI shows for one part from the files the pipeline wrote,
   * writes a manual override file and re-resolves WITHOUT SolidWorks or any API call,
-  * reports batch material totals separately from API run cost.
+  * reports per-part material status and, separately, the API run cost (material PRICES were removed in the 2026-12 upgrade).
 
 Nothing here runs SolidWorks or a paid call. It is wired from app.py with one include_router line; the app module is passed in
 so folders that tests monkeypatch (DATA_DIR, FINAL_OUTPUTS_DIR, PARTS_DIR) are always read at request time.
@@ -36,7 +36,7 @@ MAX_FILES = 50
 MAX_FILE_BYTES = {".json": 5 * 1024 * 1024, ".csv": 5 * 1024 * 1024, ".sldmat": 25 * 1024 * 1024}
 MAX_TOTAL_BYTES = 60 * 1024 * 1024
 PREVIEW_MAX = 500
-DEFAULTS = {"catalog_path": "", "use_demo": True, "use_standard": True, "yield_fraction": None, "strict": False,
+DEFAULTS = {"catalog_path": "", "use_demo": True, "use_standard": True, "strict": False,
             "library_name": "", "library_origin": ""}
 
 _APP = None                                        # the app module (set by make_router)
@@ -58,8 +58,8 @@ def _pipeline():
     repo = str(_a().PROJECT_DIR)
     if repo not in sys.path:
         sys.path.insert(0, repo)
-    from pipeline.materials import catalog, costing, runner     # noqa: WPS433
-    return catalog, costing, runner
+    from pipeline.materials import catalog, runner     # noqa: WPS433
+    return catalog, runner
 
 
 def _data() -> Path:
@@ -143,11 +143,33 @@ def _folder_signature(folder: Path) -> tuple:
     return tuple(sig)
 
 
+def _load_mti():
+    """MTI USA Materials.sldmat (confidential, gitignored) as the default company library; None when the file is not on this machine."""
+    catalog, _r = _pipeline()
+    try:
+        p = catalog.find_mti_library()
+    except Exception:       # noqa: BLE001
+        p = None
+    if p is None:
+        return None
+    st = p.stat()
+    sig = (str(p), st.st_size, st.st_mtime_ns)
+    hit = _CACHE.get("mti")
+    if hit and hit[0] == sig:
+        return hit[1]
+    try:
+        cat = catalog.load_mti_library()
+    except catalog.CatalogError:
+        cat = None
+    _CACHE["mti"] = (sig, cat)
+    return cat
+
+
 def _load_company(settings: dict, force: bool = False):
     path = settings.get("catalog_path") or ""
     if not path:
-        return None, None
-    catalog, _c, _r = _pipeline()
+        return _load_mti(), None
+    catalog, _r = _pipeline()
     folder = Path(path)
     sig = _folder_signature(folder) if folder.is_dir() else ("missing",)
     key = ("company", path)
@@ -163,7 +185,7 @@ def _load_company(settings: dict, force: bool = False):
 
 
 def _load_demo():
-    catalog, _c, _r = _pipeline()
+    catalog, _r = _pipeline()
     hit = _CACHE.get("demo")
     if hit:
         return hit[1]
@@ -173,7 +195,7 @@ def _load_demo():
 
 
 def _load_standard():
-    catalog, _c, _r = _pipeline()
+    catalog, _r = _pipeline()
     try:
         p = catalog.find_standard_library()
     except Exception:       # noqa: BLE001
@@ -194,7 +216,7 @@ def _load_standard():
 
 
 def _standard_available() -> bool:
-    catalog, _c, _r = _pipeline()
+    catalog, _r = _pipeline()
     try:
         return catalog.find_standard_library() is not None
     except Exception:       # noqa: BLE001
@@ -217,6 +239,10 @@ def active_catalogs(settings: dict, with_standard: bool = True) -> dict:
 def _library_info(settings: dict) -> dict:
     path = settings.get("catalog_path") or ""
     if not path:
+        m = _load_mti()
+        if m is not None:
+            return {"active": True, "name": m.label, "origin": "mti", "path": "", "entries": len(m.records), "rejected": len(m.rejected),
+                    "files": [Path(f).name for f in m.files], "sha256": m.sha256, "classes": len({r.classification for r in m.records}), "error": None}
         return {"active": False, "name": "", "origin": "", "path": "", "entries": 0, "rejected": 0, "files": [], "error": None}
     cat, err = _load_company(settings)
     info = {"active": cat is not None, "name": settings.get("library_name") or Path(path).name, "origin": settings.get("library_origin") or "path",
@@ -229,9 +255,9 @@ def _library_info(settings: dict) -> dict:
 
 def settings_payload() -> dict:
     s = read_settings()
-    return {"settings": {k: s[k] for k in ("use_demo", "use_standard", "yield_fraction", "strict")},
+    return {"settings": {k: s[k] for k in ("use_demo", "use_standard", "strict")},
             "library": _library_info(s), "standard_available": _standard_available(),
-            "demo": {"label": "Solid Flow demo catalog (synthetic prices)", "entries": len(_load_demo().records)},
+            "demo": {"label": "Solid Flow demo catalog (generic materials)", "entries": len(_load_demo().records)},
             "active_source": "company" if _library_info(s)["active"] else "demo"}
 
 
@@ -244,7 +270,7 @@ def _preview(cat, offset: int, limit: int, q: str) -> dict:
     out = cat.snapshot()
     out.update({"label": cat.label, "total": total, "offset": offset, "limit": limit, "materials": mats[offset:offset + limit],
                 "truncated": max(0, total - offset - limit), "rejected_records": cat.rejected[:50], "errors": [_scrub(e) for e in cat.errors],
-                "path": cat.path if cat.source == "company" and read_settings().get("library_origin") != "upload" else ""})
+                "path": cat.path if cat.source == "company" and read_settings().get("library_origin") not in ("upload",) and cat.catalog_id != "mti-usa" else ""})
     out["files"] = [Path(f).name for f in cat.files]
     return out
 
@@ -328,17 +354,17 @@ def _redact(obj):
 
 
 def _file_flags(out: Path) -> dict:
-    _c, _co, runner = _pipeline()
+    _c, runner = _pipeline()
     names = list(runner.FILES) + [runner.OVERRIDE_FILE]
     return {n: (out / n).is_file() for n in names}
 
 
 def compose(session: str, part: str) -> dict:
-    catalog, costing, runner = _pipeline()
+    catalog, runner = _pipeline()
     _pdir, out = _part_paths(session, part)
     settings = read_settings()
     summary = runner.load_summary(out) if out.is_dir() else {}
-    resolution, native, cost, appearance = (_redact(summary.get(k)) for k in ("resolution", "native", "costing", "appearance"))
+    resolution, native, appearance = (_redact(summary.get(k)) for k in ("resolution", "native", "appearance"))
     flags = _file_flags(out) if out.is_dir() else {}
     stale = stale_reasons(resolution, settings)
     override = _redact(runner.read_override(out)) if out.is_dir() else None
@@ -349,31 +375,51 @@ def compose(session: str, part: str) -> dict:
         built = (appearance or {}).get("material_id")
         needs_rebuild = resolution.get("status") == "override_pending" or bool(built and chosen.get("material_id") and built != chosen["material_id"])
     return {
-        "part": part, "evaluated": bool(resolution), "files": flags, "resolution": resolution, "native": native, "costing": cost,
-        "appearance": appearance, "override": override, "from_saved_extraction": from_saved, "needs_rebuild": needs_rebuild,
+        "part": part, "evaluated": bool(resolution), "files": flags, "resolution": resolution, "native": native,
+        "appearance": appearance, "sidecar": _sidecar_info(out), "override": override, "from_saved_extraction": from_saved, "needs_rebuild": needs_rebuild,
         "stale": bool(stale), "stale_reasons": stale, "has_extraction": _extraction(out) is not None,
-        "library": _library_info(settings), "settings": {k: settings[k] for k in ("use_demo", "use_standard", "yield_fraction", "strict")},
+        "library": _library_info(settings), "settings": {k: settings[k] for k in ("use_demo", "use_standard", "strict")},
         "catalogs_used": (resolution or {}).get("catalogs") or [],
-        "demo_prices": bool(cost and "Illustrative" in str(cost.get("label") or "")) or bool(((resolution or {}).get("chosen") or {}).get("catalog_source") == "demo"),
-        "build_files_note": ("Mass, cost, native read-back and appearance come from the last SolidWorks build." if native else
+        "demo_catalog": bool(((resolution or {}).get("chosen") or {}).get("catalog_source") == "demo"),
+        "build_files_note": ("Mass, native read-back and appearance come from the last SolidWorks build." if native else
                              ("Resolved from the saved extraction; not built yet." if resolution else "")),
     }
 
 
 def compact(out: Path) -> dict:
     """The small per-part record used by Projects, Recent and batch totals."""
-    _c, _co, runner = _pipeline()
+    _c, runner = _pipeline()
     summary = runner.load_summary(out) if out.is_dir() else {}
-    res, cost, native = summary.get("resolution"), summary.get("costing"), summary.get("native")
+    res, native = summary.get("resolution"), summary.get("native")
     if not res:
         return {"evaluated": False}
     ch = res.get("chosen") or {}
     return {"evaluated": True, "status": res.get("status"), "label": res.get("label"), "material_label": ch.get("label"),
             "selection_source": res.get("selection_source"), "review_required": bool(res.get("review_required")),
             "from_saved_extraction": native is None, "native_status": (native or {}).get("status"),
-            "cost": {"available": bool(cost and cost.get("available") and cost.get("net_material_cost") is not None),
-                     "display": ((cost or {}).get("display") or {}).get("net_material_cost"), "currency": (cost or {}).get("currency"),
-                     "label": (cost or {}).get("label"), "reason": (cost or {}).get("reason")}}
+            "mass_kg": ((native or {}).get("mass") or {}).get("mass_kg")}
+
+
+def _sidecar_info(out: Path) -> Optional[dict]:
+    """The STL's ``*.material.json`` (redacted) and whether it still matches the STL on disk."""
+    if not out.is_dir():
+        return None
+    a = _a()
+    try:
+        stl, _src = a._active_stl(out)
+    except Exception:       # noqa: BLE001
+        stl = None
+    if not stl:
+        return None
+    side = stl.with_suffix(".material.json")
+    d = _read_json(side)
+    if d is None:
+        return None
+    cur = _sha_of(stl)
+    d = _redact(d)
+    d["file"] = side.name
+    d["stl_matches"] = bool(cur and (d.get("stl") or {}).get("sha256") == cur)
+    return d
 
 
 _DRAWING_KEYS = ("status", "raw_text", "normalized_candidate", "evidence", "alternatives", "confidence", "review_reason", "specification",
@@ -384,7 +430,7 @@ def _reresolve(session: str, part: str, allow_empty: bool = False) -> dict:
     """Re-resolve from the saved extraction with the current catalogs. No SolidWorks, no API.
     Without a saved extraction the earlier result's own drawing reading is reused, so a refresh never erases what the drawing said.
     With neither, only an override may resolve (allow_empty); a plain refresh is refused instead of inventing 'not specified'."""
-    _catalog, _costing, runner = _pipeline()
+    _catalog, runner = _pipeline()
     _pdir, out = _part_paths(session, part)
     settings = read_settings()
     prev = _read_json(out / "material_resolution.json") if out.is_dir() else None
@@ -417,8 +463,6 @@ def _reresolve(session: str, part: str, allow_empty: bool = False) -> dict:
 class SettingsBody(BaseModel):
     use_demo: Optional[bool] = None
     use_standard: Optional[bool] = None
-    yield_fraction: Optional[float] = None
-    clear_yield: bool = False
     strict: Optional[bool] = None
 
 
@@ -453,13 +497,6 @@ def make_router(app_module) -> APIRouter:
             s["use_standard"] = bool(body.use_standard)
         if body.strict is not None:
             s["strict"] = bool(body.strict)
-        if body.clear_yield:
-            s["yield_fraction"] = None
-        elif body.yield_fraction is not None:
-            y = float(body.yield_fraction)
-            if not (0.0 < y <= 1.0) or y != y:
-                raise HTTPException(400, "yield_fraction must be greater than 0 and at most 1")
-            s["yield_fraction"] = y
         write_settings(s)
         return settings_payload()
 
@@ -470,10 +507,10 @@ def make_router(app_module) -> APIRouter:
         if source == "demo":
             return _preview(_load_demo(), offset, limit, q.strip())
         if source == "company":
-            if not s.get("catalog_path"):
-                raise HTTPException(404, "No company material library is set.")
             cat, err = _load_company(s)
             if cat is None:
+                if not s.get("catalog_path"):
+                    raise HTTPException(404, "No company material library is set.")
                 raise _fail(400, f"The company material library cannot be read: {err}")
             return _preview(cat, offset, limit, q.strip())
         if source == "standard":
@@ -486,7 +523,7 @@ def make_router(app_module) -> APIRouter:
         raise HTTPException(400, "source must be demo, company or standard")
 
     def _activate(folder: Path, name: str, origin: str) -> dict:
-        catalog, _c, _r = _pipeline()
+        catalog, _r = _pipeline()
         try:
             cat = catalog.load_folder(folder)
         except catalog.CatalogError as e:
@@ -605,7 +642,7 @@ def make_router(app_module) -> APIRouter:
 
     @r.post("/api/parts/{session}/{part}/material/override")
     def set_override(session: str, part: str, body: OverrideBody):
-        _catalog, _costing, runner = _pipeline()
+        _catalog, runner = _pipeline()
         _pdir, out = _part_paths(session, part)
         reason = (body.reason or "").strip()
         if not reason:
@@ -635,7 +672,7 @@ def make_router(app_module) -> APIRouter:
 
     @r.delete("/api/parts/{session}/{part}/material/override")
     def clear_override(session: str, part: str):
-        _catalog, _costing, runner = _pipeline()
+        _catalog, runner = _pipeline()
         _pdir, out = _part_paths(session, part)
         f = out / runner.OVERRIDE_FILE
         if f.is_file():
@@ -664,14 +701,14 @@ def make_router(app_module) -> APIRouter:
         res.update(stl_current_sha256=cur, stl_name=stl.name if stl else None,
                    stl_matches=bool(cur and side.get("artifact_sha256") == cur),
                    viewer_apply=bool(cur and side.get("artifact_sha256") == cur and side.get("verified") is True))
-        return res
+        from fastapi.responses import JSONResponse
+        return JSONResponse(res, headers={"Cache-Control": "no-store"})        # the viewer re-checks the hash on every model load
 
     @r.get("/api/materials/batch")
     def batch(parts: list[str] = Query(default=[]), session: str = Query("")):
         a = _a()
-        _c, costing, _r = _pipeline()
+        _c, _r = _pipeline()
         rows: dict = {}
-        estimates: list = []
         api_total, api_known = 0.0, 0
         for key in parts[:500]:
             sid, _, pname = key.rpartition("|")
@@ -692,13 +729,9 @@ def make_router(app_module) -> APIRouter:
                 api_total += c["api_cost_usd"]
                 api_known += 1
             rows[key if "|" in key else f"{sid}|{pname}"] = c
-            est = _read_json(out / "material_costing.json") if out.is_dir() and c.get("evaluated") else None
-            estimates.append(est)
-        totals = costing.batch_totals(estimates)
-        totals.update(parts=rows, evaluated_parts=sum(1 for c in rows.values() if c.get("evaluated")), total_parts=len(rows),
-                      api_cost={"total_usd": round(api_total, 6), "parts_with_cost": api_known,
-                                "note": "API run cost is reported separately and is never added to material cost."})
-        return totals
+        return {"parts": rows, "evaluated_parts": sum(1 for c in rows.values() if c.get("evaluated")), "total_parts": len(rows),
+                "api_cost": {"total_usd": round(api_total, 6), "parts_with_cost": api_known,
+                             "note": "Actual API usage cost; material prices are not estimated."}}
 
     return r
 

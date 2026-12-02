@@ -169,3 +169,12 @@ test('v8: the validation report is an export kind with its own bytes, filename a
   assert.notEqual(F.exportKey(job, p()), F.exportKey(job, p({ replication: { status: 'verified' } })));
   assert.notEqual(F.exportKey(job, p({ replication: { status: 'verified' } })), F.exportKey(job, p({ replication: { status: 'needs_review' } })));
 });
+
+test('revision row: printed, unreadable or not printed - never guessed', () => {
+  const base = { mode: 'match', status: 'resolved', filename: 'a.pdf' };
+  const row = (rev) => Object.fromEntries(F.provenanceRows(Object.assign({}, base, rev ? { revision: rev } : {}))).Revision;
+  assert.equal(row({ status: 'present', value: 'REV B' }), 'REV B');
+  assert.match(row({ status: 'missing', value: null }), /Not printed/);
+  assert.match(row({ status: 'unreadable', value: 'REV C' }), /Unreadable on the reference: REV C/);
+  assert.equal(row(null), undefined);
+});

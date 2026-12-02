@@ -100,6 +100,20 @@ def _view_dims(view: str, ext: dict) -> tuple[float, float]:
     return ext[h], ext[v]
 
 
+def role_dims(views: dict, role: str, ext: dict) -> tuple[float, float]:
+    """Raw extents (width, height) of a role's view as it is actually produced: the base shows its own two axes; the view projected above / below the base keeps the
+    base's width and shows the base's depth; the view projected beside it keeps the base's height and shows the depth. (A projected view is unfolded from the base,
+    so it is the base's neighbour in projection, not necessarily the standard-named view of the same side: with a *Top base the side view is the *Right view turned.)"""
+    fh, fv, fn = VIEWS[views["front"]]
+    if role == "front":
+        return ext[fh], ext[fv]
+    if role == "top":
+        return ext[fh], ext[fn]
+    if role == "right":
+        return ext[fn], ext[fv]
+    return _view_dims(views[role], ext)
+
+
 def find_spot(w: float, h: float, placed: list, keep_out: list, usable: Rect, gap: float, step: float = 0.005) -> Optional[Rect]:
     """First collision-free w x h rectangle in the usable area (scanning top-right first, where an isometric reads best), else None."""
     y = usable.y1 - gap * 0.5 - h
@@ -116,9 +130,10 @@ def find_spot(w: float, h: float, placed: list, keep_out: list, usable: Rect, ga
 
 def _ortho_rects(front: str, ext: dict, s: float, projection: str, x0: float, y0: float, gap: float) -> dict:
     top_view, right_view = _projected_names(front)
-    fw, fh = (d * s + 2 * VIEW_PAD for d in _view_dims(front, ext))
-    tw, th = (d * s + 2 * VIEW_PAD for d in _view_dims(top_view, ext))
-    rw, rh = (d * s + 2 * VIEW_PAD for d in _view_dims(right_view, ext))
+    names = {"front": front, "top": top_view, "right": right_view}
+    fw, fh = (d * s + 2 * VIEW_PAD for d in role_dims(names, "front", ext))
+    tw, th = (d * s + 2 * VIEW_PAD for d in role_dims(names, "top", ext))
+    rw, rh = (d * s + 2 * VIEW_PAD for d in role_dims(names, "right", ext))
     if projection == "third":   # top ABOVE the front, right to the RIGHT of the front
         front_r = Rect(x0, y0, x0 + fw, y0 + fh)
         top_r = Rect(front_r.x0, front_r.y1 + gap, front_r.x0 + tw, front_r.y1 + gap + th)

@@ -214,9 +214,15 @@ def norm_text(t: str) -> str:
 
 def note_height_pt(bbox_pt: list[float], text: str, frame: srcmap.SheetFrame) -> float:
     """Character height (pt) that makes the note's lines fit the source box: line pitch ~ 1.35 x character height, scaled when the sheet is not at physical size."""
-    lines = max(1, len((text or "").split("\n")))
+    rows = (text or "").split("\n")
+    lines = max(1, len(rows))
     pitch_pt = max(1.0, (bbox_pt[3] - bbox_pt[1]) / lines)
     h = pitch_pt / 1.35 * (frame.k / srcmap.PT_TO_M)
+    # Width guard: the source box also bounds the text horizontally. A scan's lettering is taller than the sheet font is wide, so a height-only size makes a
+    # short label overrun its box (and, near a border, the sheet: "MODEL No. 90 B" was clipped). Fit the longest line into the box width (glyph ~0.55 x height).
+    widest = max((len(r) for r in rows), default=0)
+    if widest:
+        h = min(h, max(1.0, bbox_pt[2] - bbox_pt[0]) / (widest * 0.55) * (frame.k / srcmap.PT_TO_M))
     return round(max(3.0, min(h, 24.0)), 1)
 
 
@@ -389,6 +395,38 @@ def note_verbatim_check(recs: list[dict], pages, page: int = 0) -> dict:
     return {"matched": ok, "total": len(recs), "mismatched": bad, "symbols_unverified": symb}
 
 
+def source_edge_texts(ex: dict, margin_pt: float = 40.0) -> set[str]:
+    """Normalised texts the SOURCE itself prints at its page edge (within ~14 mm: outside or on the drawing border, e.g. a stock-sheet credit line). Reproducing such a
+    text at its source position reproduces the source's own clipping: that is reported as a source conflict, not as a defect of the generated drawing."""
+    sh = ex.get("sheet") or {}
+    w, h = float(sh.get("width_pt") or 0), float(sh.get("height_pt") or 0)
+    out: set[str] = set()
+    if not (w and h):
+        return out
+    for rec in list(ex.get("notes", [])) + list(ex.get("annotations", [])):
+        b, t = rec.get("bbox_pt"), norm_text(rec.get("text", ""))
+        if b and t and (b[0] <= margin_pt or b[1] <= margin_pt or b[2] >= w - margin_pt or b[3] >= h - margin_pt):
+            out.add(t)
+    return out
+
+
+PLACEHOLDER_RE = re.compile(r"\b(?:see|refer(?:ence)?s?(?:\s+to)?|per)\s+(?:the\s+)?(?:source|original|reference|attached)\s+(?:drawing|pdf|print|document)\b|"
+                            r"\breference\s+(?:pdf|notes\s+from)\b|\bnotes\s+from\s+source\s+drawing\b|\bnotes?\s+(?:omitted|not\s+reproduced|on\s+source)\b", re.I)
+
+
+def placeholder_notes(recs: list[dict], source_texts: Optional[list[str]] = None) -> list[dict]:
+    """Placed notes that read like a placeholder for the real notes ("see source PDF", "reference notes from source drawing", ...). A phrase that the SOURCE itself
+    carries literally is the source's own text and is not flagged (it is still provenance-marked as the source's)."""
+    src = " ".join(norm_text(t).lower() for t in (source_texts or []))
+    out = []
+    for rec in recs:
+        t = norm_text(rec.get("text", ""))
+        m = PLACEHOLDER_RE.search(t)
+        if m and norm_text(m.group(0)).lower() not in src:
+            out.append({"id": rec.get("id"), "phrase": m.group(0), "text": t[:80], "why": "placeholder wording instead of the source's actual note text"})
+    return out
+
+
 def decide_status(m: dict, th: dict) -> tuple[str, str]:
     """verified | needs_review | blocked | failed, from MEASURED results only. Verified needs every explicit scale exact, zero unintended clipping, zero unresolved
     critical mismatches, notes verbatim, and view / annotation anchors within the thresholds."""
@@ -405,6 +443,12 @@ def decide_status(m: dict, th: dict) -> tuple[str, str]:
         reasons.append(f"{m['unintended_clipping']} unintended clipping / off-sheet item(s)")
     if m.get("critical_mismatches", 0) > th["max_unresolved_critical"]:
         reasons.append(f"{m['critical_mismatches']} unresolved critical mismatch(es)")
+    if m.get("uncertain_text_items"):
+        reasons.append(f"{m['uncertain_text_items']} text item(s) were read with low confidence and need a check against the source")
+    if m.get("source_clipped_items"):
+        reasons.append(f"{m['source_clipped_items']} item(s) sit at the source's own page edge (clipping inherited from the source, reproduced faithfully)")
+    if m.get("placeholder_notes"):
+        reasons.append(f"{len(m['placeholder_notes'])} placeholder note(s) instead of the source's text")
     nv = m.get("notes_verbatim") or {}
     if nv.get("mismatched"):
         reasons.append(f"{len(nv['mismatched'])} note(s) not verbatim in the export")

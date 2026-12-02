@@ -633,7 +633,10 @@ class PartRunner:
         # ---- notes verbatim (from the exported PDF)
         nv = replicate.note_verbatim_check(self.note_recs, pages)
         imgs_x = {"side_by_side": [], "overlay": [], "difference": []}
-        clip = [c for c in col if c.kind == "clipped"]
+        clip_all = [c for c in col if c.kind == "clipped"]
+        edge_src = replicate.source_edge_texts(ex)
+        inherited = [c for c in clip_all if replicate.norm_text(c.a_text) in edge_src]            # the source prints it at its own page edge
+        clip = [c for c in clip_all if c not in inherited]
         led = (self.comparison or {}).get("semantic", {}).get("ledger", [])
         crit = [e for e in led if e.get("required") and e["kind"] in replicate.CRITICAL_KINDS and e["status"] in ("value_differs", "missing", "unit_unknown")]
         unresolved_src = [e for e in led if e["status"] in ("source_note", "missing", "value_differs", "unit_unknown") and e.get("required")]
@@ -672,9 +675,12 @@ class PartRunner:
         metrics = {"sheet_scale_exact": exact, "view_scales": vscales, "view_center_dev_mm": {"median": med([v["distance_mm"] for v in vdev]), "max": max((v["distance_mm"] for v in vdev), default=None), "items": vdev},
                    "annotation_anchor_dev_mm": {"median": med([a["distance_mm"] for a in adev]), "max": max((a["distance_mm"] for a in adev), default=None), "n": len(adev)},
                    "notes_verbatim": nv, "unintended_clipping": len(clip), "critical_mismatches": len(crit), "missing_views": missing_views, "view_type_mismatches": mism_types,
-                   "pages_missing": pages_missing, "unresolved_source_items": len(unresolved_src) + xunres}
+                   "pages_missing": pages_missing, "unresolved_source_items": len(unresolved_src) + xunres, "source_clipped_items": len(inherited),
+                   "placeholder_notes": replicate.placeholder_notes(self.note_recs + [n_ for xr in self.extra_pages if xr.get("status") == "built" for n_ in xr.get("note_recs", [])],
+                                                                    [n.get("text", "") for n in ex.get("notes", [])] + [a.get("text", "") for a in ex.get("annotations", [])])}
         if xdev:
             metrics["view_center_dev_mm"]["max"] = max([metrics["view_center_dev_mm"]["max"] or 0.0] + xdev)
+        metrics["uncertain_text_items"] = sum(1 for n_ in self.note_recs + [n2 for xr in self.extra_pages if xr.get("status") == "built" for n2 in xr.get("note_recs", [])] if n_.get("uncertain"))
         status, reason = replicate.decide_status(metrics, th)
         if reop and not reop.get("opened", True):
             status, reason = "failed", "the saved drawing could not be reopened"
@@ -691,6 +697,13 @@ class PartRunner:
             add("view_missing", "high", f"source view {m_['id']} ({m_['type']}) was not reproduced", "the pipeline creates standard projected views; section / detail views of the source are not rebuilt")
         for m_ in mism_types:
             add("view_missing", "medium", f"source {m_['source_type']} view stands in as a plain {m_['generated_type']} view", "orientation matches; the cut / detail is not reproduced")
+        uncertain_recs = [n_ for n_ in self.note_recs + [n2 for xr in self.extra_pages if xr.get("status") == "built" for n2 in xr.get("note_recs", [])] if n_.get("uncertain")]
+        metrics["uncertain_text_items"] = len(uncertain_recs)
+        for n_ in uncertain_recs:
+            add("uncertain_text", "medium", f"text read with low confidence (kept exactly as read, not corrected): {replicate.norm_text(n_['text'])[:50]!r}",
+                "OCR / vision flagged this text as uncertain; compare it with the source crop before release")
+        for b in metrics["placeholder_notes"]:
+            add("placeholder_note", "critical", f"placeholder note instead of the source text: {b['text']!r}", b["why"])
         for b in nv["mismatched"]:
             add("text_mismatch", "high", f"note not verbatim in the export: {b.get('text')!r}", b.get("why", ""))
         for d in (rs.get("adev") or []):
@@ -701,6 +714,9 @@ class PartRunner:
                 f"{e['text'][:40]!r}: {e['status']}", e.get("reason", ""))
         for c in clip:
             add("clipping", "high", f"clipped / off-sheet text: {c.a_text}")
+        for c in inherited:
+            add("source_clipping", "medium", f"text at the source's own page edge: {c.a_text}",
+                "the source prints this text against its page edge, so the faithful reproduction touches the edge too; it is reported, not moved or dropped")
         for pg in pages_missing:
             add("page_missing", "high", f"source page {pg} was not reconstructed", "multi-sheet reconstruction", page=pg)
         # ---- evidence
@@ -734,6 +750,7 @@ class PartRunner:
                             "metrics": {"view_center_dev_mm": {"median": metrics["view_center_dev_mm"]["median"], "max": metrics["view_center_dev_mm"]["max"]},
                                         "annotation_anchor_dev_mm": {"median": metrics["annotation_anchor_dev_mm"]["median"], "max": metrics["annotation_anchor_dev_mm"]["max"]},
                                         "notes_verbatim": {"matched": nv["matched"], "total": nv["total"]}, "unintended_clipping": len(clip), "critical_mismatches": len(crit),
+                                        "source_clipped_items": len(inherited), "placeholder_notes": len(metrics["placeholder_notes"]),
                                         "pixel_similarity_diagnostic_only": pix_sim},
                             "displacements": len(self.displacements), "displacement_records": self.displacements[:200], "issues": issues, "images": imgs,
                             "sheet_geometry": (p.stages.get("native_drawing") or {}).get("sheet_geometry"), "reopen": {k: reop.get(k) for k in ("opened", "sheets", "sheet_scale", "notes", "dimensions", "sheets_info")},
