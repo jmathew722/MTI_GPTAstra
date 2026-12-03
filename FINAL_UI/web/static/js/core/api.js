@@ -69,7 +69,7 @@
   /* ── Endpoints ─────────────────────────────────────────────────────────── */
   function status() { return json('/api/status'); }                      // {live, samples[]} (+ model, provider if B1)
   function newSession() { return post('/api/session'); }                 // {session}
-  function listParts(session) { return json('/api/parts' + q({ session: session })); }   // {session, parts[]}
+  function listParts(session, purpose) { return json('/api/parts' + q(purpose ? { session: session, purpose: purpose } : { session: session })); }   // {session, parts[]}
   function savePart(fd) { return post('/api/parts', fd); }               // {part, parts[]} (FormData built by intake.js)
   function uploadBatch(fd) { return post('/api/parts/upload-batch', fd); }
   function saveNotes(s, p, notes) {

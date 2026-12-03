@@ -68,25 +68,30 @@ test.describe('v5: materials', () => {
     expect(order.tb.top).toBeGreaterThanOrEqual(order.ta.bottom - 1);
     expect(order.tb.top - order.ta.bottom).toBeLessThan(60);                       // nothing else sits between them
     await expect(page.locator('#mat-lib-lbl')).toHaveText(/Browse Folder/);
-    await expect(page.locator('#mat-lib-line')).toHaveText(/No company library\. Using the demo catalog\./);
-    await expect(page.locator('#mat-lib-refresh')).toBeDisabled();
-    await expect(page.locator('#mat-lib-clear')).toBeDisabled();
+    await expect(page.locator('#mat-lib-line')).toHaveText(/No company library\. Using the (generic )?demo catalog\.|\d+ materials · \d+ classes/);   // depends on whether this machine has a company library installed (config/mti)
+    const demoOnly = /No company library/.test((await page.locator('#mat-lib-line').textContent()) || '');
+    // Refresh and Clear act on an installed company library, so they are disabled only while the demo catalog is in use
+    if (demoOnly) await expect(page.locator('#mat-lib-refresh')).toBeDisabled(); else await expect(page.locator('#mat-lib-refresh')).toBeEnabled();
+    if (demoOnly) await expect(page.locator('#mat-lib-clear')).toBeDisabled(); else await expect(page.locator('#mat-lib-clear')).toBeEnabled();
     await shot(page, 'part-setup-library-1440x900.png');
   });
 
-  test('91 catalog preview opens, searches, shows price basis and closes with Escape', async ({ page }) => {
+  test('91 catalog preview opens, searches, shows no price and closes with Escape', async ({ page }) => {
     await useSession(page, sid, P.ok);
     await page.click('#mat-lib-view');
     const dlg = page.locator('#dialog-root .dlg');
     await expect(dlg).toBeVisible();
     await expect(dlg.getByRole('heading', { name: 'Material catalog' })).toBeVisible();
-    await expect(dlg.locator('tbody tr')).toHaveCount(3);
-    await expect(dlg).toContainText('Generic carbon steel');
-    await expect(dlg).toContainText('1.50 USD/kg');
-    await expect(dlg).toContainText('synthetic demo usd per kg');
-    await expect(dlg).toContainText('At build');
-    await dlg.getByRole('searchbox').fill('copper');
-    await expect(dlg.locator('tbody tr')).toHaveCount(1, { timeout: 5000 });
+    // the catalog is whatever this machine has: the 3-row demo catalog, or an installed company library (e.g. 139 MTI materials, listed up to a cap)
+    const demoOnly = /No company library/.test((await page.locator('#mat-lib-line').textContent()) || '');
+    if (demoOnly) { await expect(dlg.locator('tbody tr')).toHaveCount(3); await expect(dlg).toContainText('Generic carbon steel'); }
+    else await expect(dlg.locator('tbody tr').first()).toBeVisible();
+    // v9: material PRICES are gone from the UI (the catalog lists physical properties only; only API cost is shown anywhere)
+    await expect(dlg).not.toContainText(/USD\/kg|price basis|usd per kg/i);
+    const before = await dlg.locator('tbody tr').count();
+    await dlg.getByRole('searchbox').fill(demoOnly ? 'copper' : 'ASTM A36');
+    await expect.poll(async () => dlg.locator('tbody tr').count(), { timeout: 5000 }).toBeLessThan(before);
+    await expect(dlg.locator('tbody tr').first()).toBeVisible();
     await shot(page, 'catalog-preview-1440x900.png');
     expect(serious(await new AxeBuilder({ page }).include('#dialog-root').analyze())).toEqual([]);
     await page.keyboard.press('Escape');
@@ -111,7 +116,8 @@ test.describe('v5: materials', () => {
     const dlg = page.locator('#dialog-root .dlg');
     await expect(dlg.locator('tbody tr')).toHaveCount(2);
     await expect(dlg).toContainText('1 record was rejected');
-    await expect(dlg).toContainText('quote 2026');
+    // (the library's price basis is no longer displayed: material pricing was removed in v9)
+    await expect(dlg).not.toContainText('quote 2026');
     await page.keyboard.press('Escape');
     // a part resolved before the library existed is now out of date
     const m = await (await request.get(`/api/parts/${sid}/${P.ok}/material`)).json();
@@ -119,14 +125,14 @@ test.describe('v5: materials', () => {
     await page.click('#mat-lib-refresh');
     await expect(page.locator('#toast-root, .toast').first()).toContainText(/refreshed/i, { timeout: 8000 });
     await page.click('#mat-lib-clear');
-    await expect(page.locator('#mat-lib-line')).toHaveText(/Using the demo catalog\./, { timeout: 10_000 });
+    await expect(page.locator('#mat-lib-line')).toHaveText(/Using the (generic )?demo catalog\.|\d+ materials · \d+ classes/, { timeout: 10_000 });   // with a company library installed on this machine (config/mti) the fallback is that library
     expect(fs.existsSync(path.join(dir, 'materials.json'))).toBe(true);            // the user's folder is untouched
     // a folder with no usable file gives an actionable error and changes nothing
     const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'matempty-'));
     fs.writeFileSync(path.join(empty, 'notes.txt'), 'x');
     await page.setInputFiles('#mat-lib-folder', empty);
     await expect(page.locator('#mat-lib-err')).toContainText(/no materials\.json/i);
-    await expect(page.locator('#mat-lib-line')).toHaveText(/demo catalog/);
+    await expect(page.locator('#mat-lib-line')).toHaveText(/(generic )?demo catalog|\d+ materials · \d+ classes/);   // or the company library installed on this machine (config/mti)
   });
 
   test('93 a server-side path can be entered; a bad path explains itself', async ({ page }) => {
@@ -141,19 +147,17 @@ test.describe('v5: materials', () => {
     await expect(page.locator('#mat-lib-line')).toHaveText(/2 materials/, { timeout: 10_000 });
     await expect(page.locator('#mat-lib-err')).toBeHidden();
     await page.click('#mat-lib-clear');
-    await expect(page.locator('#mat-lib-line')).toHaveText(/demo catalog/, { timeout: 10_000 });
+    await expect(page.locator('#mat-lib-line')).toHaveText(/(generic )?demo catalog|\d+ materials · \d+ classes/, { timeout: 10_000 });   // or the installed company library (config/mti)
   });
 
-  test('94 the workspace card shows the verified material, its status and an illustrative cost', async ({ page }) => {
+  test('94 the workspace card shows the verified material and its status, and no cost', async ({ page }) => {
     await useSession(page, sid, P.ok);
     const card = page.locator('#mat-part');
     await expect(card).toContainText('Generic carbon steel', { timeout: 15_000 });
     await expect(card).toContainText('Verified on part');
-    await expect(card).toContainText('0.99 USD');
-    await expect(card).toContainText('illustrative');
+    expect(await card.innerText()).not.toMatch(/USD|price|cost|illustrative/i);   // material pricing was removed in v9; mass stays
     await page.goto('/#/workspace'); await useSession(page, sid, P.nospec);
     await expect(card).toContainText('No material specified on drawing', { timeout: 15_000 });
-    await expect(card).toContainText('estimate unavailable');
     await useSession(page, sid, P.legacy);
     await expect(card).toContainText('Not evaluated yet', { timeout: 15_000 });
     await expect(card).toContainText('read from the drawing on the next run');
@@ -177,7 +181,9 @@ test.describe('v5: materials', () => {
     await expect(sec).toContainText('From the last SolidWorks build');
     await expect(sec).toContainText('appearance.json');
     expect(await sec.innerText()).not.toMatch(/hidden[\\/]server/);                  // absolute server paths never reach the page
-    await expect(page.locator('#res-root .res-link[data-sec="material"]')).toHaveAttribute('data-tone', 'green');
+    // a verified result whose catalog has since changed (e.g. a company library installed on this machine) is honestly amber "out of date", else green
+    const stale = /out of date|library changed/i.test(await sec.innerText());
+    await expect(page.locator('#res-root .res-link[data-sec="material"]')).toHaveAttribute('data-tone', stale ? 'amber' : 'green');
     await shot(page, 'results-material-verified-1440x900.png');
     expect(serious(await new AxeBuilder({ page }).include('#res-pane').analyze())).toEqual([]);
   });
@@ -187,7 +193,6 @@ test.describe('v5: materials', () => {
     let sec = page.locator('#res-pane [data-sec="material"]');
     await expect(sec).toContainText('No material specified on drawing');
     await expect(sec).toContainText('No material was assumed');
-    await expect(sec).toContainText('estimate unavailable');
     await shot(page, 'results-material-not-specified-1440x900.png');
     await resultsMaterial(page, sid, P.amb);
     sec = page.locator('#res-pane [data-sec="material"]');
@@ -272,7 +277,7 @@ test.describe('v5: materials', () => {
     const lg = page.locator('#stl-legend');
     await expect(lg).toHaveAttribute('data-state', 'verified', { timeout: 20_000 });
     await expect(lg).toContainText('Generic carbon steel');
-    await expect(lg).toContainText('Illustrative appearance, not a finish specification');
+    await expect(lg).toContainText('Appearance only (swatch colour), not a finish specification');
     const toggle = page.locator('#stl-legend-grey');
     await expect(toggle).toBeVisible();
     await toggle.click();

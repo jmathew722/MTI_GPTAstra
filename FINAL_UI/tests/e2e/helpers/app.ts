@@ -16,6 +16,15 @@ export function watchConsole(page: Page) {
   return bad;
 }
 
+/** Makes /api/status report live:false so a keyboard/click test can never start a PAID run, whatever key this machine has configured. */
+export async function forceOffline(page: Page) {
+  await page.route('**/api/status', async (route) => {
+    const r = await route.fetch();
+    const j = await r.json();
+    await route.fulfill({ response: r, json: { ...j, live: false } });
+  });
+}
+
 export async function boot(page: Page, hash = '#/home') {
   await page.goto('/' + hash);
   await expect(page.locator('#sidebar')).toBeVisible();
@@ -33,9 +42,7 @@ export async function createPart(page: Page, name: string, views: Array<[string,
   await expect(page.locator('#home-create')).toHaveAttribute('aria-disabled', 'false');
   await page.click('#home-create');
   await expect(page).toHaveURL(/#\/workspace/);
-  for (let i = 0; i < views.length; i++) {
-    await page.locator('#orient-gallery select.oselect').nth(i).selectOption(views[i][1]);
-  }
+  // v8: the Workspace no longer asks for a view type per image (the pipeline reads the whole sheet), so there is nothing to assign here.
   await page.fill('#part-name', name);
   await expect(page.locator('#save-part-btn')).toBeEnabled();
   await page.click('#save-part-btn');

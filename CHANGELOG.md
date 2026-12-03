@@ -1,5 +1,9 @@
 # Changelog
 
+## v10 (2026-12-02, branch `ImprovementsV10`): full QA pass
+- **Fixed:** Must-Meet Specs editable before the first run; Weldments run list no longer stuck on "Running"; weldment drawings no longer listed under 2D to 3D (`purpose`); plan-file sources report 0 pages; capability reports `store_root`; a reference match is labelled with the part's own file name (`also_named` lists the others); no stale failed run above a fresh 3D to 2D setup; run-card accessibility; unique tracker stage attributes.
+- **Tests:** `tests/e2e/run_all.sh` (isolated, seeded, hermetic, shardable); stale specs updated to the v8/v9 UI; new regression tests. Report: `docs/test-reports/2026-12-02-qa-report.md`.
+
 ## v9 (2026-12-02, branch `ImprovementsV9`): 3D -> 2D drawing fidelity (live-run fixes)
 - **Views:** projected views are sized from their base (`planner.role_dims`), and replication accepts the depth view below a plan base: A001151E now reproduces 3 of 3 source views (centre dev <= 0.43 mm; before: 1 of 3). E060.
 - **Notes:** no placeholder/heading text typed onto the sheet (E062, `placeholder_notes` guard); note font fitted to the source box width so border labels are not clipped (E063); text at the source's own page edge is reported as `source_clipping`; low-confidence text is surfaced as `uncertain_text` and kept exactly as read.

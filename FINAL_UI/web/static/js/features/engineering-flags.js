@@ -184,13 +184,27 @@
     el.addEventListener('keydown', function (e) {
       if (e.target !== el) return;
       var next = null;
-      if (e.key === 'ArrowDown') next = FV.neighbor(shown, f.finding_id, +1);
-      else if (e.key === 'ArrowUp') next = FV.neighbor(shown, f.finding_id, -1);
+      /* Arrow keys follow what is on screen: located cards first, then the unlocated ones. The filtered list is ordered by severity,
+         so using it made ArrowDown a no-op from whichever card happened to be last in that order (QA 2026-12-02). */
+      function domNeighbor(step) {
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.flagcard')), at = cards.indexOf(el), n = cards[at + step];
+        return n ? n.getAttribute('data-finding') : null;
+      }
+      if (e.key === 'ArrowDown') next = domNeighbor(+1);
+      else if (e.key === 'ArrowUp') next = domNeighbor(-1);
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectFlag(f.finding_id); return; }
       else return;
       e.preventDefault();
+      if (!next) return;
       selectFlag(next);
-      setTimeout(function () { var c = document.querySelector('.flagcard[data-finding="' + next + '"]'); if (c) c.focus(); }, 30);
+      /* Selecting re-renders the list, and the re-render puts focus back on the card that had it: move focus again until the target keeps it. */
+      var tries = 0;
+      (function focusNext() {
+        var c = document.querySelector('.flagcard[data-finding="' + next + '"]');
+        if (c && document.activeElement !== c) c.focus();
+        if (++tries < 6 && (!c || document.activeElement !== c)) setTimeout(focusNext, 60);
+        else if (tries < 6) setTimeout(function () { var c2 = document.querySelector('.flagcard[data-finding="' + next + '"]'); if (c2 && document.activeElement !== c2) c2.focus(); }, 160);   // survive a late re-render
+      })();
     });
     return el;
   }

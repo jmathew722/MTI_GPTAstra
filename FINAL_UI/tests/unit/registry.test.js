@@ -55,8 +55,10 @@ test('status and source over a full payload and over nothing', () => {
     assert.equal(s.status(p, live), 'present', s.id);
     assert.notEqual(s.source(p, live), undefined);
   }
-  for (const s of G.sections) assert.equal(s.status(null), 'absent', s.id);
-  for (const s of G.sections) assert.equal(s.status({ has_any: false, categories: {} }), 'absent', s.id);
+  // corrections (an action panel, asserted above) and scoring_rubric (static reference content, status() is always 'present') are always present, so they are the sections exempt from 'absent over nothing'
+  for (const s of G.sections.filter((x) => !['corrections', 'scoring_rubric'].includes(x.id))) assert.equal(s.status(null), 'absent', s.id);
+  // material and must_meet show for any selected part (status() is present whenever a payload exists, even an empty one; the spec editor must be reachable before a first run)
+  for (const s of G.sections.filter((x) => !['corrections', 'scoring_rubric', 'material', 'must_meet'].includes(x.id))) assert.equal(s.status({ has_any: false, categories: {} }), 'absent', s.id);
 });
 
 test('flags: empty text depends on whether a review exists', () => {

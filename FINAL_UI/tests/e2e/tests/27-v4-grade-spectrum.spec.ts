@@ -128,7 +128,7 @@ test.describe('v4: grading spectrum (0-100) with fixed thresholds', () => {
     const card = page.locator('#proj-body .pcard', { has: page.locator('.pcard-n', { hasText: new RegExp('^' + part + '$') }) });
     const cardBadge = card.locator('.grade-badge');
     await expect(cardBadge).toHaveText(/83\.1/, { timeout: 15_000 });
-    expect(await cardBadge.evaluate((e: HTMLElement) => getComputedStyle(e).color)).toBe(RGB.good);
+    await expect.poll(async () => cardBadge.evaluate((e: HTMLElement) => getComputedStyle(e).color), { timeout: 8000 }).toBe(RGB.good);   // polled: the colour is applied after the badge renders
     await expect(cardBadge).toHaveAttribute('data-grade', 'good');
     await shot(page, 'grade-spectrum-projects-1440x900.png');
     // Workspace header chip
@@ -146,7 +146,7 @@ test.describe('v4: grading spectrum (0-100) with fixed thresholds', () => {
     await expect(pill).toContainText('99.9 / 100');
     await expect(pill).toContainText('Excellent');
     await expect(pill).not.toContainText('Perfect');
-    expect(await pill.evaluate((e: HTMLElement) => getComputedStyle(e).color)).toBe(RGB.excellent);
+    await expect.poll(async () => pill.evaluate((e: HTMLElement) => getComputedStyle(e).color), { timeout: 8000 }).toBe(RGB.excellent);   // polled: the colour is applied after the badge renders
     await shot(page, 'grade-spectrum-results-1440x900.png');
     expect(serious(await new AxeBuilder({ page }).include('#hdr-score').analyze())).toEqual([]);
   });
@@ -162,7 +162,7 @@ test.describe('v4: grading spectrum (0-100) with fixed thresholds', () => {
     await page.goto('/#/projects'); await page.reload();
     const badge = page.locator('#proj-body .pcard', { has: page.locator('.pcard-n', { hasText: new RegExp('^' + part + '$') }) }).locator('.grade-badge');
     await expect(badge).toHaveAttribute('data-grade', 'none', { timeout: 15_000 });
-    expect(await badge.evaluate((e: HTMLElement) => getComputedStyle(e).color)).toBe(RGB.none);
+    await expect.poll(async () => badge.evaluate((e: HTMLElement) => getComputedStyle(e).color), { timeout: 8000 }).toBe(RGB.none);   // polled: the colour is applied after the badge renders
     await page.goto('/#/workspace'); await page.reload();
     await expect(page.locator('#hdr-score')).toHaveAttribute('data-grade', 'none', { timeout: 15_000 });
     expect(await page.locator('#hdr-score-v').evaluate((e: HTMLElement) => getComputedStyle(e).color)).toBe(RGB.none);

@@ -96,7 +96,9 @@
     { id: 'must_meet', group: 'build', label: 'Must-Meet Specs', keys: ['must_meet'],
       emptyText: 'No must-meet specification saved for this part yet.',
       tools: [],
-      source: srcKey('must_meet'), status: function (p) { return present('must_meet')(p) ? 'present' : 'absent'; } },
+      source: srcKey('must_meet'),
+      // present for any selected part: the spec editor lives here, so it must be reachable BEFORE the first run produces graded results
+      status: function (p) { return p ? 'present' : 'absent'; } },
     { id: 'corrections', group: 'build', label: 'Corrections', keys: [],
       emptyText: 'Select a part to describe a correction.',
       tools: [],

@@ -30,8 +30,8 @@ test.describe('Home (minimal layout)', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await boot(page, '#/home');
     await expect(page.locator('#page-home h1')).toHaveCount(1);
-    await expect(page.locator('#page-home h1')).toHaveText('What would you like to create?');
-    await expect(page.locator('.home-sub')).toHaveText('Turn your engineering drawings into 3D models.');
+    await expect(page.locator('#page-home h1')).toHaveText('Your vision, Our blueprint');
+    await expect(page.locator('.home-sub')).toHaveText('Turn your engineering drawings into 3D Models.');
     await expect(page.locator('.dz-main')).toHaveText('Upload a drawing');
     await expect(page.locator('.dz-formats')).toHaveText('PDF, PNG, JPG, DWG, DXF');
     await expect(page.locator('#home-create')).toHaveAttribute('aria-disabled', 'true');
@@ -137,7 +137,7 @@ test.describe('Launcher', () => {
       }
       expect(ok).toBe(true);
       const html = await (await fetch(`http://127.0.0.1:${port}/`)).text();
-      expect(html).toContain('What would you like to create?');
+      expect(html).toContain('Your vision, Our blueprint');
       expect(fs.existsSync(path.join(data, 'parts'))).toBe(true);   // data lives in MCAGENT_DATA, not the repo
     } finally {
       child.kill('SIGINT');

@@ -1496,11 +1496,25 @@ def _part_times(sdir: Path, pdir: Path) -> dict:
     return {"created_at": created, "created_source": src, "last_activity": max(events) if events else None}
 
 
-def _list_parts(sdir: Path) -> list[dict]:
+PURPOSE_FILE = ".purpose"
+
+
+def _part_purpose(pdir: Path) -> str:
+    try:
+        return (pdir / PURPOSE_FILE).read_text(encoding="utf-8").strip() or "part"
+    except OSError:
+        return "part"
+
+
+def _list_parts(sdir: Path, purpose: str = "") -> list[dict]:
+    """purpose '' (the 2D to 3D list) hides weldment drawings; 'weldment' lists only those; 'all' lists everything."""
     if not sdir.is_dir():
         return []
     parts = []
     for pdir in sorted(p for p in sdir.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        kind = _part_purpose(pdir)
+        if purpose != "all" and (kind == "weldment") != (purpose == "weldment"):
+            continue
         views = sorted(v.name for v in _part_images(pdir)
                        if not _is_overview_image(v, pdir.name))
         out = _part_output_dir(sdir.name, pdir.name)
@@ -1513,6 +1527,7 @@ def _list_parts(sdir: Path) -> list[dict]:
                 break
         parts.append({
             "name": pdir.name,
+            "purpose": kind,
             "n_views": len(views),
             "views": views,
             "has_output": out.is_dir() and _categorize_output(out)["has_any"],
@@ -1561,6 +1576,7 @@ async def add_part(
     part: str = Form("drawing"),
     source_format: str = Form(""),
     notes: str = Form(""),
+    purpose: str = Form(""),
     source: UploadFile | None = File(None),
     original: UploadFile | None = File(None),
     # Views are optional: the IR path reads the full sheet (pipeline/ir_pipeline.py
@@ -1581,6 +1597,11 @@ async def add_part(
             old.unlink()
     pdir.mkdir(parents=True, exist_ok=True)
     _touch_meta(pdir)
+    # A drawing imported on the Weldments page belongs to that workflow only (never the 2D to 3D part list).
+    if purpose.strip().lower() == "weldment":
+        (pdir / PURPOSE_FILE).write_text("weldment", encoding="utf-8")
+    elif (pdir / PURPOSE_FILE).exists():
+        (pdir / PURPOSE_FILE).unlink()
     # Remember what kind of file this part came from (PDF / DWG / eDrawings /
     # image) so the verification view can label the source correctly.
     if source_format.strip():
@@ -1627,8 +1648,8 @@ async def add_part(
 
 
 @app.get("/api/parts")
-def list_parts(session: str):
-    return {"session": _safe_session(session), "parts": _list_parts(_session_dir(session))}
+def list_parts(session: str, purpose: str = ""):
+    return {"session": _safe_session(session), "parts": _list_parts(_session_dir(session), purpose.strip().lower())}
 
 
 @app.post("/api/parts/upload-batch")

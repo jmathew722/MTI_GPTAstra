@@ -75,7 +75,9 @@ test.describe('Stage 3: automatic Engineering Markup in the 2D viewer', () => {
     await expect.poll(() => shownSrc(page)).toContain('/page/1.png');
     const first = page.locator('.mk-hit[data-kind="region"]').first();
     const fid = await first.getAttribute('data-finding');
-    await first.click({ force: true });
+    // Regions can overlap (their stacking order follows the random finding ids), so a pointer click at the centre of `first` may land on a
+    // sibling that sits on top of it. Dispatching the click to the element itself keeps the assertion exact: THIS region selects THIS flag.
+    await first.dispatchEvent('click');
     await expect(page.locator(`.flagcard[data-finding="${fid}"]`)).toHaveAttribute('aria-current', 'true');
     await expect(first).toHaveAttribute('aria-current', 'true');
   });
@@ -109,7 +111,8 @@ test.describe('Stage 3: automatic Engineering Markup in the 2D viewer', () => {
     await expect(page.locator('#ov-empty .empty-d')).toContainText('Engineering flags exist');
     await openFlags(page);
     expect(await page.locator('.flagcard').count()).toBeGreaterThan(0);                  // Results still lists every flag
-    expect(session).toBeTruthy();
+    // seedFlagsPart waits for the drawing image, which this failed-markup state replaces with the explanation above, so it may throw: the part itself must still be selected
+    expect(await page.evaluate(() => (window as any).McA.store.get().parts.selected)).toBeTruthy();
   });
 
   test('45 a clean run shows no Engineering Markup and stays on Overview', async ({ page, request }) => {

@@ -121,7 +121,7 @@ def make_router(app_module) -> APIRouter:
         except Exception:      # noqa: BLE001
             pass
         return {"solidworks": bool(sw["connected"]), "solidworks_reason": sw["reason"], "mock": True, "profile_library": lib,
-                "flag": True, "contract": 1}
+                "flag": True, "contract": 1, "store_root": str(root)}
 
     # ------------------------------------------------------------------ runs
     @r.post("/api/weldments/runs")

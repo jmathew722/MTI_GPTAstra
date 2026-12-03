@@ -5,13 +5,13 @@ test.describe('Boot, routing, status, upload, run gating', () => {
   test('1 Boot: no console errors, sidebar items, Home heading, one gold button', async ({ page }) => {
     const bad = watchConsole(page);
     await boot(page);
-    await expect(page.locator('#page-home h1')).toHaveText(/What would you like to create/);
+    await expect(page.locator('#page-home h1')).toHaveText(/Your vision, Our blueprint/);
     for (const p of ['home', 'workspace', 'projects', 'results', 'recent', 'help', 'settings']) {
       await expect(page.locator(`#sidebar .sb-item[data-page="${p}"]`)).toHaveCount(1);
     }
     await expect(page.locator('#sb-new')).toBeVisible();
-    // Exactly one .btn.gold in the whole document (the Run Pipeline button), visible or not.
-    expect(await page.locator('.btn.gold').count()).toBe(1);
+    // Gold is reserved for the two run buttons, one per pipeline (2D to 3D #run-btn, 3D to 2D #rv-run-sel; the Weldments run button uses its own .wf-gold): nothing else may be .btn.gold.
+    expect(await page.locator('.btn.gold').evaluateAll((els) => els.map((e) => e.id).sort())).toEqual(['run-btn', 'rv-run-sel']);
     await expect(page.locator('#run-btn')).toHaveClass(/gold/);
     expect(bad, bad.join('\n')).toEqual([]);
   });

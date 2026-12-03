@@ -37,9 +37,15 @@
   function curKey() { var s = snap(); return s ? s.run_id + '#' + s.revision : ''; }
   function hasFinal() { var s = snap(); return !!(s && V().finalStl(s) && V().isDone(s.state)); }
   function sourceOptions() {
-    var st = McA.store.get(), sid = st.session.id, out = [];
-    ((st.parts && st.parts.list) || []).forEach(function (p) { out.push({ session: sid, part: p.name, meta: p.n_views ? p.n_views + ' image' + (p.n_views === 1 ? '' : 's') : 'drawing' }); });
+    var sid = McA.store.get().session.id, out = [];
+    (S.wparts || []).forEach(function (p) { out.push({ session: sid, part: p.name, meta: p.n_views ? p.n_views + ' image' + (p.n_views === 1 ? '' : 's') : 'drawing' }); });
     return out;
+  }
+  /* Drawings imported here are tagged purpose=weldment on the server, so they live in this list and never in the 2D to 3D one. */
+  function refreshWeldParts() {
+    var sid = McA.store.get().session.id;
+    if (!sid) return Promise.resolve();
+    return McA.api.listParts(sid, 'weldment').then(function (r) { S.wparts = (r && r.parts) || []; if (S.visible) renderBar(); }, function () { /* offline: the status bar reports it */ });
   }
   function sameSource(a, b) { return a && b && a.session === b.session && a.part === b.part; }
 
@@ -140,7 +146,7 @@
     stages.forEach(function (g) {
       var ts = V().trackerState(g.status), ic = { succeeded: 'check', warning: 'warn', failed: 'x', skipped: 'dash' }[ts];
       var node = h('span', { class: 'trk-node', 'aria-hidden': 'true' }, ic ? icon(ic, 14) : null);
-      R.steps.append(h('li', { class: 'trk-step', 'data-stage': g.id, 'data-state': ts }, node, h('span', { class: 'trk-label', text: g.label }), h('span', { class: 'sr-only', text: V().stageWord(g.status) })));
+      R.steps.append(h('li', { class: 'trk-step', 'data-wstage': g.id, 'data-state': ts }, node, h('span', { class: 'trk-label', text: g.label }), h('span', { class: 'sr-only', text: V().stageWord(g.status) })));
     });
     var cur = V().currentStage(s), n = stages.length, done = stages.filter(function (g) { return g.status === 'passed' || g.status === 'skipped'; }).length;
     R.stageTxt.textContent = !s ? 'Not started' : (cur ? cur.label + ' (' + V().stageWord(cur.status).toLowerCase() + ')' : info.label);
@@ -443,14 +449,14 @@
     pre.then(function (pf) {
       if (!pf.ok) throw new Error(pf.error || 'The PDF could not be read.');
       var fd = new FormData();
-      fd.append('session', sid); fd.append('part', name); fd.append('source_format', pdf ? 'PDF' : ext.toUpperCase());
+      fd.append('session', sid); fd.append('part', name); fd.append('purpose', 'weldment'); fd.append('source_format', pdf ? 'PDF' : ext.toUpperCase());
       if (pdf) fd.append('original', file, file.name); else { fd.append('crops', file, file.name); fd.append('source', file, file.name); fd.append('original', file, file.name); }
       return McA.api.savePart(fd).then(function (r) { return { r: r, pf: pf }; });
     }).then(function (o) {
       var part = o.r.part || name, src = { session: sid, part: part };
       S.pages[sid + '|' + part] = { pages: o.pf.pages || 1, error: '' };
       S.uploading = false;
-      if (McA.boot) McA.boot.refreshParts();
+      refreshWeldParts();
       pickSource(src); toast('Drawing imported: ' + part + (o.pf.pages ? ' (' + o.pf.pages + ' page' + (o.pf.pages === 1 ? '' : 's') + ')' : ''), 'ok');
     }).catch(function (e) { S.uploading = false; S.upErr = (e && (e.detail || e.message)) || 'The drawing could not be imported.'; renderAll(); });
   }
@@ -585,13 +591,13 @@
         if (reason === 'cap') { renderChips(); renderBar(); renderBanners(); renderStatus(); renderRunButton(); return; }
         renderAll();
       });
-      McA.store.subscribe(function (s) { return s.parts.list; }, function () { if (S.visible) renderBar(); });
+      McA.store.subscribe(function (s) { return s.session.id; }, function () { refreshWeldParts(); });
       renderAll();
     },
     enter: function (params) {
       S.visible = true;
       if (!S.tick) S.tick = setInterval(function () { if (S.visible && !document.hidden) renderClock(); }, 1000);
-      McA.weld.loadCapability(); McA.weld.refreshRuns();
+      McA.weld.loadCapability(); McA.weld.refreshRuns(); refreshWeldParts();
       McA.weld.initFromParams(params || {}).then(function () { renderAll(); });
       renderAll();
       if (viewer) viewer.resize();

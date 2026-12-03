@@ -108,7 +108,10 @@
     return API.jobs().then(function (r) {
       S.jobs = r.jobs || []; S.jobsErr = '';
       renderQueueBar();
-      if (!S.jobId && S.jobs.length) selectJob(S.jobs[0].job_id, '');
+      // The default run on first load is the newest one that is not a failed/cancelled leftover, so an old failure never sits above a fresh setup.
+      var dflt = S.jobs.filter(function (j) { return j.state !== 'failed' && j.state !== 'canceled'; })[0];
+      if (!S.jobId && dflt) selectJob(dflt.job_id, '');
+      else if (!S.jobId) renderAll();
       else if (!S.jobs.length) renderAll();
     }, function (e) { S.jobsErr = errText(e); renderQueueBar(); });
   }
@@ -193,7 +196,7 @@
     var p = part(), j = S.job, nodes = V().stageStates(p, j);
     R.steps.replaceChildren();
     nodes.forEach(function (n) {
-      var li = h('li', { class: 'trk-step', 'data-stage': n.id, 'data-state': n.state }, h('span', { class: 'trk-node', 'aria-hidden': 'true' }, STATE_ICON[n.state] ? icon(STATE_ICON[n.state], 14) : null),
+      var li = h('li', { class: 'trk-step', 'data-rvstage': n.id, 'data-state': n.state }, h('span', { class: 'trk-node', 'aria-hidden': 'true' }, STATE_ICON[n.state] ? icon(STATE_ICON[n.state], 14) : null),
         h('span', { class: 'trk-label', text: n.label }), h('span', { class: 'sr-only', text: ': ' + V().stateWord(n.state) + (n.seconds !== null ? ', ' + n.seconds + ' seconds' : '') }));
       if (n.errors.length || n.warnings.length) li.title = n.errors.concat(n.warnings).join('; ');
       R.steps.append(li);
@@ -1125,7 +1128,7 @@
       if (kind === 'projects') {
         sec.append(h('ul', { class: 'pgrid rv-cards' }, jobs.map(function (jb) {
           var th = jb.thumb ? h('img', { alt: 'Drawing preview of ' + (jb.parts[0] ? jb.parts[0].name : 'run'), src: fileURL(jb.job_id, jb.thumb.url_path), decoding: 'async', loading: 'lazy' }) : h('span', { class: 'pcard-nopv' }, icon('file', 30), h('span', { text: 'Preview unavailable' }));
-          return h('li', { class: 'pcard' }, h('button', { class: 'pcard-th', type: 'button', 'aria-label': 'Open run ' + (jb.parts[0] ? jb.parts[0].name : jb.job_id), onclick: function () { McA.router.go('reverse', { job: jb.job_id }); } }, th),
+          return h('li', { class: 'pcard' }, h('button', Object.assign({ class: 'pcard-th', type: 'button', 'aria-label': (jb.thumb ? '' : 'Preview unavailable. ') + 'Open run ' + (jb.parts[0] ? jb.parts[0].name : jb.job_id), onclick: function () { McA.router.go('reverse', { job: jb.job_id }); } }, jb.thumb ? {} : { 'data-state': 'unavailable' }), th),
             h('div', { class: 'pcard-b' }, h('div', { class: 'pcard-n', title: jb.parts.map(function (p) { return p.name; }).join(', '), text: jb.parts.length === 1 ? jb.parts[0].name : jb.parts.length + ' parts' }),
               h('div', { class: 'pcard-t' }, h('time', { class: 'pcard-when', datetime: jb.created, text: fmtWhen(jb.created) })),
               h('div', { class: 'pcard-m' }, h('span', { class: 'badge-c steel rv-modebadge', text: '3D → 2D' }), badge(V().partStateInfo(jb.state === 'running' ? 'drawing' : jb.state === 'completed_with_failures' ? 'review_required' : jb.state))),

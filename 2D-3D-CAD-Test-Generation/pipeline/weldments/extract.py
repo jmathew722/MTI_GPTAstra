@@ -29,7 +29,8 @@ def pdf_pages(path: Path) -> int:
                 return d.page_count
     except Exception:      # noqa: BLE001
         return 0
-    return 1
+    # a raster drawing is one page; a plan file (.json) or anything else has no drawing pages at all
+    return 1 if Path(path).suffix.lower() in {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp"} else 0
 
 
 def render_page(path: Path, page: int, dpi: int = 110) -> bytes:

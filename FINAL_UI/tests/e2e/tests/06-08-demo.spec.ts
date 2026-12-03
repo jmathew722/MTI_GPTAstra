@@ -9,7 +9,8 @@ test.describe('Demo runs', () => {
     await startDemo(page);
     await expect(page.locator('.trk-step[data-stage="build_plan"]')).toHaveAttribute('data-state', 'succeeded', { timeout: 20_000 });
     await expect(page.locator('.trk-step[data-stage="extraction"]')).toHaveAttribute('data-state', 'succeeded');
-    await expect(page.locator('.trk-step[data-stage="resolution"]')).toHaveAttribute('data-state', 'succeeded');
+    // main.py --from-json replays a saved extraction and no longer has an ambiguity-resolution step ([2.5/4] is gone), so Resolution is honestly skipped.
+    await expect(page.locator('.trk-step[data-stage="resolution"]')).toHaveAttribute('data-state', 'skipped');
     await expect(page.locator('.trk-step[data-stage="generation"]')).toHaveAttribute('data-state', 'skipped');
     await expect(page.locator('.trk-step[data-stage="verification"]')).toHaveAttribute('data-state', 'skipped');
     await expect(page.locator('#trk-pct')).toHaveAttribute('aria-valuetext', /100 percent/);

@@ -1,10 +1,11 @@
 import { test, expect } from '@playwright/test';
-import { boot, createPart, uniq, watchConsole } from '../helpers/app';
+import { boot, createPart, forceOffline, uniq, watchConsole } from '../helpers/app';
 
 // Keyboard-only walkthrough of the Workspace (CLAUDE.md section "Quality": keyboard + ARIA).
 test.describe('Keyboard-only Workspace walkthrough', () => {
   test('17 sidebar toggle, run reason, splitter, drawer, inspector accordions, focus overlay, dialogs', async ({ page }) => {
     const bad = watchConsole(page);
+    await forceOffline(page);   // pressing Enter on Run must never start a paid run on a machine that has a key
     await createPart(page, uniq('e2e-kbd-'));
 
     // Skip link is the first tab stop and moves focus to main.
@@ -61,7 +62,8 @@ test.describe('Keyboard-only Workspace walkthrough', () => {
     await expect(dt).toHaveAttribute('aria-expanded', 'false');
 
     // Inspector accordions toggle with Enter and Space and expose aria-expanded / aria-controls.
-    for (const id of ['acc-btn-setup', 'acc-btn-actions', 'acc-btn-corrections', 'acc-btn-export']) {
+    // Corrections moved to Pipeline Results (no inspector accordion any more)
+    for (const id of ['acc-btn-setup', 'acc-btn-actions', 'acc-btn-export']) {
       const b = page.locator('#' + id);
       await b.focus();
       const open = await b.getAttribute('aria-expanded');

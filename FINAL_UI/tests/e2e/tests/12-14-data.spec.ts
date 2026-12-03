@@ -47,12 +47,14 @@ test.describe('Batch, XSS, clear all', () => {
     const name = uniq('e2e-xss-');
     await createPart(page, name);
 
-    // Notes (Views and must-meet specs is a disclosure that is closed for a saved part; calibration pass)
-    await page.locator('#setup-more > summary').click();
+    // Notes: Must-Meet Specs live in Pipeline Results (the Workspace Part Setup no longer holds them)
+    await page.evaluate(() => { location.hash = '#/results?sec=must_meet'; });
+    await expect(page.locator('#part-notes')).toBeEnabled();
     await page.fill('#part-notes', payload);
     await page.click('#save-notes-btn');
     await expect(page.locator('#toast-root')).toContainText(/Specs for/);
-    // Region value
+    // Region value (the markup tool is on the Workspace drawing)
+    await page.evaluate(() => { location.hash = '#/workspace'; });
     await page.locator('#vp-2d [data-act="mark"]').click();
     const img = page.locator('#mk-img');
     await expect(img).toBeVisible({ timeout: 10_000 });
@@ -83,6 +85,7 @@ test.describe('Batch, XSS, clear all', () => {
     // The note is shown literally in its textarea after a reload.
     await page.reload();
     await page.waitForFunction(() => (window as any).McA.store.get().parts.selected);
+    await page.evaluate(() => { location.hash = '#/results?sec=must_meet'; });
     await expect(page.locator('#part-notes')).toHaveValue(/<img src=x/);
     expect(await page.evaluate(() => (window as any).__xss)).toBeUndefined();
     expect(bad, bad.join('\n')).toEqual([]);

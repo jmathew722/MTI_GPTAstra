@@ -116,6 +116,24 @@ def test_candidates_hash_and_recorded_source_are_confirmed(tmp_path):
     assert "path" not in json.dumps(res).lower().replace("part", "")  # no server paths in the public record
 
 
+def test_one_drawing_stored_under_two_names_is_labelled_with_the_part_s_own_name(tmp_path):
+    """A001151E.PDF in one folder and A001171E.PDF in another are the same bytes: the match must be labelled with the name that
+    belongs to the part (A001151E), not the alphabetically first copy, and the other name is listed, never shown as the match."""
+    hist, store = tmp_path / "hist", tmp_path / "store"
+    pdf = make_pdf(tmp_path / "src.pdf")
+    sha = reference.validate_pdf(pdf)["sha256"]
+    forward_run(hist, "RUN9", b"PART115", pdf, record_sha=sha)
+    store.mkdir()
+    (store / "A001171E.PDF").write_bytes(pdf.read_bytes())
+    (store / "A001151E.PDF").write_bytes(pdf.read_bytes())
+    part = make_part(tmp_path / "in" / "A001151E.SLDPRT", b"PART115")
+    res = reference.ReferenceIndex([hist, store]).candidates(part)
+    sel = res["selected"]
+    assert sel and sel["sha256"] == sha
+    assert Path(sel["filename"]).stem.upper() == "A001151E"
+    assert {"A001171E.PDF", "RUN9.pdf"} <= set(sel["also_named"]) and sel["filename"] not in sel["also_named"]
+
+
 def test_candidates_colocated_pdf_with_matching_part_hash(tmp_path):
     hist = tmp_path / "hist"
     pdf = make_pdf(tmp_path / "src.pdf")

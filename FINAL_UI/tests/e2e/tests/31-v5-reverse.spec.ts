@@ -137,7 +137,10 @@ test.describe('v5: 3D -> 2D', () => {
     await sev.locator('button[data-action="reject"]').click();
     await expect(page.locator('.rv-issue[data-disp="rejected"] .rv-hist li').last()).toContainText('Rejected by');
     // the review overlay is separate: the PDF canvas itself never changes
-    const before = await page.evaluate(() => (document.querySelector('#rv-2d canvas.rv-paper') as HTMLCanvasElement).toDataURL().length);
+    // (the job refresh after Reject may still be repainting the sheet: sample once it has stopped changing)
+    const canvasLen = () => page.evaluate(() => (document.querySelector('#rv-2d canvas.rv-paper') as HTMLCanvasElement).toDataURL().length);
+    let before = await canvasLen();
+    for (let i = 0; i < 20; i++) { await page.waitForTimeout(250); const now = await canvasLen(); if (now === before) break; before = now; }
     await page.locator('#rv-2d button[aria-label="Review overlay"]').click();
     await expect(page.locator('.rv-overlay')).toContainText('Review overlay');
     expect(await page.evaluate(() => (document.querySelector('#rv-2d canvas.rv-paper') as HTMLCanvasElement).toDataURL().length)).toBe(before);
@@ -293,7 +296,8 @@ test.describe('v5: 3D -> 2D', () => {
     await expect(cards.first().locator('.rv-modebadge')).toHaveText('3D → 2D');
     await expect(cards.first().locator('time')).toHaveAttribute('datetime', /2026-11-25T11:00:00/);
     await expect(cards.first().locator('img')).toBeVisible();
-    expect(await cards.first().locator('img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+    // the thumbnail is loading=lazy: wait for it to decode instead of sampling the instant it becomes visible
+    await expect.poll(async () => cards.first().locator('img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { timeout: 10_000 }).toBe(true);
     await expect(cards.last().locator('.pcard-nopv, img')).toHaveCount(1);
     await shot(page, 'projects-1440.png');
     await cards.first().getByRole('button', { name: 'Open', exact: true }).click();

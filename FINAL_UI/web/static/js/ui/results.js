@@ -314,7 +314,9 @@
     if (McA.intake && McA.intake.renderNotes) {
       ta.addEventListener('input', function (e) { McA.intake.setNotesDraft(e.target.value); });
       btn.addEventListener('click', McA.intake.saveNotes);
-      McA.intake.renderNotes();
+      // renderNotes() finds the editor by id, and these nodes are not in the document until the section is attached: run it after that,
+      // otherwise the editor stays disabled until some unrelated store event happens to re-render it (QA 2026-12-02).
+      setTimeout(McA.intake.renderNotes, 0);
     }
   };
 
@@ -339,7 +341,7 @@
       });
       ed.addEventListener('click', McA.run.openEditor);
       run.addEventListener('click', function () { if (this.getAttribute('aria-disabled') !== 'true') McA.run.rerunWithCorrection(); });
-      McA.run.renderCorr();
+      setTimeout(McA.run.renderCorr, 0);   // after the section is attached (renderCorr looks the controls up by id)
     }
   };
 

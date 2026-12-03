@@ -51,8 +51,6 @@ test('calibration shots', async ({ page }) => {
   await expect(page.locator('#home-create')).toHaveAttribute('aria-disabled', 'false');
   await page.click('#home-create');
   await expect(page).toHaveURL(/#\/workspace/);
-  await page.locator('#orient-gallery select.oselect').nth(0).selectOption('front');
-  await page.locator('#orient-gallery select.oselect').nth(1).selectOption('top');
   await page.fill('#part-name', name);
   await expect(page.locator('#save-part-btn')).toBeEnabled();
   await page.click('#save-part-btn');

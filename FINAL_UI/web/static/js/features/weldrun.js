@@ -55,11 +55,21 @@
     pollT = setInterval(function () { if (!document.hidden && W.snap && V().isActive(W.snap.state) && !W.sseOn) refreshSnap(true); }, 2500);
   }
 
+  /* The run selector reads W.runs: keep its entry for the open run in step with the snapshot, and refetch the list when the run
+     leaves an active state, so a finished run never keeps showing "Running" there. */
+  function syncRunEntry(snap) {
+    var e = (W.runs || []).filter(function (r) { return r.run_id === snap.run_id && (r.revision === undefined || r.revision === snap.revision); })[0];
+    if (!e) return;
+    var changed = e.state !== snap.state;
+    if (changed) { e.state = snap.state; if (snap.members) e.member_count = snap.members.length; }
+    if (changed && !V().isActive(snap.state)) refreshRuns();
+  }
   function applySnap(snap, key) {
     if (key !== W.maxKey) { W.maxKey = key; W.maxPct = null; }
     W.maxPct = V().displayPercent(snap.progress, snap.state, W.maxPct);
     var wasState = W.snap && W.snap.state;
     W.snap = snap; W.snapErr = ''; W.fetchedAt = Date.now();
+    syncRunEntry(snap);
     emit('snap');
     if (V().isActive(snap.state)) { if (!W.sse || wasState !== snap.state) startLive(); }
     else if (W.sse || pollT) { stopLive(); }

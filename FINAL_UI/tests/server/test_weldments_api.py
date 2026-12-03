@@ -198,3 +198,33 @@ def test_flag_off_adds_no_routes(monkeypatch):
     probe2 = FastAPI()
     wa.install(probe2, appmod)
     assert [r for r in probe2.routes if "weldments" in getattr(r, "path", "")]
+
+
+def test_capability_reports_the_output_location():
+    c = client.get("/api/weldments/capability").json()
+    assert c["store_root"] and Path(c["store_root"]).is_dir()
+
+
+def test_a_weldment_drawing_never_appears_in_the_2d_to_3d_part_list():
+    """QA 2026-12-02: a drawing imported on the Weldments page is tagged purpose=weldment and is listed only for that workflow."""
+    sid = client.post("/api/session").json()["session"]
+    ok = client.post("/api/parts", data={"session": sid, "part": "weld_frame", "purpose": "weldment"}, files={"original": ("weld_frame.pdf", b"%PDF-1.4 x", "application/pdf")})
+    assert ok.status_code == 200, ok.text
+    ok2 = client.post("/api/parts", data={"session": sid, "part": "plain_part"}, files={"original": ("plain_part.pdf", b"%PDF-1.4 y", "application/pdf")})
+    assert ok2.status_code == 200, ok2.text
+    names = lambda purpose=None: [p["name"] for p in client.get("/api/parts", params={"session": sid, **({"purpose": purpose} if purpose else {})}).json()["parts"]]
+    assert names() == ["plain_part"]                         # the 2D to 3D list
+    assert names("weldment") == ["weld_frame"]               # the Weldments list
+    assert sorted(names("all")) == ["plain_part", "weld_frame"]
+    assert [p["purpose"] for p in client.get("/api/parts", params={"session": sid, "purpose": "all"}).json()["parts"]] == ["part", "weldment"]
+    # re-importing the same name as a normal part moves it back
+    client.post("/api/parts", data={"session": sid, "part": "weld_frame"}, files={"original": ("weld_frame.pdf", b"%PDF-1.4 x", "application/pdf")})
+    assert names("weldment") == [] and sorted(names()) == ["plain_part", "weld_frame"]
+
+
+def test_a_plan_file_source_has_no_drawing_pages():
+    from pipeline.weldments.extract import pdf_pages
+    d = Path(tempfile.mkdtemp())
+    (d / "plan.json").write_text("{}", encoding="utf-8")
+    (d / "scan.png").write_bytes(b"\x89PNG")
+    assert pdf_pages(d / "plan.json") == 0 and pdf_pages(d / "scan.png") == 1

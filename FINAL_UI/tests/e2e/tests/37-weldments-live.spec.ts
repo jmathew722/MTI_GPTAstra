@@ -64,7 +64,7 @@ test.describe('Weldments live (real backend, mock worker, fixture IR)', () => {
     if (worker === 'solidworks') expect(stlArt, 'the SolidWorks worker publishes a verified final STL').toBeTruthy();
     if (stlArt) {
       // a worker that really saved + reopened a native model: the displayed STL is the registered final one
-      await expect(page.locator('#wf-model-badge')).toHaveText('Final STL (verified)', { timeout: 30_000 });
+      await expect(page.locator('#wf-model-badge')).toHaveText(/^Final STL \(verified\)( · material not verified)?$/, { timeout: 30_000 });   // the fixture IR names no material, so the badge honestly adds that the material is not verified
       const body = await (await request.get(`/api/weldments/runs/${runId}/model.stl?revision=${snap.revision}`)).body();
       expect(sha(body)).toBe(stlArt.sha256);
       await expect(page.locator('#wf-swap')).toBeEnabled();

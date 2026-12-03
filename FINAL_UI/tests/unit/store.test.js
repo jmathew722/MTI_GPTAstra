@@ -148,6 +148,7 @@ test('run/finalized computes track, state and verdict together', () => {
   st2.dispatch('run/queued', { kind: 'part', session: 's', part: '117C' });
   st2.dispatch('run/started', { id: 'r2', startedAt: 1700000000500 });
   H.lines('part_full.log').forEach((l) => st2.dispatch('run/line', { id: 'r2', line: l }));
+  st2.dispatch('run/line', { id: 'r2', line: '[stage] generation_reference: reference built' });   // the IR path always emits this; part_full.log is the legacy marker-less transcript
   const stale = H.payload(); stale.stl_mtime = 10;
   st2.dispatch('run/finalized', { id: 'r2', exit: 0, summary, payload: stale });
   assert.equal(st2.get().run.verdict, 'passed_unbuilt');

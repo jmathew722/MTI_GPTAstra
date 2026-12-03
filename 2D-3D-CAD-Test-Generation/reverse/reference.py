@@ -410,6 +410,18 @@ class ReferenceIndex:
                         e = self._pdf_entry(cp, "forward_run")
                         if e is not None:
                             add(e, 0.5, f"stored in forward run '{r.name}', which matches the part name; the part file's SHA-256 does not match that run's model", "name_only", True, r)
+        # one drawing can be stored under several file names (identical bytes). Label it with the name that matches this part when one
+        # does (never the alphabetically first copy), and list the other names, so the UI cannot show an unrelated part number.
+        for sha, c in cands.items():
+            same = sorted(self.pdf_by_sha(sha), key=lambda e: e.path.name.lower())
+            names_all = []
+            for e in same:
+                if e.path.name not in names_all:
+                    names_all.append(e.path.name)
+            mine = [e for e in same if key and _norm(e.path.stem) == key]
+            if mine:
+                c["filename"], c["artifact_id"] = mine[0].path.name, mine[0].artifact_id
+            c["also_named"] = [n for n in names_all if n != c["filename"]]
         rows = sorted(cands.values(), key=lambda c: (-c["confidence"], c["filename"].lower()))
         # ambiguity: several DIFFERENT drawings reached by evidence (not by name) -> nobody is auto-selected
         strong_rows = [c for c in rows if not c["needs_confirmation"]]

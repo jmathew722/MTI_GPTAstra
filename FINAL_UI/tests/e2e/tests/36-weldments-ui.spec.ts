@@ -122,7 +122,7 @@ test.describe('Weldments: run flow', () => {
 
     await setPhase(page, m, 'running', /Running/);
     await expect(page.locator('.wf-tracker .trk-step[data-state="running"]')).toHaveCount(1);
-    await expect(page.locator('.wf-tracker .trk-step[data-stage="import"]')).toHaveAttribute('data-state', 'succeeded');
+    await expect(page.locator('.wf-tracker .trk-step[data-wstage="import"]')).toHaveAttribute('data-state', 'succeeded');
     await expect(page.locator('.wf-tracker [role="progressbar"]')).toHaveAttribute('aria-valuenow', '45');
     await expect(page.locator('.wf-tracker')).toContainText('45%');
     await expect(page.locator('.wf-tracker')).toContainText('ETA unknown');
