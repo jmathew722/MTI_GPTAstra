@@ -19,3 +19,5 @@ rapidocr-onnxruntime>=1.4
 opencv-python>=4.8
 imageio-ffmpeg>=0.5
 windows-capture>=1.4; platform_system == "Windows"
+# "Record Pipeline Run" with OBS Studio (pipeline/obs_recorder.py): obs-websocket client. OBS itself: winget install OBSProject.OBSStudio
+websockets>=12

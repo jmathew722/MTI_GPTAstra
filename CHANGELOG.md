@@ -1,5 +1,11 @@
 # Changelog
 
+## v10.2 (2026-12-03, branch `ImprovementsV10`): OBS recording
+- **Added:** `pipeline/obs_recorder.py` (OBS Studio over obs-websocket: dedicated portable profile, one WGC window source, native size, 30 fps, mkv -> mp4, read-back validation, atomic publish, labelled fallback to the built-in recorder), `reverse/recording.py` (3D -> 2D: one video per part run, `record` job option / UI checkbox "Record this run as a video", Files tab player), `tools/obs_batch_check.py`, `/api/recording/capability` -> `engine`, `obs`.
+- **Fixed (measured):** the built-in recorder cropped the window on a scaled display, recorded only the 2D -> 3D build, and re-framed the window; see `docs/recording/OBS_RECORDING_PLAN.md`.
+- **Fixed:** the 3D -> 2D page keeps refreshing until the recording is listed (it is published just after the part ends).
+- **Tests:** `tests/test_obs_recorder.py` (22), `FINAL_UI/tests/e2e/tests/40-obs-recording.spec.ts`, capability tests in `tests/server/test_app_recording.py`. New dependency: `websockets>=12`.
+
 ## v10.1 (2026-12-03, branch `ImprovementsV10`): drawing fidelity v2 (spec `docs/solidflow-upgrades/drawing-fidelity-v2/`)
 - **Hidden geometry:** selective native hidden lines per view (`fidelity.hidden_policy`; `IView.SetDisplayMode3` mode 1 = hidden shown, read back; dashed strokes counted in the exported PDF). No sketch geometry is ever drawn to imitate hidden edges (E065).
 - **Notes with leaders:** each source machining note is matched to the holes it describes (drill diameter, C'BORE / THRU / thread wording, depth and quantity against the model) and inserted verbatim with a leader attached to the hole circle or surface edge, read back (`GetAttachedEntityCount3`, `GetLeader`) (E066). Conflicts with the model are reported, never overridden.

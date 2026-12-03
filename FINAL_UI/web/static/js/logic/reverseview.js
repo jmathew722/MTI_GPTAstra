@@ -229,7 +229,8 @@
   function fileLabel(name) {
     var map = { 'model.stl': 'Model (STL)', 'drawing.pdf': 'Drawing (PDF)', 'drawing.slddrw': 'Drawing (SLDDRW)', 'qa.json': 'QA report', 'manifest.json': 'Manifest',
       'inventory.json': 'Geometry inventory', 'drawing_plan.json': 'Drawing plan', 'dimension_coverage.json': 'Dimension coverage', 'pdf_check.json': 'PDF check',
-      'reopen_check.json': 'Reopen check', 'stl_validation.json': 'STL validation' };
+      'reopen_check.json': 'Reopen check', 'stl_validation.json': 'STL validation',
+      'solidworks_recording.mp4': 'Recording (video)', 'solidworks_recording_poster.jpg': 'Recording (poster)', 'solidworks_recording.json': 'Recording (details)' };
     if (map[name]) return map[name];
     var m = /^preview\/page-(\d+)\.png$/.exec(name);
     return m ? 'Preview, sheet ' + parseInt(m[1], 10) : name;

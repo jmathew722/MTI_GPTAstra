@@ -245,7 +245,20 @@
         : 'With a reference drawing applied the drawing follows the source (Reference Exact); without one it is generated from the model only (Manufacturing Optimized, CAD-only: no machining intent is invented).';
     }
     renderQualityWhy();
+    var recBox = h('input', { type: 'checkbox', id: 'rv-record', disabled: true, 'aria-describedby': 'rv-record-hint', onchange: function () { S.record = !!recBox.checked; } });
+    var recHint = h('p', { class: 'reason', id: 'rv-record-hint', text: 'Checking whether recording is available.' });
+    var capFn = (McA.api && McA.api.recordingCapability) || null;
+    if (capFn) {
+      capFn().then(function (c) {
+        var ok = !!(c && c.available);
+        recBox.disabled = !ok; if (!ok) { recBox.checked = false; S.record = false; }
+        var eng = c && c.engine === 'obs' ? 'OBS Studio' + (c.obs && c.obs.version ? ' ' + c.obs.version : '') : c && c.engine === 'builtin' ? 'the built-in recorder' : '';
+        recHint.textContent = ok ? 'Records the whole part run as one video of the SolidWorks window with ' + eng + '. No window is moved, resized or raised; the video appears under Files.' + (c.reason ? ' ' + c.reason : '')
+          : 'Recording is not available here: ' + ((c && c.reason) || 'no recorder found.');
+      }, function () { recHint.textContent = 'Recording availability could not be checked.'; });
+    }
     var body = [h('div', { class: 'fld' }, h('label', { for: 'rv-lm', text: 'Layout mode' }), sel), why,
+      h('label', { class: 'chk' }, recBox, h('span', { text: 'Record this run as a video' })), recHint,
       note('Hidden lines are shown only in the views that must reveal a blind, counterbored or intersecting bore. Vertical dimension text is set horizontal; every setting is read back and listed in the fidelity report.'),
       note('A drawing is Verified only when the fidelity score is at least 95 and no P0 issue remains. Otherwise it stays Needs review, with the failed requirements listed under Corrections.')];
     return accordion('dq', 'Drawing quality', layoutModeLabel(), body);
@@ -616,6 +629,7 @@
     items.forEach(function (i) { fd.append('files', i.file, i.name); });
     fd.append('template_id', S.templateId); fd.append('profile', S.profile); if (S.config.trim()) fd.append('config', S.config.trim());
     if (S.layoutMode) fd.append('layout_mode', S.layoutMode);
+    if (S.record) fd.append('record', 'true');
     S.submitting = true; S.submitErr = ''; renderRunButtons(); C.renderNotice();
     C.API.submit(fd).then(afterSubmit, submitFail);
   }
@@ -629,6 +643,7 @@
       if (blk2.reason) { setAcc('ref', true); throw { detail: blk2.reason }; }
       var body = { stage_id: st.id, keys: rows2.map(function (r) { return r.key; }), template_id: S.templateId, profile: S.profile, config: S.config.trim(), reference: F().buildReferencePayload('match', rows2) };
       if (S.layoutMode) body.layout_mode = S.layoutMode;
+      if (S.record) body.record = true;
       return C.API.submitFolder(body);
     }).then(function (r) { S.stage = null; afterSubmit(r); }, function (e) {
       if (e && e.status === 404) { S.stage = null; e = { detail: 'The part selection expired on the server. Press Run again to re-send the parts.' }; }
@@ -639,7 +654,7 @@
   function runFolder(path) {
     if (!path.trim() || S.submitting || S.refMode === 'match') return;
     S.submitting = true; S.submitErr = ''; renderRunButtons();
-    C.API.submitFolder({ folder: path.trim(), recursive: S.recursive, template_id: S.templateId, profile: S.profile, config: S.config.trim() }).then(afterSubmit, submitFail);
+    C.API.submitFolder({ folder: path.trim(), recursive: S.recursive, template_id: S.templateId, profile: S.profile, config: S.config.trim(), record: S.record ? true : undefined }).then(afterSubmit, submitFail);
   }
   function afterSubmit(r) {
     S.submitting = false;
@@ -656,7 +671,7 @@
   /* ───────────────────────── init ───────────────────────── */
   function init(ctx) {
     C = ctx; S = ctx.S; R = ctx.R;
-    S.acc = loadAcc(); S.layoutMode = ''; S.refMode = 'standard'; S.refSource = 'auto'; S.stage = null; S.caps = null; S.ack = false; S.exportInfo = null; S.exportKey = ''; S.exportBusy = false;
+    S.acc = loadAcc(); S.layoutMode = ''; S.record = false; S.refMode = 'standard'; S.refSource = 'auto'; S.stage = null; S.caps = null; S.ack = false; S.exportInfo = null; S.exportKey = ''; S.exportBusy = false;
     inputs.files = h('input', { type: 'file', id: 'rv-files', class: 'dz-input', multiple: true, accept: '.sldprt,.SLDPRT', tabindex: '-1', 'aria-label': 'SLDPRT files', onchange: function () { addPicked(Array.prototype.slice.call(inputs.files.files), false); inputs.files.value = ''; } });
     inputs.dir = h('input', { type: 'file', id: 'rv-dir', class: 'dz-input', multiple: true, webkitdirectory: true, tabindex: '-1', 'aria-label': 'Folder of parts', onchange: function () { addPicked(Array.prototype.slice.call(inputs.dir.files), true); inputs.dir.value = ''; } });
     inputs.ref = h('input', { type: 'file', id: 'rv-ref-file', class: 'dz-input', accept: '.pdf,application/pdf', tabindex: '-1', 'aria-label': 'Reference PDF', onchange: function () { var f = inputs.ref.files && inputs.ref.files[0]; inputs.ref.value = ''; uploadRef(f); } });

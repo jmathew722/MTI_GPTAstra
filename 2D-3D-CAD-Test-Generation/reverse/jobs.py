@@ -10,7 +10,7 @@ import threading
 from pathlib import Path
 from typing import Callable, Optional
 
-from reverse import engine, reference as refmod, safety, state, worker
+from reverse import engine, recording, reference as refmod, safety, state, worker
 
 log = logging.getLogger(__name__)
 
@@ -123,7 +123,12 @@ def run_job(store: state.JobStore, job_id: str, template: dict, *, cancel: Optio
             continue
         if only:       # retry: start the part over
             part.state, part.error, part.stages, part.ended = "queued", "", {}, None
-        engine.PartRunner(s, store, job, part, template, cancel=cancelled, refs=refs).run()
+        runner = engine.PartRunner(s, store, job, part, template, cancel=cancelled, refs=refs)
+        if recording.wanted(job):       # "Record Pipeline Run": the whole part run as one video of the SolidWorks window (OBS); never raises, never moves a window
+            with recording.PartRecording(store, job, part, getattr(s, "app", None)):
+                runner.run()
+        else:
+            runner.run()
         store.save(job)
     job.state = job.summary_state()
     store.save(job)

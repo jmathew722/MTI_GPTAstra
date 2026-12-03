@@ -110,7 +110,8 @@
       var r = cap.reason || 'Recording is not available on this machine.';
       return { disabled: true, reason: r, hint: 'Not available: ' + r };
     }
-    return { disabled: !!ctx.running, reason: ctx.running ? 'A run is in progress.' : '', hint: base };
+    var hint = cap.engine === 'obs' ? 'Records only the SolidWorks window during the build with OBS Studio' + (cap.obs && cap.obs.version ? ' ' + cap.obs.version : '') + ' and saves it to this part’s results. No window is moved, resized or raised.' : base;
+    return { disabled: !!ctx.running, reason: ctx.running ? 'A run is in progress.' : '', hint: hint };
   }
 
   /** Whether the run request should carry record=true: the box is ticked AND recording is available here. (A batch keeps the

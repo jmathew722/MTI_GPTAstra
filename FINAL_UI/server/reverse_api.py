@@ -33,7 +33,7 @@ MAX_PART_UPLOAD_BYTES = 500 * 1024 * 1024
 MAX_FILES_PER_JOB = 200
 MAX_TEMPLATE_BYTES = 25 * 1024 * 1024
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,79}$")
-INLINE_EXT = {".pdf": "application/pdf", ".png": "image/png", ".stl": "model/stl"}
+INLINE_EXT = {".pdf": "application/pdf", ".png": "image/png", ".stl": "model/stl", ".mp4": "video/mp4", ".jpg": "image/jpeg"}
 ATTACH_TYPES = {".json": "application/json", ".slddrw": "application/octet-stream", ".txt": "text/plain", ".log": "text/plain"}
 MAX_EVENTS = 500
 
@@ -369,6 +369,7 @@ def make_router(app_module) -> APIRouter:
         stage_id = ""
         stage_keys: Optional[list] = None
         layout_mode: Optional[str] = None
+        record_run = False
         if ctype.startswith("multipart/"):
             form = await request.form()
             template_id = (form.get("template_id") or "").strip() or None
@@ -376,6 +377,7 @@ def make_router(app_module) -> APIRouter:
             config = (form.get("config") or "").strip()
             reference_raw = form.get("reference")
             layout_mode = (form.get("layout_mode") or "").strip() or None
+            record_run = str(form.get("record") or "").strip().lower() in ("1", "true", "yes", "on")
             stage_id = (form.get("stage_id") or "").strip()
             if stage_id:
                 stage_keys = [str(k) for k in form.getlist("keys")]
@@ -424,6 +426,7 @@ def make_router(app_module) -> APIRouter:
             config = (body.get("config") or "").strip()
             reference_raw = body.get("reference")
             layout_mode = (body.get("layout_mode") or "").strip() or None if isinstance(body.get("layout_mode"), str) else None
+            record_run = body.get("record") in (True, 1, "1", "true", "yes")
             from reverse import safety
             if isinstance(body.get("stage_id"), str) and body["stage_id"]:
                 stage_id = body["stage_id"].strip()
@@ -466,6 +469,8 @@ def make_router(app_module) -> APIRouter:
                 if layout_mode.strip().lower().replace(" ", "_").replace("-", "_") not in _fid.MODES + ("exact", "optimized", "reference", "manufacturing"):
                     raise HTTPException(400, "layout_mode must be reference_exact or manufacturing_optimized.")
                 kw["options"] = {"layout_mode": layout_mode}
+            if record_run:       # "Record Pipeline Run": the whole part run as one video of the SolidWorks window (OBS)
+                kw.setdefault("options", {})["record"] = True
             job = await run_in_threadpool(lambda: svc.submit(part_paths=paths, template_id=template_id, profile=profile, configs={str(p): config for p in paths} if config else None, **kw))
         except (safety.SafetyError, tpl_mod.TemplateError) as e:
             raise HTTPException(400, str(scrub(str(e))))

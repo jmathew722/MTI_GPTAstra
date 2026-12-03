@@ -153,10 +153,19 @@
     }, 1000);
   }
   function stopTick() { if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
+  /** "Record Pipeline Run": the video is published a moment AFTER the part reaches its end state, so keep refreshing (about 2.5 minutes at most) until it is listed. */
+  function recordingPending() {
+    var j = S.job;
+    if (!j || !(j.options && j.options.record)) return false;
+    var missing = (j.parts || []).some(function (p) { return V().isTerminal(p.state) && p.state !== 'canceled' && !(p.files && p.files['solidworks_recording.json']); });
+    if (!missing) { S.recPolls = 0; return false; }
+    S.recPolls = (S.recPolls || 0) + 1;
+    return S.recPolls <= 100;
+  }
   function schedulePoll() {
     clearTimeout(timer); timer = null;
-    if (!S.visible || !S.job || !V().isActive(S.job.summary_state)) { stopTick(); return; }
-    startTick();
+    if (!S.visible || !S.job || (!V().isActive(S.job.summary_state) && !recordingPending())) { stopTick(); return; }
+    if (V().isActive(S.job.summary_state)) startTick();
     var id = S.jobId;
     timer = setTimeout(function () {
       if (document.hidden) { schedulePoll(); return; }
@@ -898,14 +907,26 @@
   function tabFiles(p, j) {
     var list = V().fileList(p);
     if (!list.length) return empty('files', 'No files yet', 'Files are listed only after they exist.');
-    return h('div', { class: 'tbl-wrap', tabindex: '0', role: 'region', 'aria-label': 'Table (scrolls sideways when narrow)' }, h('table', { class: 'tbl' }, h('caption', { class: 'sr-only', text: 'Files of this part' }),
+    var files = p.files || {}, recNode = null;
+    if (files['solidworks_recording.mp4']) {        // the whole part run, recorded as one video of the SolidWorks window
+      var vid = h('video', { class: 'rec-video', controls: true, preload: 'metadata', playsinline: true, 'aria-label': 'Recording of the 3D to 2D run of ' + p.name,
+        src: fileURL(j.job_id, files['solidworks_recording.mp4'].url_path, files['solidworks_recording.mp4'].bytes) });
+      if (files['solidworks_recording_poster.jpg']) vid.setAttribute('poster', fileURL(j.job_id, files['solidworks_recording_poster.jpg'].url_path, files['solidworks_recording_poster.jpg'].bytes));
+      var facts = h('p', { class: 'reason rec-facts mono', text: 'Loading recording details...' });
+      if (files['solidworks_recording.json']) fetch(fileURL(j.job_id, files['solidworks_recording.json'].url_path)).then(function (r) { return r.json(); }).then(function (m) {
+        facts.textContent = (m.engine === 'obs' ? 'OBS ' + (m.obs_version || '') : 'built-in recorder') + ' · ' + m.width + 'x' + m.height + ' · ' + m.frames + ' frames · ' + (m.duration_s || 0) + ' s · ' +
+          (m.verified ? 'verified' : 'not verified') + (m.status !== 'ready' ? ' · ' + m.status + (m.code ? ' (' + m.code + ')' : '') : '');
+      }).catch(function () { facts.textContent = 'Recording details are not available.'; });
+      recNode = h('div', { class: 'rec-wrap rv-rec' }, h('h3', { class: 'sub-h', text: 'Recording of this run' }), vid, facts);
+    }
+    return h('div', null, recNode, h('div', { class: 'tbl-wrap', tabindex: '0', role: 'region', 'aria-label': 'Table (scrolls sideways when narrow)' }, h('table', { class: 'tbl' }, h('caption', { class: 'sr-only', text: 'Files of this part' }),
       h('thead', null, h('tr', null, ['File', 'Size', 'Actions'].map(function (t) { return h('th', { scope: 'col', text: t }); }))),
       h('tbody', null, list.map(function (f) {
         var inl = /\.(pdf|png|stl)$/i.test(f.name);
         return h('tr', null, h('td', null, h('strong', { text: f.label }), h('div', { class: 'mono reason', text: f.name })), h('td', { class: 'num', text: fmtBytes(f.bytes) }),
           h('td', null, h('div', { class: 'acts' }, inl && !/\.stl$/i.test(f.name) ? h('a', { class: 'btn secondary sm', href: fileURL(j.job_id, f.rel), target: '_blank', rel: 'noopener', 'aria-label': 'Open ' + f.label, text: 'Open' }) : null,
             h('a', { class: 'btn secondary sm', href: fileURL(j.job_id, f.rel), download: p.part_id + '-' + f.name.replace(/\//g, '-'), 'aria-label': 'Download ' + f.label }, icon('download', 14), 'Download'))));
-      }))));
+      })))));
   }
   function tabLogs(p, j) {
     var wrap = h('div', { class: 'rv-sec' });

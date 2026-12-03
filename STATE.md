@@ -4,6 +4,12 @@
 (independent copy, forked from the original `INDL-AILOT/mti-2d-3d` at `eea7e45` on 2026-11-15)
 **Contributors to date:** Joe Mathew (original pipeline), Brad Sandberg (repo setup), ggould / MalteseWarrior (research direction)
 
+> **2026-12-03: OBS recording (branch `ImprovementsV10`)** - see `docs/recording/README.md`, `OBS_RECORDING_PLAN.md`, `REPORT.md`.
+> - **Record Pipeline Run now uses OBS Studio** (Window Capture / WGC over obs-websocket, `pipeline/obs_recorder.py`) and covers the 3D -> 2D run (it had no recording at all);
+>   the built-in recorder stays as a labelled fallback (`GPTASTRA_RECORD_ENGINE=obs|builtin|auto`).
+> - **Why:** the old recorder cropped the window on a 125 % display (1536x822 of 1904x1020), ran at 15 fps of mostly repeated frames and re-framed the user's window.
+> - **Verified:** 5 simple parts through the UI API, every video 1904x1020 @ 30 fps, 55-113 s, the run's full length, window never moved. See the report for the black-flash analysis and limits.
+>
 > **2026-12-02: weldments (branch `ImprovementesV9`)** - see `docs/weldments/TEST_REPORT.md`.
 > - Weldment code from the INDL `charming` branch merged selectively; new `pipeline/weldments/` run type (IR, store, orchestrator, mock + SolidWorks workers, scoring, corrections) and `/api/weldments/*`.
 > - **Native evidence:** 27 x 21 in frame (5 members) and 36 x 24 in rectangular-tube frame (6 members) built, saved, reopened, STL exported from the reopened file and parsed; one correction rebuilt a new revision natively.

@@ -344,9 +344,10 @@ def run_part(spec: PartSpec, out_root: Path, reuse: list[Path], sw_app=None, pma
             rec = None
             if want_record:
                 from pipeline.flag_overlays import sha256_file
-                rec = swrec.SolidWorksRecorder(out, part=spec.part, run_id=tel.run_id or _tracker_run_id(_tracker),
-                                               source_sha256=sha256_file(spec.views) if spec.views.is_file() else "",
-                                               sw_app=sw_app, total_features=len(plan.features))
+                from pipeline import obs_recorder
+                rec = obs_recorder.make_recorder(out, part=spec.part, run_id=tel.run_id or _tracker_run_id(_tracker),     # engine: GPTASTRA_RECORD_ENGINE obs|builtin|auto
+                                                 source_sha256=sha256_file(spec.views) if spec.views.is_file() else "",
+                                                 sw_app=sw_app, total_features=len(plan.features))
                 # the recording starts from compile_solidworks' on_ready hook (new part open, before the first feature) and ends from its on_built hook
 
             def _on_feature_rec(f, r):

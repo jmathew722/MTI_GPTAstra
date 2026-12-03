@@ -1023,7 +1023,27 @@ def _markup_for(out: Path, session: str | None) -> dict:
 
 
 def _recording_capability() -> dict:
-    """Can this machine record the SolidWorks window? Same interpreter as the pipeline child, so the check is truthful."""
+    """Can this machine record the SolidWorks window? Same interpreter as the pipeline child, so the check is truthful.
+    ``engine`` is the recorder that will be used (OBS Studio when installed, else the built-in recorder); the original keys stay for old clients."""
+    base = _recording_capability_builtin()
+    try:
+        from pipeline import obs_recorder as _obs
+        pick = _obs.resolve_engine()
+    except Exception as e:      # noqa: BLE001 - the capability probe must never break the status route
+        return {**base, "engine": "builtin" if base.get("available") else None, "engine_preference": "auto", "obs": {"available": False, "reason": f"{type(e).__name__}: {e}"[:160]}}
+    eng = pick["engine"]
+    out = dict(base)
+    out.update(engine=eng, engine_preference=pick["preference"], obs={k: pick["obs"].get(k) for k in ("available", "installed", "running", "version", "reason")})
+    if eng == "obs":
+        out.update(available=True, backend="obs-wgc", encoder="h264", reason=pick["reason"])
+    elif eng == "builtin":
+        out.update(available=True, reason=pick["reason"])
+    else:
+        out.update(available=False, reason=pick["reason"] or base.get("reason", ""))
+    return out
+
+
+def _recording_capability_builtin() -> dict:
     import importlib.util as u
     if sys.platform != "win32":
         return {"available": False, "backend": None, "encoder": None, "reason": "Recording needs Windows."}

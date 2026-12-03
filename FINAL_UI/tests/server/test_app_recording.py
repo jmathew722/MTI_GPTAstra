@@ -122,8 +122,24 @@ def test_a_manifest_cannot_point_the_server_at_another_file():
 
 def test_capability_endpoint_shape():
     c = client.get("/api/recording/capability").json()
-    assert set(c) == {"available", "backend", "encoder", "reason"}
+    assert {"available", "backend", "encoder", "reason"} <= set(c)            # the original keys stay for old clients
+    assert {"engine", "engine_preference", "obs"} <= set(c)                    # which recorder will be used, and OBS's own status
     assert c["available"] is True or c["reason"]
+
+
+def test_capability_names_the_engine_and_labels_the_fallback(monkeypatch):
+    from pipeline import obs_recorder as obs
+    base = {"available": True, "installed": True, "running": True, "version": "33.0.1", "reason": ""}
+    monkeypatch.setattr(obs, "resolve_engine", lambda: {"engine": "obs", "preference": "auto", "reason": "", "obs": base, "builtin": {}})
+    c = client.get("/api/recording/capability").json()
+    assert c["engine"] == "obs" and c["available"] is True and c["backend"] == "obs-wgc" and c["obs"]["version"] == "33.0.1"
+    monkeypatch.setattr(obs, "resolve_engine", lambda: {"engine": "builtin", "preference": "auto", "reason": "OBS is not available (x); the built-in recorder is used.",
+                                                         "obs": {"available": False, "installed": False, "running": False, "version": "", "reason": "x"}, "builtin": {}})
+    c = client.get("/api/recording/capability").json()
+    assert c["engine"] == "builtin" and "built-in recorder is used" in c["reason"]
+    monkeypatch.setattr(obs, "resolve_engine", lambda: {"engine": None, "preference": "obs", "reason": "OBS Studio is not installed", "obs": {"available": False}, "builtin": {}})
+    c = client.get("/api/recording/capability").json()
+    assert c["engine"] is None and c["available"] is False and "not installed" in c["reason"]
 
 
 @pytest.mark.parametrize("record,available,expect_flag", [(True, True, True), (False, True, False), (True, False, False)])
