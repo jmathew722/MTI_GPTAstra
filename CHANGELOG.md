@@ -1,5 +1,13 @@
 # Changelog
 
+## v10.1 (2026-12-03, branch `ImprovementsV10`): drawing fidelity v2 (spec `docs/solidflow-upgrades/drawing-fidelity-v2/`)
+- **Hidden geometry:** selective native hidden lines per view (`fidelity.hidden_policy`; `IView.SetDisplayMode3` mode 1 = hidden shown, read back; dashed strokes counted in the exported PDF). No sketch geometry is ever drawn to imitate hidden edges (E065).
+- **Notes with leaders:** each source machining note is matched to the holes it describes (drill diameter, C'BORE / THRU / thread wording, depth and quantity against the model) and inserted verbatim with a leader attached to the hole circle or surface edge, read back (`GetAttachedEntityCount3`, `GetLeader`) (E066). Conflicts with the model are reported, never overridden.
+- **Dimensions:** pitch / edge-offset audit per hole pattern; a blind depth or counterbore is covered only by an attached note that states the model's own numbers; exterior corner radius from the part's arcs, drawn natively as a supplemental dimension in Manufacturing Optimized (a candidate for approval in Reference Exact). Vertical dimensions read horizontally (OffsetText + broken leader, horizontal text), proven on the exported PDF (E064).
+- **Modes and score:** Reference Exact (default with a reference) / Manufacturing Optimized (default without), `layout_mode` on submit; drawing-specific 0-100 score (spec weights), P0 gate, `fidelity.json` + `fidelity.md`, state VERIFIED / NEEDS_REVIEW / FAILED. VERIFIED also needs the replication gate to pass.
+- **UI:** Drawing quality section in the 3D -> 2D setup, fidelity summary + category table + eight pipeline stages in the Verification tab, fidelity report downloads.
+- **Tests:** `tests/test_reverse_v2.py` (27), `FINAL_UI/tests/server/test_v2_fidelity_reverse.py` (5). Report: `docs/solidflow-upgrades/drawing-fidelity-v2/IMPLEMENTATION_REPORT.md`.
+
 ## v10 (2026-12-02, branch `ImprovementsV10`): full QA pass
 - **Fixed:** Must-Meet Specs editable before the first run; Weldments run list no longer stuck on "Running"; weldment drawings no longer listed under 2D to 3D (`purpose`); plan-file sources report 0 pages; capability reports `store_root`; a reference match is labelled with the part's own file name (`also_named` lists the others); no stale failed run above a fresh 3D to 2D setup; run-card accessibility; unique tracker stage attributes.
 - **Tests:** `tests/e2e/run_all.sh` (isolated, seeded, hermetic, shardable); stale specs updated to the v8/v9 UI; new regression tests. Report: `docs/test-reports/2026-12-02-qa-report.md`.

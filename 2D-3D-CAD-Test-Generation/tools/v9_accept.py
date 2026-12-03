@@ -28,6 +28,7 @@ def main(argv=None) -> int:
     ap.add_argument("--work", default=str(Path(os.environ.get("TEMP", ".")) / "v9_work"))
     ap.add_argument("--cache", default=str(REPO / "outputs" / "solidflow_upgrade" / "_extraction_cache"))
     ap.add_argument("--no-sections", action="store_true")
+    ap.add_argument("--mode", default=None, help="layout mode: reference_exact | manufacturing_optimized (default: by reference)")
     a = ap.parse_args(argv)
     import shutil
     v8.EVID = REPO / "outputs" / "solidflow_upgrade" / a.run_id / "drawings"
@@ -38,6 +39,8 @@ def main(argv=None) -> int:
         if old.is_dir():
             shutil.copytree(old, cache, dirs_exist_ok=True)
     opts = {"sections": not a.no_sections}
+    if a.mode:
+        opts["layout_mode"] = a.mode
     names = [n for n in a.scenario if n in v8.CASES]
     if not names:
         print(list(v8.CASES))

@@ -751,8 +751,22 @@ def place_source_notes(r, dd, st) -> set:
     default_unit = "inch" if r.plan.get("units") == "inch" else "mm"
     sem0 = compare.semantic(ex, dims, default_unit=default_unit, notes_carried=set(), native_material=(r.material or {}).get("name"), native_views={}, replicate=True)
     notes = replicate.collect_notes(ex, sem0["ledger"])
+    from reverse import fidelity
+    r.note_matches = {m["id"]: m for m in fidelity.match_notes(notes, r.inv)}
     recs = replicate.place_notes(r, dd, r.frame, notes)
     r.note_recs = recs
+    for x in recs:           # spec 05: a required machining note must be attached to its feature; a conflict with the model is reported, never overridden
+        m = x.get("match") or {}
+        if m.get("kind") in ("hole_callout", "surface_grind"):
+            a = x.get("anchor")
+            if not a or not a.get("attached"):
+                r.issues.append(qa.issue("high" if m.get("kind") == "hole_callout" else "medium", "DETACHED_REQUIRED_LEADER",
+                                         f"The source note {x['text'][:48]!r} describes {', '.join(m.get('hole_ids') or []) or 'a machined surface'} but no leader could be attached to it"
+                                         + (f" ({a.get('error') or 'selected=' + str(a.get('selected'))})" if a else " (no anchor edge was found in any view)"),
+                                         part_id=r.part.part_id, source_ref=x["id"], next_action="Attach the leader by hand; the matched feature is in fidelity.json."))
+        for c in m.get("conflicts") or []:
+            r.issues.append(qa.issue("medium", "NOTE_MODEL_CONFLICT", f"Source note {x['text'][:40]!r}: {c}", part_id=r.part.part_id, source_ref=x["id"],
+                                     next_action="The model or the drawing is wrong; the CAD was not changed and the note text was not altered."))
     r.source_notes = {x["id"] for x in recs if x.get("placed") and x["source"] == "annotation"}
     r.carried = {x["id"] for x in recs if x.get("placed") and x["source"] == "note"}
     failed = [x for x in recs if not x.get("placed")]

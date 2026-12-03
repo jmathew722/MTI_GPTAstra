@@ -368,12 +368,14 @@ def make_router(app_module) -> APIRouter:
         reference_raw = None
         stage_id = ""
         stage_keys: Optional[list] = None
+        layout_mode: Optional[str] = None
         if ctype.startswith("multipart/"):
             form = await request.form()
             template_id = (form.get("template_id") or "").strip() or None
             profile = (form.get("profile") or "").strip() or "us_third_angle_inch"
             config = (form.get("config") or "").strip()
             reference_raw = form.get("reference")
+            layout_mode = (form.get("layout_mode") or "").strip() or None
             stage_id = (form.get("stage_id") or "").strip()
             if stage_id:
                 stage_keys = [str(k) for k in form.getlist("keys")]
@@ -421,6 +423,7 @@ def make_router(app_module) -> APIRouter:
             profile = (body.get("profile") or "").strip() or "us_third_angle_inch"
             config = (body.get("config") or "").strip()
             reference_raw = body.get("reference")
+            layout_mode = (body.get("layout_mode") or "").strip() or None if isinstance(body.get("layout_mode"), str) else None
             from reverse import safety
             if isinstance(body.get("stage_id"), str) and body["stage_id"]:
                 stage_id = body["stage_id"].strip()
@@ -458,6 +461,11 @@ def make_router(app_module) -> APIRouter:
         from reverse import safety, templates as tpl_mod
         try:
             kw = {"reference": reference} if reference is not None else {}
+            if layout_mode:
+                from reverse import fidelity as _fid
+                if layout_mode.strip().lower().replace(" ", "_").replace("-", "_") not in _fid.MODES + ("exact", "optimized", "reference", "manufacturing"):
+                    raise HTTPException(400, "layout_mode must be reference_exact or manufacturing_optimized.")
+                kw["options"] = {"layout_mode": layout_mode}
             job = await run_in_threadpool(lambda: svc.submit(part_paths=paths, template_id=template_id, profile=profile, configs={str(p): config for p in paths} if config else None, **kw))
         except (safety.SafetyError, tpl_mod.TemplateError) as e:
             raise HTTPException(400, str(scrub(str(e))))

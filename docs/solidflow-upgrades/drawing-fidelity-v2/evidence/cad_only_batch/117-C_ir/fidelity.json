@@ -1,0 +1,1254 @@
+{
+  "schema": "FidelityReport/1",
+  "schema_version": 1,
+  "part": "117-C_ir",
+  "mode": {
+    "mode": "manufacturing_optimized",
+    "requested": null,
+    "note": ""
+  },
+  "cad_only": true,
+  "score": 93.7,
+  "score_detail": {
+    "score": 93.7,
+    "categories": {
+      "geometry_views": {
+        "weight": 20,
+        "applicable": 4,
+        "passed": 4,
+        "fraction": 1.0,
+        "points": 25.0,
+        "effective_weight": 25.0
+      },
+      "dimensions": {
+        "weight": 25,
+        "applicable": 59,
+        "passed": 55,
+        "fraction": 0.9322033898305084,
+        "points": 29.13,
+        "effective_weight": 31.25
+      },
+      "machining_notes": {
+        "weight": 20,
+        "applicable": 0,
+        "passed": 0,
+        "fraction": null,
+        "points": null
+      },
+      "hidden_centerlines": {
+        "weight": 15,
+        "applicable": 8,
+        "passed": 8,
+        "fraction": 1.0,
+        "points": 18.75,
+        "effective_weight": 18.75
+      },
+      "leaders_text": {
+        "weight": 10,
+        "applicable": 14,
+        "passed": 14,
+        "fraction": 1.0,
+        "points": 12.5,
+        "effective_weight": 12.5
+      },
+      "layout": {
+        "weight": 10,
+        "applicable": 3,
+        "passed": 2,
+        "fraction": 0.6666666666666666,
+        "points": 8.33,
+        "effective_weight": 12.5
+      }
+    },
+    "redistributed": [
+      "machining_notes"
+    ],
+    "weights": {
+      "geometry_views": 20,
+      "dimensions": 25,
+      "machining_notes": 20,
+      "hidden_centerlines": 15,
+      "leaders_text": 10,
+      "layout": 10
+    },
+    "schema_version": 1
+  },
+  "state": "NEEDS_REVIEW",
+  "state_reason": "13 P0 issue(s): CLIPPING",
+  "p0": [
+    "CLIPPING"
+  ],
+  "p0_issues": [
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-021",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 2.215  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-022",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 1.908  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-023",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 1.505  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-024",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 1.810  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-025",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 1.908  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-026",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 1.810  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-027",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 1.905  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-028",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 1.905  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-029",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 3.185  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-030",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: B B  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-031",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 1.311  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-032",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: SECTION A-A  a drawn line runs through this text"
+    },
+    {
+      "id": "117-C_ir-COLLISION_TEXT_STROKE-033",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 0.500  a drawn line runs through this text"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "VIEW-front",
+      "category": "geometry_views",
+      "expected": "*Top",
+      "observed": "on the sheet",
+      "status": "pass"
+    },
+    {
+      "id": "VIEW-top",
+      "category": "geometry_views",
+      "expected": "*Back",
+      "observed": "on the sheet",
+      "status": "pass"
+    },
+    {
+      "id": "VIEW-right",
+      "category": "geometry_views",
+      "expected": "*Right",
+      "observed": "on the sheet",
+      "status": "pass"
+    },
+    {
+      "id": "VIEW-iso",
+      "category": "geometry_views",
+      "expected": "*Isometric",
+      "observed": "on the sheet",
+      "status": "pass"
+    },
+    {
+      "id": "L001",
+      "category": "dimensions",
+      "expected": 0.1127125,
+      "observed": "measured 112.7125 mm vs source 112.7125 mm",
+      "status": "pass",
+      "characteristic": "body:extent_x"
+    },
+    {
+      "id": "L003",
+      "category": "dimensions",
+      "expected": 0.0254,
+      "observed": "measured 25.4000 mm vs source 25.4000 mm",
+      "status": "pass",
+      "characteristic": "body:extent_y"
+    },
+    {
+      "id": "L005",
+      "category": "dimensions",
+      "expected": 0.09683749999999999,
+      "observed": "measured 96.8375 mm vs source 96.8375 mm",
+      "status": "pass",
+      "characteristic": "body:extent_z"
+    },
+    {
+      "id": "L007",
+      "category": "dimensions",
+      "expected": 0.0166688,
+      "observed": "measured 16.6687 mm vs source 16.6688 mm",
+      "status": "pass",
+      "characteristic": "H001:diameter"
+    },
+    {
+      "id": "L009",
+      "category": "dimensions",
+      "expected": 0.015875,
+      "observed": "measured 15.8750 mm vs source 15.8750 mm",
+      "status": "pass",
+      "characteristic": "H001:location_h_from_edge"
+    },
+    {
+      "id": "L011",
+      "category": "dimensions",
+      "expected": 0.08102599999999999,
+      "observed": "measured 81.0260 mm vs source 81.0260 mm",
+      "status": "pass",
+      "characteristic": "H001:pitch_h1"
+    },
+    {
+      "id": "L013",
+      "category": "dimensions",
+      "expected": 0.015938499999999994,
+      "observed": "measured 15.9385 mm vs source 15.9385 mm",
+      "status": "pass",
+      "characteristic": "H001:location_v_from_edge"
+    },
+    {
+      "id": "L015",
+      "category": "dimensions",
+      "expected": 0.065024,
+      "observed": "measured 65.0240 mm vs source 65.0240 mm",
+      "status": "pass",
+      "characteristic": "H001:pitch_v1"
+    },
+    {
+      "id": "L017",
+      "category": "dimensions",
+      "expected": 0.00635,
+      "observed": "measured 6.3500 mm vs source 6.3500 mm",
+      "status": "pass",
+      "characteristic": "H002:diameter"
+    },
+    {
+      "id": "L019",
+      "category": "dimensions",
+      "expected": 0.0079375,
+      "observed": "blind-hole depth: the native callout is checked by the engineer (no section view is generated in this version)",
+      "status": "fail",
+      "characteristic": "H002:depth"
+    },
+    {
+      "id": "L020",
+      "category": "dimensions",
+      "expected": 0.056260999999999985,
+      "observed": "measured 56.2610 mm vs source 56.2610 mm",
+      "status": "pass",
+      "characteristic": "H002:location_h_from_edge"
+    },
+    {
+      "id": "L022",
+      "category": "dimensions",
+      "expected": 0.08096249999999999,
+      "observed": "measured 80.9625 mm vs source 80.9625 mm",
+      "status": "pass",
+      "characteristic": "H002:location_v_from_edge"
+    },
+    {
+      "id": "L024",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "one callout and one location scheme cover the 4-hole pattern (H001, H003, H010, H012)",
+      "status": "pass",
+      "characteristic": "H003:callout"
+    },
+    {
+      "id": "L025",
+      "category": "dimensions",
+      "expected": 0.00635,
+      "observed": "measured 6.3500 mm vs source 6.3500 mm",
+      "status": "pass",
+      "characteristic": "H004:diameter"
+    },
+    {
+      "id": "L027",
+      "category": "dimensions",
+      "expected": 0.0072389999999999954,
+      "observed": "measured 7.2390 mm vs source 7.2390 mm",
+      "status": "pass",
+      "characteristic": "H004:location_h_from_edge"
+    },
+    {
+      "id": "L029",
+      "category": "dimensions",
+      "expected": 0.048450499999999994,
+      "observed": "measured 48.4505 mm vs source 48.4505 mm",
+      "status": "pass",
+      "characteristic": "H004:location_v_from_edge"
+    },
+    {
+      "id": "L031",
+      "category": "dimensions",
+      "expected": 0.0230188,
+      "observed": "measured 23.0187 mm vs source 23.0188 mm",
+      "status": "pass",
+      "characteristic": "H005:diameter"
+    },
+    {
+      "id": "L033",
+      "category": "dimensions",
+      "expected": 0.028575,
+      "observed": "measured 28.5750 mm vs source 28.5750 mm",
+      "status": "pass",
+      "characteristic": "H005:location_h_from_edge"
+    },
+    {
+      "id": "L035",
+      "category": "dimensions",
+      "expected": 0.045974,
+      "observed": "measured 45.9740 mm vs source 45.9740 mm",
+      "status": "pass",
+      "characteristic": "H005:pitch_h1"
+    },
+    {
+      "id": "L037",
+      "category": "dimensions",
+      "expected": 0.048387,
+      "observed": "measured 48.3870 mm vs source 48.3870 mm",
+      "status": "pass",
+      "characteristic": "H005:location_v_from_edge"
+    },
+    {
+      "id": "L039",
+      "category": "dimensions",
+      "expected": 0.0230188,
+      "observed": "measured 23.0187 mm vs source 23.0188 mm",
+      "status": "pass",
+      "characteristic": "H006:diameter"
+    },
+    {
+      "id": "L041",
+      "category": "dimensions",
+      "expected": 0.038227,
+      "observed": "measured 38.2270 mm vs source 38.2270 mm",
+      "status": "pass",
+      "characteristic": "H006:location_h_from_edge"
+    },
+    {
+      "id": "L043",
+      "category": "dimensions",
+      "expected": 0.045974,
+      "observed": "measured 45.9740 mm vs source 45.9740 mm",
+      "status": "pass",
+      "characteristic": "H006:pitch_h1"
+    },
+    {
+      "id": "L045",
+      "category": "dimensions",
+      "expected": 0.048450499999999994,
+      "observed": "measured 48.4505 mm vs source 48.4505 mm",
+      "status": "pass",
+      "characteristic": "H006:location_v_from_edge"
+    },
+    {
+      "id": "L047",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "one callout and one location scheme cover the 2-hole pattern (H005, H007)",
+      "status": "pass",
+      "characteristic": "H007:callout"
+    },
+    {
+      "id": "L048",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "one callout and one location scheme cover the 2-hole pattern (H006, H008)",
+      "status": "pass",
+      "characteristic": "H008:callout"
+    },
+    {
+      "id": "L049",
+      "category": "dimensions",
+      "expected": 0.0071438,
+      "observed": "measured 7.1438 mm vs source 7.1438 mm",
+      "status": "pass",
+      "characteristic": "H009:diameter"
+    },
+    {
+      "id": "L051",
+      "category": "dimensions",
+      "expected": 0.10553699999999999,
+      "observed": "measured 105.5370 mm vs source 105.5370 mm",
+      "status": "pass",
+      "characteristic": "H009:location_h_from_edge"
+    },
+    {
+      "id": "L053",
+      "category": "dimensions",
+      "expected": 0.048387,
+      "observed": "measured 48.3870 mm vs source 48.3870 mm",
+      "status": "pass",
+      "characteristic": "H009:location_v_from_edge"
+    },
+    {
+      "id": "L055",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "one callout and one location scheme cover the 4-hole pattern (H001, H003, H010, H012)",
+      "status": "pass",
+      "characteristic": "H010:callout"
+    },
+    {
+      "id": "L056",
+      "category": "dimensions",
+      "expected": 0.0071438,
+      "observed": "measured 7.1438 mm vs source 7.1438 mm",
+      "status": "pass",
+      "characteristic": "H011:diameter"
+    },
+    {
+      "id": "L058",
+      "category": "dimensions",
+      "expected": 0.0079375,
+      "observed": "blind-hole depth: the native callout is checked by the engineer (no section view is generated in this version)",
+      "status": "fail",
+      "characteristic": "H011:depth"
+    },
+    {
+      "id": "L059",
+      "category": "dimensions",
+      "expected": 0.05651499999999999,
+      "observed": "measured 56.5150 mm vs source 56.5150 mm",
+      "status": "pass",
+      "characteristic": "H011:location_h_from_edge"
+    },
+    {
+      "id": "L061",
+      "category": "dimensions",
+      "expected": 0.080899,
+      "observed": "measured 80.8990 mm vs source 80.8990 mm",
+      "status": "pass",
+      "characteristic": "H011:location_v_from_edge"
+    },
+    {
+      "id": "L063",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "one callout and one location scheme cover the 4-hole pattern (H001, H003, H010, H012)",
+      "status": "pass",
+      "characteristic": "H012:callout"
+    },
+    {
+      "id": "L064",
+      "category": "dimensions",
+      "expected": 0.0079375,
+      "observed": "RuntimeError: the cut edges needed for this dimension are not visible in the section",
+      "status": "fail",
+      "characteristic": "H004:depth"
+    },
+    {
+      "id": "L065",
+      "category": "dimensions",
+      "expected": 0.0332994,
+      "observed": "measured 33.2994 mm vs source 33.2994 mm",
+      "status": "pass",
+      "characteristic": "H006:counterbore"
+    },
+    {
+      "id": "L067",
+      "category": "dimensions",
+      "expected": 0.0028193999999999997,
+      "observed": "measured 2.8194 mm vs source 2.8194 mm",
+      "status": "pass",
+      "characteristic": "H006:counterbore_depth"
+    },
+    {
+      "id": "L069",
+      "category": "dimensions",
+      "expected": 0.0127,
+      "observed": "measured 12.7000 mm vs source 12.7000 mm",
+      "status": "pass",
+      "characteristic": "H006:depth"
+    },
+    {
+      "id": "L071",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "same section dimensions as the identical hole already dimensioned in section A-A",
+      "status": "pass",
+      "characteristic": "H008:section"
+    },
+    {
+      "id": "L072",
+      "category": "dimensions",
+      "expected": 0.0127,
+      "observed": "measured 12.7000 mm vs source 12.7000 mm",
+      "status": "pass",
+      "characteristic": "H005:depth"
+    },
+    {
+      "id": "L074",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "same section dimensions as the identical hole already dimensioned in section B-B",
+      "status": "pass",
+      "characteristic": "H007:section"
+    },
+    {
+      "id": "L075",
+      "category": "dimensions",
+      "expected": 0.0079375,
+      "observed": "RuntimeError: the cut edges needed for this dimension are not visible in the section",
+      "status": "fail",
+      "characteristic": "H009:depth"
+    },
+    {
+      "id": "AUDIT-H001-H003-H010-H012-pitch-x",
+      "category": "dimensions",
+      "expected_m": 0.08105000000000001,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H001-H003-H010-H012-edge_offset-xmin",
+      "category": "dimensions",
+      "expected_m": 0.015856249999999995,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H001-H003-H010-H012-edge_offset-xmax",
+      "category": "dimensions",
+      "expected_m": 0.015806249999999994,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H001-H003-H010-H012-pitch-z",
+      "category": "dimensions",
+      "expected_m": 0.06505,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H001-H003-H010-H012-edge_offset-zmin",
+      "category": "dimensions",
+      "expected_m": 0.015868749999999994,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H001-H003-H010-H012-edge_offset-zmax",
+      "category": "dimensions",
+      "expected_m": 0.015918749999999995,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H005-H007-pitch-x",
+      "category": "dimensions",
+      "expected_m": 0.046,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H005-H007-edge_offset-xmin",
+      "category": "dimensions",
+      "expected_m": 0.028556249999999995,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H005-H007-edge_offset-xmax",
+      "category": "dimensions",
+      "expected_m": 0.038156249999999996,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H005-H007-edge_offset-zmin",
+      "category": "dimensions",
+      "expected_m": 0.048368749999999995,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H005-H007-edge_offset-zmax",
+      "category": "dimensions",
+      "expected_m": 0.04846875,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H006-H008-pitch-x",
+      "category": "dimensions",
+      "expected_m": 0.046,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H006-H008-edge_offset-xmin",
+      "category": "dimensions",
+      "expected_m": 0.03820625,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H006-H008-edge_offset-xmax",
+      "category": "dimensions",
+      "expected_m": 0.028506249999999997,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H006-H008-edge_offset-zmin",
+      "category": "dimensions",
+      "expected_m": 0.048368749999999995,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H006-H008-edge_offset-zmax",
+      "category": "dimensions",
+      "expected_m": 0.04846875,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "HIDDEN-H002",
+      "category": "hidden_centerlines",
+      "expected": "hidden geometry in top (blind)",
+      "observed": {
+        "top": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 34
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "HIDDEN-H004",
+      "category": "hidden_centerlines",
+      "expected": "hidden geometry in top (blind)",
+      "observed": {
+        "top": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 34
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "HIDDEN-H005",
+      "category": "hidden_centerlines",
+      "expected": "hidden geometry in top, front (blind)",
+      "observed": {
+        "top": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 34
+        },
+        "front": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 28
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "HIDDEN-H006",
+      "category": "hidden_centerlines",
+      "expected": "hidden geometry in top (blind, stepped_or_counterbored)",
+      "observed": {
+        "top": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 34
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "HIDDEN-H007",
+      "category": "hidden_centerlines",
+      "expected": "hidden geometry in top, front (blind)",
+      "observed": {
+        "top": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 34
+        },
+        "front": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 28
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "HIDDEN-H008",
+      "category": "hidden_centerlines",
+      "expected": "hidden geometry in top (blind, stepped_or_counterbored)",
+      "observed": {
+        "top": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 34
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "HIDDEN-H009",
+      "category": "hidden_centerlines",
+      "expected": "hidden geometry in top, front (blind)",
+      "observed": {
+        "top": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 34
+        },
+        "front": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 28
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "HIDDEN-H011",
+      "category": "hidden_centerlines",
+      "expected": "hidden geometry in top, front (blind)",
+      "observed": {
+        "top": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 34
+        },
+        "front": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 28
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "TEXT-vertical-dimensions-horizontal",
+      "category": "leaders_text",
+      "expected": "14 vertical dimension(s) read horizontally",
+      "observed": {
+        "rotated_in_pdf": [],
+        "api_readback_ok": 14
+      },
+      "status": "pass"
+    },
+    {
+      "id": "LAYOUT-no-clipping-or-text-overlap",
+      "category": "layout",
+      "expected": "no clipping or text overlap",
+      "status": "fail"
+    },
+    {
+      "id": "LAYOUT-views-clear-of-the-title-block",
+      "category": "layout",
+      "expected": "views clear of the title block",
+      "status": "pass"
+    },
+    {
+      "id": "LAYOUT-views-do-not-overlap",
+      "category": "layout",
+      "expected": "views do not overlap",
+      "status": "pass"
+    }
+  ],
+  "hidden_geometry": {
+    "policy": {
+      "views": {
+        "front": {
+          "sw_view": "*Top",
+          "look": "y",
+          "mode": "visible",
+          "holes": [
+            "H005",
+            "H007",
+            "H009",
+            "H011"
+          ],
+          "reasons": [
+            "opens_on_far_side"
+          ]
+        },
+        "top": {
+          "sw_view": "*Back",
+          "look": "z",
+          "mode": "visible",
+          "holes": [
+            "H002",
+            "H004",
+            "H005",
+            "H006",
+            "H007",
+            "H008",
+            "H009",
+            "H011"
+          ],
+          "reasons": [
+            "blind",
+            "stepped_or_counterbored"
+          ]
+        },
+        "right": {
+          "sw_view": "*Right",
+          "look": "x",
+          "mode": "removed",
+          "holes": [],
+          "reasons": []
+        },
+        "iso": {
+          "sw_view": "*Isometric",
+          "look": null,
+          "mode": "removed",
+          "holes": [],
+          "reasons": []
+        }
+      },
+      "holes": {
+        "H002": {
+          "why": [
+            "blind"
+          ],
+          "view": "top",
+          "also": []
+        },
+        "H004": {
+          "why": [
+            "blind"
+          ],
+          "view": "top",
+          "also": []
+        },
+        "H005": {
+          "why": [
+            "blind"
+          ],
+          "view": "top",
+          "also": [
+            "front"
+          ]
+        },
+        "H006": {
+          "why": [
+            "blind",
+            "stepped_or_counterbored"
+          ],
+          "view": "top",
+          "also": []
+        },
+        "H007": {
+          "why": [
+            "blind"
+          ],
+          "view": "top",
+          "also": [
+            "front"
+          ]
+        },
+        "H008": {
+          "why": [
+            "blind",
+            "stepped_or_counterbored"
+          ],
+          "view": "top",
+          "also": []
+        },
+        "H009": {
+          "why": [
+            "blind"
+          ],
+          "view": "top",
+          "also": [
+            "front"
+          ]
+        },
+        "H011": {
+          "why": [
+            "blind"
+          ],
+          "view": "top",
+          "also": [
+            "front"
+          ]
+        }
+      },
+      "unplaced": [],
+      "schema_version": 1
+    },
+    "native": [
+      {
+        "role": "front",
+        "wanted": 1,
+        "returned": true,
+        "readback": 1,
+        "ok": true
+      },
+      {
+        "role": "top",
+        "wanted": 1,
+        "returned": true,
+        "readback": 1,
+        "ok": true
+      }
+    ],
+    "pdf": [
+      {
+        "role": "front",
+        "dashed_strokes": 28,
+        "rect_pt": [
+          137.6,
+          356.7,
+          335.1,
+          531.7
+        ],
+        "holes": [
+          "H005",
+          "H007",
+          "H009",
+          "H011"
+        ]
+      },
+      {
+        "role": "top",
+        "dashed_strokes": 34,
+        "rect_pt": [
+          137.6,
+          156.3,
+          335.1,
+          230.0
+        ],
+        "holes": [
+          "H002",
+          "H004",
+          "H005",
+          "H006",
+          "H007",
+          "H008",
+          "H009",
+          "H011"
+        ]
+      }
+    ]
+  },
+  "notes": [],
+  "fillet": null,
+  "horizontal_text": {
+    "applied": 14,
+    "failed": 0,
+    "not_applicable": 18,
+    "items": [
+      {
+        "id": "D004",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D006",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D014",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D016",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D023",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D030",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D038",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D046",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D054",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D062",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D066",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D068",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D070",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D073",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      }
+    ],
+    "failed_items": [],
+    "document_options": {
+      "swDetailingDimOffsetText": true
+    },
+    "rotated_in_pdf": []
+  },
+  "pitch_audit": [
+    {
+      "pattern": [
+        "H001",
+        "H003",
+        "H010",
+        "H012"
+      ],
+      "kind": "pitch",
+      "axis": "x",
+      "value_m": 0.08105000000000001,
+      "count": 2
+    },
+    {
+      "pattern": [
+        "H001",
+        "H003",
+        "H010",
+        "H012"
+      ],
+      "kind": "edge_offset",
+      "axis": "x",
+      "side": "min",
+      "value_m": 0.015856249999999995
+    },
+    {
+      "pattern": [
+        "H001",
+        "H003",
+        "H010",
+        "H012"
+      ],
+      "kind": "edge_offset",
+      "axis": "x",
+      "side": "max",
+      "value_m": 0.015806249999999994
+    },
+    {
+      "pattern": [
+        "H001",
+        "H003",
+        "H010",
+        "H012"
+      ],
+      "kind": "pitch",
+      "axis": "z",
+      "value_m": 0.06505,
+      "count": 2
+    },
+    {
+      "pattern": [
+        "H001",
+        "H003",
+        "H010",
+        "H012"
+      ],
+      "kind": "edge_offset",
+      "axis": "z",
+      "side": "min",
+      "value_m": 0.015868749999999994
+    },
+    {
+      "pattern": [
+        "H001",
+        "H003",
+        "H010",
+        "H012"
+      ],
+      "kind": "edge_offset",
+      "axis": "z",
+      "side": "max",
+      "value_m": 0.015918749999999995
+    },
+    {
+      "pattern": [
+        "H005",
+        "H007"
+      ],
+      "kind": "pitch",
+      "axis": "x",
+      "value_m": 0.046,
+      "count": 2
+    },
+    {
+      "pattern": [
+        "H005",
+        "H007"
+      ],
+      "kind": "edge_offset",
+      "axis": "x",
+      "side": "min",
+      "value_m": 0.028556249999999995
+    },
+    {
+      "pattern": [
+        "H005",
+        "H007"
+      ],
+      "kind": "edge_offset",
+      "axis": "x",
+      "side": "max",
+      "value_m": 0.038156249999999996
+    },
+    {
+      "pattern": [
+        "H005",
+        "H007"
+      ],
+      "kind": "edge_offset",
+      "axis": "z",
+      "side": "min",
+      "value_m": 0.048368749999999995
+    },
+    {
+      "pattern": [
+        "H005",
+        "H007"
+      ],
+      "kind": "edge_offset",
+      "axis": "z",
+      "side": "max",
+      "value_m": 0.04846875
+    },
+    {
+      "pattern": [
+        "H006",
+        "H008"
+      ],
+      "kind": "pitch",
+      "axis": "x",
+      "value_m": 0.046,
+      "count": 2
+    },
+    {
+      "pattern": [
+        "H006",
+        "H008"
+      ],
+      "kind": "edge_offset",
+      "axis": "x",
+      "side": "min",
+      "value_m": 0.03820625
+    },
+    {
+      "pattern": [
+        "H006",
+        "H008"
+      ],
+      "kind": "edge_offset",
+      "axis": "x",
+      "side": "max",
+      "value_m": 0.028506249999999997
+    },
+    {
+      "pattern": [
+        "H006",
+        "H008"
+      ],
+      "kind": "edge_offset",
+      "axis": "z",
+      "side": "min",
+      "value_m": 0.048368749999999995
+    },
+    {
+      "pattern": [
+        "H006",
+        "H008"
+      ],
+      "kind": "edge_offset",
+      "axis": "z",
+      "side": "max",
+      "value_m": 0.04846875
+    }
+  ],
+  "repair_history": [],
+  "note": "Software QA is not engineering approval. VERIFIED needs score >= 95 and zero P0 issues; this part is PRELIMINARY / FOR REVIEW until an engineer dispositions it."
+}

@@ -12,7 +12,7 @@
   /* ------------------------------------------------------------------ artifacts */
   /** One artifact of a part by kind. The backend lists stable aliases (V7_CONTRACT 4) next to the legacy names; both are understood, and an entry the
       server marks `available: false` (or does not list at all) is absent. Returns {rel, bytes} or null. */
-  var ALIASES = { slddrw: ['slddrw', 'drawing.slddrw'], pdf: ['pdf', 'drawing.pdf'], source_pdf: ['source_pdf', 'reference/source.pdf'], stl: ['stl', 'model.stl'], qa_json: ['qa_json', 'qa.json'], report: ['replication_report', 'replication/report.json', 'qa_json', 'qa.json'] };
+  var ALIASES = { slddrw: ['slddrw', 'drawing.slddrw'], pdf: ['pdf', 'drawing.pdf'], source_pdf: ['source_pdf', 'reference/source.pdf'], stl: ['stl', 'model.stl'], qa_json: ['qa_json', 'qa.json'], fidelity_json: ['fidelity_json', 'fidelity.json'], fidelity_md: ['fidelity_md', 'fidelity.md'], report: ['replication_report', 'replication/report.json', 'qa_json', 'qa.json'] };
   function artifactOf(part, kind) {
     var f = (part && part.files) || {}, names = ALIASES[kind] || [kind];
     for (var i = 0; i < names.length; i++) {

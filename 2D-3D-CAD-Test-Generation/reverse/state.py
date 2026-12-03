@@ -38,6 +38,36 @@ class StateError(RuntimeError):
     pass
 
 
+# Display stages of the drawing-fidelity pipeline (spec 08): the eight names the UI shows, mapped onto the engine's ten recorded stages.  Annotation generation
+# and Layout run inside one recorded stage (dimensioning_layout), so they share its status; nothing here invents progress.
+FIDELITY_STAGES = (("Source extraction", ("reference_resolution", "extraction")), ("CAD analysis", ("preflight", "stl_export")), ("Feature mapping", ("view_planning",)),
+                   ("Native views", ("native_drawing",)), ("Annotation generation", ("dimensioning_layout",)), ("Layout", ("dimensioning_layout",)),
+                   ("QA / correction", ("comparison_correction", "verification")), ("Export", ("publish",)))
+
+
+def fidelity_stages(p: "PartState") -> list[dict]:
+    out = []
+    for label, keys in FIDELITY_STAGES:
+        sts = [((p.stages or {}).get(k) or {}).get("status") for k in keys]
+        known = [s for s in sts if s]
+        if not known:
+            status = "pending"
+        elif any(s == "failed" for s in known):
+            status = "failed"
+        elif any(s == "running" for s in known):
+            status = "running"
+        elif len(known) < len(keys) and any(s in ("running", "pending") for s in known):
+            status = "running"
+        elif all(s in ("not_applicable", "skipped") for s in known):
+            status = "not_applicable"
+        elif any(s == "warning" for s in known):
+            status = "warning"
+        else:
+            status = "succeeded" if len(known) == len(keys) or all(s in DONE_STATUSES for s in known) else "running"
+        out.append({"label": label, "stages": list(keys), "status": status})
+    return out
+
+
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 

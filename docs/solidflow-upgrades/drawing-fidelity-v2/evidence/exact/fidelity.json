@@ -1,0 +1,1234 @@
+{
+  "schema": "FidelityReport/1",
+  "schema_version": 1,
+  "part": "115C_ir",
+  "mode": {
+    "mode": "reference_exact",
+    "requested": null,
+    "note": ""
+  },
+  "cad_only": false,
+  "score": 94.0,
+  "score_detail": {
+    "score": 94.0,
+    "categories": {
+      "geometry_views": {
+        "weight": 20,
+        "applicable": 3,
+        "passed": 3,
+        "fraction": 1.0,
+        "points": 20.0,
+        "effective_weight": 20.0
+      },
+      "dimensions": {
+        "weight": 25,
+        "applicable": 37,
+        "passed": 33,
+        "fraction": 0.8918918918918919,
+        "points": 22.3,
+        "effective_weight": 25.0
+      },
+      "machining_notes": {
+        "weight": 20,
+        "applicable": 4,
+        "passed": 4,
+        "fraction": 1.0,
+        "points": 20.0,
+        "effective_weight": 20.0
+      },
+      "hidden_centerlines": {
+        "weight": 15,
+        "applicable": 3,
+        "passed": 3,
+        "fraction": 1.0,
+        "points": 15.0,
+        "effective_weight": 15.0
+      },
+      "leaders_text": {
+        "weight": 10,
+        "applicable": 10,
+        "passed": 10,
+        "fraction": 1.0,
+        "points": 10.0,
+        "effective_weight": 10.0
+      },
+      "layout": {
+        "weight": 10,
+        "applicable": 3,
+        "passed": 2,
+        "fraction": 0.6666666666666666,
+        "points": 6.67,
+        "effective_weight": 10.0
+      }
+    },
+    "redistributed": [],
+    "weights": {
+      "geometry_views": 20,
+      "dimensions": 25,
+      "machining_notes": 20,
+      "hidden_centerlines": 15,
+      "leaders_text": 10,
+      "layout": 10
+    },
+    "schema_version": 1
+  },
+  "state": "NEEDS_REVIEW",
+  "state_reason": "12 P0 issue(s): CLIPPING",
+  "p0": [
+    "CLIPPING"
+  ],
+  "p0_issues": [
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-007",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_text: ANGULAR DIM. \u00b1 1\u00b0 SCALE 1=1 overlap"
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-008",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_text: THE INFORMATION HEREON IS THE PROPERTY OF MANUFACTURING TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER- closer than 1.5 mm"
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-009",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_text: TECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER- MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE closer than 1.5 mm"
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-010",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_text: MISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED. closer than 1.5 mm"
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_TEXT-011",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_text: EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED. CHECK BYPASS overlap"
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-012",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 2.750  a drawn line runs through this text"
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-013",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 0.438  a drawn line runs through this text"
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-014",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: 1.875  a drawn line runs through this text"
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-015",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: CHG.  a drawn line runs through this text"
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-016",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: MANUFACTURING TECHNOLOGY INC.  a drawn line runs through this text"
+    },
+    {
+      "id": "115C_ir-COLLISION_CLIPPED-017",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "clipped: CHARTPAK LEEDS, MASS. SPH 10732  text outside the drawing border"
+    },
+    {
+      "id": "115C_ir-COLLISION_TEXT_STROKE-023",
+      "code": "CLIPPING",
+      "severity": "high",
+      "message": "text_stroke: EXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.  a drawn line runs through this text"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "VIEW-front",
+      "category": "geometry_views",
+      "expected": "*Top",
+      "observed": "on the sheet",
+      "status": "pass"
+    },
+    {
+      "id": "VIEW-top",
+      "category": "geometry_views",
+      "expected": "*Back",
+      "observed": "on the sheet",
+      "status": "pass"
+    },
+    {
+      "id": "VIEW-right",
+      "category": "geometry_views",
+      "expected": "*Right",
+      "observed": "on the sheet",
+      "status": "pass"
+    },
+    {
+      "id": "L001",
+      "category": "dimensions",
+      "expected": 0.08255,
+      "observed": "measured 82.5500 mm vs source 82.5500 mm",
+      "status": "pass",
+      "characteristic": "body:extent_x"
+    },
+    {
+      "id": "L003",
+      "category": "dimensions",
+      "expected": 0.038099999999999995,
+      "observed": "measured 38.1000 mm vs source 38.1000 mm",
+      "status": "pass",
+      "characteristic": "body:extent_y"
+    },
+    {
+      "id": "L005",
+      "category": "dimensions",
+      "expected": 0.06985,
+      "observed": "measured 69.8500 mm vs source 69.8500 mm",
+      "status": "pass",
+      "characteristic": "body:extent_z"
+    },
+    {
+      "id": "L007",
+      "category": "dimensions",
+      "expected": 0.0146844,
+      "observed": "measured 14.6844 mm vs source 14.6844 mm",
+      "status": "pass",
+      "characteristic": "H001:diameter"
+    },
+    {
+      "id": "L009",
+      "category": "dimensions",
+      "expected": 0.060325,
+      "observed": "carried verbatim by the attached source note A013; its number matches the model (2.375 in)",
+      "status": "pass",
+      "characteristic": "H001:depth"
+    },
+    {
+      "id": "L010",
+      "category": "dimensions",
+      "expected": 0.019049999999999997,
+      "observed": "measured 19.0500 mm vs source 19.0500 mm",
+      "status": "pass",
+      "characteristic": "H001:location_h_from_edge"
+    },
+    {
+      "id": "L012",
+      "category": "dimensions",
+      "expected": 0.034925,
+      "observed": "measured 34.9250 mm vs source 34.9250 mm",
+      "status": "pass",
+      "characteristic": "H001:location_v_from_edge"
+    },
+    {
+      "id": "L014",
+      "category": "dimensions",
+      "expected": 0.0103188,
+      "observed": "measured 10.3187 mm vs source 10.3188 mm",
+      "status": "pass",
+      "characteristic": "H002:diameter"
+    },
+    {
+      "id": "L016",
+      "category": "dimensions",
+      "expected": 0.0111125,
+      "observed": "measured 11.1125 mm vs source 11.1125 mm",
+      "status": "pass",
+      "characteristic": "H002:location_h_from_edge"
+    },
+    {
+      "id": "L018",
+      "category": "dimensions",
+      "expected": 0.060325,
+      "observed": "measured 60.3250 mm vs source 60.3250 mm",
+      "status": "pass",
+      "characteristic": "H002:pitch_h1"
+    },
+    {
+      "id": "L020",
+      "category": "dimensions",
+      "expected": 0.011112499999999997,
+      "observed": "measured 11.1125 mm vs source 11.1125 mm",
+      "status": "pass",
+      "characteristic": "H002:location_v_from_edge"
+    },
+    {
+      "id": "L022",
+      "category": "dimensions",
+      "expected": 0.047625,
+      "observed": "measured 47.6250 mm vs source 47.6250 mm",
+      "status": "pass",
+      "characteristic": "H002:pitch_v1"
+    },
+    {
+      "id": "L024",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "one callout and one location scheme cover the 4-hole pattern (H002, H003, H006, H007)",
+      "status": "pass",
+      "characteristic": "H003:callout"
+    },
+    {
+      "id": "L025",
+      "category": "dimensions",
+      "expected": 0.0146844,
+      "observed": "measured 14.6844 mm vs source 14.6844 mm",
+      "status": "pass",
+      "characteristic": "H004:diameter"
+    },
+    {
+      "id": "L027",
+      "category": "dimensions",
+      "expected": 0.028575,
+      "observed": "carried verbatim by the attached source note A014; its number matches the model (1.125 in)",
+      "status": "pass",
+      "characteristic": "H004:depth"
+    },
+    {
+      "id": "L028",
+      "category": "dimensions",
+      "expected": 0.0254508,
+      "observed": "carried verbatim by the attached source note A014; its number matches the model (1.002x0.111 in)",
+      "status": "pass",
+      "characteristic": "H004:counterbore"
+    },
+    {
+      "id": "L029",
+      "category": "dimensions",
+      "expected": 0.0238125,
+      "observed": "measured 23.8125 mm vs source 23.8125 mm",
+      "status": "pass",
+      "characteristic": "H004:location_h_from_edge"
+    },
+    {
+      "id": "L031",
+      "category": "dimensions",
+      "expected": 0.034925,
+      "observed": "measured 34.9250 mm vs source 34.9250 mm",
+      "status": "pass",
+      "characteristic": "H004:pitch_h1"
+    },
+    {
+      "id": "L033",
+      "category": "dimensions",
+      "expected": 0.034925,
+      "observed": "measured 34.9250 mm vs source 34.9250 mm",
+      "status": "pass",
+      "characteristic": "H004:location_v_from_edge"
+    },
+    {
+      "id": "L035",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "one callout and one location scheme cover the 2-hole pattern (H004, H005)",
+      "status": "pass",
+      "characteristic": "H005:callout"
+    },
+    {
+      "id": "L036",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "one callout and one location scheme cover the 4-hole pattern (H002, H003, H006, H007)",
+      "status": "pass",
+      "characteristic": "H006:callout"
+    },
+    {
+      "id": "L037",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "one callout and one location scheme cover the 4-hole pattern (H002, H003, H006, H007)",
+      "status": "pass",
+      "characteristic": "H007:callout"
+    },
+    {
+      "id": "L038",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "exterior corner radius 4X R0.250: the source drawing does not print it and Reference Exact does not add it (approve it or use Manufacturing Optimized)",
+      "status": "fail",
+      "characteristic": "BOSS:25"
+    },
+    {
+      "id": "L039",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "exterior corner radius 4X R0.250: the source drawing does not print it and Reference Exact does not add it (approve it or use Manufacturing Optimized)",
+      "status": "fail",
+      "characteristic": "BOSS:26"
+    },
+    {
+      "id": "L040",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "exterior corner radius 4X R0.250: the source drawing does not print it and Reference Exact does not add it (approve it or use Manufacturing Optimized)",
+      "status": "fail",
+      "characteristic": "BOSS:27"
+    },
+    {
+      "id": "L041",
+      "category": "dimensions",
+      "expected": null,
+      "observed": "exterior corner radius 4X R0.250: the source drawing does not print it and Reference Exact does not add it (approve it or use Manufacturing Optimized)",
+      "status": "fail",
+      "characteristic": "BOSS:28"
+    },
+    {
+      "id": "AUDIT-H002-H003-H006-H007-pitch-x",
+      "category": "dimensions",
+      "expected_m": 0.0603,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H002-H003-H006-H007-edge_offset-xmin",
+      "category": "dimensions",
+      "expected_m": 0.011125,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H002-H003-H006-H007-edge_offset-xmax",
+      "category": "dimensions",
+      "expected_m": 0.011125,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H002-H003-H006-H007-pitch-z",
+      "category": "dimensions",
+      "expected_m": 0.0476,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H002-H003-H006-H007-edge_offset-zmin",
+      "category": "dimensions",
+      "expected_m": 0.011125000000000003,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H002-H003-H006-H007-edge_offset-zmax",
+      "category": "dimensions",
+      "expected_m": 0.011124999999999996,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H004-H005-pitch-x",
+      "category": "dimensions",
+      "expected_m": 0.0349,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H004-H005-edge_offset-xmin",
+      "category": "dimensions",
+      "expected_m": 0.023825,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H004-H005-edge_offset-xmax",
+      "category": "dimensions",
+      "expected_m": 0.023825,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H004-H005-edge_offset-zmin",
+      "category": "dimensions",
+      "expected_m": 0.034925000000000005,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "AUDIT-H004-H005-edge_offset-zmax",
+      "category": "dimensions",
+      "expected_m": 0.034925,
+      "status": "pass",
+      "observed": "a covered dimension locates this",
+      "audit": true
+    },
+    {
+      "id": "A003",
+      "category": "machining_notes",
+      "expected": "13/32 DR. THRU.\n(4) PL'S.",
+      "observed": "placed verbatim",
+      "feature_ids": [
+        "H002",
+        "H003",
+        "H006",
+        "H007"
+      ],
+      "conflicts": [],
+      "status": "pass"
+    },
+    {
+      "id": "A013",
+      "category": "machining_notes",
+      "expected": "37/64 DR. 2.38 DP.\n3/8-18 NPTF THD.",
+      "observed": "placed verbatim",
+      "feature_ids": [
+        "H001"
+      ],
+      "conflicts": [],
+      "status": "pass"
+    },
+    {
+      "id": "A014",
+      "category": "machining_notes",
+      "expected": "37/64 DRILL 1.12 DP. &\n1.002 +.010/-.000 DIA. C'BORE\n.111 +.002/-.000 DP. (2) HL'S.",
+      "observed": "placed verbatim",
+      "feature_ids": [
+        "H004",
+        "H005"
+      ],
+      "conflicts": [],
+      "status": "pass"
+    },
+    {
+      "id": "A015",
+      "category": "machining_notes",
+      "expected": "GR. FLAT",
+      "observed": "placed verbatim",
+      "feature_ids": [],
+      "conflicts": [],
+      "status": "pass"
+    },
+    {
+      "id": "HIDDEN-H001",
+      "category": "hidden_centerlines",
+      "expected": "hidden geometry in top (blind, stepped_or_counterbored, intersects_H004_H005)",
+      "observed": {
+        "top": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 38
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "HIDDEN-H004",
+      "category": "hidden_centerlines",
+      "expected": "hidden geometry in top (blind, stepped_or_counterbored, intersects_H001)",
+      "observed": {
+        "top": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 38
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "HIDDEN-H005",
+      "category": "hidden_centerlines",
+      "expected": "hidden geometry in top (blind, stepped_or_counterbored, intersects_H001)",
+      "observed": {
+        "top": {
+          "readback": 1,
+          "dashed_strokes_in_pdf": 38
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "TEXT-vertical-dimensions-horizontal",
+      "category": "leaders_text",
+      "expected": "6 vertical dimension(s) read horizontally",
+      "observed": {
+        "rotated_in_pdf": [],
+        "api_readback_ok": 6
+      },
+      "status": "pass"
+    },
+    {
+      "id": "LEADER-A003",
+      "category": "leaders_text",
+      "expected": "leader attached to H002, H003, H006, H007",
+      "observed": {
+        "view": "front",
+        "feature_ids": [
+          "H002",
+          "H003",
+          "H006",
+          "H007"
+        ],
+        "basis": "smallest circle of H002 in the front view",
+        "selected": true,
+        "attached_entities": 1,
+        "leader": true,
+        "leader_count": 1,
+        "attached": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "LEADER-A013",
+      "category": "leaders_text",
+      "expected": "leader attached to H001",
+      "observed": {
+        "view": "right",
+        "feature_ids": [
+          "H001"
+        ],
+        "basis": "smallest circle of H001 in the right view",
+        "selected": true,
+        "attached_entities": 1,
+        "leader": true,
+        "leader_count": 1,
+        "attached": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "LEADER-A014",
+      "category": "leaders_text",
+      "expected": "leader attached to H004, H005",
+      "observed": {
+        "view": "front",
+        "feature_ids": [
+          "H004",
+          "H005"
+        ],
+        "basis": "largest circle of H004 in the front view",
+        "selected": true,
+        "attached_entities": 1,
+        "leader": true,
+        "leader_count": 1,
+        "attached": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "LEADER-A015",
+      "category": "leaders_text",
+      "expected": "leader attached to the machined surface",
+      "observed": {
+        "view": "top",
+        "feature_ids": [],
+        "basis": "right silhouette edge of the top view, nearest the source note",
+        "selected": true,
+        "attached_entities": 1,
+        "leader": true,
+        "leader_count": 1,
+        "attached": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "LAYOUT-no-clipping-or-text-overlap",
+      "category": "layout",
+      "expected": "no clipping or text overlap",
+      "status": "fail"
+    },
+    {
+      "id": "LAYOUT-views-clear-of-the-title-block",
+      "category": "layout",
+      "expected": "views clear of the title block",
+      "status": "pass"
+    },
+    {
+      "id": "LAYOUT-views-do-not-overlap",
+      "category": "layout",
+      "expected": "views do not overlap",
+      "status": "pass"
+    }
+  ],
+  "hidden_geometry": {
+    "policy": {
+      "views": {
+        "front": {
+          "sw_view": "*Top",
+          "look": "y",
+          "mode": "removed",
+          "holes": [],
+          "reasons": []
+        },
+        "top": {
+          "sw_view": "*Back",
+          "look": "z",
+          "mode": "visible",
+          "holes": [
+            "H001",
+            "H004",
+            "H005"
+          ],
+          "reasons": [
+            "blind",
+            "intersects_H001",
+            "intersects_H004_H005",
+            "stepped_or_counterbored"
+          ]
+        },
+        "right": {
+          "sw_view": "*Right",
+          "look": "x",
+          "mode": "removed",
+          "holes": [],
+          "reasons": []
+        }
+      },
+      "holes": {
+        "H001": {
+          "why": [
+            "blind",
+            "stepped_or_counterbored",
+            "intersects_H004_H005"
+          ],
+          "view": "top",
+          "also": []
+        },
+        "H004": {
+          "why": [
+            "blind",
+            "stepped_or_counterbored",
+            "intersects_H001"
+          ],
+          "view": "top",
+          "also": []
+        },
+        "H005": {
+          "why": [
+            "blind",
+            "stepped_or_counterbored",
+            "intersects_H001"
+          ],
+          "view": "top",
+          "also": []
+        }
+      },
+      "unplaced": [],
+      "schema_version": 1
+    },
+    "native": [
+      {
+        "role": "top",
+        "wanted": 1,
+        "returned": true,
+        "readback": 1,
+        "ok": true
+      }
+    ],
+    "pdf": [
+      {
+        "role": "top",
+        "dashed_strokes": 38,
+        "rect_pt": [
+          397.9,
+          525.1,
+          686.8,
+          688.0
+        ],
+        "holes": [
+          "H001",
+          "H004",
+          "H005"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    {
+      "id": "N001",
+      "text": "1018",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N002",
+      "text": "UNLESS OTHERWISE SPECIFIED:\nTHIRD ANGLE PROJECTION\nDIMENSIONS IN INCHES\n2 PLACE DIM. \u00b1 .03\n3 PLACE DIM. \u00b1 .010\nANGULAR DIM. \u00b1 1\u00b0",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N003",
+      "text": "SCALE 1=1",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N004",
+      "text": "HEAT TREATMENT",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N005",
+      "text": "MATERIAL",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N006",
+      "text": "CHG.",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N007",
+      "text": "DATE",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N008",
+      "text": "DATE: JAN.15-77",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N009",
+      "text": "DRN: D. LING",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N010",
+      "text": "CHK:",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N011",
+      "text": "APP'D:",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N012",
+      "text": "MANUFACTURING TECHNOLOGY INC.",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N013",
+      "text": "THE INFORMATION HEREON IS THE PROPERTY OF MANUFACTURING\nTECHNOLOGY INC. AND OR ITS SUBSIDIARIES. WITHOUT WRITTEN PER-\nMISSION, ANY COPYING, TRANSMITTAL TO OTHERS, AND ANY USE\nEXCEPT THAT FOR WHICH IT IS LOANED, IS PROHIBITED.",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N014",
+      "text": "CHECK BYPASS",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N015",
+      "text": "REPLACES C5G-805 CHECK VALVE",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N016",
+      "text": "115 C",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N017",
+      "text": "MODEL NO. 90 B",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "N018",
+      "text": "CHARTPAK LEEDS, MASS. SPH 10732",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "A003",
+      "text": "13/32 DR. THRU.\n(4) PL'S.",
+      "kind": "hole_callout",
+      "feature_ids": [
+        "H002",
+        "H003",
+        "H006",
+        "H007"
+      ],
+      "evidence": [
+        "drill 0.4062 in matches bore diameter",
+        "THRU wording matches through holes"
+      ],
+      "conflicts": [],
+      "anchor": {
+        "view": "front",
+        "feature_ids": [
+          "H002",
+          "H003",
+          "H006",
+          "H007"
+        ],
+        "basis": "smallest circle of H002 in the front view",
+        "selected": true,
+        "attached_entities": 1,
+        "leader": true,
+        "leader_count": 1,
+        "attached": true
+      },
+      "verbatim_placed": true
+    },
+    {
+      "id": "A008",
+      "text": ".50",
+      "kind": "unmatched",
+      "feature_ids": [],
+      "evidence": [],
+      "conflicts": [],
+      "anchor": null,
+      "verbatim_placed": true
+    },
+    {
+      "id": "A013",
+      "text": "37/64 DR. 2.38 DP.\n3/8-18 NPTF THD.",
+      "kind": "hole_callout",
+      "feature_ids": [
+        "H001"
+      ],
+      "evidence": [
+        "drill 0.5781 in matches bore diameter",
+        "thread/drill depth wording matches a blind plain bore"
+      ],
+      "conflicts": [],
+      "anchor": {
+        "view": "right",
+        "feature_ids": [
+          "H001"
+        ],
+        "basis": "smallest circle of H001 in the right view",
+        "selected": true,
+        "attached_entities": 1,
+        "leader": true,
+        "leader_count": 1,
+        "attached": true
+      },
+      "verbatim_placed": true
+    },
+    {
+      "id": "A014",
+      "text": "37/64 DRILL 1.12 DP. &\n1.002 +.010/-.000 DIA. C'BORE\n.111 +.002/-.000 DP. (2) HL'S.",
+      "kind": "hole_callout",
+      "feature_ids": [
+        "H004",
+        "H005"
+      ],
+      "evidence": [
+        "drill 0.5781 in matches bore diameter",
+        "C'BORE wording matches a counterbored hole"
+      ],
+      "conflicts": [],
+      "anchor": {
+        "view": "front",
+        "feature_ids": [
+          "H004",
+          "H005"
+        ],
+        "basis": "largest circle of H004 in the front view",
+        "selected": true,
+        "attached_entities": 1,
+        "leader": true,
+        "leader_count": 1,
+        "attached": true
+      },
+      "verbatim_placed": true
+    },
+    {
+      "id": "A015",
+      "text": "GR. FLAT",
+      "kind": "surface_grind",
+      "feature_ids": [],
+      "evidence": [
+        "GR. FLAT / grind wording: anchored to the silhouette edge nearest the source note (the model does not carry process intent)"
+      ],
+      "conflicts": [],
+      "anchor": {
+        "view": "top",
+        "feature_ids": [],
+        "basis": "right silhouette edge of the top view, nearest the source note",
+        "selected": true,
+        "attached_entities": 1,
+        "leader": true,
+        "leader_count": 1,
+        "attached": true
+      },
+      "verbatim_placed": true
+    }
+  ],
+  "fillet": {
+    "added": false,
+    "candidate": true,
+    "supplemental": true,
+    "view": "front",
+    "label": "4X R0.250",
+    "radius_m": 0.00635,
+    "count": 4,
+    "reason": "",
+    "source_prints_radius": false
+  },
+  "horizontal_text": {
+    "applied": 6,
+    "failed": 0,
+    "not_applicable": 9,
+    "items": [
+      {
+        "id": "D004",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D006",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D013",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D021",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D023",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      },
+      {
+        "id": "D034",
+        "type": 2,
+        "offset_text": true,
+        "readback": 2
+      }
+    ],
+    "failed_items": [],
+    "document_options": {
+      "swDetailingDimOffsetText": true
+    },
+    "rotated_in_pdf": []
+  },
+  "pitch_audit": [
+    {
+      "pattern": [
+        "H002",
+        "H003",
+        "H006",
+        "H007"
+      ],
+      "kind": "pitch",
+      "axis": "x",
+      "value_m": 0.0603,
+      "count": 2
+    },
+    {
+      "pattern": [
+        "H002",
+        "H003",
+        "H006",
+        "H007"
+      ],
+      "kind": "edge_offset",
+      "axis": "x",
+      "side": "min",
+      "value_m": 0.011125
+    },
+    {
+      "pattern": [
+        "H002",
+        "H003",
+        "H006",
+        "H007"
+      ],
+      "kind": "edge_offset",
+      "axis": "x",
+      "side": "max",
+      "value_m": 0.011125
+    },
+    {
+      "pattern": [
+        "H002",
+        "H003",
+        "H006",
+        "H007"
+      ],
+      "kind": "pitch",
+      "axis": "z",
+      "value_m": 0.0476,
+      "count": 2
+    },
+    {
+      "pattern": [
+        "H002",
+        "H003",
+        "H006",
+        "H007"
+      ],
+      "kind": "edge_offset",
+      "axis": "z",
+      "side": "min",
+      "value_m": 0.011125000000000003
+    },
+    {
+      "pattern": [
+        "H002",
+        "H003",
+        "H006",
+        "H007"
+      ],
+      "kind": "edge_offset",
+      "axis": "z",
+      "side": "max",
+      "value_m": 0.011124999999999996
+    },
+    {
+      "pattern": [
+        "H004",
+        "H005"
+      ],
+      "kind": "pitch",
+      "axis": "x",
+      "value_m": 0.0349,
+      "count": 2
+    },
+    {
+      "pattern": [
+        "H004",
+        "H005"
+      ],
+      "kind": "edge_offset",
+      "axis": "x",
+      "side": "min",
+      "value_m": 0.023825
+    },
+    {
+      "pattern": [
+        "H004",
+        "H005"
+      ],
+      "kind": "edge_offset",
+      "axis": "x",
+      "side": "max",
+      "value_m": 0.023825
+    },
+    {
+      "pattern": [
+        "H004",
+        "H005"
+      ],
+      "kind": "edge_offset",
+      "axis": "z",
+      "side": "min",
+      "value_m": 0.034925000000000005
+    },
+    {
+      "pattern": [
+        "H004",
+        "H005"
+      ],
+      "kind": "edge_offset",
+      "axis": "z",
+      "side": "max",
+      "value_m": 0.034925
+    }
+  ],
+  "repair_history": [],
+  "note": "Software QA is not engineering approval. VERIFIED needs score >= 95 and zero P0 issues; this part is PRELIMINARY / FOR REVIEW until an engineer dispositions it."
+}

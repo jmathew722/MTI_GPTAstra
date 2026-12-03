@@ -1,0 +1,7 @@
+# SolidFlow — drawing upgrade agent instructions
+
+Read all numbered MD files before coding. These are supplemental instructions; merge with existing repository CLAUDE.md rather than overwriting it. Existing repository conventions and explicit user requirements govern. Do not guess file paths, SolidWorks API signatures, dimensions, thread specifications or actual runtime results.
+
+Implement end-to-end within existing architecture. Inspect git status and existing functionality first. Preserve user changes; no destructive reset, no wholesale reorganization, no changing model geometry to match source. Prefer native associative SolidWorks views, dimensions, callouts and leader-attached notes. Use original PDF and matching model as manufacturing truth; screenshots are visual context only. Report conflicts and unknowns. No placeholder machining notes, fabricated hidden lines, fake screenshots, or falsely verified status.
+
+Keep source-exact and optimized layout modes separate. Horizontal measurement text, real attachment, selective hidden geometry, required feature coverage, and safe sheet layout are mandatory. Preserve existing 2D-to-3D, UI, scoring, progress, cost and batch functionality. Run tests as you work. Verify actual output after rebuilding and reopening. Keep evidence in existing artifact storage. If Windows SolidWorks unavailable, perform available static/unit tests and explicitly mark native integration blocked. Do not stop at a proposed plan when implementation is possible.

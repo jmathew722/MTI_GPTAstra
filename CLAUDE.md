@@ -71,7 +71,8 @@ python main.py --drawing <file> --ir --engine com --record-solidworks   # also r
 python ir_compare.py                                         # v1 vs IR on the dev set (no API)
 python mti_discrepancy.py --out ./output --all              # why each part differs from MTI's model; ranked causes (no API)
 python mti_markup.py --out ./output <part> ...               # marked-up COPY of MTI's drawing (OCR positions; local only, never commit)
-python -m pytest tests/ -v                                   # tests (1308 passing, 66 skipped, as of 2026-11-25)
+python -m pytest tests/ -v                                   # tests (1804 passing, 68 skipped, as of 2026-12-03)
+python tools/v9_accept.py --run-id <id> [--mode reference_exact|manufacturing_optimized] block   # live 3D -> 2D acceptance on A001151E (SOLIDWORKS open); fidelity.json / fidelity.md per part
 python -m bench.prep status                                  # benchmark data (needs MTI_BENCH_DATA + ODA_CONVERTER in .env)
 python -m bench.prep <copy|dxf|pdf|step|keys|check|link|review|accept|signoff|profile>  # benchmark prep (no API cost)
 python -m bench.score <run_dir> [--keys-dir DIR] [--no-sw]   # geometry score 0-100 + stage blame, plus a separate MTI practices score -> scores.json, report.html (no API cost)
@@ -144,6 +145,13 @@ Env vars: `EXTRACTION_PROVIDER` (`openai` default | `anthropic`), `OPENAI_API_KE
 13. **"Built" means it changed the part.** Check volume after bosses (E013).
     Never call a selection-based feature (fillet/chamfer) without a verified
     selection (E012). The validator FAILS a part missing any extracted feature.
+
+16. **Drawing fidelity (3D -> 2D)**: every dimension / display-mode / attachment API call is proven by its read-back AND by the exported PDF, never by its return value
+    (E064-E066: `SetBrokenLeader2(..., 2)` after `OffsetText`, `SetDisplayMode3` mode 1 for hidden lines, `InsertNote` with the edge selected). A required machining note
+    without an attached leader, a hidden-line view that exports no dashed strokes, a missing pitch / edge-offset dimension, a clipped or overlapping annotation and a
+    mismatched reference are P0: the drawing is never VERIFIED (`reverse/fidelity.py`, `reverse/fidelity_report.py`; VERIFIED = score >= 95, no P0, replication gate passed).
+    Never change the model to fit the drawing and never alter a source note's text. A stale `_staging` drawing left open in SOLIDWORKS breaks the next run's reopen
+    check (error 65536); `CadSession.close_stale_staging` clears this tool's own.
 
 ## When a macro fails on a real SolidWorks machine
 

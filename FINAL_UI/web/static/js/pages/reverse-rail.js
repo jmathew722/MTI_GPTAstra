@@ -20,7 +20,7 @@
 
   /* ───────────────────────── state helpers ───────────────────────── */
   function loadAcc() {
-    var d = { tpl: false, ref: false, adv: false, rt: false, prov: false };
+    var d = { tpl: false, ref: false, adv: false, rt: false, prov: false, dq: false };
     try { var v = JSON.parse(sessionStorage.getItem(ACC_KEY) || 'null'); if (v && typeof v === 'object') Object.keys(d).forEach(function (k) { if (typeof v[k] === 'boolean') d[k] = v[k]; }); } catch (e) { /* storage unavailable */ }
     return d;
   }
@@ -69,7 +69,7 @@
     var ae = document.activeElement, focusId = ae && R.railScroll.contains(ae) ? ae.id : '', keep = R.railScroll.scrollTop;
     var b = R.railScroll; b.replaceChildren();
     S.provSig = C.part() ? JSON.stringify([C.part().part_id, C.part().reference || null]) : '';
-    b.append(templateSection(), partsSection(), referenceSection(), advancedSection(), runtimeSection());
+    b.append(templateSection(), partsSection(), referenceSection(), qualitySection(), advancedSection(), runtimeSection());
     R.railScroll.scrollTop = keep;
     if (focusId) { var n = $(focusId); if (n && !n.disabled) n.focus({ preventScroll: true }); }
     renderRunButtons(); renderExport();
@@ -228,6 +228,27 @@
     if (sig === S.provSig) return;
     S.provSig = sig;
     old.replaceWith(provenanceNode());
+  }
+
+  /* ---- v2: Drawing Quality (layout mode, hidden geometry, text) */
+  var LAYOUT_MODES = [['', 'Automatic (Reference Exact when a reference is applied)'], ['reference_exact', 'Reference Exact: source layout, scale and wording'], ['manufacturing_optimized', 'Manufacturing Optimized: best use of the sheet']];
+  function layoutModeLabel() { var m = LAYOUT_MODES.filter(function (x) { return x[0] === (S.layoutMode || ''); })[0]; return m ? m[1].split(':')[0].replace(/ \(.*/, '') : 'Automatic'; }
+  function qualitySection() {
+    var sel = h('select', { class: 'input-c', id: 'rv-lm', 'aria-describedby': 'rv-lm-why', onchange: function () { S.layoutMode = sel.value; var s = $('rv-acc-dq-sum'); if (s) { s.textContent = layoutModeLabel(); s.title = s.textContent; } renderQualityWhy(); } });
+    LAYOUT_MODES.forEach(function (m) { sel.append(h('option', { value: m[0], text: m[1] })); });
+    sel.value = S.layoutMode || '';
+    var why = h('p', { class: 'reason', id: 'rv-lm-why' });
+    function renderQualityWhy() {
+      var m = S.layoutMode || '';
+      why.textContent = m === 'reference_exact' ? 'Reproduces the views, scale and note wording of the source drawing. A radius or dimension the source does not print is listed for approval, not drawn. Needs a reference drawing; without one Manufacturing Optimized is used and the result says so.'
+        : m === 'manufacturing_optimized' ? 'Keeps the source content and the projection, and uses the sheet for readable spacing. Verified supplemental dimensions (for example the exterior corner radius) are drawn and labelled supplemental.'
+        : 'With a reference drawing applied the drawing follows the source (Reference Exact); without one it is generated from the model only (Manufacturing Optimized, CAD-only: no machining intent is invented).';
+    }
+    renderQualityWhy();
+    var body = [h('div', { class: 'fld' }, h('label', { for: 'rv-lm', text: 'Layout mode' }), sel), why,
+      note('Hidden lines are shown only in the views that must reveal a blind, counterbored or intersecting bore. Vertical dimension text is set horizontal; every setting is read back and listed in the fidelity report.'),
+      note('A drawing is Verified only when the fidelity score is at least 95 and no P0 issue remains. Otherwise it stays Needs review, with the failed requirements listed under Corrections.')];
+    return accordion('dq', 'Drawing quality', layoutModeLabel(), body);
   }
 
   /* ---- D. advanced */
@@ -594,6 +615,7 @@
     var fd = new FormData();
     items.forEach(function (i) { fd.append('files', i.file, i.name); });
     fd.append('template_id', S.templateId); fd.append('profile', S.profile); if (S.config.trim()) fd.append('config', S.config.trim());
+    if (S.layoutMode) fd.append('layout_mode', S.layoutMode);
     S.submitting = true; S.submitErr = ''; renderRunButtons(); C.renderNotice();
     C.API.submit(fd).then(afterSubmit, submitFail);
   }
@@ -606,6 +628,7 @@
       var rows2 = rowsFor(all), blk2 = F().referenceRunBlock({ mode: 'match', rows: rows2, caps: S.caps });
       if (blk2.reason) { setAcc('ref', true); throw { detail: blk2.reason }; }
       var body = { stage_id: st.id, keys: rows2.map(function (r) { return r.key; }), template_id: S.templateId, profile: S.profile, config: S.config.trim(), reference: F().buildReferencePayload('match', rows2) };
+      if (S.layoutMode) body.layout_mode = S.layoutMode;
       return C.API.submitFolder(body);
     }).then(function (r) { S.stage = null; afterSubmit(r); }, function (e) {
       if (e && e.status === 404) { S.stage = null; e = { detail: 'The part selection expired on the server. Press Run again to re-send the parts.' }; }
@@ -633,7 +656,7 @@
   /* ───────────────────────── init ───────────────────────── */
   function init(ctx) {
     C = ctx; S = ctx.S; R = ctx.R;
-    S.acc = loadAcc(); S.refMode = 'standard'; S.refSource = 'auto'; S.stage = null; S.caps = null; S.ack = false; S.exportInfo = null; S.exportKey = ''; S.exportBusy = false;
+    S.acc = loadAcc(); S.layoutMode = ''; S.refMode = 'standard'; S.refSource = 'auto'; S.stage = null; S.caps = null; S.ack = false; S.exportInfo = null; S.exportKey = ''; S.exportBusy = false;
     inputs.files = h('input', { type: 'file', id: 'rv-files', class: 'dz-input', multiple: true, accept: '.sldprt,.SLDPRT', tabindex: '-1', 'aria-label': 'SLDPRT files', onchange: function () { addPicked(Array.prototype.slice.call(inputs.files.files), false); inputs.files.value = ''; } });
     inputs.dir = h('input', { type: 'file', id: 'rv-dir', class: 'dz-input', multiple: true, webkitdirectory: true, tabindex: '-1', 'aria-label': 'Folder of parts', onchange: function () { addPicked(Array.prototype.slice.call(inputs.dir.files), true); inputs.dir.value = ''; } });
     inputs.ref = h('input', { type: 'file', id: 'rv-ref-file', class: 'dz-input', accept: '.pdf,application/pdf', tabindex: '-1', 'aria-label': 'Reference PDF', onchange: function () { var f = inputs.ref.files && inputs.ref.files[0]; inputs.ref.value = ''; uploadRef(f); } });

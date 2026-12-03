@@ -120,7 +120,7 @@ test.describe('v7: layout', () => {
 test.describe('v7: setup rail', () => {
   test('113 accordions: collapsed by default, button + aria-expanded/controls, Enter/Space, state survives re-renders, file inputs are never recreated', async ({ page }) => {
     await open(page, J1, 'flange');
-    const keys = ['tpl', 'ref', 'adv', 'rt'];
+    const keys = ['tpl', 'ref', 'dq', 'adv', 'rt'];
     for (const k of keys) {
       const b = page.locator(`#rv-acc-${k}-btn`);
       expect(await b.evaluate((e) => e.tagName)).toBe('BUTTON');
@@ -128,9 +128,10 @@ test.describe('v7: setup rail', () => {
       const ctl = await b.getAttribute('aria-controls');
       await expect(page.locator('#' + ctl)).toHaveCount(1); await expect(page.locator('#' + ctl)).toBeHidden();
     }
-    // order in the rail: template, part selection, reference, advanced, runtime; run controls and export at the bottom
+    // order in the rail: template, part selection, reference, drawing quality (v2 fidelity), advanced, runtime; run controls and export at the bottom
     const order = await page.locator('#rv-setup-scroll > *').evaluateAll((els) => els.map((e) => e.id || (e.getAttribute('aria-labelledby') || '')));
-    expect(order).toEqual(['rv-acc-tpl', 'rv-parts-t', 'rv-acc-ref', 'rv-acc-adv', 'rv-acc-rt']);
+    expect(order).toEqual(['rv-acc-tpl', 'rv-parts-t', 'rv-acc-ref', 'rv-acc-dq', 'rv-acc-adv', 'rv-acc-rt']);
+    await page.locator('#rv-setup-scroll').evaluate((e) => { e.scrollTop = e.scrollHeight; });      // the rail scrolls once the six accordions exceed the viewport; run controls and export stay pinned below the scrolled content
     const rail = await box(page, '#rv-setup'), run = await box(page, '#rv-run-sel'), ex = await box(page, '#rv-export');
     expect(run.y).toBeGreaterThan((await box(page, '#rv-acc-rt')).y); expect(ex.y).toBeGreaterThan(run.y); expect(ex.y + ex.height).toBeLessThanOrEqual(rail.y + rail.height + 1);
     // click, keyboard

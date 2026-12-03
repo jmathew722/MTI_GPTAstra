@@ -258,9 +258,22 @@ def place_notes(r, dd, frame: srcmap.SheetFrame, notes: list[dict]) -> list[dict
         bx = n["bbox_pt"]
         h_pt = note_height_pt(bx, n["text"], frame)
         x, y = frame.to_sheet(bx[0], bx[1])
-        an = dd.add_note(n["text"], x, y, h_pt)
+        anc = None
+        mt = (getattr(r, "note_matches", None) or {}).get(n["id"])
+        if mt and mt.get("kind") in ("hole_callout", "surface_grind"):
+            try:
+                from reverse import anchors
+                anc = anchors.anchor_for(r, dd, mt, n, frame)
+            except Exception as e:      # noqa: BLE001 - an anchor that cannot be found leaves a plain note, reported below
+                dd.warnings.append(f"note anchor {n['id']}: {type(e).__name__}: {e}")
+        an = dd.add_note(n["text"], x, y, h_pt, anchor_ent=(anc or {}).get("ent"))
         rec = {**{k: n[k] for k in ("id", "source", "kind", "classification", "position_source", "uncertain")}, "text": n["text"], "height_pt": h_pt,
                "bbox_pt": bx, "target_center_m": list(frame.to_sheet((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2)), "placed": an is not None, "first_xy_m": [x, y]}
+        if mt:
+            rec["match"] = {k: mt.get(k) for k in ("kind", "hole_ids", "evidence", "conflicts", "confidence")}
+        if anc:
+            att = dict(dd.last_note_attachment or {})
+            rec["anchor"] = {"view": anc["view"], "feature_ids": anc["feature_ids"], "basis": anc["basis"], **att}
         if an is None:
             rec["error"] = "SOLIDWORKS did not create the note"
         else:

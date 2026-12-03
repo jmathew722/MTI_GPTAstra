@@ -150,6 +150,30 @@ class CadSession:
             log.warning("stale-document sweep failed: %s", e)
         return closed
 
+    def close_stale_staging(self, keep_under: Optional[Path] = None) -> list[str]:
+        """Close open documents that live in a ``_staging`` folder of THIS tool's job stores (the throw-away working copy and drawing of a run that crashed or was
+        killed).  They share the title ``drawing`` with the next run's drawing and make its reopen check fail (v2 live runs: every run after a crashed one reported
+        'could not be reopened').  Documents outside ``_staging`` folders (the user's own) are never touched; ``keep_under`` protects the current run's folder."""
+        closed: list[str] = []
+        keep = str(Path(keep_under).resolve()).lower() if keep_under else None
+        try:
+            T = self.typed
+            d = T(self.app, "ISldWorks").GetFirstDocument()
+            todo = []
+            while d is not None:
+                td = T(d, "IModelDoc2")
+                path = str(td.GetPathName() or "")
+                low = path.lower().replace("/", "\\")
+                if path and (chr(92) + "_staging" + chr(92)) in low and not (keep and str(Path(path).resolve()).lower().startswith(keep)):
+                    todo.append(str(td.GetTitle()))
+                d = td.GetNext()
+            for title in todo:
+                self._close_title(title)
+                closed.append(title)
+        except Exception as e:      # noqa: BLE001
+            log.warning("stale staging sweep failed: %s", e)
+        return closed
+
     def close_all_owned(self) -> None:
         for n, t in list(self.opened.items()):
             self._close_title(t)

@@ -326,3 +326,10 @@
 .rv-rc-scroll { overflow-x: auto; }
 .rv-rc-note { color: var(--ink-3); font-size: 12px; }
 .rv-run-est { margin: 0; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* v2 drawing fidelity: pipeline stage chips (Source extraction ... Export) */
+.rv-fstages { list-style: none; margin: 0 0 var(--s-3, 10px); padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.rv-fstage { display: inline-flex; flex-direction: column; gap: 1px; padding: 5px 9px; border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 6px; font-size: 12px; min-width: 0; }
+.rv-fstage em { font-style: normal; color: var(--ink-3); font-size: 11px; }
+.rv-fstage[data-state="succeeded"] em { color: var(--ok-text); } .rv-fstage[data-state="warning"] em { color: var(--warn); } .rv-fstage[data-state="failed"] em { color: var(--err-text); }
+.rv-fstage[data-state="running"] em { color: var(--accent-text); }

@@ -724,3 +724,7 @@ assignment failure keeps the geometry. Evidence: `docs/phase1-evidence/`, tool `
 ledger and read-back verification, PDF/QA checks, serialized CAD queue, template generator, service). Native `.drwdot` + `.slddrt` for ANSI B / ANSI C / metric A3 in
 `2D-3D-CAD-Test-Generation/config/drawing_templates/`. Run: `python -m reverse.cli run|fixtures|template` (from `2D-3D-CAD-Test-Generation/`). Every output is
 `PRELIMINARY / FOR REVIEW`; software QA is never engineering approval. Records: `docs/solidflow-upgrades/` (api_validation, dependency register, reports).
+
+## Drawing fidelity v2 (2026-12-03, branch `ImprovementsV10`)
+
+3D -> 2D now shows machining intent natively: selective hidden lines (dashed strokes verified on the exported PDF), source notes verbatim with leaders attached to the holes / edges they describe, horizontal text on vertical dimensions (read back AND checked on the PDF), a native exterior-radius dimension (Manufacturing Optimized) or a reported candidate (Reference Exact), a drawing-specific 0-100 score with a P0 gate, `fidelity.json` / `fidelity.md`, and a Drawing quality section + fidelity summary in the UI. A001151E: Exact 94.0, Optimized 96.7, both **NEEDS_REVIEW** (the model differs from the drawing: .50 vs 0.4375, 1.38 vs 1.5; three annotation-over-line collisions and template / source-edge text collisions are open P0 items). Report: `docs/solidflow-upgrades/drawing-fidelity-v2/IMPLEMENTATION_REPORT.md`; API facts: E064-E066 in `docs/solidworks/solidworks-macro-error-log.md`.

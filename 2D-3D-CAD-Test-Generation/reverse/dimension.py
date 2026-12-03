@@ -231,7 +231,7 @@ class Dimensioner:
             pos = None
         self.annotations.append({"id": ann_id, "text": text_hint, "measured_m": val, "position": pos})
         try:
-            self._objs.append({"id": ann_id, "an": an, "orient": orient, "chars": len(text_hint) + 7 if "callout" in text_hint else 7, "hint": text_hint})
+            self._objs.append({"id": ann_id, "an": an, "dd": dd_obj, "orient": orient, "chars": len(text_hint) + 7 if "callout" in text_hint else 7, "hint": text_hint})
         except Exception:      # noqa: BLE001
             pass
         return val
@@ -373,7 +373,7 @@ class Dimensioner:
                 if dd_obj is None:
                     raise RuntimeError("SOLIDWORKS returned no dimension")
                 aid = self._id("D")
-                m = self._record(dd_obj, aid, f"{name} {axis}")
+                m = self._record(dd_obj, aid, f"{name} {axis}", "h" if orient == "horizontal" else "v")
                 self._check(item, m, ext[axis], aid, ctx.role)
             except Exception as e:      # noqa: BLE001
                 item.status, item.reason = "unresolved", f"{type(e).__name__}: {e}"
@@ -603,7 +603,7 @@ class Dimensioner:
                 if dd_obj is None:
                     raise RuntimeError("no dimension created")
                 aid = self._id("D")
-                self._check(item, self._record(dd_obj, aid, "hole x from edge"), exp, aid, ctx.role)
+                self._check(item, self._record(dd_obj, aid, "hole x from edge", "h"), exp, aid, ctx.role)
             except Exception as e:      # noqa: BLE001
                 item.status, item.reason = "unresolved", str(e)
                 self._flag("high", "HOLE_LOCATION_FAILED", f"{h['id']} horizontal location: {e}", view=ctx.role)
@@ -686,6 +686,7 @@ class Dimensioner:
             return None
         x0, y0, x1, y1 = ctx.outline
         vertical_on_sheet = abs(a["s0"][0] - a["s1"][0]) < 1e-7 and abs(a["s0"][1] - a["s1"][1]) > 1e-7
+        self._last_pair_orient = "h" if vertical_on_sheet else "v"
         if vertical_on_sheet:           # two vertical edges: a HORIZONTAL dimension between them
             mid = (a["s0"][0] + b["s0"][0]) / 2
             return self.dd.mdl.AddHorizontalDimension2(mid, ctx.lane("top"), 0)
@@ -741,7 +742,7 @@ class Dimensioner:
                 if dd_obj is None:
                     raise RuntimeError("no dimension was created")
                 aid = self._id("D")
-                self._check(item, self._record(dd_obj, aid, charac, "h"), expected, aid, rec["role"])
+                self._check(item, self._record(dd_obj, aid, charac, getattr(self, "_last_pair_orient", "h")), expected, aid, rec["role"])
             except Exception as e:      # noqa: BLE001
                 item.status, item.reason = "review_required", f"{type(e).__name__}: {e}"
                 self._flag("medium", "SECTION_DIM_REVIEW", f"{h['id']}: {charac.split(':')[1]} could not be dimensioned in section {rec['label']}-{rec['label']}: {e}",

@@ -50,6 +50,7 @@ class DrawingDoc:
         self.warnings: list[str] = []
         self.sheet_scale_record: dict = {}
         self.sheet_scales: dict = {}
+        self.last_note_attachment: Optional[dict] = None
         self.note_boxes: list[tuple[float, float, float, float]] = []      # (x0, y0, x1, y1) of every label we placed
 
     # ------------------------------------------------------------ lifecycle
@@ -235,6 +236,24 @@ class DrawingDoc:
             pass
         return {k: [round(x, 6) for x in self.s.typed(v, "IView").GetOutline()] for k, v in self.views.items()}
 
+    def set_hidden_lines(self, role: str, visible: bool) -> dict:
+        """Hidden lines of ONE view: visible (swHIDDEN_GREYED = 1, dashed) or removed (swHIDDEN = 2).  The mode is read back; the view is never given
+        sketch geometry (spec 04).  Returns {role, wanted, returned, readback, ok}."""
+        want = 1 if visible else 2
+        rec = {"role": role, "wanted": want, "returned": None, "readback": None, "ok": False}
+        v = self.views.get(role)
+        if v is None:
+            rec["error"] = "view not on the sheet"
+            return rec
+        try:
+            tv = self.s.typed(v, "IView")
+            rec["returned"] = bool(tv.SetDisplayMode3(False, want, False, False))
+            rec["readback"] = int(tv.GetDisplayMode2())
+            rec["ok"] = rec["returned"] and rec["readback"] == want
+        except Exception as e:      # noqa: BLE001
+            rec["error"] = f"{type(e).__name__}: {e}"
+        return rec
+
     def view_outline(self, role: str) -> list[float]:
         return [float(x) for x in self.s.typed(self.views[role], "IView").GetOutline()]
 
@@ -249,11 +268,21 @@ class DrawingDoc:
         self.note_boxes.append((x, y - 0.002, x + 0.0026 * len(text) + 0.004, y + 0.007))
         return an
 
-    def add_note(self, text: str, x: float, y: float, height_pt: Optional[float] = None, bold: bool = False):
-        """A native, editable note (verbatim text; newline becomes a line break) on the black layer at a sheet position. Returns the IAnnotation or None."""
+    def add_note(self, text: str, x: float, y: float, height_pt: Optional[float] = None, bold: bool = False, anchor_ent=None):
+        """A native, editable note (verbatim text; newline becomes a line break) on the black layer at a sheet position. Returns the IAnnotation or None.
+        With ``anchor_ent`` (a view edge) the note is inserted while that edge is selected, which makes SOLIDWORKS attach a leader to it; the attachment is
+        read back (``self.last_note_attachment``) and never assumed."""
         self.mdl.ClearSelection2(True)            # a note made while geometry is selected grows a leader to it
+        self.last_note_attachment = None
+        sel_ok = False
+        if anchor_ent is not None:
+            try:
+                sel_ok = bool(self.s.typed(anchor_ent, "IEntity").Select4(False, None))
+            except Exception as e:      # noqa: BLE001
+                self.warnings.append(f"note anchor select: {e}")
         n = self.mdl.InsertNote(CRLF.join(text.replace(CRLF, LF).split(LF)))
         if n is None:
+            self.mdl.ClearSelection2(True)
             return None
         tn = self.s.typed(n, "INote")
         an = self.s.typed(tn.GetAnnotation(), "IAnnotation")
@@ -265,6 +294,20 @@ class DrawingDoc:
             except Exception as e:      # noqa: BLE001
                 self.warnings.append(f"note text height: {e}")
         an.SetPosition2(x, y, 0)
+        if anchor_ent is not None:
+            att = {"selected": sel_ok, "attached_entities": None, "leader": None, "leader_count": None}
+            try:
+                att["attached_entities"] = int(an.GetAttachedEntityCount3())
+            except Exception as e:      # noqa: BLE001
+                att["error"] = f"{type(e).__name__}: {e}"
+            try:
+                att["leader"] = bool(an.GetLeader())
+                att["leader_count"] = int(an.GetLeaderCount())
+            except Exception:      # noqa: BLE001
+                pass
+            att["attached"] = bool((att["attached_entities"] or 0) > 0 and att["leader"])
+            self.last_note_attachment = att
+        self.mdl.ClearSelection2(True)
         return an
 
     def sheet_lines(self, segments: list[tuple[float, float, float, float]], scale=None) -> int:

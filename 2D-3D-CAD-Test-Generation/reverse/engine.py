@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 from typing import Callable, Optional
 
-from reverse import compare, dimension, drawing, inventory, layout, planner, qa, refrun, safety, section_views, standards, state, worker
+from reverse import anchors, compare, dimension, drawing, fidelity, fidelity_report, inventory, layout, planner, qa, refrun, safety, section_views, standards, state, worker
 
 log = logging.getLogger(__name__)
 
@@ -327,6 +327,9 @@ class PartRunner:
                                 own_sheet_format=bool(self.template.get("own_sheet_format")))
         try:
             def draw_stage():
+                stale = self.s.close_stale_staging(keep_under=self.stage_dir)
+                if stale:
+                    p.stages["native_drawing"]["warnings"].append(f"closed {len(stale)} stale staging document(s) left open by an earlier run: {', '.join(stale[:4])}")
                 dd.create()
                 if self.plan.get("replication") and self.sheet_segments:
                     # BEFORE any view exists: with a view active a sketch is created in the VIEW's frame (scaled and offset), not on the sheet
@@ -345,6 +348,21 @@ class PartRunner:
                 p.stages["native_drawing"]["warnings"] += perrs
                 outlines = dd.build_plan_views([e for e in self.extra if e["fits"]])
                 self.outlines = outlines
+                # v2 fidelity: layout mode and SELECTIVE native hidden lines (spec 04/06): only views that must show a blind / counterbored / intersecting bore
+                self.layout_mode = fidelity.resolve_mode(self.job.options.get("layout_mode"), self.ref_applied)
+                self.hidden = fidelity.hidden_policy(self.inv, self.plan)
+                self.hidden_native = []
+                for role_, v_ in self.hidden["views"].items():
+                    if v_["mode"] == "visible" and role_ in dd.views:
+                        rec_ = dd.set_hidden_lines(role_, True)
+                        self.hidden_native.append(rec_)
+                        if not rec_["ok"]:
+                            self.issues.append(qa.issue("high", "HIDDEN_GEOMETRY_NOT_RENDERED", f"Hidden lines could not be shown in the {role_} view ({rec_.get('error') or rec_}).",
+                                                        part_id=p.part_id, view=role_, next_action="Show hidden lines in this view by hand."))
+                for hid_ in self.hidden["unplaced"]:
+                    self.issues.append(qa.issue("high", "HIDDEN_GEOMETRY_NOT_RENDERED", f"{hid_}: no view on the sheet shows this hole edge-on, so its internal geometry cannot be drawn.",
+                                                part_id=p.part_id, next_action="Add a view that shows the hole edge-on."))
+                p.stages["native_drawing"]["hidden_lines"] = {"policy": {k: {"mode": v["mode"], "holes": v["holes"], "reasons": v["reasons"]} for k, v in self.hidden["views"].items()}, "native": self.hidden_native}
                 # real view outlines must not overlap each other (hard fail, not silently accepted)
                 rects = {k: planner.Rect(*v) for k, v in outlines.items()}
                 names = list(rects)
@@ -389,9 +407,29 @@ class PartRunner:
             # ---- 6 dimensions + leaders + layout (measured, bounded)
             def dim_stage():
                 dm = dimension.Dimensioner(dd, self.inv, self.plan, part_id=p.part_id)
+                self.dimensioner = dm
                 dm.sections = getattr(self, "secs", [])
                 dm.section_cover = {hid for s_ in dm.sections if s_.get("fits") for hid in s_["hole_ids"]}
                 res = dm.run()
+                self.fillet = None
+                try:        # spec 05 D07: exterior radius from the part's own arcs; drawn in Optimized mode (or when the source prints a radius), otherwise a reported candidate
+                    src_r = any(fidelity.parse_note(a_.get("text", ""))["radius"] for a_ in ((self.ref_ex or {}).get("annotations", []) + (self.ref_ex or {}).get("notes", [])))
+                    create_ = self.layout_mode["mode"] == "manufacturing_optimized" or src_r
+                    for role_ in ("front", "top", "right"):
+                        if role_ in dd.views:
+                            fr_ = anchors.add_fillet_dimension(dm, role_, create=create_)
+                            if fr_ and (fr_.get("radius_m") or fr_.get("added")):
+                                fr_["source_prints_radius"] = bool(src_r)
+                                self.fillet = fr_
+                                break
+                    if self.fillet and self.fillet.get("added") and not self.fillet.get("value_matches_arc"):
+                        self.issues.append(qa.issue("high", "DIMENSION_VALUE_MISMATCH", "The exterior radius dimension does not read the arc's own radius.", part_id=p.part_id, view=self.fillet.get("view", "")))
+                    if self.fillet and self.fillet.get("candidate"):
+                        self.issues.append(qa.issue("low", "SUPPLEMENTAL_RADIUS_PENDING", f"The model has {self.fillet['count']} exterior corner arcs of radius {self.fillet['radius_m'] / 0.0254:.4f} in that the source drawing does not print "
+                                                    f"({self.fillet['label']}). Reference Exact does not add it; Manufacturing Optimized does, labelled supplemental.", part_id=p.part_id,
+                                                    next_action="Approve the supplemental radius or run in Manufacturing Optimized mode."))
+                except Exception as e:      # noqa: BLE001 - the radius is supplemental: its failure is recorded, never fatal
+                    self.fillet = {"added": False, "error": f"{type(e).__name__}: {e}"}
                 reg_u = planner.Rect(*self.plan["regions_m"]["usable"])
                 res["layout_repair"] = dm.repair_layout(reg_u)
                 _write_json(self.stage_dir / "layout_repair.json", res["layout_repair"])
@@ -405,6 +443,10 @@ class PartRunner:
                 lead = self.std.apply_leader_style()
                 for f_ in lead["failed"]:
                     self.issues.append(qa.issue("medium", "LEADER_STYLE_NOT_APPLIED", f"Broken leader / horizontal text could not be verified on {f_.get('id')}.", part_id=p.part_id))
+                self.horizontal_text = self._horizontalize_vertical_dims()
+                for f_ in self.horizontal_text.get("failed_items", []):
+                    self.issues.append(qa.issue("medium", "DIM_TEXT_NOT_HORIZONTAL", f"Vertical dimension {f_.get('id')} could not be given horizontal text ({f_.get('error') or f_.get('readback')}).",
+                                                part_id=p.part_id, next_action="Set the dimension's text position to horizontal by hand."))
                 blk = self.std.ensure_black()
                 for bid in blk["failed"]:
                     self.issues.append(qa.issue("medium", "ANNOTATION_NOT_BLACK", f"Annotation {bid} was not black.", part_id=p.part_id))
@@ -447,6 +489,12 @@ class PartRunner:
                         self.issues.append(qa.issue("medium", "NONBLACK_LINES", f"{pdfq['nonblack_strokes']} non-black strokes in the PDF", part_id=p.part_id,
                                                     next_action="Print is monochrome: review line colours."))
                 _write_json(self.stage_dir / "pdf_check.json", {k: v for k, v in pdfq.items() if k != "previews"} | {"previews": pdfq["previews"]})
+                self.hidden_pdf = fidelity_report.hidden_pdf_check(self, self.stage_dir / "drawing.pdf")
+                for h_ in self.hidden_pdf:
+                    if not h_.get("dashed_strokes"):
+                        self.issues.append(qa.issue("high", "HIDDEN_GEOMETRY_NOT_RENDERED", f"The exported PDF shows no dashed hidden lines in the {h_['role']} view ({h_.get('error') or 'none found'}).",
+                                                    part_id=p.part_id, view=h_["role"], next_action="Check the view's display mode."))
+                self.rotated_texts = fidelity_report.rotated_dimension_texts(self.stage_dir / "drawing.pdf")
                 self._final_measure(dd, self.stage_dir / "drawing.pdf")
                 if self.replicating:
                     self._replication_live_reads(dd)          # BEFORE the reopen: reopening the saved file returns the already-open document and closing it disconnects ours
@@ -464,6 +512,46 @@ class PartRunner:
 
         # ---- 9 publish
         self._stage("publish", self._publish)
+
+    # ------------------------------------------------------------ v2 fidelity helpers
+    def _horizontalize_vertical_dims(self) -> dict:
+        """Spec 05/08: vertical linear dimensions read horizontally.  SOLIDWORKS does this through the dimension's 'custom text position' (Leaders tab): the text is
+        OFFSET from the dimension line and drawn horizontally on a solid leader.  API: ``IModelDocExtension.SetUserPreferenceToggle(swDetailingDimOffsetText = 239)`` for the document, then per dimension
+        ``IDisplayDimension.OffsetText = True`` and ``SetBrokenLeader2(False, 2)`` (swBrokenLeaderHorizontalText; probe tools/probe_dimtext.py: 2 reads back 2 on a linear
+        dimension once OffsetText is on, while 4 reads back -1 and 372 is refused).  Every step is read back and recorded; the exported PDF's text direction is checked
+        afterwards (``fidelity_report.rotated_dimension_texts``), so a read-back that did not turn the text is still a failure."""
+        rep = {"applied": 0, "failed": 0, "not_applicable": 0, "items": [], "failed_items": [], "document_options": {}}
+        ext = getattr(self, "std", None) and self.std.dd.ext
+        for name, call, args in (("swDetailingDimOffsetText", "SetUserPreferenceToggle", (239, 0, True)),):
+            try:
+                rep["document_options"][name] = bool(getattr(ext, call)(*args))
+            except Exception as e:      # noqa: BLE001
+                rep["document_options"][name] = f"{type(e).__name__}: {e}"
+        dm = getattr(self, "dimensioner", None)
+        for o in (getattr(dm, "_objs", None) or []):
+            if o.get("orient") != "v" or o.get("dd") is None:
+                rep["not_applicable"] += 1
+                continue
+            rec = {"id": o["id"]}
+            try:
+                td = self.s.typed(o["dd"], "IDisplayDimension")
+                rec["type"] = int(td.GetType())
+                try:
+                    td.OffsetText = True
+                    rec["offset_text"] = bool(td.OffsetText)
+                except Exception as e:      # noqa: BLE001
+                    rec["offset_text_error"] = f"{type(e).__name__}: {e}"
+                td.SetBrokenLeader2(False, 2)
+                rec["readback"] = int(td.GetBrokenLeader2())
+                ok = rec["readback"] == 2
+            except Exception as e:      # noqa: BLE001
+                rec["error"] = f"{type(e).__name__}: {e}"
+                ok = False
+            rep["applied" if ok else "failed"] += 1
+            if not ok:
+                rep["failed_items"].append(rec)
+            rep["items"].append(rec)
+        return rep
 
     # ------------------------------------------------------------ v7 helpers
     def _comparison(self, dd) -> None:
@@ -813,7 +901,7 @@ class PartRunner:
         T = self.s.typed
         res = T(self.s.app, "ISldWorks").OpenDoc6(str(slddrw), drawing.SW_DOC_DRW if hasattr(drawing, "SW_DOC_DRW") else 3, 1, "", 0, 0)
         d = res[0] if isinstance(res, tuple) else res
-        info = {"opened": d is not None, "views": [], "dimensions": 0, "errors": []}
+        info = {"opened": d is not None, "views": [], "dimensions": 0, "errors": [], "open_result": ([str(x) for x in res[1:]] if isinstance(res, tuple) else None)}
         if d is None:
             self.issues.append(qa.issue("critical", "REOPEN_FAILED", "The saved drawing could not be reopened.", part_id=self.part.part_id,
                                         next_action="Do not use this drawing; rerun."))
@@ -931,11 +1019,23 @@ class PartRunner:
         review = [i for i in self.issues if i["severity"] in ("critical", "high", "medium")] or any(
             it["status"] in ("review_required", "unresolved") for it in self.ledger_json.get("items", []))
         verification = self._verification(hard, bool(review))
+        try:        # drawing fidelity v2: score, P0 gate, per-requirement evidence (spec 07). VERIFIED needs BOTH gates.
+            fid = fidelity_report.build(self, verification.get("status"), str(verification.get("reason") or ""))
+            _write_json(sd / "fidelity.json", fid)
+            (sd / "fidelity.md").write_text(fidelity_report.markdown(fid), encoding="utf-8")
+            cats = {k: {"passed": v["passed"], "applicable": v["applicable"], "points": v["points"], "weight": v["weight"]} for k, v in fid["score_detail"]["categories"].items()}
+            verification["fidelity"] = {k: fid[k] for k in ("score", "state", "state_reason", "p0", "mode", "cad_only")} | {"categories": cats}
+            if fid["state"] != "VERIFIED" and verification.get("status") == "passed":
+                verification["status"] = "needs_review"
+                verification["reason"] = f"Drawing fidelity gate: {fid['state_reason']}"
+        except Exception as e:      # noqa: BLE001 - the report is evidence; a failure to build it must not hide the drawing
+            self.issues.append(qa.issue("medium", "FIDELITY_REPORT_FAILED", f"{type(e).__name__}: {e}", part_id=p.part_id))
         p.verification = verification
         # artifact set: only what exists
         names = {"model.stl": "model.stl", "drawing.slddrw": "drawing.slddrw", "drawing.pdf": "drawing.pdf", "inventory.json": "inventory.json",
                  "drawing_plan.json": "drawing_plan.json", "dimension_coverage.json": "dimension_coverage.json", "stl_validation.json": "stl_validation.json",
-                 "pdf_check.json": "pdf_check.json", "reopen_check.json": "reopen_check.json", "layout_report.json": "layout_report.json"}
+                 "pdf_check.json": "pdf_check.json", "reopen_check.json": "reopen_check.json", "layout_report.json": "layout_report.json",
+                 "fidelity.json": "fidelity.json", "fidelity.md": "fidelity.md"}
         for n in names:
             src = sd / n
             if src.is_file():

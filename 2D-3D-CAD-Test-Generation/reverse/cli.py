@@ -51,7 +51,7 @@ def main(argv=None) -> int:
         paths = [Path(p) for p in a.parts]
         if a.folder:
             paths += safety.discover_parts(Path(a.folder), a.recursive)
-        store = state.JobStore(Path(a.out))
+        store = state.JobStore(Path(a.out).resolve())
         tpl = ({"id": "cli-template", "name": Path(a.template).name, "path": a.template, "own_sheet_format": a.own_sheet_format} if a.template else stock_template())
         job = jobs.create_job(store, template=tpl, part_paths=paths, profile=a.profile, configs={str(p): a.config for p in paths})
         job = jobs.run_job(store, job.job_id, tpl)
@@ -70,7 +70,7 @@ def main(argv=None) -> int:
         from reverse import template_gen, worker
         s = worker.CadSession()
         s.connect()
-        e = template_gen.generate(s, Path(a.out), a.variant)
+        e = template_gen.generate(s, Path(a.out).resolve(), a.variant)
         print(json.dumps({k: e[k] for k in ("id", "path", "sheet_format_path", "preview_pdf", "slddrt_saved", "warnings", "validation")}, indent=2, default=str))
         return 0
     return 2

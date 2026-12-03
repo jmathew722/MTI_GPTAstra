@@ -468,12 +468,38 @@
     if (pg !== P.page || v.zoom !== P.zoom) { P.page = pg; P.zoom = v.zoom; P.pend = { sx: v.sx, sy: v.sy }; renderPage(); } else applyRightScroll(v);
   }
 
+  /** Drawing fidelity (spec 07/08): state, score, mode, the six categories, the pipeline stages and the downloadable report. Only what the backend measured is shown. */
+  var FID_LABEL = { geometry_views: 'Views and projection', dimensions: 'Dimensions', machining_notes: 'Machining notes', hidden_centerlines: 'Hidden edges and centrelines', leaders_text: 'Leaders and text', layout: 'Layout and readability' };
+  var FID_STATE = { VERIFIED: ['succeeded', 'Verified'], NEEDS_REVIEW: ['warning', 'Needs review'], FAILED: ['failed', 'Failed'], BLOCKED: ['failed', 'Blocked'] };
+  function fidelityBlock(wrap, p, j) {
+    var fd = p.fidelity, st = p.fidelity_stages;
+    if (!fd && !(st && st.length)) return;
+    wrap.append(h('h3', { class: 'sub-h', text: 'Drawing fidelity' }));
+    if (st && st.length) wrap.append(h('ol', { class: 'rv-fstages', 'aria-label': 'Pipeline stages' }, st.map(function (s) {
+      return h('li', { class: 'rv-fstage', 'data-state': s.status, title: s.label + ': ' + String(s.status).replace(/_/g, ' ') }, h('span', { text: s.label }), h('em', { text: String(s.status).replace(/_/g, ' ') }));
+    })));
+    if (!fd) { wrap.append(h('p', { class: 'reason', text: 'No fidelity report was written for this run (it finished before the drawing was built, or it predates this feature).' })); return; }
+    var sm = FID_STATE[fd.state] || ['pending', String(fd.state || 'Unknown')];
+    var mode = fd.mode && fd.mode.mode === 'reference_exact' ? 'Reference Exact' : 'Manufacturing Optimized';
+    wrap.append(h('div', { class: 'rv-card', id: 'rv-fid' }, h('span', { class: 'rv-st', 'data-state': sm[0] }, sm[1]),
+      h('p', { class: 'reason', text: 'Score ' + (fd.score === null || fd.score === undefined ? 'unavailable' : fd.score + ' / 100') + ' · ' + mode + (fd.cad_only ? ' · CAD-only (no source drawing)' : '') + '. ' + (fd.state_reason || '') }),
+      fd.mode && fd.mode.note ? h('p', { class: 'reason', text: fd.mode.note }) : null,
+      fd.p0 && fd.p0.length ? h('p', { class: 'reason is-warn', text: 'P0 issues: ' + fd.p0.join(', ') }) : null));
+    var cats = fd.categories || {}, keys = Object.keys(cats);
+    if (keys.length) wrap.append(h('div', { class: 'tbl-wrap', tabindex: '0', role: 'region', 'aria-label': 'Fidelity categories' }, h('table', { class: 'tbl', id: 'rv-fid-cat' },
+      h('thead', null, h('tr', null, ['Category', 'Weight', 'Passed / applicable', 'Points'].map(function (c) { return h('th', { scope: 'col', text: c }); }))),
+      h('tbody', null, keys.map(function (k) { var c = cats[k]; return h('tr', null, h('td', { text: FID_LABEL[k] || k }), h('td', { class: 'mono', text: String(c.weight) }), h('td', { class: 'mono', text: c.passed + ' / ' + c.applicable }), h('td', { class: 'mono', text: c.points === null || c.points === undefined ? 'n/a (redistributed)' : String(c.points) })); })))));
+    var F = McA.referenceview, links = [['fidelity_json', 'Fidelity report (JSON)'], ['fidelity_md', 'Fidelity report (Markdown)']].map(function (x) { var a = F.artifactOf(p, x[0]); return a ? h('a', { class: 'btn secondary sm', href: fileURL(j.job_id, a.rel, a.bytes), download: '', 'aria-label': 'Download ' + x[1] }, x[1]) : null; }).filter(Boolean);
+    if (links.length) wrap.append(h('div', { class: 'rv-exp-b', role: 'group', 'aria-label': 'Fidelity downloads' }, links));
+  }
+
   /** Reference-match verification (V7_CONTRACT 4): shown in the Verification tab only when the backend supplied it. */
   function verificationBlock(wrap, p, j) {
     var F = McA.referenceview, v = p.verification, info = F.verificationInfo(v);
     wrap.append(h('h3', { class: 'sub-h', text: 'Reference and drawing verification' }));
     wrap.append(h('div', { class: 'rv-card' }, h('span', { class: 'rv-st', 'data-state': info.tone === 'green' ? 'succeeded' : info.tone === 'red' ? 'failed' : info.tone === 'amber' ? 'warning' : 'pending' }, icon(info.icon, 13), info.label),
       p.reference && p.reference.mode === 'match' ? h('p', { class: 'reason', text: F.refStatusInfo(p.reference).label + (p.reference.filename ? ': ' + p.reference.filename : '') }) : h('p', { class: 'reason', text: 'No reference drawing was used (Standard mode).' })));
+    fidelityBlock(wrap, p, j);
     var lines = F.verificationLines(v);
     if (lines.length) wrap.append(h('dl', { class: 'rv-kv' }, lines.map(function (x) { return [h('dt', { text: x[0] }), h('dd', { text: x[1] })]; })));
     var un = (v && v.coverage && v.coverage.unresolved) || [];
