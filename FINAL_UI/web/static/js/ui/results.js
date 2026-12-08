@@ -739,7 +739,7 @@
       }
       body.append(h('button', { class: 'btn secondary sm', type: 'button', text: 'Open in Scoring', onclick: function () { McA.router.go('scoring'); } }));
     }
-    body.append(h('h3', { class: 'sub-h', text: 'MTI modeling practices' }),
+    body.append(h('h3', { class: 'sub-h', text: 'Modeling practices (industry best practice)' }),
       note('Advisory, never blended into the geometry score above (same separation as the pipeline’s own scorer).', 'hint'));
     if (!pr.present) { body.append(note('No build plan for this part yet.')); return; }
     if (pr.clean) { body.append(note('No practice flags raised.', 'hint')); }

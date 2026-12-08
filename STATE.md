@@ -4,6 +4,12 @@
 (independent copy, forked from the original `INDL-AILOT/mti-2d-3d` at `eea7e45` on 2026-11-15)
 **Contributors to date:** Joe Mathew (original pipeline), Brad Sandberg (repo setup), ggould / MalteseWarrior (research direction)
 
+> **2026-12-08: general-industry UI wording and GPT-6.2 Astra (branch `ImprovementsV11`)**
+> - The visible UI no longer names a company: practice findings, scoring methodology, material catalog label ("Company Materials Library"), ids and macro headers read as general industry best practice.
+>   Stored runs keep their original text on disk; it is re-worded only when served (`scoring_hub.neutral`). The MTI standards inside the pipeline are unchanged.
+> - `config/models.json` pins `gpt-6.2-astra` (planner and reference extractor; $8/$40 per 1M recorded 2026-11-24, not re-fetched). One live smoke call passed ($0.0014).
+> - `data/inputs/Demo PDFs/`: 7 openly licensed drawings (CC0 / CC BY-SA 4.0) with `SOURCES.md`. Tests: pipeline 1827 passed / 68 skipped; UI server 197; UI unit 325.
+
 > **2026-12-08: Engineering Markup PDF download (branch `ImprovementsV10`)** - see `docs/product/engineering-markup-pdf-plan.md` and `docs/test-reports/2026-12-08-engineering-markup-pdf-report.md`.
 > - The post-run Engineering Markup (marked drawing + findings report) can now be saved as `<part>_engineering_markup.pdf` from the 2D Drawing toolbar, the Export card and Results > Drawing flags.
 >   The download is a copy stamped with part / run / drawing hash / times and "PRELIMINARY / FOR REVIEW"; the stored PDF is never modified. No flags, a stale drawing or a failed generation disable the control with the reason.

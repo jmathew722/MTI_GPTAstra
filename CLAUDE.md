@@ -96,7 +96,7 @@ is never guessed. Use `--reprice` after filling one in.
 
 Env vars: `EXTRACTION_PROVIDER` (`openai` default | `anthropic`), `OPENAI_API_KEY`
 (required for openai) / `ANTHROPIC_API_KEY` (required for anthropic), `EXTRACTION_MODEL`
-(default `gpt-6-astra` / `claude-sonnet-4-6`), `EXTRACTION_CONFIDENCE_THRESHOLD`, `MAX_IMAGE_LONG_EDGE`
+(default `gpt-6.2-astra` / `claude-sonnet-4-6`), `EXTRACTION_CONFIDENCE_THRESHOLD`, `MAX_IMAGE_LONG_EDGE`
 (2576), `MACRO_READINESS_THRESHOLD`, `SOLIDWORKS_TEMPLATE_PATH`, `MTI_CALLOUT_DEFAULTS` (`1` default;
 `0` leaves vague callouts unresolved, see `pipeline/ir/defaults.py`). Never commit `.env`.
 
@@ -272,7 +272,7 @@ Rules that already apply to new code:
 - **Jev is text-in, discrete-out.** Never ask it for or about numbers.
 - **The benchmark split is fixed in `bench/manifest.yaml`.** Never tune prompts or
   the IR on held-out parts.
-- **Model IDs are pinned in `config/models.json`** (`gpt-6-astra`), never hard-coded
+- **Model IDs are pinned in `config/models.json`** (`gpt-6.2-astra` since 2026-12-08), never hard-coded
   at call sites. **Decision 2026-10-04: GPT-6 Astra only.** No Anthropic/Opus path and no
   model benchmark.
 

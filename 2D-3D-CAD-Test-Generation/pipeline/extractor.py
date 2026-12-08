@@ -1,7 +1,7 @@
 """Dimension extraction via a vision LLM (OpenAI by default, Anthropic optional).
 
 Provider is ``EXTRACTION_PROVIDER`` (``openai`` | ``anthropic``, default ``openai``)
-and the model is ``EXTRACTION_MODEL`` (default ``gpt-6-astra`` / ``claude-sonnet-4-6``).
+and the model is ``EXTRACTION_MODEL`` (default ``gpt-6.2-astra`` / ``claude-sonnet-4-6``).
 OpenAI requests go through :mod:`pipeline.openai_adapter`, which speaks the same
 Anthropic-shaped interface used below. The model gets a **forced
 tool call** — it must respond by calling the ``report_drawing_data`` tool,
@@ -39,7 +39,7 @@ from utils.logger import get_logger
 log = get_logger()
 load_dotenv()
 
-DEFAULT_MODELS = {"openai": "gpt-6-astra", "anthropic": "claude-sonnet-4-6"}
+DEFAULT_MODELS = {"openai": "gpt-6.2-astra", "anthropic": "claude-sonnet-4-6"}
 
 
 def _provider() -> str:

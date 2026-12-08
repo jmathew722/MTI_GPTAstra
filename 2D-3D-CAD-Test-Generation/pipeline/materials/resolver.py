@@ -165,7 +165,7 @@ def resolve(extraction: Optional[MaterialExtraction], *, company: Optional[Catal
         if hit is None:
             res.update(status="not_in_library", label=f"Existing material {ex_name!r} is not in the active library",
                        review_required=True, assignable=False)
-            reasons.append("The part already carries a material that is not in the company (MTI) library; it is preserved, not replaced, unless you choose a replacement.")
+            reasons.append("The part already carries a material that is not in the company library; it is preserved, not replaced, unless you choose a replacement.")
             return res
         draw_hits = exact_matches(me.normalized_candidate or me.raw_text or "", hit_cat) if me.status == "specified" else []
         if me.status == "specified" and draw_hits and all(h.id != hit.id for h in draw_hits):

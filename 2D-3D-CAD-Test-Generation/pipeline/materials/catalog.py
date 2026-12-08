@@ -433,7 +433,7 @@ def load_mti_library(install_dir: Optional[Path] = None) -> Optional[Catalog]:
             dest.write_bytes(data)
         path = dest
     c = load_sldmat(path, source="company", catalog_id="mti-usa")
-    c.label = "MTI USA Materials"
+    c.label = "Company Materials Library"
     c.path = str(path)
     return c
 

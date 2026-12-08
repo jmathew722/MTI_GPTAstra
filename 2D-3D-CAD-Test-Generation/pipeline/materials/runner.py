@@ -51,7 +51,7 @@ def build_catalogs(settings: Optional[dict] = None, native_dir: Optional[Path] =
         try:
             out["company"] = cat.load_mti_library(native_dir or _native_dir())
         except cat.CatalogError as e:
-            out["warnings"].append(f"MTI material library not usable ({e}).")
+            out["warnings"].append(f"Company material library not usable ({e}).")
     if out["company"] is None or s.get("use_demo", True):
         try:
             out["demo"] = cat.load_demo()
@@ -136,7 +136,7 @@ def appearance_for(resolution: dict, verification: Optional[dict], stl: Optional
     swatch = ch.get("swatch") or {}
     fallback = bool(use and (swatch.get("fallback") or app.get("source") == "class_fallback"))
     if use and fallback:
-        caption = "This MTI record has no swatch colour: a neutral colour for its material class is shown (appearance only)."
+        caption = "This record has no swatch colour: a neutral colour for its material class is shown (appearance only)."
     elif use:
         caption = "Colour from the material's own swatch (appearance only, not a finish specification)."
     else:

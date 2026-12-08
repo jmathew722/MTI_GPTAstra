@@ -206,7 +206,7 @@ def findings_from_run(out: Path, run_id: str) -> list[Finding]:
         m = re.match(r"\[(\w+)\]\s*(.*)", str(item))
         code, msg = (m.group(1), m.group(2)) if m else ("mti", str(item))
         found.append(Finding.create(part=part, run_id=run_id, severity="info", category="practice_advisory",
-                                    title=f"Modeling practice: {code}", expected="MTI modeling practice", actual=msg,
+                                    title=f"Modeling practice: {code}", expected="Modeling best practice", actual=msg,
                                     consequence="Advisory only: this never blocks a part.",
                                     recommended_action="Review the feature order and grouping if it matters for this part.",
                                     evidence_ids=[f"ir_report:mti_review:{code}"]))

@@ -103,7 +103,7 @@ def methodology(repo: Path) -> dict:
         },
         "unsupported_types": list(cfg.get("unsupported_types") or []),
         "rounding": "Scores are stored unrounded and shown to one decimal place; the 0 to 100 range is enforced.",
-        "practices": {"note": "A separate 0 to 100 MTI practices score from the feature tree. It is never blended into the geometry score.",
+        "practices": {"note": "A separate 0 to 100 modeling-practices score from the feature tree, based on industry best practice. It is never blended into the geometry score.",
                       "checks": ["C1 origin centered", "C2 base on Top plane, Mid Plane extrude", "C3 sketches fully defined",
                                  "C4 fillets and chamfers last", "C5 Hole Wizard from 2D sketches", "C6 one Hole Wizard feature per size per face",
                                  "C7 no avoided features"]},
@@ -344,7 +344,7 @@ def fidelity_row(rec: Optional[dict]) -> dict:
     return {"state": rec.get("state"), "score": rec.get("score"), "band": rec.get("band"), "reason": rec.get("reason"), "explanation": rec.get("explanation"),
             "error": rec.get("error"), "evaluated_at": rec.get("evaluated_at"), "fingerprint": (rec.get("rubric") or {}).get("fingerprint"),
             "coverage": rec.get("coverage"), "caps": rec.get("caps") or [], "counts": rec.get("counts") or {}, "categories": cats,
-            "top_issue": (rec.get("issues") or [{}])[0].get("message") if rec.get("issues") else None}
+            "top_issue": neutral_text((rec.get("issues") or [{}])[0].get("message")) if rec.get("issues") else None}
 
 
 def summarize_fidelity(rows: list[dict], eligible: list[str], bands: list[dict]) -> dict:
@@ -359,3 +359,43 @@ def summarize_fidelity(rows: list[dict], eligible: list[str], bands: list[dict])
             "incomplete": sum(1 for r in rows if r.get("state") == "incomplete"), "no_model": sum(1 for r in rows if r.get("state") == "no_model"),
             "scoring_failed": sum(1 for r in rows if r.get("state") == "scoring_failed"),
             "pending": sum(1 for p in eligible if not any(r.get("part") == p for r in rows)), "parts_with_critical": crit}
+
+
+# --- company-neutral display text -------------------------------------------------------------
+# The pipeline was designed against one company's modeling standard. The UI shows those findings as general
+# industry best practice: stored findings keep their original text on disk, and are re-worded only when served.
+_NEUTRAL_RULES = [
+    (re.compile(r"MTI modeling practices?", re.I), "Modeling practices"),
+    (re.compile(r"MTI practices", re.I), "Modeling practices"),
+    (re.compile(r"matched to MTI's hole standard"), "matched to the hole standard"),
+    (re.compile(r"on MTI's 'generally avoid' list"), "on the 'generally avoid' list"),
+    (re.compile(r"MTI puts fillets and chamfers at the end of the tree"), "best practice puts fillets and chamfers at the end of the tree"),
+    (re.compile(r"MTI's models always carry one"), "models normally carry one"),
+    (re.compile(r"the company \(MTI\) library"), "the company library"),
+    (re.compile(r"MTI USA Materials"), "Company Materials Library"),
+    (re.compile(r"This MTI record"), "This record"),
+    (re.compile(r"MTI conventions"), "Modeling conventions"),
+    (re.compile(r"MTI material library"), "Company material library"),
+    (re.compile(r"MTI's "), ""),
+    (re.compile(r"\bMTI_PRACTICE\b"), "PRACTICE"),
+]
+
+
+def neutral_text(text):
+    """Re-word company-specific wording in a finding for display. Anything else is returned unchanged."""
+    if not isinstance(text, str) or "MTI" not in text:
+        return text
+    for rx, rep in _NEUTRAL_RULES:
+        text = rx.sub(rep, text)
+    return re.sub(r"\bMTI\b", "company", text)
+
+
+def neutral(obj):
+    """neutral_text applied to every string value of a JSON-like structure (keys are left alone)."""
+    if isinstance(obj, str):
+        return neutral_text(obj)
+    if isinstance(obj, list):
+        return [neutral(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: neutral(v) for k, v in obj.items()}
+    return obj

@@ -103,18 +103,18 @@ def review(plan: BuildPlan, dims: dict[str, float]) -> list[Finding]:
         elif seen_edge:
             out.append(Finding(severity="info", code="mti_edge_ops_last", feature=f.id,
                                message=f"{f.id} ({f.kind}) comes after {seen_edge} ({plan.feature(seen_edge).operation}); "
-                                       f"MTI puts fillets and chamfers at the end of the tree"))
+                                       f"best practice puts fillets and chamfers at the end of the tree"))
             break
 
     # --- Generally-avoid features --------------------------------------------
     for f in plan.features:
         if f.kind in AVOID_KINDS:
             out.append(Finding(severity="warning", code="mti_avoid", feature=f.id,
-                               message=f"{f.id}: {f.kind} is on MTI's 'generally avoid' list"))
+                               message=f"{f.id}: {f.kind} is on the 'generally avoid' list"))
 
     # --- Material --------------------------------------------------------------
     if not plan.material.strip() and not any(m.material.strip() for m in plan.members):
         out.append(Finding(severity="info", code="mti_material",
-                           message="no material on the drawing or in the plan: MTI's models always "
+                           message="no material on the drawing or in the plan: models normally "
                                    "carry one; set it by hand"))
     return out

@@ -6,6 +6,9 @@
    Every string from the server reaches the DOM through textContent (McA.dom.h text:). Wording and rules live in logic/materialview.js. */
 (function () {
   'use strict';
+  /** Display-only: stored catalog ids keep their original prefix; the UI shows a neutral one. */
+  function shownId(id) { return String(id == null ? '' : id).replace(/^mti-usa:/, 'company:'); }
+
   var McA = (window.McA = window.McA || {});
   var $ = function (id) { return document.getElementById(id); };
   var h = function () { return McA.dom.h.apply(null, arguments); };
@@ -100,7 +103,7 @@
       tbody.replaceChildren();
       cur.rows.forEach(function (m) {
         tbody.append(h('tr', null,
-          h('td', null, h('strong', { text: m.label }), h('div', { class: 'mono mat-id', text: m.id }), m.needs_confirmation ? h('div', { class: 'reason is-warn', text: 'Needs confirmation: ' + m.confirmation_reason }) : null),
+          h('td', null, h('strong', { text: m.label }), h('div', { class: 'mono mat-id', text: shownId(m.id) }), m.needs_confirmation ? h('div', { class: 'reason is-warn', text: 'Needs confirmation: ' + m.confirmation_reason }) : null),
           h('td', { text: (m.aliases || []).join(', ') || '-' }),
           h('td', { class: 'num', text: MV().density(m.density_kg_m3) }),
           h('td', { text: MV().nativeWord(m, cur.source) })));
@@ -231,7 +234,7 @@
     var res = d.resolution, ch = res.chosen, box = h('div', { class: 'mat-block' });
     box.append(sub('Catalog match'));
     if (!ch) { box.append(h('p', { class: 'reason', text: 'No catalog material is selected.' })); return box; }
-    box.append(row('Material', ch.label), row('Catalog entry', ch.material_id, 'mono'), row('Catalog', (ch.catalog_id || '') + ' (' + (ch.catalog_source || 'unknown source') + ')'),
+    box.append(row('Material', ch.label), row('Catalog entry', shownId(ch.material_id), 'mono'), row('Catalog', (ch.catalog_id === 'mti-usa' ? 'company-library' : (ch.catalog_id || '')) + ' (' + (ch.catalog_source || 'unknown source') + ')'),
       row('Catalog hash', ch.catalog_sha256 ? String(ch.catalog_sha256).slice(0, 12) : '', 'mono'), row('Density', MV().density(ch.density_kg_m3)),
       row('SolidWorks material', ch.sw_material_name || 'assigned at build'));
     if (ch.confirmation_reason) box.append(h('p', { class: 'reason is-warn', text: 'Needs confirmation: ' + ch.confirmation_reason }));
@@ -295,7 +298,7 @@
     ensureOptions().then(function (rs) {
       rs.forEach(function (r) {
         var g = h('optgroup', { label: r.source === 'company' ? 'Company library: ' + (r.label || r.catalog_id) : 'Generic demo catalog' });
-        r.materials.forEach(function (m) { g.append(h('option', { value: m.id, 'data-cat': r.catalog_id, text: m.label + (m.needs_confirmation ? ' [needs confirmation]' : '') + ' (' + m.id + ')' })); });
+        r.materials.forEach(function (m) { g.append(h('option', { value: m.id, 'data-cat': r.catalog_id, text: m.label + (m.needs_confirmation ? ' [needs confirmation]' : '') + ' (' + shownId(m.id) + ')' })); });
         sel.append(g);
       });
       if (!rs.length) sel.append(h('option', { value: '', disabled: true, text: 'Catalogs could not be loaded' }));
@@ -306,7 +309,7 @@
       var ul = h('ul', { class: 'mat-sug' });
       sug.forEach(function (s) {
         var b = btn('Use as override', null, function () { sel.value = s.id; var o = sel.selectedOptions[0]; pick = { id: sel.value, cat: o ? o.getAttribute('data-cat') || '' : '' }; if (sel.value !== s.id) { toast('That entry is only in the installed SolidWorks library. Add it to your catalog to use it.', 'warn'); return; } sync(); reason.focus(); }, { 'aria-label': 'Use ' + s.label + ' as the override' });
-        ul.append(h('li', null, h('span', null, h('strong', { text: s.label }), h('span', { class: 'mono mat-id', text: ' ' + s.id + ' · ' + (s.source || '') }),
+        ul.append(h('li', null, h('span', null, h('strong', { text: s.label }), h('span', { class: 'mono mat-id', text: ' ' + shownId(s.id) + ' · ' + (s.source || '') }),
           s.different_grade ? h('span', { class: 'badge-c warn', text: 'different grade' }) : null, s.different_temper_or_condition ? h('span', { class: 'badge-c warn', text: 'different temper' }) : null,
           s.similarity !== null && s.similarity !== undefined ? h('span', { class: 'reason', text: ' similarity ' + s.similarity }) : null), b));
       });

@@ -1,8 +1,8 @@
 {
   "_readme": "Pinned model IDs (PRD A6 / NFR reproducibility). Call sites read these; never hard-code a model at a call site. Changing one is a benchmark-visible change: note it in STATE.md.",
-  "_decision": "2026-10-04: GPT-6 Astra (OpenAI) only; no model benchmark.",
+  "_decision": "2026-10-04: GPT-6 Astra (OpenAI) only; no model benchmark. 2026-12-08: moved to GPT-6.2 Astra (gpt-6.2-astra); one live smoke call, no A/B run.",
   "planner": {
-    "openai": "gpt-6-astra"
+    "openai": "gpt-6.2-astra"
   },
   "planner_settings": {
     "openai": {
@@ -10,7 +10,7 @@
     }
   },
   "reference_extractor": {
-    "openai": "gpt-6-astra"
+    "openai": "gpt-6.2-astra"
   },
   "reference_extractor_settings": {
     "openai": {

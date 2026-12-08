@@ -660,7 +660,7 @@ def evaluate_dir(part_dir: Path, cfg: Optional[dict] = None) -> dict:
     for f in ef[:5]:
         issues.append(_issue(f["severity"], "extraction_trust", "ENGINEERING_FLAG", f"Engineering flag: {f.get('title', 'flag')} - {str(f.get('actual', ''))[:120]}", f.get("finding_id", ""), tc["assumptions"] * 0.25))
     for h in rep.get("mti_review") or []:
-        issues.append(_issue("info", "model_integrity", "MTI_PRACTICE", str(h)[:200], "advisory only, never blocks a part", 0))
+        issues.append(_issue("info", "model_integrity", "PRACTICE", str(h)[:200], "advisory only, never blocks a part", 0))
 
     res = aggregate(cats, issues, cfg)
     issues.sort(key=lambda i: (cfg["severities"][i["severity"]]["rank"], -i["points"]))

@@ -111,7 +111,7 @@ VIEW_MAP: dict[str, tuple[int, str]] = {
     "full": (0, "full"),
 }
 
-app = FastAPI(title="MTI 2D->3D Pipeline UI")
+app = FastAPI(title="Solid Flow UI")
 _materials.install(app, sys.modules[__name__])      # Phase 1 materials routes (flat routes: tests that list app.routes keep working)
 _weldments.install(app, sys.modules[__name__])      # Weldments routes (/api/weldments/*); no-op when MCAGENT_WELDMENTS=0
 import reverse_api as _reverse; _reverse.install(app, sys.modules[__name__])  # 3D->2D drawing generation routes + service start/stop hooks
@@ -920,7 +920,7 @@ def _ir_verification_text(rep: dict) -> str:
         L += [f"  {k:<6} {v}" for k, v in sorted(feats.items())]
     conv = rep.get("conventions") or []
     if conv:
-        L += ["", "MTI conventions applied:"] + [f"  - {c}" for c in conv]
+        L += ["", "Modeling conventions applied:"] + [f"  - {_sh.neutral_text(c)}" for c in conv]
     if rep.get("error"):
         L += ["", f"ERROR: {rep['error']}"]
     return "\n".join(L) + "\n"
@@ -949,16 +949,16 @@ def _ir_model_check_text(fmap: dict, rep: dict | None) -> str:
 
 
 def _ir_review(rep: dict) -> list[dict]:
-    """IR questions and advisory MTI findings as Engineering-Flags items.
+    """IR questions and advisory modeling-practice findings as Engineering-Flags items.
 
     Severity ladder is the UI's existing one. An unresolved feature blocks geometry, so it is
-    HIGH; an mti_review finding is advisory by design (never blocks a part) so it is LOW.
+    HIGH; a practice finding is advisory by design (never blocks a part) so it is LOW.
     """
     items = [{"severity": "HIGH", "code": "UNRESOLVED", "message": q,
               "detail": "The drawing does not define this. The pipeline asked instead of guessing."}
              for q in (rep.get("questions") or [])]
-    items += [{"severity": "LOW", "code": "MTI_PRACTICE", "message": m,
-               "detail": "Advisory MTI modeling practice. Never blocks a part."}
+    items += [{"severity": "LOW", "code": "PRACTICE", "message": _sh.neutral_text(m),
+               "detail": "Advisory modeling practice (industry best practice). Never blocks a part."}
               for m in (rep.get("mti_review") or [])]
     items += [{"severity": "MEDIUM", "code": "FLAGGED", "message": f,
                "detail": "Planned with a justification; worth a reviewer's eye."}
@@ -1988,7 +1988,7 @@ def scoring_methodology():
         bench = {"methodology": _sh.methodology(PROJECT_DIR), "example": _sh.worked_example(PROJECT_DIR)}
     except Exception:  # noqa: BLE001 - the secondary benchmark description is optional
         bench = None
-    return {"methodology": out["methodology"], "example": out["example"], "benchmark": bench}
+    return _sh.neutral({"methodology": out["methodology"], "example": out["example"], "benchmark": bench})
 
 
 @app.get("/api/scoring/parts/{part}")
@@ -1999,10 +1999,10 @@ def scoring_part(part: str):
         _sh.ingest_fidelity_file(SCORING_DIR, p, out / "fidelity_score.json", _latest_run_id(p))
     h = _sh.fidelity_history(SCORING_DIR, p)
     bench = _sh.benchmark_latest(SCORING_DIR, p)
-    return {"part": p, "latest": h[-1] if h else None, "benchmark": bench,
+    return _sh.neutral({"part": p, "latest": h[-1] if h else None, "benchmark": bench,
             "history": [{"evaluated_at": r.get("evaluated_at"), "fingerprint": (r.get("rubric") or {}).get("fingerprint"), "state": r.get("state"),
                          "score": r.get("score"), "band": (r.get("band") or {}).get("id"), "run_id": r.get("run_id")} for r in h],
-            "current_fingerprint": _fid_fingerprint()}
+            "current_fingerprint": _fid_fingerprint()})
 
 
 class ScoreRequest(BaseModel):
@@ -2250,6 +2250,9 @@ def part_outputs(session: str, part: str):
         raise HTTPException(404, "Unknown part")
     out_dir = _part_output_dir(session, part)
     payload = _categorize_output(out_dir, session=session)
+    for _k in ("ir_report", "flags", "review", "engineering_markup"):   # company-neutral wording for stored practice findings
+        if _k in payload.get("categories", {}):
+            payload["categories"][_k] = _sh.neutral(payload["categories"][_k])
     # Cumulative session cost: sum every part's ledger in this session.
     session_total = 0.0
     session_rows: list[dict] = []
@@ -2295,7 +2298,7 @@ def part_flags(session: str, part: str):
     """Validated engineering flags for one part (the same object the part outputs carry)."""
     if not (_session_dir(session) / _sanitize(part)).is_dir():
         raise HTTPException(404, "Unknown part")
-    return _flags_for(_part_output_dir(session, part), session)
+    return _sh.neutral(_flags_for(_part_output_dir(session, part), session))
 
 
 @app.get("/api/parts/{session}/{part}/engineering-markup")
@@ -2435,10 +2438,10 @@ def review_flag(session: str, part: str, finding_id: str, req: ReviewReq):
 #                mti_review (pipeline/ir/mti_review.py), the same data Engineering Flags
 #                shows as LOW-severity items, regrouped under its real check codes.
 _MTI_CHECK_LABELS = {
-    "mti_hole_wizard":   "Hole Wizard sizing matched to MTI's hole standard",
+    "mti_hole_wizard":   "Hole Wizard sizing matched to the hole standard",
     "mti_hole_grouping": "Identical holes grouped into one Hole Wizard feature",
     "mti_edge_ops_last":  "Fillets/chamfers modeled last in the feature tree",
-    "mti_avoid":         "No features on MTI's 'generally avoid' list",
+    "mti_avoid":         "No features on the 'generally avoid' list",
 }
 
 
@@ -2448,7 +2451,7 @@ def _practices_rubric(ir_report: dict | None) -> dict:
     findings = []
     for line in ir_report.get("mti_review") or []:
         m = re.match(r"^\[([a-z_0-9]+)\]\s*(.*)$", str(line))
-        findings.append({"code": m.group(1), "message": m.group(2)} if m else {"code": "other", "message": str(line)})
+        findings.append({"code": m.group(1), "message": _sh.neutral_text(m.group(2))} if m else {"code": "other", "message": _sh.neutral_text(str(line))})
     checks = []
     for code, label in _MTI_CHECK_LABELS.items():
         items = [f["message"] for f in findings if f["code"] == code]

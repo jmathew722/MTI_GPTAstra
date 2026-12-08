@@ -131,7 +131,7 @@ class ReverseService:
             cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "models.json").read_text(encoding="utf-8"))
             return cfg["reference_extractor"]["openai"]
         except (OSError, KeyError, ValueError):
-            return "gpt-6-astra"
+            return "gpt-6.2-astra"
 
     def _history(self, mode: str):
         jobs_ = self.store.list()

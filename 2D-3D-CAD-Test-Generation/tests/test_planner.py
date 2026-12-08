@@ -42,14 +42,14 @@ class Scripted(Planner):
 
 def test_models_are_pinned_in_config(monkeypatch):
     monkeypatch.delenv("PLANNER_MODEL", raising=False)
-    assert pinned("openai")[0] == "gpt-6-astra"
+    assert pinned("openai")[0] == "gpt-6.2-astra"
 
 
 def test_planner_model_env_overrides_pin(monkeypatch):
     monkeypatch.setenv("PLANNER_MODEL", "gpt-6-astra")
     assert pinned("openai")[0] == "gpt-6-astra"
     monkeypatch.setenv("PLANNER_MODEL", "  ")
-    assert pinned("openai")[0] == "gpt-6-astra"
+    assert pinned("openai")[0] == "gpt-6.2-astra"
 
 
 def test_good_plan_first_try():

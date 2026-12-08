@@ -146,7 +146,7 @@
         return s.events.length ? 'present' : 'absent';
       } },
     /* Summary only: the geometry score lives in the Scoring tab (one implementation, stored evaluations). This section links
-       there and keeps the MTI practices checklist, derived from ir_report.json's real mti_review findings (GET .../scoring).
+       there and keeps the modeling-practices checklist, derived from ir_report.json's real mti_review findings (GET .../scoring).
        keys:[] because no payload.categories key backs it -- see server/app.py part_scoring. */
     { id: 'scoring_rubric', group: 'scoring', label: 'Scoring Rubric', keys: [],
       emptyText: 'Not scored.', tools: [],
