@@ -249,6 +249,10 @@
     wrap.append(h('p', { class: 'rsec-note', text: list.length + ' flag' + (list.length === 1 ? '' : 's') + ': ' + located + ' located on the drawing, ' + (list.length - located) + ' not located. Placed automatically by the pipeline; you review them, you do not position them.' }));
     var annotated = m.artifacts && m.artifacts.annotated_pdf, ctx = d.ctx && d.ctx.kind === 'part' ? d.ctx : null;
     if (annotated && ctx) wrap.append(h('a', { class: 'btn secondary sm', href: McA.api.partFileURL(ctx.session, ctx.part, annotated), download: annotated, text: 'Download annotated PDF' }));
+    if (McA.markuppdf && ctx) {
+      var mp = McA.markuppdf.make(), ma = McA.markuppdf.action();
+      wrap.append(h('div', { class: 'dfl-pdf' }, mp, h('span', { class: 'rsec-note', role: 'status', text: ma.enabled ? 'Marked drawing plus the findings report, saved as ' + ma.filename + '.' : ma.reason })));
+    }
     if (!list.length) { wrap.append(h('p', { class: 'rsec-note', text: 'The pipeline raised no engineering flags for this run.' })); body.append(wrap); return; }
     var bar = h('div', { class: 'flags-filter dfl-filter', role: 'group', 'aria-label': 'Filter drawing flags' });
     ['error', 'warning', 'info'].forEach(function (sv) {

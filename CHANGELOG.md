@@ -1,5 +1,10 @@
 # Changelog
 
+## v10.3 (2026-12-08, branch `ImprovementsV10`): download the Engineering Markup as a PDF (plan `docs/product/engineering-markup-pdf-plan.md`)
+- **Added (UI):** a "download as PDF" control for the automatic Engineering Markup in three places: the 2D Drawing toolbar, the Export card ("Engineering markup (PDF)") and Results > Drawing flags ("Download markup as PDF"). Enabled only when a marked PDF exists; otherwise disabled with the reason (no flags, stale drawing revision, failed generation, not generated yet). `features/markuppdf.js`, pure state in `logic/markupview.js` (`pdfAction`, `pdfName`).
+- **Added (API):** `GET /api/parts/{session}/{part}/engineering-markup.pdf?download=true` sends an attachment named `<part>_engineering_markup.pdf`; the PDF is a copy with a provenance footer (PRELIMINARY / FOR REVIEW, part, run, drawing hash, generated/exported time, page n of N) and metadata; the stored artifact is untouched. 404 carries a reason in `detail`; a corrupt stored PDF is a 500. `pipeline.engineering_markup.export_pdf_bytes` / `pdf_filename`.
+- **Tests:** `tests/server/test_app_markup_pdf.py` (7), `tests/test_engineering_markup.py` (+1), `tests/unit/markupview.test.js` (+2), `tests/e2e/tests/41-markup-pdf.spec.ts` (7, plus a real-part test behind `MARKUP_REAL_SESSION`/`MARKUP_REAL_PART`).
+
 ## v10.2 (2026-12-03, branch `ImprovementsV10`): OBS recording
 - **Added:** `pipeline/obs_recorder.py` (OBS Studio over obs-websocket: dedicated portable profile, one WGC window source, native size, 30 fps, mkv -> mp4, read-back validation, atomic publish, labelled fallback to the built-in recorder), `reverse/recording.py` (3D -> 2D: one video per part run, `record` job option / UI checkbox "Record this run as a video", Files tab player), `tools/obs_batch_check.py`, `/api/recording/capability` -> `engine`, `obs`.
 - **Fixed (measured):** the built-in recorder cropped the window on a scaled display, recorded only the 2D -> 3D build, and re-framed the window; see `docs/recording/OBS_RECORDING_PLAN.md`.

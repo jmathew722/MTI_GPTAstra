@@ -245,7 +245,7 @@
         : 'With a reference drawing applied the drawing follows the source (Reference Exact); without one it is generated from the model only (Manufacturing Optimized, CAD-only: no machining intent is invented).';
     }
     renderQualityWhy();
-    var recBox = h('input', { type: 'checkbox', id: 'rv-record', disabled: true, 'aria-describedby': 'rv-record-hint', onchange: function () { S.record = !!recBox.checked; } });
+    var recBox = h('input', { type: 'checkbox', id: 'rv-record', disabled: true, 'aria-label': 'Record this run as a video', 'aria-describedby': 'rv-record-hint', onchange: function () { S.record = !!recBox.checked; } });
     var recHint = h('p', { class: 'reason', id: 'rv-record-hint', text: 'Checking whether recording is available.' });
     var capFn = (McA.api && McA.api.recordingCapability) || null;
     if (capFn) {

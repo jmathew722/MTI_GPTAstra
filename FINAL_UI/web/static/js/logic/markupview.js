@@ -118,6 +118,31 @@
     return '';
   }
 
-  return { model: model, usable: usable, exists: exists, autoSelect: autoSelect, findFlag: findFlag, hasFlag: hasFlag, firstPage: firstPage,
+
+  /** The file name of the downloaded PDF: <part>_engineering_markup.pdf, filesystem-safe (mirrors the server). */
+  function pdfName(part) {
+    var safe = String(part || 'part').replace(/[^A-Za-z0-9._-]/g, '_').replace(/^[._]+|[._]+$/g, '') || 'part';
+    return safe + '_engineering_markup.pdf';
+  }
+
+  /** What the Download PDF control does for this part: enabled only when a marked PDF really exists. The reason is shown
+      as the disabled tooltip and in the status line; the control is never hidden, so people can see why there is nothing. */
+  function pdfAction(cat, part) {
+    var name = pdfName(part);
+    var no = function (reason) { return { enabled: false, reason: reason, filename: name }; };
+    if (!cat || !cat.present || cat.status === 'none') return no('No engineering markup has been generated for this part yet. Run the pipeline first.');
+    if (cat.status === 'not_needed') return no('The pipeline raised no engineering flags for this run, so there is no markup to download.');
+    if (cat.status === 'stale') return no('The engineering markup belongs to a different revision of this drawing. Re-run the pipeline to refresh it.');
+    if (cat.status === 'failed') return no('The marked PDF could not be generated' + (cat.failure && cat.failure.code ? ' (' + cat.failure.code + ')' : '') + '. The flags are still listed in Results.');
+    if ((cat.status === 'ready' || cat.status === 'partial') && cat.has_pdf && (cat.finding_count || 0) > 0) {
+      var n = cat.finding_count;
+      var pages = (cat.pages || []).length + (cat.report_pages || 0);
+      return { enabled: true, reason: '', filename: name, key: cat.generation_key || '', summary: n + ' flag' + (n === 1 ? '' : 's') + ', ' + pages + ' pages',
+               label: 'Download the engineering markup as a PDF (' + n + ' flag' + (n === 1 ? '' : 's') + ', ' + ((cat.pages || []).length + (cat.report_pages || 0)) + ' pages)' };
+    }
+    return no('No engineering markup PDF for this part.');
+  }
+
+  return { pdfName: pdfName, pdfAction: pdfAction, model: model, usable: usable, exists: exists, autoSelect: autoSelect, findFlag: findFlag, hasFlag: hasFlag, firstPage: firstPage,
            pageInfo: pageInfo, pageOf: pageOf, hitBoxes: hitBoxes, focusTarget: focusTarget, fracPx: fracPx, label: label, banner: banner };
 });

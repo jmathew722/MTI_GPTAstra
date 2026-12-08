@@ -131,6 +131,7 @@
             <h2 id="vp-2d-title">2D Drawing</h2>
             <div class="vp-meta"><span class="vp-file mono" id="vp-2d-file"></span><span class="badge-c" id="vp-2d-state"></span><span class="badge-c" id="vp-2d-fmt"></span></div>
             <div class="vp-tools" role="toolbar" aria-label="Drawing tools">
+              <button type="button" class="ibtn" data-markup-pdf disabled title="No engineering markup for this part yet" aria-label="Download the engineering markup as a PDF"><span data-icon="download" data-size="18"></span></button>
               <button type="button" class="ibtn" data-act="crop" disabled title="No drawing loaded" aria-label="Crop views"><span data-icon="crop" data-size="18"></span></button>
               <button type="button" class="ibtn" data-act="mark" disabled title="No drawing loaded" aria-label="Mark regions"><span data-icon="mark" data-size="18"></span></button>
               <button type="button" class="ibtn" data-act="zoom-out" disabled title="No drawing loaded" aria-label="Zoom out"><span data-icon="zoom-out" data-size="18"></span></button>
@@ -301,6 +302,8 @@
             </fieldset>
             <button id="export-btn" class="btn secondary" type="button" disabled aria-describedby="exp-why"><span data-icon="download" data-size="16"></span>Export Selected</button>
             <button id="zip-btn" class="btn ghost sm" type="button" disabled aria-describedby="exp-why">Download all (.zip)</button>
+            <button id="markup-pdf-btn" class="btn secondary sm" type="button" disabled data-markup-pdf data-markup-pdf-text="Engineering markup (PDF)" data-markup-pdf-why="markup-pdf-why" aria-describedby="markup-pdf-why"><span data-icon="download" data-size="14"></span><span>Engineering markup (PDF)</span></button>
+            <p id="markup-pdf-why" class="reason">Select a part first.</p>
             <p id="exp-why" class="reason">Nothing to export yet.</p>
             <div id="delivered" class="delivered"></div>
           </div>
@@ -453,6 +456,7 @@
 <script defer src="/static/js/features/cropper.js"></script>
 <script defer src="/static/js/features/viewer2d.js"></script>
 <script defer src="/static/js/features/engineering-flags.js"></script>
+<script defer src="/static/js/features/markuppdf.js"></script>
 <script defer src="/static/js/features/recording.js"></script>
 <script defer src="/static/js/features/estimate.js"></script>
 <script defer src="/static/js/features/scorecache.js"></script>

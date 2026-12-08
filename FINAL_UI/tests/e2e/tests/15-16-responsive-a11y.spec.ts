@@ -61,6 +61,8 @@ test.describe('Responsive and accessibility', () => {
       await page.evaluate((h) => { location.hash = h; }, `#/${p}`);
       await expect(page.locator(`#page-${p}`)).toBeVisible();
       await page.waitForTimeout(400);
+      // a toast fading out (.is-leaving) is mid-opacity and fails color-contrast for a moment: wait until the toasts are gone so axe sees the settled page
+      await expect(page.locator('#toast-root .toast')).toHaveCount(0, { timeout: 15_000 });
       const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
       report[p] = res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
         .map((v) => `${v.id} (${v.impact}): ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);

@@ -328,6 +328,55 @@ def render_marked_pdf(artifact: Mapping[str, Any], findings: list, source: Path,
 
 
 # --------------------------------------------------------------------------- #
+# Download copy (UI "Download PDF")
+# --------------------------------------------------------------------------- #
+HONESTY = "PRELIMINARY / FOR REVIEW"
+FOOTER_H = 20.0
+
+
+def pdf_filename(part: str) -> str:
+    """``<part>_engineering_markup.pdf`` with only filesystem-safe characters (the part name is user-supplied)."""
+    safe = "".join(c if (c.isalnum() or c in "-_.") else "_" for c in str(part or "part")).strip("._") or "part"
+    return f"{safe}_engineering_markup.pdf"
+
+
+def export_pdf_bytes(marked_pdf: Path, manifest: Mapping[str, Any], *, exported_at: Optional[datetime] = None) -> bytes:
+    """A download copy of the marked PDF: every page unchanged plus a provenance footer strip (part, run, drawing hash,
+    generation and export time, 'PRELIMINARY / FOR REVIEW', page n of N) and document metadata. The stored artifact on
+    disk is never modified, so its hash and the manifest stay valid. No path, key or other private detail is written."""
+    import pymupdf as fitz
+    when = (exported_at or datetime.now(timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")
+    part = _latin(str(manifest.get("part") or "part"))[:60]
+    run = _latin(str(manifest.get("run_id") or "unknown"))[:40]
+    sha = str(manifest.get("source_sha256") or "")[:12] or "n/a"
+    gen = _latin(str(manifest.get("generated_at") or "unknown"))[:24]
+    n_flags = int(manifest.get("finding_count") or 0)
+    src = fitz.open(str(marked_pdf))
+    out = fitz.open()
+    total = len(src)
+    for i in range(total):
+        sp = src[i]
+        w, h = sp.rect.width, sp.rect.height
+        k = max(1.0, max(w, h) / 792.0)
+        fh = FOOTER_H * k
+        np_ = out.new_page(width=w, height=h + fh)
+        np_.show_pdf_page(fitz.Rect(0, 0, w, h), src, i)
+        np_.draw_rect(fitz.Rect(0, h, w, h + fh), color=None, fill=(0.95, 0.95, 0.95))
+        np_.draw_line(fitz.Point(0, h), fitz.Point(w, h), color=(0.6, 0.6, 0.6), width=0.6 * k)
+        fs = 6.6 * k
+        left = f"{HONESTY}   Part {part}   Run {run}   Drawing SHA-256 {sha}...   {n_flags} flag(s)"
+        right = f"Generated {gen}   Exported {when}   Page {i + 1} of {total}"
+        np_.insert_text(fitz.Point(6 * k, h + fh * 0.66), left, fontsize=fs, fontname="helv", color=(0.55, 0.05, 0.05))
+        tw = fitz.get_text_length(right, fontname="helv", fontsize=fs)
+        np_.insert_text(fitz.Point(w - tw - 6 * k, h + fh * 0.66), right, fontsize=fs, fontname="helv", color=(0.25, 0.25, 0.25))
+    out.set_metadata({"title": f"Engineering markup - {part}", "subject": f"{HONESTY}. Automatic drawing flags for run {run}.",
+                      "author": "Solid Flow", "creator": "Solid Flow engineering markup export", "keywords": "engineering markup, drawing flags"})
+    data = out.tobytes(garbage=3, deflate=True)
+    out.close(); src.close()
+    return data
+
+
+# --------------------------------------------------------------------------- #
 # Manifest
 # --------------------------------------------------------------------------- #
 def _finding_record(f: Finding, artifact: Mapping[str, Any], rendered: Mapping[str, Any]) -> dict:

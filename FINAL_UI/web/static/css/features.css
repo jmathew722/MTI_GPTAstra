@@ -144,6 +144,8 @@
 
 /* Results: the drawing-flag list */
 .dfl { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.dfl-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.dfl-pdf .rsec-note { margin: 0; }
 .dfl-filter { align-items: center; }
 .dfl-filter .select-c { max-width: 220px; }
 .flagcards { display: grid; gap: var(--sp-3); }

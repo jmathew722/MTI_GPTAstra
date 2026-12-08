@@ -99,3 +99,27 @@ test('the category is a known payload key and the new URL builders exist', () =>
   assert.ok(R.CATEGORY_KEYS.includes('engineering_markup'));
   assert.equal(R.coverage().unmapped.length, 0);
 });
+
+test('pdfName: <part>_engineering_markup.pdf, filesystem-safe, never empty', () => {
+  assert.equal(MV.pdfName('A001921E'), 'A001921E_engineering_markup.pdf');
+  assert.equal(MV.pdfName('SB10009 SHT 3'), 'SB10009_SHT_3_engineering_markup.pdf');
+  assert.equal(MV.pdfName('../../etc/passwd'), 'etc_passwd_engineering_markup.pdf');
+  assert.equal(MV.pdfName(''), 'part_engineering_markup.pdf');
+  assert.equal(MV.pdfName('a"b' + String.fromCharCode(92) + 'c'), 'a_b_c_engineering_markup.pdf');
+});
+
+test('pdfAction: enabled only when a marked PDF really exists; every other state says why', () => {
+  const ok = MV.pdfAction(cat(), 'A001921E');
+  assert.equal(ok.enabled, true);
+  assert.equal(ok.filename, 'A001921E_engineering_markup.pdf');
+  assert.match(ok.label, /3 flags, 3 pages/);
+  assert.equal(MV.pdfAction(cat({ status: 'ready', finding_count: 1 }), 'P').label.includes('1 flag,'), true);
+  const why = (c) => { const a = MV.pdfAction(c, 'P'); assert.equal(a.enabled, false); assert.ok(a.reason.length > 20); return a.reason; };
+  assert.match(why(null), /Run the pipeline first/);
+  assert.match(why({ present: false, status: 'none' }), /Run the pipeline first/);
+  assert.match(why({ present: true, status: 'not_needed', finding_count: 0 }), /no engineering flags/);
+  assert.match(why({ present: true, status: 'stale', finding_count: 2 }), /different revision/);
+  assert.match(why({ present: true, status: 'failed', finding_count: 2, failure: { code: 'MARKUP_GENERATION_FAILED' } }), /MARKUP_GENERATION_FAILED/);
+  assert.match(why(cat({ has_pdf: false })), /No engineering markup PDF/);
+  assert.match(why(cat({ finding_count: 0 })), /No engineering markup PDF/);
+});

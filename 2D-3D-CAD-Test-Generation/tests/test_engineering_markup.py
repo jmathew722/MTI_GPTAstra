@@ -219,3 +219,25 @@ def test_a_large_sheet_scales_the_rail_and_type_so_labels_stay_readable(tmp_path
     sizes = {round(s["size"], 1) for b in pymupdf.open(out / m["marked_pdf"])[0].get_text("dict")["blocks"] if b["type"] == 0
              for ln in b["lines"] for s in ln["spans"] if "EF-001" in s["text"] or "Action" in s["text"]}
     assert sizes and min(sizes) > 15                                                  # not 7 pt text on a 36 in sheet
+
+
+def test_export_pdf_bytes_adds_a_footer_strip_and_leaves_the_source_alone(tmp_path):
+    """The download copy: same pages (taller by a footer strip), provenance text, metadata; the stored PDF is untouched."""
+    import hashlib
+    import pymupdf
+    from datetime import datetime, timezone
+    from pipeline import engineering_markup as em
+    src = tmp_path / "P_engineering_markup.pdf"
+    d = pymupdf.open()
+    d.new_page(width=600, height=400).insert_text((50, 60), "SOURCE CALLOUT", fontsize=12)
+    d.save(src)
+    before = hashlib.sha256(src.read_bytes()).hexdigest()
+    data = em.export_pdf_bytes(src, {"part": "P", "run_id": "run_x", "source_sha256": "ab" * 32, "generated_at": "2026-12-01T00:00:00Z", "finding_count": 2},
+                               exported_at=datetime(2026, 12, 8, 12, 30, tzinfo=timezone.utc))
+    out = pymupdf.open(stream=data, filetype="pdf")
+    text = out[0].get_text()
+    assert len(out) == 1 and out[0].rect.width == 600 and out[0].rect.height > 400
+    for need in ("SOURCE CALLOUT", "PRELIMINARY / FOR REVIEW", "Part P", "Run run_x", "abababababab", "2 flag(s)", "2026-12-08 12:30 UTC", "Page 1 of 1"):
+        assert need in text, need
+    assert out.metadata["title"] == "Engineering markup - P"
+    assert hashlib.sha256(src.read_bytes()).hexdigest() == before

@@ -4,6 +4,11 @@
 (independent copy, forked from the original `INDL-AILOT/mti-2d-3d` at `eea7e45` on 2026-11-15)
 **Contributors to date:** Joe Mathew (original pipeline), Brad Sandberg (repo setup), ggould / MalteseWarrior (research direction)
 
+> **2026-12-08: Engineering Markup PDF download (branch `ImprovementsV10`)** - see `docs/product/engineering-markup-pdf-plan.md` and `docs/test-reports/2026-12-08-engineering-markup-pdf-report.md`.
+> - The post-run Engineering Markup (marked drawing + findings report) can now be saved as `<part>_engineering_markup.pdf` from the 2D Drawing toolbar, the Export card and Results > Drawing flags.
+>   The download is a copy stamped with part / run / drawing hash / times and "PRELIMINARY / FOR REVIEW"; the stored PDF is never modified. No flags, a stale drawing or a failed generation disable the control with the reason.
+> - Verified: API + real-browser download tests (file saved and parsed), and a real part (25207, 6 flags) through the UI.
+>
 > **2026-12-03: OBS recording (branch `ImprovementsV10`)** - see `docs/recording/README.md`, `OBS_RECORDING_PLAN.md`, `REPORT.md`.
 > - **Record Pipeline Run now uses OBS Studio** (Window Capture / WGC over obs-websocket, `pipeline/obs_recorder.py`) and covers the 3D -> 2D run (it had no recording at all);
 >   the built-in recorder stays as a labelled fallback (`GPTASTRA_RECORD_ENGINE=obs|builtin|auto`).

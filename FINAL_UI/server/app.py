@@ -2308,14 +2308,41 @@ def part_engineering_markup(session: str, part: str, request: Request):
     return JSONResponse(summary, headers=headers)
 
 
+def markup_pdf_unavailable_reason(summary: dict) -> str:
+    """Why there is no engineering markup PDF to offer (shown to the person; never an empty PDF)."""
+    st = summary.get("status")
+    if not summary.get("present") or st in (None, "none"):
+        return "No engineering markup has been generated for this part yet. Run the pipeline first."
+    if st == "not_needed":
+        return "The pipeline raised no engineering flags for this run, so there is no markup to download."
+    if st == "stale":
+        return "The engineering markup belongs to a different revision of this drawing. Re-run the pipeline to refresh it."
+    if st == "failed":
+        code = (summary.get("failure") or {}).get("code")
+        return "The marked PDF could not be generated" + (f" ({code})" if code else "") + ". The flags are still listed in Results."
+    return "No engineering markup PDF for this part"
+
+
 @app.get("/api/parts/{session}/{part}/engineering-markup.pdf")
-def part_engineering_markup_pdf(session: str, part: str):
+def part_engineering_markup_pdf(session: str, part: str, download: bool = False):
+    """The marked drawing + findings report as a PDF. ``download=true`` sends it as an attachment named
+    ``<part>_engineering_markup.pdf``; otherwise it is inline. A provenance footer is stamped on a COPY (the stored artifact
+    is untouched). 404 carries the reason in ``detail`` so the UI can say why there is nothing to download."""
     out, summary = _markup_part(session, part)
     p = _flags.markup_pdf_path(out) if summary.get("status") in ("ready", "partial") else None
     if p is None:
-        raise HTTPException(404, "No engineering markup PDF for this part")
-    return FileResponse(str(p), media_type="application/pdf",
-                        headers={**_markup_headers(summary), "Content-Disposition": f'inline; filename="{p.name}"'})
+        raise HTTPException(404, markup_pdf_unavailable_reason(summary))
+    from pipeline import engineering_markup as _em
+    manifest = _flags._markup_manifest(out) or {}
+    try:
+        data = _em.export_pdf_bytes(p, manifest)
+    except Exception as e:  # noqa: BLE001 - a corrupt artifact must be a clear 500, never a half-written download
+        raise HTTPException(500, f"The engineering markup PDF could not be prepared ({type(e).__name__}).") from e
+    name = _em.pdf_filename(part)
+    headers = {"ETag": f'"{summary.get("generation_key") or "none"}"', "Cache-Control": "no-store",
+               "Content-Disposition": f'{"attachment" if download else "inline"}; filename="{name}"',
+               "X-Content-Type-Options": "nosniff"}
+    return Response(content=data, media_type="application/pdf", headers=headers)
 
 
 @app.get("/api/parts/{session}/{part}/engineering-markup/page/{page}.png")
