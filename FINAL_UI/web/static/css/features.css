@@ -256,3 +256,8 @@
 .stl-lg-c:empty { display: none; }
 .stl-legend .btn { height: 28px; min-height: 28px; padding: 0 10px; }
 @media (max-width: 700px) { .stl-legend { right: 14px; top: 56px; } }
+
+/* collapsed file / folder details (2026-12-09): less vertical space */
+.exp-more { margin-top: var(--sp-2); }
+.exp-more > summary { cursor: pointer; color: var(--muted); font-size: var(--fs-small); padding: 4px 0; }
+.exp-more[open] > summary { color: var(--ink); }

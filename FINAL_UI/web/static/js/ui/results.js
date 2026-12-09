@@ -516,10 +516,11 @@
     else tools.append(h('span', { class: 'hint', text: 'Zip needs a run started in this server session.' }));
     var p = d.payload || {};
     if (src.delivered || src.deliveredDownloads) {
-      body.append(h('h3', { class: 'sub-h', text: 'Delivered folders' }));
+      var dd = h('details', { class: 'exp-more' }, h('summary', { text: 'Delivered folders' }));
       [['Output folder', src.delivered], ['Downloads folder', src.deliveredDownloads]].forEach(function (r) {
-        if (r[1]) body.append(h('div', { class: 'deliv-row' }, h('span', { class: 'cap-c', text: r[0] }), h('code', { class: 'mono deliv-path', text: r[1] }), btn('Copy', 'copy', function () { McA.util.copyText(r[1]).then(toastCopy); })));
+        if (r[1]) dd.append(h('div', { class: 'deliv-row' }, h('span', { class: 'cap-c', text: r[0] }), h('code', { class: 'mono deliv-path', text: r[1] }), btn('Copy', 'copy', function () { McA.util.copyText(r[1]).then(toastCopy); })));
       });
+      body.append(dd);
     } else if (p.done) body.append(note('No delivery folder was reported for this run.', 'hint'));
   };
 

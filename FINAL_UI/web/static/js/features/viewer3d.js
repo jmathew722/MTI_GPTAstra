@@ -135,6 +135,7 @@
   }
   function renderLegend() {
     var lg = $('stl-legend'); if (!lg) return;
+    lg.hidden = true; return;   /* the material legend sat over the model and blocked the view of the STL: not shown */
     if (!mesh) { lg.hidden = true; return; }
     lg.hidden = false;
     var d = appState && appState.decision, sw = $('stl-legend-sw'), grey = $('stl-legend-grey');

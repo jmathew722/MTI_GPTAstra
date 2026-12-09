@@ -62,7 +62,7 @@ test('A3 the 2D to 3D run option shows the engine too', async ({ page }) => {
   await page.waitForFunction(() => !!(window as any).McA && !!(window as any).McA.pages);
   await page.goto('/#/workspace');
   const hint = page.locator('#record-hint');
-  if (await hint.count()) await expect(hint).toContainText(/OBS Studio 33\.0\.1|Records only the SolidWorks window/);
+  if (await hint.count()) await expect(hint).toContainText(/OBS Studio 33\.0\.1|Records the SolidWorks/);
 });
 
 test('B the real UI path records a 3D to 2D run with OBS and plays it back', async ({ page }) => {

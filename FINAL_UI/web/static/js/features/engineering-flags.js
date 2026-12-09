@@ -251,7 +251,7 @@
     if (annotated && ctx) wrap.append(h('a', { class: 'btn secondary sm', href: McA.api.partFileURL(ctx.session, ctx.part, annotated), download: annotated, text: 'Download annotated PDF' }));
     if (McA.markuppdf && ctx) {
       var mp = McA.markuppdf.make(), ma = McA.markuppdf.action();
-      wrap.append(h('div', { class: 'dfl-pdf' }, mp, h('span', { class: 'rsec-note', role: 'status', text: ma.enabled ? 'Marked drawing plus the findings report, saved as ' + ma.filename + '.' : ma.reason })));
+      wrap.append(h('div', { class: 'dfl-pdf' }, mp, h('details', { class: 'exp-more' }, h('summary', { text: 'About this PDF' }), h('span', { class: 'rsec-note', role: 'status', text: ma.enabled ? 'Marked drawing plus the findings report, saved as ' + ma.filename + '.' : ma.reason }))));
     }
     if (!list.length) { wrap.append(h('p', { class: 'rsec-note', text: 'The pipeline raised no engineering flags for this run.' })); body.append(wrap); return; }
     var bar = h('div', { class: 'flags-filter dfl-filter', role: 'group', 'aria-label': 'Filter drawing flags' });

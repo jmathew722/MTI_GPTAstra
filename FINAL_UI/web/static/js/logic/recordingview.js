@@ -103,14 +103,14 @@
       ctx: {reachable, running}. Returns {disabled, reason, hint}. */
   function checkbox(cap, ctx) {
     ctx = ctx || {};
-    var base = 'Records only the SolidWorks window during the build and saves it to this part’s results. Keep SolidWorks visible.';
+    var base = 'Records the SolidWorks build window.';
     if (!ctx.reachable) return { disabled: true, reason: 'Server unreachable.', hint: 'Not available: the server is unreachable.' };
     if (!cap) return { disabled: true, reason: 'Checking whether recording is available.', hint: 'Checking whether recording is available.' };
     if (!cap.available) {
       var r = cap.reason || 'Recording is not available on this machine.';
       return { disabled: true, reason: r, hint: 'Not available: ' + r };
     }
-    var hint = cap.engine === 'obs' ? 'Records only the SolidWorks window during the build with OBS Studio' + (cap.obs && cap.obs.version ? ' ' + cap.obs.version : '') + ' and saves it to this part’s results. No window is moved, resized or raised.' : base;
+    var hint = cap.engine === 'obs' ? 'Records the SolidWorks build window with OBS Studio' + (cap.obs && cap.obs.version ? ' ' + cap.obs.version : '') + '.' : base;
     return { disabled: !!ctx.running, reason: ctx.running ? 'A run is in progress.' : '', hint: hint };
   }
 

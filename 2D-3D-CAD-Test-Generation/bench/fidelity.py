@@ -171,6 +171,52 @@ def find_cylinders(t: np.ndarray) -> list[dict]:
     return out
 
 
+def find_oblique_cylinders(t: np.ndarray) -> list[dict]:
+    """Full-circle cylindrical faces whose axis is NOT a principal axis (an inclined bore or boss), in mesh
+    units. Curved triangles are clustered; a cluster is a cylinder when its normals all lie in one plane
+    (smallest eigenvalue of sum(n n^T) ~ 0) and spread in it (the middle one is not: a flat face has one
+    normal), and its section perpendicular to that axis is a full circle. Cones, fillets and flat tapered
+    walls fail those tests. Added 2026-12-09: the scorer used to be blind to a 40 deg branch bore."""
+    n = _normals(t)
+    flat = np.max(np.abs(n), axis=1) > 0.9995                       # a face square to an axis: not a bore wall
+    idx = np.where(~flat)[0]
+    if len(idx) < 24:
+        return []
+    vid = np.unique(np.round(t.reshape(-1, 3), 4), axis=0, return_inverse=True)[1].reshape(-1, 3)
+    comp = _components(vid[idx])
+    out: list[dict] = []
+    for cid in np.unique(comp):
+        sel = idx[comp == cid]
+        if len(sel) < 24:
+            continue
+        w, V = np.linalg.eigh(n[sel].T @ n[sel])
+        if w[0] > 0.01 * len(sel) or w[1] < 0.15 * len(sel):
+            continue
+        a = V[:, 0]
+        if np.max(np.abs(a)) > math.cos(math.radians(2.0)):       # a principal axis: find_cylinders has it
+            continue
+        e1 = np.cross(a, [1.0, 0.0, 0.0] if abs(a[0]) < 0.9 else [0.0, 1.0, 0.0])
+        e1 /= np.linalg.norm(e1)
+        e2 = np.cross(a, e1)
+        vs = np.unique(np.round(t[sel].reshape(-1, 3), 4), axis=0)
+        xy = np.stack([vs @ e1, vs @ e2], axis=1)
+        c, r, rms = _fit_circle(xy)
+        if r < 1e-4 or rms > 0.01 * r + 1e-3:
+            continue
+        ang = np.sort(np.arctan2(xy[:, 1] - c[1], xy[:, 0] - c[0]))
+        if np.diff(np.concatenate([ang, [ang[0] + 2 * math.pi]])).max() > math.radians(110):
+            continue
+        z = vs @ a
+        z0, z1 = float(z.min()), float(z.max())
+        cen3 = c[0] * e1 + c[1] * e2 + ((z0 + z1) / 2) * a
+        cen = t[sel].mean(axis=1)
+        radial = (c[0] * e1 + c[1] * e2 + (cen @ a)[:, None] * a) - cen
+        facing = float(np.mean(np.einsum("ij,ij->i", n[sel], radial)))
+        out.append({"axis": 3, "axis_vec": a, "center": cen3, "r": float(r), "d": float(2 * r), "z0": z0, "z1": z1,
+                    "length": z1 - z0, "kind": "hole" if facing > 0 else "boss", "rms": rms, "tris": int(len(sel))})
+    return out
+
+
 def _closed_end(t: np.ndarray, n: np.ndarray, cyl: dict, end: str) -> bool:
     """True when a floor (flat or drill-point cone) closes the hole at this end."""
     axis, r = cyl["axis"], cyl["r"]
@@ -186,10 +232,13 @@ def _closed_end(t: np.ndarray, n: np.ndarray, cyl: dict, end: str) -> bool:
 
 def find_holes(t: np.ndarray) -> list[dict]:
     """Holes with through/blind, depth and counterbore, in mesh units."""
-    cyls = find_cylinders(t)
+    cyls = find_cylinders(t) + find_oblique_cylinders(t)
     n = _normals(t)
     holes = [c for c in cyls if c["kind"] == "hole"]
     for h in holes:
+        if h["axis"] == 3:      # an inclined bore: open at both ends unless a floor is found (not measured here)
+            h["through"], h["floor"], h["cbore"] = True, None, None
+            continue
         lo, hi = _closed_end(t, n, h, "lo"), _closed_end(t, n, h, "hi")
         h["through"] = not (lo or hi)
         h["floor"] = "lo" if lo else "hi" if hi else None
@@ -197,7 +246,7 @@ def find_holes(t: np.ndarray) -> list[dict]:
     used: set[int] = set()
     for i, a in enumerate(holes):                      # a counterbore: a larger coaxial hole touching a smaller one
         for j, b in enumerate(holes):
-            if i == j or j in used or b["axis"] != a["axis"] or b["r"] <= a["r"] * 1.05:
+            if i == j or j in used or a["axis"] == 3 or b["axis"] != a["axis"] or b["r"] <= a["r"] * 1.05:
                 continue
             o = [x for x in range(3) if x != a["axis"]]
             off = float(np.linalg.norm(a["center"][o] - b["center"][o]))
@@ -451,6 +500,18 @@ def evaluate_dir(part_dir: Path, cfg: Optional[dict] = None) -> dict:
             tol = _tol_of(e.get("dim"), units, cfg)
             cr = credit(m - e["value"], tol, cfg)
             rel = abs(m - e["value"]) / max(e["value"], 1e-9)
+            # A built feature that overhangs the base (a branch past the plate edge) makes the part longer than the
+            # base dimension the extraction labels "overall". Credited only when the BASE body was built to the
+            # printed size (the build record's base box has it), the whole mesh matches the build record, and it is
+            # always reported, never silent.
+            bb_base = ((fmap.get("base") or {}).get("bbox") or []) if isinstance(fmap, dict) else []
+            base_ext = [abs(bb_base[i + 3] - bb_base[i]) for i in range(3)] if len(bb_base) == 6 else []
+            if (rec_dims and base_ext and m > e["value"] + tol and any(abs(b - e["value"]) <= tol for b in base_ext)
+                    and any(abs(m - rd) <= max(tol, 0.002 * rd) for rd in rec_dims)):
+                issues.append(_issue("info", "envelope", "ENVELOPE_OVERHANG",
+                                     f"The real part is {m:.4g} {ul} on this axis, longer than the base's {e['value']:.4g} {ul}: a feature extends past the base and the build record agrees.",
+                                     f"{e['id']} base {e['value']:.4g}, part {m:.4g}", 0, e["id"]))
+                cr, rel = 1.0, 0.0
             cats["envelope"].append(_item("envelope", e["id"], e["label"].replace("_", " "), 1.0, cr, expected=round(e["value"], 4), measured=round(m, 4), unit=units,
                                           error=round(m - e["value"], 4), tol=round(tol, 4), e=round(abs(m - e["value"]) / tol, 2)))
             if rel > cfg["gates"]["envelope_off_fraction"]:
@@ -500,7 +561,7 @@ def evaluate_dir(part_dir: Path, cfg: Optional[dict] = None) -> dict:
         h["depth_u"] = h["length"] * scale
         if h["cbore"]:
             h["cbore"] = {**h["cbore"], "d_u": h["cbore"]["d"] * scale, "depth_u": h["cbore"]["depth"] * scale, "offset_u": h["cbore"]["offset"] * scale}
-    measured["holes"] = [{"axis": "XYZ"[h["axis"]], "d": round(h["d_u"], 4), "depth": round(h["depth_u"], 4), "through": h["through"],
+    measured["holes"] = [{"axis": "XYZO"[h["axis"]], "d": round(h["d_u"], 4), "depth": round(h["depth_u"], 4), "through": h["through"],
                           "cbore": None if not h["cbore"] else {"d": round(h["cbore"]["d_u"], 4), "depth": round(h["cbore"]["depth_u"], 4)}} for h in holes]
     claimed: set[int] = set()
     warns = [str(w) for w in ext.get("warnings") or []]

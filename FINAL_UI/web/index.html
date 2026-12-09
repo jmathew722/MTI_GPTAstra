@@ -302,9 +302,11 @@
             <button id="export-btn" class="btn secondary" type="button" disabled aria-describedby="exp-why"><span data-icon="download" data-size="16"></span>Export Selected</button>
             <button id="zip-btn" class="btn ghost sm" type="button" disabled aria-describedby="exp-why">Download all (.zip)</button>
             <button id="markup-pdf-btn" class="btn secondary sm" type="button" disabled data-markup-pdf data-markup-pdf-text="Engineering markup (PDF)" data-markup-pdf-why="markup-pdf-why" aria-describedby="markup-pdf-why"><span data-icon="download" data-size="14"></span><span>Engineering markup (PDF)</span></button>
-            <p id="markup-pdf-why" class="reason">Select a part first.</p>
-            <p id="exp-why" class="reason">Nothing to export yet.</p>
-            <div id="delivered" class="delivered"></div>
+            <details class="exp-more"><summary>Details and folders</summary>
+              <p id="markup-pdf-why" class="reason">Select a part first.</p>
+              <p id="exp-why" class="reason">Nothing to export yet.</p>
+              <div id="delivered" class="delivered"></div>
+            </details>
           </div>
         </section>
       </aside>
