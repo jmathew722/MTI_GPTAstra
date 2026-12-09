@@ -1978,6 +1978,36 @@ def scoring_overview():
             "summary": _sh.summarize_fidelity([r for r in rows if r.get("state") and r["part"] in eligible], eligible, bands)}
 
 
+@app.delete("/api/scoring/parts/{part}")
+def remove_scored_part(part: str):
+    """Remove a part from the project: its output folder is MOVED to FINAL_OUTPUTs_removed/<part>-<time> (next to
+    FINAL_OUTPUTs, outside every listing), never deleted, so a removal can be undone by moving the folder back.
+    Its fidelity history is dropped from the scoring store, so the project average no longer counts it. A part
+    whose run is in progress cannot be removed."""
+    import shutil
+    import time as _t
+
+    p = _sanitize(part)
+    src = FINAL_OUTPUTS_DIR / p
+    if not src.is_dir():
+        raise HTTPException(404, f"No output folder for {p}.")
+    if any(r.get("part") == p and r.get("state") in ("running", "queued") for r in RUNS.values()):
+        raise HTTPException(409, f"{p} is running; wait for it to finish before removing it.")
+    dest_root = FINAL_OUTPUTS_DIR.parent / "FINAL_OUTPUTs_removed"
+    dest_root.mkdir(exist_ok=True)
+    dest = dest_root / f"{p}-{_t.strftime('%Y%m%d-%H%M%S')}"
+    try:
+        shutil.move(str(src), str(dest))
+    except OSError as e:   # e.g. an STL locked by a viewer
+        raise HTTPException(409, f"Could not move {p}: {e}")
+    for f in SCORING_DIR.glob(f"{p}.*"):     # its score history (<part>.jsonl and any benchmark record)
+        try:
+            shutil.move(str(f), str(dest_root / f"{f.stem}-{_t.strftime('%Y%m%d-%H%M%S')}{f.suffix}"))
+        except OSError:
+            pass
+    return {"removed": p, "moved_to": str(dest)}
+
+
 @app.get("/api/scoring/methodology")
 def scoring_methodology():
     try:

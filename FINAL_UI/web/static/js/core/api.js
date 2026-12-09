@@ -91,6 +91,7 @@
   function scoringOverview() { return json('/api/scoring'); }
   function scoringMethodology() { return json('/api/scoring/methodology'); }
   function scoringPart(p) { return json('/api/scoring/parts/' + enc(p)); }
+  function removeScoredPart(p) { return json('/api/scoring/parts/' + enc(p), { method: 'DELETE' }); }
   function scoringEvaluate(parts, exportStep) {
     return json('/api/scoring/evaluate', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ parts: parts, export: !!exportStep }) });
@@ -207,7 +208,7 @@
   var api = { ApiError: ApiError, status: status, newSession: newSession, listParts: listParts,
     savePart: savePart, uploadBatch: uploadBatch, saveNotes: saveNotes, getRegions: getRegions,
     saveRegions: saveRegions, saveMarkedView: saveMarkedView, partOutputs: partOutputs, partScoring: partScoring, runPart: runPart, recordingCapability: recordingCapability, estimate: estimate, lastRun: lastRun, preflightPdf: preflightPdf,
-    scoringOverview: scoringOverview, scoringMethodology: scoringMethodology, scoringPart: scoringPart, scoringEvaluate: scoringEvaluate,
+    scoringOverview: scoringOverview, scoringMethodology: scoringMethodology, scoringPart: scoringPart, removeScoredPart: removeScoredPart, scoringEvaluate: scoringEvaluate,
     demo: demo, runOutputs: runOutputs, runFiles: runFiles, cancel: cancel, openLog: openLog,
     runHistory: runHistory, clearHistory: clearHistory, convertCad: convertCad };
   Object.keys(urls).forEach(function (k) { api[k] = urls[k]; });

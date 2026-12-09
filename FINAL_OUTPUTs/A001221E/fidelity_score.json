@@ -6,34 +6,950 @@
     "fingerprint": "emf-54023337c8"
   },
   "part": "A001221E",
-  "evaluated_at": "2026-12-09T02:13:50+00:00",
+  "evaluated_at": "2026-12-09T02:15:50+00:00",
   "run_id": null,
   "evidence": {
-    "sldprt": null,
-    "stl": null,
+    "sldprt": "122-D_ir.SLDPRT",
+    "stl": "122-D_ir.STL",
     "extraction": true,
-    "ir_report": false,
-    "feature_map": false
+    "ir_report": true,
+    "feature_map": true
   },
-  "state": "no_model",
-  "score": null,
+  "state": "scored",
+  "score": 98.2,
+  "raw_score": 98.2,
+  "caps": [],
+  "coverage": 1.0,
+  "categories": [
+    {
+      "id": "model_integrity",
+      "label": "Build integrity",
+      "question": "Did SolidWorks build every planned feature, and does the exported mesh belong to this build?",
+      "weight": 15.0,
+      "checked": true,
+      "score": 100.0,
+      "pct": 100.0,
+      "earned": 15.0,
+      "items": [
+        {
+          "id": "sw_build",
+          "label": "SolidWorks build completed",
+          "weight": 4,
+          "credit": 1.0,
+          "expected": "build ok",
+          "measured": "ok"
+        },
+        {
+          "id": "features_built",
+          "label": "Every planned feature was built",
+          "weight": 4,
+          "credit": 1.0,
+          "expected": "19 planned",
+          "measured": "19 built"
+        },
+        {
+          "id": "no_fallbacks",
+          "label": "No fallback or substituted features",
+          "weight": 2,
+          "credit": 1.0,
+          "expected": "no fallbacks",
+          "measured": "0 fallback(s)"
+        },
+        {
+          "id": "mesh_valid",
+          "label": "Exported mesh is a closed solid",
+          "weight": 2,
+          "credit": 1.0,
+          "expected": "closed mesh",
+          "measured": "100.0% of edges closed"
+        },
+        {
+          "id": "mesh_matches_build",
+          "label": "Exported mesh belongs to this build",
+          "weight": 3,
+          "credit": 1.0,
+          "expected": "[0.375, 21.0, 34.375] in",
+          "measured": "[0.375, 21.0, 34.375] in",
+          "note": "matches the build record"
+        }
+      ],
+      "n_checked": 5,
+      "n_total": 5,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 15.0
+    },
+    {
+      "id": "envelope",
+      "label": "Overall size",
+      "question": "Does the real part's bounding box match the overall dimensions on the drawing?",
+      "weight": 20.0,
+      "checked": true,
+      "score": 100.0,
+      "pct": 100.0,
+      "earned": 20.0,
+      "items": [
+        {
+          "id": "D001",
+          "label": "overall width",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": 34.38,
+          "measured": 34.375,
+          "unit": "inch",
+          "error": -0.005,
+          "tol": 0.02,
+          "e": 0.25
+        },
+        {
+          "id": "D002",
+          "label": "overall height (21.00)",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": 21.0,
+          "measured": 21.0,
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.02,
+          "e": 0.0
+        }
+      ],
+      "n_checked": 2,
+      "n_total": 2,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 20.0
+    },
+    {
+      "id": "feature_coverage",
+      "label": "Feature coverage",
+      "question": "Is every feature the extraction asked for actually in the model?",
+      "weight": 20.0,
+      "checked": true,
+      "score": 100.0,
+      "pct": 100.0,
+      "earned": 20.0,
+      "items": [
+        {
+          "id": "F001",
+          "label": "F001 extrude boss",
+          "weight": 10.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Rectangular plate, sketch referenced at lower-left corner."
+        },
+        {
+          "id": "F002",
+          "label": "F002 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Pair of equal through bores on left."
+        },
+        {
+          "id": "F003",
+          "label": "F003 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Four through holes bracketing F002; use H002 point sketch."
+        },
+        {
+          "id": "F004",
+          "label": "F004 extrude cut",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Circular through opening."
+        },
+        {
+          "id": "F005",
+          "label": "F005 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Single through hole to lower right of F004."
+        },
+        {
+          "id": "F006",
+          "label": "F006 extrude cut",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Circular through opening at upper right."
+        },
+        {
+          "id": "F007",
+          "label": "F007 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Four through holes around F006, centered horizontally but not vertically on its axis."
+        },
+        {
+          "id": "F008",
+          "label": "F008 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Four through holes on large rectangular layout."
+        },
+        {
+          "id": "F009",
+          "label": "F009 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Through-tapped #8 holes, triangular layout about F004; use dimensioned offsets rather than exact polar angles."
+        },
+        {
+          "id": "F010",
+          "label": "F010 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Through-tapped quarter-inch holes on two independently located rectangular layouts; use eight sketch points per H009."
+        }
+      ],
+      "n_checked": 10,
+      "n_total": 10,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 20.0
+    },
+    {
+      "id": "hole_accuracy",
+      "label": "Hole and bore accuracy",
+      "question": "Do the holes measured in the real part have the diameters, depths and types the drawing calls out?",
+      "weight": 20.0,
+      "checked": true,
+      "score": 100.0,
+      "pct": 100.0,
+      "earned": 20.0,
+      "items": [
+        {
+          "id": "H003#1",
+          "label": "H003 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 4.125 in through",
+          "measured": "d 4.125 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H005#1",
+          "label": "H005 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 2.82 in through",
+          "measured": "d 2.82 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H001#1",
+          "label": "H001 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 1.062 in through",
+          "measured": "d 1.062 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H001#2",
+          "label": "H001 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 1.062 in through",
+          "measured": "d 1.062 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H004#1",
+          "label": "H004 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.531 in through",
+          "measured": "d 0.531 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H007#1",
+          "label": "H007 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.344 in through",
+          "measured": "d 0.344 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H007#2",
+          "label": "H007 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.344 in through",
+          "measured": "d 0.344 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H007#3",
+          "label": "H007 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.344 in through",
+          "measured": "d 0.344 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H007#4",
+          "label": "H007 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.344 in through",
+          "measured": "d 0.344 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H002#1",
+          "label": "H002 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.281 in through",
+          "measured": "d 0.281 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H002#2",
+          "label": "H002 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.281 in through",
+          "measured": "d 0.281 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H002#3",
+          "label": "H002 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.281 in through",
+          "measured": "d 0.281 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H002#4",
+          "label": "H002 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.281 in through",
+          "measured": "d 0.281 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H006#1",
+          "label": "H006 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.161 in through",
+          "measured": "d 0.161 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H006#2",
+          "label": "H006 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.161 in through",
+          "measured": "d 0.161 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H006#3",
+          "label": "H006 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.161 in through",
+          "measured": "d 0.161 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H006#4",
+          "label": "H006 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.161 in through",
+          "measured": "d 0.161 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H009#1",
+          "label": "H009 tapped hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.25 in through",
+          "measured": "d 0.201 in, through",
+          "unit": "inch",
+          "error": -0.049,
+          "tol": 0.005
+        },
+        {
+          "id": "H009#2",
+          "label": "H009 tapped hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.25 in through",
+          "measured": "d 0.201 in, through",
+          "unit": "inch",
+          "error": -0.049,
+          "tol": 0.005
+        },
+        {
+          "id": "H009#3",
+          "label": "H009 tapped hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.25 in through",
+          "measured": "d 0.201 in, through",
+          "unit": "inch",
+          "error": -0.049,
+          "tol": 0.005
+        },
+        {
+          "id": "H009#4",
+          "label": "H009 tapped hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.25 in through",
+          "measured": "d 0.201 in, through",
+          "unit": "inch",
+          "error": -0.049,
+          "tol": 0.005
+        },
+        {
+          "id": "H009#5",
+          "label": "H009 tapped hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.25 in through",
+          "measured": "d 0.201 in, through",
+          "unit": "inch",
+          "error": -0.049,
+          "tol": 0.005
+        },
+        {
+          "id": "H009#6",
+          "label": "H009 tapped hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.25 in through",
+          "measured": "d 0.201 in, through",
+          "unit": "inch",
+          "error": -0.049,
+          "tol": 0.005
+        },
+        {
+          "id": "H009#7",
+          "label": "H009 tapped hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.25 in through",
+          "measured": "d 0.201 in, through",
+          "unit": "inch",
+          "error": -0.049,
+          "tol": 0.005
+        },
+        {
+          "id": "H009#8",
+          "label": "H009 tapped hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.25 in through",
+          "measured": "d 0.201 in, through",
+          "unit": "inch",
+          "error": -0.049,
+          "tol": 0.005
+        },
+        {
+          "id": "H008#1",
+          "label": "H008 tapped hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.164 in through",
+          "measured": "d 0.136 in, through",
+          "unit": "inch",
+          "error": -0.028,
+          "tol": 0.005
+        },
+        {
+          "id": "H008#2",
+          "label": "H008 tapped hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.164 in through",
+          "measured": "d 0.136 in, through",
+          "unit": "inch",
+          "error": -0.028,
+          "tol": 0.005
+        },
+        {
+          "id": "H008#3",
+          "label": "H008 tapped hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.164 in through",
+          "measured": "d 0.136 in, through",
+          "unit": "inch",
+          "error": -0.028,
+          "tol": 0.005
+        }
+      ],
+      "n_checked": 28,
+      "n_total": 28,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 20.0
+    },
+    {
+      "id": "placement",
+      "label": "Placement and patterns",
+      "question": "Are the holes the right distance apart, in the right pattern, and concentric where they should be?",
+      "weight": 15.0,
+      "checked": true,
+      "score": 100.0,
+      "pct": 100.0,
+      "earned": 15.0,
+      "items": [
+        {
+          "id": "H001-spacing",
+          "label": "H001 pattern spacing",
+          "weight": 2.0,
+          "credit": 1.0,
+          "expected": "nearest-neighbour [2.5, 2.5]",
+          "measured": "[2.5, 2.5]",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005,
+          "e": 0.0
+        },
+        {
+          "id": "H007-spacing",
+          "label": "H007 pattern spacing",
+          "weight": 4.0,
+          "credit": 1.0,
+          "expected": "nearest-neighbour [12.375, 12.375, 12.375]",
+          "measured": "[12.375, 12.375, 12.375]",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005,
+          "e": 0.0
+        },
+        {
+          "id": "H002-spacing",
+          "label": "H002 pattern spacing",
+          "weight": 4.0,
+          "credit": 1.0,
+          "expected": "nearest-neighbour [1.875, 1.875, 1.875]",
+          "measured": "[1.875, 1.875, 1.875]",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005,
+          "e": 0.0
+        },
+        {
+          "id": "H006-spacing",
+          "label": "H006 pattern spacing",
+          "weight": 4.0,
+          "credit": 1.0,
+          "expected": "nearest-neighbour [3.562, 3.562, 3.562]",
+          "measured": "[3.562, 3.562, 3.562]",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005,
+          "e": 0.0
+        },
+        {
+          "id": "H009-spacing",
+          "label": "H009 pattern spacing",
+          "weight": 8.0,
+          "credit": 1.0,
+          "expected": "nearest-neighbour [4.1575, 4.1575, 4.1642]",
+          "measured": "[4.1575, 4.1575, 4.1642]",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005,
+          "e": 0.0
+        },
+        {
+          "id": "H008-spacing",
+          "label": "H008 pattern spacing",
+          "weight": 3.0,
+          "credit": 1.0,
+          "expected": "nearest-neighbour [3.95, 3.95, 3.951]",
+          "measured": "[3.95, 3.95, 3.951]",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005,
+          "e": 0.0
+        }
+      ],
+      "n_checked": 6,
+      "n_total": 6,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 15.0
+    },
+    {
+      "id": "extraction_trust",
+      "label": "Extraction reliability",
+      "question": "How much of this score rests on unclear, assumed or defaulted input?",
+      "weight": 10.0,
+      "checked": true,
+      "score": 82.0,
+      "pct": 82.0,
+      "earned": 8.2,
+      "items": [
+        {
+          "id": "confidence",
+          "label": "Extraction confidence",
+          "weight": 4,
+          "credit": 1.0,
+          "expected": ">= 95%",
+          "measured": "96%"
+        },
+        {
+          "id": "ambiguity",
+          "label": "Unclear dimensions and unknown positions",
+          "weight": 3,
+          "credit": 1.0,
+          "expected": "none",
+          "measured": "0 unclear dimension(s), 0 unknown callout(s)"
+        },
+        {
+          "id": "assumptions",
+          "label": "Assumed positions, defaults, open questions, engineering flags",
+          "weight": 3,
+          "credit": 0.4,
+          "expected": "none",
+          "measured": "0 assumed, 4 default(s), 0 question(s), 0 engineering flag(s)"
+        }
+      ],
+      "n_checked": 3,
+      "n_total": 3,
+      "band": {
+        "id": "amber",
+        "label": "Review recommended",
+        "glyph": "alert"
+      },
+      "max": 10.0
+    }
+  ],
   "band": {
-    "id": "none",
-    "label": "Not scored",
-    "glyph": "dash"
+    "id": "green",
+    "label": "Matches the drawing",
+    "glyph": "check"
   },
-  "reason": "no_model",
-  "explanation": "No SolidWorks part was found beside the outputs: the part has not been built.",
-  "categories": [],
   "issues": [
     {
-      "severity": "critical",
+      "severity": "low",
+      "category": "extraction_trust",
+      "code": "DEFAULTS_APPLIED",
+      "message": "4 default value(s) were applied where the drawing was vague.",
+      "evidence": "D001: D9 34.38 -> 34.375 (two-place print of a 1/16 fraction); D003: D9 0.38 -> 0.375 (two-place print of a 1/16 fraction); D014: D9 9.62 -> 9.625 (two-place print of a 1/16 fraction)",
+      "points": 1.8,
+      "ref": ""
+    },
+    {
+      "severity": "info",
       "category": "model_integrity",
-      "code": "NO_MODEL",
-      "message": "No SolidWorks part was found beside the outputs: the part has not been built.",
-      "evidence": "ir_report.sw_ok=None sldprt=False stl=False",
+      "code": "PRACTICE",
+      "message": "[mti_hole_grouping] F009, F015: identical holes on face(F001,+Z) -> one Hole Wizard feature with several sketch points",
+      "evidence": "advisory only, never blocks a part",
+      "points": 0.0,
+      "ref": ""
+    },
+    {
+      "severity": "info",
+      "category": "model_integrity",
+      "code": "PRACTICE",
+      "message": "[mti_hole_grouping] F010, F018: identical holes on face(F001,+Z) -> one Hole Wizard feature with several sketch points",
+      "evidence": "advisory only, never blocks a part",
       "points": 0.0,
       "ref": ""
     }
-  ]
+  ],
+  "notes": [],
+  "measured": {
+    "units": "inch",
+    "stl_dims": [
+      0.375,
+      21.0,
+      34.375
+    ],
+    "stl_volume": 262.2705,
+    "triangles": 5256,
+    "closed_fraction": 1.0,
+    "holes": [
+      {
+        "axis": "Y",
+        "d": 1.062,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.281,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 4.125,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.531,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 2.82,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.161,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.344,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.136,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.201,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 1.062,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.281,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.281,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.281,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.161,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.161,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.161,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.344,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.344,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.344,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.136,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.136,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.201,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.201,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.201,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.201,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.201,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.201,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.201,
+        "depth": 0.375,
+        "through": true,
+        "cbore": null
+      }
+    ]
+  },
+  "counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 1,
+    "info": 2
+  }
 }

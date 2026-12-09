@@ -53,6 +53,17 @@
   }
 
   /* ── tabs ─────────────────────────────────────────────────────────────── */
+  function removePart(part) {
+    return McA.dialog.confirm('Remove ' + part + ' from the project?', 'Its output folder is moved to FINAL_OUTPUTs_removed (not deleted) and the part no longer counts toward the project score. Saved drawings are not touched.', 'Remove part', true).then(function (ok) {
+      if (!ok) return;
+      return api().removeScoredPart(part).then(function () {
+        McA.toast.show('Removed ' + part + ' from the project.', 'ok');
+        if (st.detail === part) st.detail = null;
+        if (McA.scorecache) McA.scorecache.load();
+        return load();
+      }, function (e) { McA.toast.show('Could not remove ' + part + ': ' + errText(e), 'err'); });
+    });
+  }
   function setTab(t) { st.tab = t; st.detail = null; if (t === 'method' || t === 'example') loadMethod(); render(); }
   function renderTabs() {
     var bar_ = h('div', { class: 'sc-tabs', role: 'tablist', 'aria-label': 'Scoring sections' });
@@ -157,7 +168,7 @@
         h('td', null, status.kind === 'scored' ? catStrip(r) : h('span', { class: 'reason', text: SV.DASH })),
         h('td', null, h('div', { class: 'sc-badges' }, r.counts ? issueBadges(r.counts) : [h('span', { class: 'reason', text: SV.DASH })])),
         h('td', null, r.stale_rubric ? pill('amber', '!', 'Rubric changed', 'is-quiet') : null, r.benchmark && r.benchmark.state === 'scored' ? h('span', { class: 'badge-c', title: 'Answer-key benchmark score', text: 'Benchmark ' + r.benchmark.score.toFixed(0) }) : null),
-        h('td', null, h('div', { class: 'acts' }, h('button', { class: 'btn act act-violet', type: 'button', text: 'Details', onclick: function () { openDetail(r.part); } }), evalBtn)));
+        h('td', null, h('div', { class: 'acts' }, h('button', { class: 'btn act act-violet', type: 'button', text: 'Details', onclick: function () { openDetail(r.part); } }), evalBtn, r.has_output ? h('button', { class: 'btn ghost sm', type: 'button', text: 'Remove', title: 'Remove this part from the project (its folder is moved aside, not deleted)', onclick: function () { removePart(r.part); } }) : null)));
     });
     wrap.append(h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl sc-tbl' }, h('caption', { class: 'sr-only', text: 'Part results' }),
       h('thead', null, h('tr', null, ['Part', 'Last run', 'Fidelity score', 'Categories', 'Issues', 'Notes', 'Actions'].map(function (t) { return h('th', { scope: 'col', text: t }); }))), h('tbody', null, body))));
