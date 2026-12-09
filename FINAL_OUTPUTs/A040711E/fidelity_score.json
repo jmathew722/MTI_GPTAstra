@@ -6,7 +6,7 @@
     "fingerprint": "emf-54023337c8"
   },
   "part": "A040711E",
-  "evaluated_at": "2026-11-26T21:39:04+00:00",
+  "evaluated_at": "2026-12-09T02:13:50+00:00",
   "run_id": null,
   "evidence": {
     "sldprt": "4071-C_ir.SLDPRT",
@@ -471,7 +471,7 @@
     {
       "severity": "info",
       "category": "model_integrity",
-      "code": "MTI_PRACTICE",
+      "code": "PRACTICE",
       "message": "[mti_hole_grouping] F007, F009: identical holes on face(F001,+Z) -> one Hole Wizard feature with several sketch points",
       "evidence": "advisory only, never blocks a part",
       "points": 0.0,
@@ -480,7 +480,7 @@
     {
       "severity": "info",
       "category": "model_integrity",
-      "code": "MTI_PRACTICE",
+      "code": "PRACTICE",
       "message": "[mti_edge_ops_last] F004 (hole) comes after F003 (fillet); MTI puts fillets and chamfers at the end of the tree",
       "evidence": "advisory only, never blocks a part",
       "points": 0.0,

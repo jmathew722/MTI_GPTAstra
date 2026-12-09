@@ -1,0 +1,594 @@
+{
+  "rubric": {
+    "id": "emf",
+    "name": "Extraction-to-Model Fidelity",
+    "version": "1.0",
+    "fingerprint": "emf-54023337c8"
+  },
+  "part": "latch_arm_apollo11_hatch_cc0",
+  "evaluated_at": "2026-12-09T02:13:50+00:00",
+  "run_id": null,
+  "evidence": {
+    "sldprt": "LatchArm_ir.SLDPRT",
+    "stl": "Latch Arm_ir.STL",
+    "extraction": true,
+    "ir_report": true,
+    "feature_map": true
+  },
+  "state": "scored",
+  "score": 49.9,
+  "raw_score": 71.5,
+  "caps": [
+    "A critical issue caps the score at 50: the breakdown above is not enough to trust this model."
+  ],
+  "coverage": 0.85,
+  "categories": [
+    {
+      "id": "model_integrity",
+      "label": "Build integrity",
+      "question": "Did SolidWorks build every planned feature, and does the exported mesh belong to this build?",
+      "weight": 15.0,
+      "checked": true,
+      "score": 96.7,
+      "pct": 96.7,
+      "earned": 17.06,
+      "items": [
+        {
+          "id": "sw_build",
+          "label": "SolidWorks build completed",
+          "weight": 4,
+          "credit": 1.0,
+          "expected": "build ok",
+          "measured": "ok"
+        },
+        {
+          "id": "features_built",
+          "label": "Every planned feature was built",
+          "weight": 4,
+          "credit": 0.875,
+          "expected": "16 planned",
+          "measured": "14 built"
+        },
+        {
+          "id": "no_fallbacks",
+          "label": "No fallback or substituted features",
+          "weight": 2,
+          "credit": 1.0,
+          "expected": "no fallbacks",
+          "measured": "0 fallback(s)"
+        },
+        {
+          "id": "mesh_valid",
+          "label": "Exported mesh is a closed solid",
+          "weight": 2,
+          "credit": 1.0,
+          "expected": "closed mesh",
+          "measured": "100.0% of edges closed"
+        },
+        {
+          "id": "mesh_matches_build",
+          "label": "Exported mesh belongs to this build",
+          "weight": 3,
+          "credit": 1.0,
+          "expected": "[20.0, 25.0, 40.0] mm",
+          "measured": "[20.0, 24.993, 40.0] mm",
+          "note": "matches the build record"
+        }
+      ],
+      "n_checked": 5,
+      "n_total": 5,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 17.65
+    },
+    {
+      "id": "envelope",
+      "label": "Overall size",
+      "question": "Does the real part's bounding box match the overall dimensions on the drawing?",
+      "weight": 20.0,
+      "checked": true,
+      "score": 33.3,
+      "pct": 33.3,
+      "earned": 7.84,
+      "items": [
+        {
+          "id": "D029",
+          "label": "overall length",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": 40.0,
+          "measured": 40.0,
+          "unit": "mm",
+          "error": 0.0,
+          "tol": 0.1,
+          "e": 0.0
+        },
+        {
+          "id": "D012",
+          "label": "pivot boss outside diameter",
+          "weight": 1.0,
+          "credit": 0.0,
+          "expected": 10.0,
+          "measured": 20.0,
+          "unit": "mm",
+          "error": 10.0,
+          "tol": 0.1,
+          "e": 100.0
+        },
+        {
+          "id": "D012",
+          "label": "pivot boss outside diameter",
+          "weight": 1.0,
+          "credit": 0.0,
+          "expected": 10.0,
+          "measured": 24.9929,
+          "unit": "mm",
+          "error": 14.9929,
+          "tol": 0.1,
+          "e": 149.93
+        }
+      ],
+      "n_checked": 3,
+      "n_total": 3,
+      "band": {
+        "id": "red",
+        "label": "Does not match",
+        "glyph": "x"
+      },
+      "max": 23.53
+    },
+    {
+      "id": "feature_coverage",
+      "label": "Feature coverage",
+      "question": "Is every feature the extraction asked for actually in the model?",
+      "weight": 20.0,
+      "checked": true,
+      "score": 90.0,
+      "pct": 90.0,
+      "earned": 21.18,
+      "items": [
+        {
+          "id": "F001",
+          "label": "F001 extrude boss",
+          "weight": 10.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Blank from longitudinal silhouette, with rounded pivot end, tangent R12 rise, rounded ear crown and inclined trailing ed"
+        },
+        {
+          "id": "F002",
+          "label": "F002 extrude cut",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Paired side clearances define narrow central arm while retaining full pivot boss and full fork width; shape lower body t"
+        },
+        {
+          "id": "F003",
+          "label": "F003 extrude cut",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Centered open channel down to fork floor, separating longitudinal triangular ears."
+        },
+        {
+          "id": "F004",
+          "label": "F004 extrude cut",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Underside side reliefs starting at dimensioned longitudinal station behind pivot."
+        },
+        {
+          "id": "F005",
+          "label": "F005 extrude cut",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Transverse underside opening separating inboard lower lug from end lug; leave web below fork floor."
+        },
+        {
+          "id": "F006",
+          "label": "F006 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Transverse concentric pivot bore, passing through boss as shown in plan."
+        },
+        {
+          "id": "F007",
+          "label": "F007 hole",
+          "weight": 5.0,
+          "credit": 0.0,
+          "expected": "in the model",
+          "measured": "skipped",
+          "note": "Single coaxial through drilling crossing both ears."
+        },
+        {
+          "id": "F008",
+          "label": "F008 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Longitudinal blind bore drilled from right end across interrupted lower lug geometry."
+        },
+        {
+          "id": "F009",
+          "label": "F009 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Counterbore at entry of axial blind drilling."
+        },
+        {
+          "id": "F010",
+          "label": "F010 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Small transverse opening visible on side of lower arm, on axial drilling center height; size and extent not called out."
+        },
+        {
+          "id": "F011",
+          "label": "F011 fillet",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Round internal junction of both ear walls and fork floor."
+        },
+        {
+          "id": "F012",
+          "label": "F012 fillet",
+          "weight": 1.0,
+          "credit": 0.0,
+          "expected": "in the model",
+          "measured": "skipped",
+          "note": "Two pivot-side waist corner rounds in plan."
+        },
+        {
+          "id": "F013",
+          "label": "F013 fillet",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Two fork-side waist transitions in plan."
+        },
+        {
+          "id": "F014",
+          "label": "F014 chamfer",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Lower longitudinal corners of lug profile, seen from end."
+        },
+        {
+          "id": "F015",
+          "label": "F015 chamfer",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Chamfer facing underside slot on inboard lug, evident in front and underside outlines."
+        }
+      ],
+      "n_checked": 15,
+      "n_total": 15,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 23.53
+    },
+    {
+      "id": "hole_accuracy",
+      "label": "Hole and bore accuracy",
+      "question": "Do the holes measured in the real part have the diameters, depths and types the drawing calls out?",
+      "weight": 20.0,
+      "checked": true,
+      "score": 62.2,
+      "pct": 62.2,
+      "earned": 14.64,
+      "items": [
+        {
+          "id": "H001#1",
+          "label": "H001 thru hole",
+          "weight": 1.0,
+          "credit": 0.8,
+          "expected": "d 5 mm through",
+          "measured": "d 5 mm, through",
+          "unit": "mm",
+          "error": -0.0,
+          "tol": 0.1
+        },
+        {
+          "id": "H003#1",
+          "label": "H003 counterbore hole",
+          "weight": 1.0,
+          "credit": 0.2666,
+          "expected": "d 4 mm depth 18",
+          "measured": "d 4 mm, blind 6",
+          "unit": "mm",
+          "error": -0.0,
+          "tol": 0.1
+        },
+        {
+          "id": "H002#1",
+          "label": "H002 thru hole",
+          "weight": 1.0,
+          "credit": 0.8,
+          "expected": "d 3.5 mm through",
+          "measured": "d 3.5 mm, through",
+          "unit": "mm",
+          "error": 0.0,
+          "tol": 0.1
+        }
+      ],
+      "n_checked": 3,
+      "n_total": 3,
+      "band": {
+        "id": "orange",
+        "label": "Significant deviations",
+        "glyph": "warn"
+      },
+      "max": 23.53
+    },
+    {
+      "id": "placement",
+      "label": "Placement and patterns",
+      "question": "Are the holes the right distance apart, in the right pattern, and concentric where they should be?",
+      "weight": 15.0,
+      "checked": false,
+      "score": null,
+      "pct": null,
+      "earned": null,
+      "items": [],
+      "n_checked": 0,
+      "n_total": 0,
+      "band": {
+        "id": "none",
+        "label": "Not scored",
+        "glyph": "dash"
+      },
+      "max": 0.0
+    },
+    {
+      "id": "extraction_trust",
+      "label": "Extraction reliability",
+      "question": "How much of this score rests on unclear, assumed or defaulted input?",
+      "weight": 10.0,
+      "checked": true,
+      "score": 91.9,
+      "pct": 91.9,
+      "earned": 10.81,
+      "items": [
+        {
+          "id": "confidence",
+          "label": "Extraction confidence",
+          "weight": 4,
+          "credit": 0.9111,
+          "expected": ">= 95%",
+          "measured": "91%"
+        },
+        {
+          "id": "ambiguity",
+          "label": "Unclear dimensions and unknown positions",
+          "weight": 3,
+          "credit": 1.0,
+          "expected": "none",
+          "measured": "0 unclear dimension(s), 0 unknown callout(s)"
+        },
+        {
+          "id": "assumptions",
+          "label": "Assumed positions, defaults, open questions, engineering flags",
+          "weight": 3,
+          "credit": 0.85,
+          "expected": "none",
+          "measured": "0 assumed, 1 default(s), 0 question(s), 0 engineering flag(s)"
+        }
+      ],
+      "n_checked": 3,
+      "n_total": 3,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 11.76
+    }
+  ],
+  "band": {
+    "id": "red",
+    "label": "Does not match",
+    "glyph": "x"
+  },
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "envelope",
+      "code": "ENVELOPE_OFF",
+      "message": "The real part's pivot boss outside diameter is 20 mm but the drawing says 10 mm (100% off).",
+      "evidence": "D012 expected 10, measured 20",
+      "points": 7.84,
+      "ref": "D012"
+    },
+    {
+      "severity": "critical",
+      "category": "envelope",
+      "code": "ENVELOPE_OFF",
+      "message": "The real part's pivot boss outside diameter is 24.99 mm but the drawing says 10 mm (150% off).",
+      "evidence": "D012 expected 10, measured 24.99",
+      "points": 7.84,
+      "ref": "D012"
+    },
+    {
+      "severity": "high",
+      "category": "hole_accuracy",
+      "code": "HOLE_DEPTH",
+      "message": "H003 depth is 6 mm, drawing 18 mm.",
+      "evidence": "",
+      "points": 3.92,
+      "ref": "H003"
+    },
+    {
+      "severity": "high",
+      "category": "hole_accuracy",
+      "code": "CBORE_MISSING",
+      "message": "H003 should have a 6 mm counterbore but the real hole has none.",
+      "evidence": "",
+      "points": 3.92,
+      "ref": "H003"
+    },
+    {
+      "severity": "high",
+      "category": "feature_coverage",
+      "code": "FEATURE_SKIPPED",
+      "message": "F007 (hole) was in the extraction but is not in the model: failed: CompileError: F007: edge_between(wall(F006),face(F002,-Z)) matched no edges.",
+      "evidence": "Single coaxial through drilling crossing both ears.",
+      "points": 1.96,
+      "ref": "F007"
+    },
+    {
+      "severity": "high",
+      "category": "feature_coverage",
+      "code": "FEATURE_SKIPPED",
+      "message": "F012 (fillet) was in the extraction but is not in the model: failed: CompileError: F012: edge_between(face(F011,+X),face(F004,-Z)) matched no edges.",
+      "evidence": "Two pivot-side waist corner rounds in plan.",
+      "points": 0.39,
+      "ref": "F012"
+    },
+    {
+      "severity": "high",
+      "category": "model_integrity",
+      "code": "FEATURE_NOT_BUILT",
+      "message": "F007 was planned but not built: skipped (failed: CompileError: F007: edge_between(wall(F006),face(F002,-Z)) matched no edges).",
+      "evidence": "skipped (failed: CompileError: F007: edge_between(wall(F006),face(F002,-Z)) matched no edges)",
+      "points": 0.29,
+      "ref": "F007"
+    },
+    {
+      "severity": "high",
+      "category": "model_integrity",
+      "code": "FEATURE_NOT_BUILT",
+      "message": "F012 was planned but not built: skipped (failed: CompileError: F012: edge_between(face(F011,+X),face(F004,-Z)) matched no edges).",
+      "evidence": "skipped (failed: CompileError: F012: edge_between(face(F011,+X),face(F004,-Z)) matched no edges)",
+      "points": 0.29,
+      "ref": "F012"
+    },
+    {
+      "severity": "medium",
+      "category": "hole_accuracy",
+      "code": "HOLE_EXTRA",
+      "message": "4 hole(s) in the real part match no hole callout on the drawing.",
+      "evidence": "d 4 mm, d 3.5 mm, d 1.5 mm, d 1.5 mm",
+      "points": 4.71,
+      "ref": ""
+    },
+    {
+      "severity": "low",
+      "category": "extraction_trust",
+      "code": "DEFAULTS_APPLIED",
+      "message": "1 default value(s) were applied where the drawing was vague.",
+      "evidence": "build order: F007, F012 moved after the cuts (fillets and chamfers last)",
+      "points": 0.53,
+      "ref": ""
+    },
+    {
+      "severity": "info",
+      "category": "model_integrity",
+      "code": "PRACTICE",
+      "message": "[mti_material] no material on the drawing or in the plan: models normally carry one; set it by hand",
+      "evidence": "advisory only, never blocks a part",
+      "points": 0.0,
+      "ref": ""
+    }
+  ],
+  "notes": [],
+  "measured": {
+    "units": "mm",
+    "stl_dims": [
+      20.0,
+      24.9929,
+      40.0
+    ],
+    "stl_volume": 5408.1948,
+    "triangles": 1958,
+    "closed_fraction": 1.0,
+    "holes": [
+      {
+        "axis": "X",
+        "d": 4.0,
+        "depth": 6.0,
+        "through": false,
+        "cbore": null
+      },
+      {
+        "axis": "X",
+        "d": 4.0,
+        "depth": 2.0,
+        "through": true,
+        "cbore": {
+          "d": 6.0,
+          "depth": 2.0
+        }
+      },
+      {
+        "axis": "Y",
+        "d": 5.0,
+        "depth": 20.0,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 3.5,
+        "depth": 4.0,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 3.5,
+        "depth": 4.0,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 1.5,
+        "depth": 4.146,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 1.5,
+        "depth": 4.146,
+        "through": true,
+        "cbore": null
+      }
+    ]
+  },
+  "counts": {
+    "critical": 2,
+    "high": 6,
+    "medium": 1,
+    "low": 1,
+    "info": 1
+  }
+}

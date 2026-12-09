@@ -1,0 +1,821 @@
+{
+  "rubric": {
+    "id": "emf",
+    "name": "Extraction-to-Model Fidelity",
+    "version": "1.0",
+    "fingerprint": "emf-54023337c8"
+  },
+  "part": "25207",
+  "evaluated_at": "2026-12-09T02:13:49+00:00",
+  "run_id": null,
+  "evidence": {
+    "sldprt": "25207_ir.SLDPRT",
+    "stl": "25207_ir.STL",
+    "extraction": true,
+    "ir_report": true,
+    "feature_map": true
+  },
+  "state": "scored",
+  "score": 96.5,
+  "raw_score": 96.5,
+  "caps": [],
+  "coverage": 1.0,
+  "categories": [
+    {
+      "id": "model_integrity",
+      "label": "Build integrity",
+      "question": "Did SolidWorks build every planned feature, and does the exported mesh belong to this build?",
+      "weight": 15.0,
+      "checked": true,
+      "score": 93.3,
+      "pct": 93.3,
+      "earned": 13.99,
+      "items": [
+        {
+          "id": "sw_build",
+          "label": "SolidWorks build completed",
+          "weight": 4,
+          "credit": 1.0,
+          "expected": "build ok",
+          "measured": "ok"
+        },
+        {
+          "id": "features_built",
+          "label": "Every planned feature was built",
+          "weight": 4,
+          "credit": 1.0,
+          "expected": "16 planned",
+          "measured": "16 built"
+        },
+        {
+          "id": "no_fallbacks",
+          "label": "No fallback or substituted features",
+          "weight": 2,
+          "credit": 0.5,
+          "expected": "no fallbacks",
+          "measured": "1 fallback(s)"
+        },
+        {
+          "id": "mesh_valid",
+          "label": "Exported mesh is a closed solid",
+          "weight": 2,
+          "credit": 1.0,
+          "expected": "closed mesh",
+          "measured": "100.0% of edges closed"
+        },
+        {
+          "id": "mesh_matches_build",
+          "label": "Exported mesh belongs to this build",
+          "weight": 3,
+          "credit": 1.0,
+          "expected": "[6.0, 6.416, 10.21] in",
+          "measured": "[6.0, 6.416, 10.21] in",
+          "note": "matches the build record"
+        }
+      ],
+      "n_checked": 5,
+      "n_total": 5,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 15.0
+    },
+    {
+      "id": "envelope",
+      "label": "Overall size",
+      "question": "Does the real part's bounding box match the overall dimensions on the drawing?",
+      "weight": 20.0,
+      "checked": true,
+      "score": 100.0,
+      "pct": 100.0,
+      "earned": 20.0,
+      "items": [
+        {
+          "id": "D001",
+          "label": "base overall length",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": 10.0,
+          "measured": 10.21,
+          "unit": "inch",
+          "error": 0.21,
+          "tol": 0.005,
+          "e": 42.0
+        },
+        {
+          "id": "D002",
+          "label": "base overall width",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": 6.0,
+          "measured": 6.0,
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005,
+          "e": 0.0
+        }
+      ],
+      "n_checked": 2,
+      "n_total": 2,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 20.0
+    },
+    {
+      "id": "feature_coverage",
+      "label": "Feature coverage",
+      "question": "Is every feature the extraction asked for actually in the model?",
+      "weight": 20.0,
+      "checked": true,
+      "score": 100.0,
+      "pct": 100.0,
+      "earned": 20.0,
+      "items": [
+        {
+          "id": "F001",
+          "label": "F001 extrude boss",
+          "weight": 10.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Base plate, 10.00 by 6.00 lower footprint, 0.75 thick, with perimeter taper narrowing upward at 8.2 degrees from vertica"
+        },
+        {
+          "id": "F002",
+          "label": "F002 extrude boss",
+          "weight": 10.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Left circular flange, diameter 3.75, top at Z=1.50; raised 0.75 above base top."
+        },
+        {
+          "id": "F003",
+          "label": "F003 extrude boss",
+          "weight": 10.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Vertical diameter-2.00 upright at (7.50,3.00), extending from base top to Z=5.60. Neck is cut subsequently."
+        },
+        {
+          "id": "F004",
+          "label": "F004 extrude boss",
+          "weight": 10.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Inclined diameter-1.49 tubular-branch exterior, merged with upright. Axis lies in Y=3.00 plane, inclined 40 degrees abov"
+        },
+        {
+          "id": "F005",
+          "label": "F005 extrude cut",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Trim inclined branch to vertical end plane X=10.210. End plane is perpendicular to the base length, not normal to the in"
+        },
+        {
+          "id": "F006",
+          "label": "F006 extrude cut",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Annular neck reduction on upright: outside diameter 1.70 between Z=1.75 and Z=2.25, axial width 0.50."
+        },
+        {
+          "id": "F007",
+          "label": "F007 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Flat-bottom diameter-1.25 blind axial bore from upright top, depth 3.17, bottom at Z=2.43."
+        },
+        {
+          "id": "F008",
+          "label": "F008 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Diameter-1.00 inclined branch bore, concentric with branch exterior, open at branch end and intersecting the vertical bl"
+        },
+        {
+          "id": "F009",
+          "label": "F009 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Eight diameter-0.50 base mounting holes in two rows of four. Rows are Y=0.80 and 5.20. Right columns are X=6.25 and 8.75"
+        },
+        {
+          "id": "F010",
+          "label": "F010 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Seed diameter-0.375 through hole on diameter-2.62 pitch circle of left flange, at right-hand radial position."
+        },
+        {
+          "id": "F011",
+          "label": "F011 extrude cut",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Seed counterbore, diameter 0.75 and depth 0.35 from flange top, coaxial with F010."
+        },
+        {
+          "id": "F012",
+          "label": "F012 pattern",
+          "weight": 3.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Circular pattern of through hole F010 and counterbore F011: five total instances equally spaced 72 degrees about left fl"
+        },
+        {
+          "id": "F013",
+          "label": "F013 hole",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Central diameter-0.45 through hole in left flange and base."
+        },
+        {
+          "id": "F014",
+          "label": "F014 chamfer",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Conical countersink at central flange hole: 56-degree included angle, 0.50 axial depth, derived major diameter approxima"
+        },
+        {
+          "id": "F015",
+          "label": "F015 fillet",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "in the model",
+          "measured": "built",
+          "note": "Radius-0.375 external blend between upright foot and base top, interpreted as circumferential."
+        }
+      ],
+      "n_checked": 15,
+      "n_total": 15,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 20.0
+    },
+    {
+      "id": "hole_accuracy",
+      "label": "Hole and bore accuracy",
+      "question": "Do the holes measured in the real part have the diameters, depths and types the drawing calls out?",
+      "weight": 20.0,
+      "checked": true,
+      "score": 93.8,
+      "pct": 93.8,
+      "earned": 18.76,
+      "items": [
+        {
+          "id": "H004#1",
+          "label": "H004 blind hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 1.25 in depth 3.17",
+          "measured": "d 1.25 in, blind 3.17",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H005#1",
+          "label": "H005 thru hole",
+          "weight": 1.0,
+          "credit": 0.0,
+          "expected": "d 1 in",
+          "measured": "not found in the real part",
+          "unit": "inch"
+        },
+        {
+          "id": "H001#1",
+          "label": "H001 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.5 in through",
+          "measured": "d 0.5 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H001#2",
+          "label": "H001 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.5 in through",
+          "measured": "d 0.5 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H001#3",
+          "label": "H001 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.5 in through",
+          "measured": "d 0.5 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H001#4",
+          "label": "H001 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.5 in through",
+          "measured": "d 0.5 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H001#5",
+          "label": "H001 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.5 in through",
+          "measured": "d 0.5 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H001#6",
+          "label": "H001 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.5 in through",
+          "measured": "d 0.5 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H001#7",
+          "label": "H001 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.5 in through",
+          "measured": "d 0.5 in, through",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H001#8",
+          "label": "H001 thru hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.5 in through",
+          "measured": "d 0.5 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H003#1",
+          "label": "H003 countersink hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.45 in through",
+          "measured": "d 0.45 in, through",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H002#1",
+          "label": "H002 counterbore hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.375 in through",
+          "measured": "d 0.375 in, through, cbore d 0.75 in",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H002#2",
+          "label": "H002 counterbore hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.375 in through",
+          "measured": "d 0.375 in, through, cbore d 0.75 in",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H002#3",
+          "label": "H002 counterbore hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.375 in through",
+          "measured": "d 0.375 in, through, cbore d 0.75 in",
+          "unit": "inch",
+          "error": -0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H002#4",
+          "label": "H002 counterbore hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.375 in through",
+          "measured": "d 0.375 in, through, cbore d 0.75 in",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        },
+        {
+          "id": "H002#5",
+          "label": "H002 counterbore hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "d 0.375 in through",
+          "measured": "d 0.375 in, through, cbore d 0.75 in",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005
+        }
+      ],
+      "n_checked": 16,
+      "n_total": 16,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 20.0
+    },
+    {
+      "id": "placement",
+      "label": "Placement and patterns",
+      "question": "Are the holes the right distance apart, in the right pattern, and concentric where they should be?",
+      "weight": 15.0,
+      "checked": true,
+      "score": 100.0,
+      "pct": 100.0,
+      "earned": 15.0,
+      "items": [
+        {
+          "id": "H002-spacing",
+          "label": "H002 pattern spacing",
+          "weight": 5.0,
+          "credit": 1.0,
+          "expected": "nearest-neighbour [1.54, 1.54, 1.54]",
+          "measured": "[1.54, 1.54, 1.54]",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.005,
+          "e": 0.0
+        },
+        {
+          "id": "H002-concentric",
+          "label": "H002 counterbore concentric with its hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "0",
+          "measured": "2.567e-07 in",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.0025
+        },
+        {
+          "id": "H002-concentric",
+          "label": "H002 counterbore concentric with its hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "0",
+          "measured": "2.445e-07 in",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.0025
+        },
+        {
+          "id": "H002-concentric",
+          "label": "H002 counterbore concentric with its hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "0",
+          "measured": "2.445e-07 in",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.0025
+        },
+        {
+          "id": "H002-concentric",
+          "label": "H002 counterbore concentric with its hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "0",
+          "measured": "7.42e-07 in",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.0025
+        },
+        {
+          "id": "H002-concentric",
+          "label": "H002 counterbore concentric with its hole",
+          "weight": 1.0,
+          "credit": 1.0,
+          "expected": "0",
+          "measured": "6.82e-07 in",
+          "unit": "inch",
+          "error": 0.0,
+          "tol": 0.0025
+        }
+      ],
+      "n_checked": 6,
+      "n_total": 6,
+      "band": {
+        "id": "green",
+        "label": "Matches the drawing",
+        "glyph": "check"
+      },
+      "max": 15.0
+    },
+    {
+      "id": "extraction_trust",
+      "label": "Extraction reliability",
+      "question": "How much of this score rests on unclear, assumed or defaulted input?",
+      "weight": 10.0,
+      "checked": true,
+      "score": 87.1,
+      "pct": 87.1,
+      "earned": 8.71,
+      "items": [
+        {
+          "id": "confidence",
+          "label": "Extraction confidence",
+          "weight": 4,
+          "credit": 0.8444,
+          "expected": ">= 95%",
+          "measured": "88%"
+        },
+        {
+          "id": "ambiguity",
+          "label": "Unclear dimensions and unknown positions",
+          "weight": 3,
+          "credit": 0.9259,
+          "expected": "none",
+          "measured": "0 unclear dimension(s), 2 unknown callout(s)"
+        },
+        {
+          "id": "assumptions",
+          "label": "Assumed positions, defaults, open questions, engineering flags",
+          "weight": 3,
+          "credit": 0.85,
+          "expected": "none",
+          "measured": "0 assumed, 1 default(s), 0 question(s), 0 engineering flag(s)"
+        }
+      ],
+      "n_checked": 3,
+      "n_total": 3,
+      "band": {
+        "id": "amber",
+        "label": "Review recommended",
+        "glyph": "alert"
+      },
+      "max": 10.0
+    }
+  ],
+  "band": {
+    "id": "green",
+    "label": "Matches the drawing",
+    "glyph": "check"
+  },
+  "issues": [
+    {
+      "severity": "high",
+      "category": "hole_accuracy",
+      "code": "HOLE_MISSING",
+      "message": "H005: the drawing calls for 1 hole(s) of about 1 in but only 0 exist in the real part.",
+      "evidence": "1 missing",
+      "points": 1.25,
+      "ref": "H005"
+    },
+    {
+      "severity": "medium",
+      "category": "model_integrity",
+      "code": "FALLBACK_USED",
+      "message": "1 feature(s) used a fallback instead of the intended SolidWorks feature.",
+      "evidence": "F016",
+      "points": 1.0,
+      "ref": ""
+    },
+    {
+      "severity": "low",
+      "category": "extraction_trust",
+      "code": "DEFAULTS_APPLIED",
+      "message": "1 default value(s) were applied where the drawing was vague.",
+      "evidence": "build order: F004 moved after the cuts (fillets and chamfers last)",
+      "points": 0.45,
+      "ref": ""
+    },
+    {
+      "severity": "low",
+      "category": "placement",
+      "code": "POSITION_UNKNOWN",
+      "message": "H005: the extraction does not know where these holes are, so their placement was not scored.",
+      "evidence": "position_known = false",
+      "points": 0.0,
+      "ref": "H005"
+    },
+    {
+      "severity": "low",
+      "category": "placement",
+      "code": "POSITION_UNKNOWN",
+      "message": "H001: the extraction does not know where these holes are, so their placement was not scored.",
+      "evidence": "position_known = false",
+      "points": 0.0,
+      "ref": "H001"
+    },
+    {
+      "severity": "info",
+      "category": "envelope",
+      "code": "ENVELOPE_OVERHANG",
+      "message": "The real part is 10.21 in on this axis, longer than the base's 10 in: a feature extends past the base and the build record agrees.",
+      "evidence": "D001 base 10, part 10.21",
+      "points": 0.0,
+      "ref": "D001"
+    },
+    {
+      "severity": "info",
+      "category": "model_integrity",
+      "code": "PRACTICE",
+      "message": "[mti_material] no material on the drawing or in the plan: models normally carry one; set it by hand",
+      "evidence": "advisory only, never blocks a part",
+      "points": 0.0,
+      "ref": ""
+    }
+  ],
+  "notes": [],
+  "measured": {
+    "units": "inch",
+    "stl_dims": [
+      6.0,
+      6.4165,
+      10.21
+    ],
+    "stl_volume": 61.9633,
+    "triangles": 5358,
+    "closed_fraction": 1.0,
+    "holes": [
+      {
+        "axis": "Y",
+        "d": 0.375,
+        "depth": 1.15,
+        "through": true,
+        "cbore": {
+          "d": 0.75,
+          "depth": 0.35
+        }
+      },
+      {
+        "axis": "Y",
+        "d": 0.375,
+        "depth": 1.15,
+        "through": true,
+        "cbore": {
+          "d": 0.75,
+          "depth": 0.35
+        }
+      },
+      {
+        "axis": "Y",
+        "d": 0.375,
+        "depth": 1.15,
+        "through": true,
+        "cbore": {
+          "d": 0.75,
+          "depth": 0.35
+        }
+      },
+      {
+        "axis": "Y",
+        "d": 0.375,
+        "depth": 1.15,
+        "through": true,
+        "cbore": {
+          "d": 0.75,
+          "depth": 0.35
+        }
+      },
+      {
+        "axis": "Y",
+        "d": 0.375,
+        "depth": 1.15,
+        "through": true,
+        "cbore": {
+          "d": 0.75,
+          "depth": 0.35
+        }
+      },
+      {
+        "axis": "Y",
+        "d": 1.25,
+        "depth": 3.17,
+        "through": false,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.5,
+        "depth": 0.75,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.5,
+        "depth": 0.75,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.5,
+        "depth": 0.75,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.5,
+        "depth": 0.75,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.5,
+        "depth": 0.75,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.5,
+        "depth": 0.75,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.5,
+        "depth": 0.75,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.5,
+        "depth": 0.75,
+        "through": true,
+        "cbore": null
+      },
+      {
+        "axis": "Y",
+        "d": 0.45,
+        "depth": 1.0,
+        "through": true,
+        "cbore": null
+      }
+    ]
+  },
+  "counts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 3,
+    "info": 2
+  }
+}

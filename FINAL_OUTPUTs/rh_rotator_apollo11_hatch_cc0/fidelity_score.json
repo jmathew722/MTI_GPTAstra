@@ -1,0 +1,39 @@
+{
+  "rubric": {
+    "id": "emf",
+    "name": "Extraction-to-Model Fidelity",
+    "version": "1.0",
+    "fingerprint": "emf-54023337c8"
+  },
+  "part": "rh_rotator_apollo11_hatch_cc0",
+  "evaluated_at": "2026-12-09T02:13:50+00:00",
+  "run_id": null,
+  "evidence": {
+    "sldprt": "RHRotator_ir.SLDPRT",
+    "stl": "RH Rotator_ir.STL",
+    "extraction": true,
+    "ir_report": true,
+    "feature_map": true
+  },
+  "state": "no_model",
+  "score": null,
+  "band": {
+    "id": "none",
+    "label": "Not scored",
+    "glyph": "dash"
+  },
+  "reason": "no_model",
+  "explanation": "SolidWorks did not produce a part for this run.",
+  "categories": [],
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "model_integrity",
+      "code": "NO_MODEL",
+      "message": "SolidWorks did not produce a part for this run.",
+      "evidence": "ir_report.sw_ok=False sldprt=True stl=True",
+      "points": 0.0,
+      "ref": ""
+    }
+  ]
+}

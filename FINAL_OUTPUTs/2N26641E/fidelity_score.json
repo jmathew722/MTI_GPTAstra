@@ -6,7 +6,7 @@
     "fingerprint": "emf-54023337c8"
   },
   "part": "2N26641E",
-  "evaluated_at": "2026-11-25T23:00:31+00:00",
+  "evaluated_at": "2026-12-09T02:13:49+00:00",
   "run_id": null,
   "evidence": {
     "sldprt": "2N2664_ir.SLDPRT",
@@ -505,7 +505,7 @@
     {
       "severity": "info",
       "category": "model_integrity",
-      "code": "MTI_PRACTICE",
+      "code": "PRACTICE",
       "message": "[mti_hole_grouping] F006, F008: identical holes on face(F001,+Z,D015) -> one Hole Wizard feature with several sketch points",
       "evidence": "advisory only, never blocks a part",
       "points": 0.0,
@@ -514,7 +514,7 @@
     {
       "severity": "info",
       "category": "model_integrity",
-      "code": "MTI_PRACTICE",
+      "code": "PRACTICE",
       "message": "[mti_hole_grouping] F010, F012: identical holes on face(F001,+Z,D013) -> one Hole Wizard feature with several sketch points",
       "evidence": "advisory only, never blocks a part",
       "points": 0.0,
@@ -523,7 +523,7 @@
     {
       "severity": "info",
       "category": "model_integrity",
-      "code": "MTI_PRACTICE",
+      "code": "PRACTICE",
       "message": "[mti_hole_grouping] F019, F020: identical holes on face(F001,+Z,D012) -> one Hole Wizard feature with several sketch points",
       "evidence": "advisory only, never blocks a part",
       "points": 0.0,
@@ -532,7 +532,7 @@
     {
       "severity": "info",
       "category": "model_integrity",
-      "code": "MTI_PRACTICE",
+      "code": "PRACTICE",
       "message": "[mti_edge_ops_last] F006 (hole) comes after F002 (fillet); MTI puts fillets and chamfers at the end of the tree",
       "evidence": "advisory only, never blocks a part",
       "points": 0.0,
