@@ -1,0 +1,43 @@
+{
+  "_checked_against": "datum plane demo: a plate, a vertical bored column and a 40 deg inclined branch (hand-made from the drawing the pipeline first failed on, 2026-12-09)",
+  "dims": {"D001": 10, "D002": 6, "D003": 0.75, "D004": 3.75, "D005": 0.75, "D006": 2.5, "D007": 3,
+           "D008": 7.5, "D009": 2.0, "D010": 1.25, "D011": 5.6, "D012": 3.17, "D013": 1.49,
+           "D014": 1.0, "D015": 40, "D016": 2.42, "D017": 2.71, "D018": 0.5, "D019": 1.25,
+           "D020": 0.8, "D021": 2.5},
+  "plan": {
+    "part": "DATUM-BRANCH-001",
+    "frame": {"origin_kind": "corner", "units": "inch", "view_map": {"front": "-Z", "right": "+X"}},
+    "features": [
+      {"kind": "prism", "id": "F001", "rationale": "base plate 10 x 6 x .75",
+       "on": "plane(front)", "profile": {"shape": "rect", "w": "D001", "h": "D002"},
+       "depth": "D003", "op": "add"},
+      {"kind": "prism", "id": "F002", "rationale": "round boss 3.75 dia on the plate",
+       "on": "face(F001,+Z)", "profile": {"shape": "circle", "d": "D004", "u": "D006", "v": "D007"},
+       "depth": "D005", "op": "add"},
+      {"kind": "prism", "id": "F003", "rationale": "vertical column 2.00 dia to the 5.60 overall height",
+       "on": "face(F001,+Z)", "profile": {"shape": "circle", "d": "D009", "u": "D008", "v": "D007"},
+       "depth": "D011 - D003", "op": "add"},
+      {"kind": "prism", "id": "F004", "rationale": "column bore 1.25 dia, 3.17 deep from the top",
+       "on": "face(F003,+Z)", "profile": {"shape": "circle", "d": "D010", "u": "D008", "v": "D007"},
+       "depth": "D012", "op": "cut"},
+      {"kind": "datum", "id": "F005",
+       "rationale": "reference plane perpendicular to the inclined branch axis: the right plane leaned 40 deg toward +Z, through the point where the branch axis meets the column axis, 2.420 above the plate",
+       "base": "plane(right)", "tilt": "+Z", "angle": "D015", "through": ["D008", "D007", "D003 + D016"]},
+      {"kind": "prism", "id": "F006", "rationale": "inclined branch 1.49 dia, sketched on the datum and run past the trim plane",
+       "on": "datum(F005)", "profile": {"shape": "circle", "d": "D013"},
+       "depth": "D017 / cos(D015) + D013", "op": "add"},
+      {"kind": "prism", "id": "F007", "rationale": "vertical trim of the branch end at 2.710 from the column axis",
+       "on": "plane(right)", "offset": "D008 + D017",
+       "profile": {"shape": "rect", "w": "D002", "h": "D011 + D013"}, "depth": "D001", "op": "cut"},
+      {"kind": "prism", "id": "F008", "rationale": "branch bore 1.00 dia along the datum normal, into the column bore",
+       "on": "datum(F005)", "profile": {"shape": "circle", "d": "D014"},
+       "depth": "D017 / cos(D015) + D013", "op": "cut"},
+      {"kind": "hole", "id": "F009", "rationale": "seed of 8X dia .50 thru in the plate, lower-left",
+       "source_callouts": ["8X Ø0.5"], "on": "face(F001,+Z)", "u": "D019", "v": "D020",
+       "spec": {"type": "thru", "d": "D018"}},
+      {"kind": "pattern", "id": "F010", "rationale": "4 x 2 grid, pitch 2.50 along X, mirrored in Y",
+       "seed": "F009", "mode": "grid", "dir": "+X", "count": "4", "pitch": "D021",
+       "dir2": "+Y", "count2": "2", "pitch2": "D002 - 2 * D020"}
+    ]
+  }
+}

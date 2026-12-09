@@ -74,7 +74,7 @@ FRAME (one per part, drawing units):
 
 REFS (strings): plane(front|top|right); face(F###,±X|±Y|±Z) or face(F###,±Z,<z expr>) to pick one of
 several parallel faces of a stepped body; wall(F###) or wall(F###,<radius expr>) for curved faces;
-axis(part) or axis(F###). Edge queries: edge_between(<ref>,<ref>).
+axis(part) or axis(F###); datum(F###) (a reference plane built by a datum feature). Edge queries: edge_between(<ref>,<ref>).
 
 DIRECTION: from a face, op "add" goes outward and op "cut" goes into the material. From a base
 plane, both go +normal; "offset" moves the start plane. Holes start at "on" and go into the
@@ -87,7 +87,27 @@ diameter). Repeat it with a circular pattern about axis(part).
 FEATURES: prism (rect/circle/slot/polygon/path profile), revolve (outer/inner (z, r) stations; a
 turned part's necks, grooves and shoulders are steps in the stations, not separate cuts), hole
 (thru/blind/cbore/csink/tapped; threads are cosmetic: give the tap drill as d), pattern
-(linear/grid/circular about axis(part)), edge_op (fillet/chamfer on edge queries).
+(linear/grid/circular about axis(part)), edge_op (fillet/chamfer on edge queries), datum (a
+reference plane, below).
+REFERENCE PLANES (kind "datum"): anything inclined, slanted or oblique (an angled branch or boss, a
+bore drilled at 40 deg, a feature on a face no base plane is parallel to) is NOT unsupported: build
+a datum plane square to the feature's axis, then sketch the feature on it. One datum feature:
+{"kind": "datum", "id": "F###", "base": "plane(front|top|right)", "tilt": "+X|-X|+Y|-Y|+Z|-Z",
+"angle": <the printed angle's D-ID>, "through": [x, y, z]}. The plane's normal is the base plane's
+normal leaned toward "tilt" by "angle" degrees (0 < angle <= 90): pick the base plane whose normal
+is the feature axis' nearest axis, and "tilt" = the global axis the feature axis leans toward. A bore
+whose axis rises 40 deg above horizontal toward +X: base plane(right) (normal +X), tilt "+Z",
+angle 40. An angle measured from the other axis is 90 minus it. "through" is a GLOBAL point the
+feature axis passes through (usually where it meets another axis: expressions over the D-IDs, e.g.
+the column axis at the printed height). Then a PRISM starts on it: "on": "datum(F###)", "offset": 0,
+a finite "depth" ALONG the axis (never "thru"), and the profile's (u, v) are LOCAL to the plane,
+origin at "through" (a feature centered on the axis is u = 0, v = 0). Both op "add" and op "cut"
+run along the datum's +normal from the plane. So an inclined tube is a circle prism "add" on the
+datum, its bore a smaller circle prism "cut" on the same datum, and its end trimmed square to a
+printed position by an ordinary prism "cut" from plane(front|top|right) with an offset, or
+bored deeper with a second datum placed through the new start point. Run the tube's depth past
+the trim so the trim cuts it clean (a length like "D017 / cos(D015) + D013" over the dimension
+that bounds it). Only prisms (circle, rect, polygon profiles) start on a datum; do not pattern them.
 A slot profile's length is CENTER-TO-CENTER of its two end radii, not the overall length:
 overall = length + width. A slot drawn as "R .62 at 2.94 from center, open to the edge" has its
 end center at 2.94; (u, v) is the midpoint between the two end centers.
@@ -190,7 +210,8 @@ its range runs the part's full thickness.
 NEVER GUESS. If the drawing does not settle something (an edge break given only as "TYP" without
 clear edges, a radius given only as a MAX, "C/R" chamfer-or-radius, an unreadable callout), add the
 feature with status "unresolved" and a one-line rationale stating the question for a human.
-Use "unsupported" for features outside the IR (threads beyond cosmetic, lofts, ...).
+Use "unsupported" for features outside the IR (threads beyond cosmetic, lofts, ...). An inclined or
+oblique feature is inside the IR: build it on a datum plane (REFERENCE PLANES above), never "unsupported".
 Give every feature a short rationale and the verbatim callout text in source_callouts.
 """
 NEVER_GUESS = 'NEVER GUESS. If the drawing does not settle something (an edge break given only as "TYP" without\nclear edges, a radius given only as a MAX, "C/R" chamfer-or-radius, an unreadable callout), add the\nfeature with status "unresolved" and a one-line rationale stating the question for a human.\n'

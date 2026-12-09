@@ -20,7 +20,7 @@ from typing import Any, Optional
 
 from pipeline.ir.expr import evaluate
 from pipeline.ir.model import (
-    BuildPlan, EdgeOp, Hole, Pattern, Prism, Revolve, Structural, resolve_edge_query, resolve_ref,
+    BuildPlan, Datum, EdgeOp, Hole, Pattern, Prism, Revolve, Structural, resolve_edge_query, resolve_ref,
 )
 from pipeline.ir import sections
 
@@ -129,6 +129,10 @@ def emit_script(plan: BuildPlan, dims: dict[str, float], strict: bool = True) ->
             L.append(f"m.prism({f.id!r}, on={resolve_ref(f.on, dims)!r}, offset={_fmt(_num(f.offset, dims))}, "
                      f"profile={prof}, depth={depth}, op={f.op!r}{_member(f)}{_taper_side(f, dims)})"
                      f"  # {note}; depth={f.depth}; offset={f.offset}")
+        elif isinstance(f, Datum):
+            a, th = _num(f.angle, dims), tuple(_num(e, dims) for e in f.through)
+            L.append(f"m.datum({f.id!r}, base={resolve_ref(f.base, dims)!r}, tilt={f.tilt!r}, angle={_fmt(a)}, "
+                     f"through={_point(th)})  # angle={f.angle}; through=({', '.join(f.through)})")
         elif isinstance(f, Revolve):
             def stations(items):
                 return "[" + ", ".join(f"({_fmt(_num(s.z, dims))}, {_fmt(_num(s.r, dims))})" for s in items) + "]"

@@ -26,21 +26,6 @@
   }
   function closeTransient() { if (overlayOpen || menuOpen) { overlayOpen = false; menuOpen = false; apply(); return true; } return false; }
 
-  function newProject() {
-    var s = McA.store.get();
-    var has = s.intake && s.intake.items && s.intake.items.length > 0;
-    var go = function () {
-      McA.dom.dispatch('intake/reset');
-      McA.dom.dispatch('parts/select', null);
-      McA.dom.setUi({ drawerOpen: false });
-      if (McA.accordions) McA.accordions.reset();
-      McA.router.go('home');
-    };
-    closeTransient();
-    if (!has) { go(); return; }
-    McA.dialog.confirm('Start a new project?', 'The drawing and views you have not saved will be discarded. A running pipeline is not affected.', 'Discard draft', true).then(function (ok) { if (ok) go(); });
-  }
-
   McA.sidebar = {
     init: function () {
       sb = document.getElementById('sidebar'); toggle = document.getElementById('sb-toggle');
@@ -57,7 +42,6 @@
         if (e.key === 'Escape' && !McA.dialog.isOpen() && closeTransient()) { e.preventDefault(); (mqMobile.matches ? menuBtn : toggle).focus(); }
       });
       sb.addEventListener('click', function (e) { if (e.target.closest('a.sb-item') && !mqWide.matches) closeTransient(); });
-      document.getElementById('sb-new').addEventListener('click', newProject);
       [mqWide, mqMobile].forEach(function (m) { m.addEventListener('change', apply); });
       McA.store.subscribe(function (s) { return s.ui && s.ui.sidebarCollapsed; }, apply);
       McA.store.subscribe(function (s) { var r = s.run && s.run.state; return r === 'running' || r === 'queued'; }, function (on) {

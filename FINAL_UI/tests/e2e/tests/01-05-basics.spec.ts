@@ -9,7 +9,7 @@ test.describe('Boot, routing, status, upload, run gating', () => {
     for (const p of ['home', 'workspace', 'projects', 'results', 'recent', 'help', 'settings']) {
       await expect(page.locator(`#sidebar .sb-item[data-page="${p}"]`)).toHaveCount(1);
     }
-    await expect(page.locator('#sb-new')).toBeVisible();
+    await expect(page.locator('#sb-new')).toHaveCount(0); // New Project removed: Home is the entry point
     // Gold is reserved for the two run buttons, one per pipeline (2D to 3D #run-btn, 3D to 2D #rv-run-sel; the Weldments run button uses its own .wf-gold): nothing else may be .btn.gold.
     expect(await page.locator('.btn.gold').evaluateAll((els) => els.map((e) => e.id).sort())).toEqual(['run-btn', 'rv-run-sel']);
     await expect(page.locator('#run-btn')).toHaveClass(/gold/);

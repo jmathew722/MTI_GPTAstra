@@ -18,6 +18,10 @@ Conventions (decisions recorded in docs/superpowers/plans/2026-10-04-feature-ir-
   right +X). ``offset`` moves the start plane along that normal.
 * A turned part's necks, grooves and shoulders are steps in its ``revolve``
   stations, not separate cuts.
+* **Datum (reference plane)**: a feature that is not material but a plane tilted off a base
+  plane (an inclined branch, a slanted boss). Later prisms start on it with
+  ``on: datum(F###)``; their (u, v) are LOCAL to the datum (origin at its ``through`` point) and
+  both ``add`` and ``cut`` go along the datum's +normal (see :func:`datum_frame`).
 """
 from __future__ import annotations
 
@@ -58,8 +62,12 @@ _REF_RES = {
     "axis": re.compile(rf"^axis\(({_FID}|part)\)$"),
     # optional 2nd arg: radius (expression) to pick one curved face of a stepped body
     "wall": re.compile(rf"^wall\(({_FID})(?:,(.+))?\)$"),
+    # a reference plane built by a Datum feature (kind "datum"): a prism's "on" may name it
+    "datum": re.compile(rf"^datum\(({_FID})\)$"),
 }
 _EDGE_RE = re.compile(r"^edge_between\((.+?),\s*((?:plane|face|axis|wall)\(.+\))\)$")
+_UNIT_AXIS = {"X": (1.0, 0.0, 0.0), "Y": (0.0, 1.0, 0.0), "Z": (0.0, 0.0, 1.0)}
+_PLANE_NORMAL_AXIS = {"front": "Z", "top": "Y", "right": "X"}
 
 
 def parse_ref(ref: str) -> tuple[str, tuple[str, ...]]:
@@ -126,7 +134,7 @@ def resolve_edge_query(q: str, dims: dict[str, float]) -> str:
 
 def ref_features(ref: str) -> set[str]:
     kind, args = parse_ref(ref)
-    return {args[0]} if kind in ("face", "axis", "wall") and args[0] != "part" else set()
+    return {args[0]} if kind in ("face", "axis", "wall", "datum") and args[0] != "part" else set()
 
 
 class _Base(BaseModel):
@@ -250,7 +258,7 @@ class _Feature(_Base):
 
     _NON_EXPR = {"id", "kind", "rationale", "status", "justification", "on", "op", "shape",
                  "anchor", "type", "thread", "seed", "mode", "dir", "dir1", "dir2", "axis",
-                 "edges", "source_callouts", "operation", "member", "side"}
+                 "edges", "source_callouts", "operation", "member", "side", "base", "tilt"}
 
     def _is_expr_field(self, path: str) -> bool:
         leaf = re.sub(r"\[\d+\]", "", path.rsplit(".", 1)[-1])
@@ -258,6 +266,60 @@ class _Feature(_Base):
 
     def refs(self) -> list[str]:
         return []
+
+
+def datum_frame(base: str, tilt: str, angle_deg: float,
+                through: tuple[float, float, float]) -> tuple[tuple[float, ...], ...]:
+    """(origin, u, v, n) of a reference plane, in global part coordinates (drawing units).
+
+    ``base`` is ``plane(front|top|right)``; its normal is n0 (+Z, +Y, +X). ``tilt`` is the global
+    signed axis the normal leans toward (perpendicular to n0), ``angle_deg`` how far (0..90):
+    ``n = cos(a) n0 + sin(a) tilt``. ``v`` is the in-plane direction that climbs the slope
+    (``-sin(a) n0 + cos(a) tilt``) and ``u = v x n``, so (u, v, n) is right-handed. A datum
+    leaning from the right plane toward +Z by 40 deg is the plane an inclined bore leaving a
+    vertical wall at 40 deg above horizontal is sketched on. Signless by construction: the
+    drawing's own angle goes in as printed, the direction is named, never a rotation sign."""
+    kind, args = parse_ref(base)
+    if kind != "plane":
+        raise ValueError(f"a datum's base must be plane(front|top|right), got {base!r}")
+    n0 = _UNIT_AXIS[_PLANE_NORMAL_AXIS[args[0]]]
+    t = tuple(_UNIT_AXIS[tilt[1]][i] * (1.0 if tilt[0] == "+" else -1.0) for i in range(3))
+    if abs(sum(n0[i] * t[i] for i in range(3))) > 1e-12:
+        raise ValueError(f"tilt {tilt} is not perpendicular to {base}'s normal")
+    a = math.radians(angle_deg)
+    c, sn = math.cos(a), math.sin(a)
+    n = tuple(c * n0[i] + sn * t[i] for i in range(3))
+    v = tuple(-sn * n0[i] + c * t[i] for i in range(3))
+    u = (v[1] * n[2] - v[2] * n[1], v[2] * n[0] - v[0] * n[2], v[0] * n[1] - v[1] * n[0])
+    return tuple(through), u, v, n
+
+
+class Datum(_Feature):
+    """A reference plane tilted off a base plane: the way to reach geometry no base plane or face
+    is parallel to (an inclined branch, a slanted boss, an oblique drilled bore). It adds no
+    material. ``through`` is a point on the plane, in GLOBAL part coordinates (it is also the
+    origin of the local (u, v) used by prisms that start on it). ``base`` is plane(front|top|right),
+    ``tilt`` the signed axis the base normal leans toward ("+Z"), ``angle`` how far in degrees (the
+    printed angle's D-ID). See :func:`datum_frame`."""
+    kind: Literal["datum"] = "datum"
+    base: str = "plane(right)"
+    tilt: str = Field(pattern=r"^[+-][XYZ]$")
+    angle: Expr
+    through: tuple[Expr, Expr, Expr]
+
+    @field_validator("base")
+    @classmethod
+    def _base(cls, v):
+        if parse_ref(v)[0] != "plane":
+            raise ValueError("datum.base must be plane(front|top|right)")
+        return v
+
+    def refs(self):
+        return [self.base]
+
+    def frame(self, dims: dict[str, float]):
+        return datum_frame(self.base, self.tilt, evaluate(self.angle, dims).value,
+                           tuple(evaluate(e, dims).value for e in self.through))
 
 
 class Prism(_Feature):
@@ -415,6 +477,49 @@ class Structural(_Feature):
         return tuple(ev(e) for e in self.start), tuple(ev(e) for e in self.end)
 
 
+def check_datum_use(f, dims: dict[str, float], datums: set[str]) -> list[Finding]:
+    """A Datum needs a tilt perpendicular to its base and an angle in (0, 90]; a feature that starts
+    on one is a prism with no offset and a finite depth, and the datum must be built (planned)."""
+    out: list[Finding] = []
+    if isinstance(f, Datum):
+        try:
+            frame = f.frame(dims)
+            ang = evaluate(f.angle, dims).value
+        except ExprError:
+            return out                                     # reported as bad_expr
+        except ValueError as e:
+            return [Finding(severity="error", code="datum_frame", feature=f.id, message=f"{f.id}: {e}")]
+        if not 0.0 < ang <= 90.0:
+            out.append(Finding(severity="error", code="datum_angle", feature=f.id,
+                               message=f"{f.id}: a datum's angle is between 0 and 90 degrees (got {ang:g}); "
+                                       "name the lean direction in tilt instead of a negative angle"))
+        return out
+    for r in f.refs():
+        if parse_ref(r)[0] != "datum":
+            continue
+        fid = parse_ref(r)[1][0]
+        if not isinstance(f, Prism):
+            out.append(Finding(severity="error", code="datum_start", feature=f.id,
+                               message=f"{f.id}: only a prism can start on a datum plane ({r})"))
+            continue
+        if fid not in datums:
+            out.append(Finding(severity="error", code="datum_missing", feature=f.id,
+                               message=f"{f.id}: {r} is not a built (planned) datum"))
+        try:
+            off = evaluate(f.offset, dims).value
+        except ExprError:
+            off = 0.0
+        if abs(off) > 1e-12:
+            out.append(Finding(severity="error", code="datum_offset", feature=f.id,
+                               message=f"{f.id}: a feature on a datum plane starts AT it (offset 0); move the "
+                                       "start by placing another datum through the new point"))
+        if f.depth == "thru":
+            out.append(Finding(severity="error", code="datum_thru", feature=f.id,
+                               message=f"{f.id}: depth 'thru' is not defined along a datum's normal; "
+                                       "give the length as an expression"))
+    return out
+
+
 def check_structural(f: Structural, dims: dict[str, float]) -> list[Finding]:
     """Zero-length line, end points off the layout plane, a profile with no library file (error),
     a size with no reference cross-section (warning: the reference can't build it)."""
@@ -445,7 +550,7 @@ def check_structural(f: Structural, dims: dict[str, float]) -> list[Finding]:
     return out
 
 
-FeatureIR = Annotated[Union[Prism, Revolve, Hole, Pattern, EdgeOp, Structural], Field(discriminator="kind")]
+FeatureIR = Annotated[Union[Prism, Revolve, Hole, Pattern, EdgeOp, Structural, Datum], Field(discriminator="kind")]
 
 
 class Frame(_Base):
@@ -487,6 +592,7 @@ class BuildPlan(_Base):
         found: list[Finding] = []
         seen: set[str] = set()
         used: set[str] = set()
+        datums = {g.id for g in self.features if isinstance(g, Datum) and g.status == "planned"}
         for f in self.features:
             if f.id in seen:
                 found.append(Finding(severity="error", code="duplicate_id", feature=f.id,
@@ -547,6 +653,8 @@ class BuildPlan(_Base):
                                          message=f"{f.id}: a tapered prism needs a depth, not 'thru'"))
             if isinstance(f, Structural) and f.status == "planned":
                 found += check_structural(f, dims)
+            if f.status == "planned":
+                found += check_datum_use(f, dims, datums)
             if isinstance(f, Pattern) and f.seed not in seen:
                 found.append(Finding(severity=soft, code="dangling_ref", feature=f.id,
                                      message=f"pattern seed {f.seed} is not an earlier feature"))

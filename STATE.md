@@ -4,6 +4,14 @@
 (independent copy, forked from the original `INDL-AILOT/mti-2d-3d` at `eea7e45` on 2026-11-15)
 **Contributors to date:** Joe Mathew (original pipeline), Brad Sandberg (repo setup), ggould / MalteseWarrior (research direction)
 
+> **2026-12-09: reference planes for inclined features (branch `ImprovementsV12`)**
+> - New IR feature `datum` (a reference plane tilted off a base plane); a prism starts on it with `on: "datum(F###)"`. The planner builds an inclined
+>   branch / oblique bore on a datum instead of marking it `unsupported`. Spec `docs/superpowers/specs/2026-12-09-reference-plane-datum-design.md`; error log E067.
+> - Live: the drawing that failed (inclined 40 deg branch on a base plate, user-supplied, `data/inputs/Demo PDFs/inclined_branch_base_plate.jpg`) now plans on a datum
+>   and builds all 15 features in SolidWorks, each volume-verified. Test report `docs/test-reports/2026-12-09-reference-planes.md`.
+> - Also fixed: a wall-face probe that missed a face trimmed by a later cut (fillet at a column foot), the containment check on a datum start, helper planes hidden after a build.
+> - Limits: holes, patterns, slot/path/tube profiles on a datum are not supported (recorded in the spec).
+
 > **2026-12-08: general-industry UI wording and GPT-6.2 Astra (branch `ImprovementsV11`)**
 > - The visible UI no longer names a company: practice findings, scoring methodology, material catalog label ("Company Materials Library"), ids and macro headers read as general industry best practice.
 >   Stored runs keep their original text on disk; it is re-worded only when served (`scoring_hub.neutral`). The MTI standards inside the pipeline are unchanged.

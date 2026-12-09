@@ -1284,3 +1284,21 @@ The full entry was kept local; add it here.
 - **API facts (type library `sldworks.tlb`, probed on 2025 SP5):** `IAnnotation.SetLeader3(LeaderStyle, LeaderSide, SmartArrowHeadStyle, Perpendicular, AllAround, Dashed)`, `SetAttachedEntities`, `GetAttachedEntityCount3`, `GetLeader`, `GetLeaderCount` exist. `IModelDoc2.InsertNote` called while a view edge is selected makes SOLIDWORKS attach a leader to it (the v8 code cleared the selection for exactly that reason).
 - **Fix:** `DrawingDoc.add_note(..., anchor_ent=edge)` selects the edge (`IEntity.Select4`), inserts the note verbatim, and reads back `GetAttachedEntityCount3() > 0` and `GetLeader()`; `reverse/anchors.py` finds the edge (a hole's circle in a view that looks along its axis; for a surface note the silhouette edge of the view nearest the source note). `fidelity.match_notes` ties each note to holes by drill diameter, C'BORE / THRU / thread wording and the model's own construction, depth and quantity; conflicts are reported (`NOTE_MODEL_CONFLICT`), never corrected. A required note without an attached leader is `DETACHED_REQUIRED_LEADER` (P0).
 - **Tests:** `test_each_machining_note_finds_its_own_holes_from_the_models_construction`, `test_a_note_that_disagrees_with_the_model_is_flagged_never_corrected`; live: all four machining notes of A001151E attached (1 entity + leader each).
+
+## E067 — Angled reference plane: `InsertRefPlane` returns a plane that is NOT tilted unless the selection marks are right (2026-12-09)
+
+- **Symptom.** `FeatureManager.InsertRefPlane(Coincident, 0, <angle>, rad, 0, 0)` on a sketch line + a base plane returned a feature in
+  most selection/constraint combinations, but the plane was identical to the base plane (its transform unchanged). Distance (8) as the
+  second constraint made it an offset instead. A first live attempt "succeeded" and was wrong.
+- **Root cause.** The angle constraint is `16`. It is missing from the `swRefPlaneReferenceConstraints_e` listing of this install
+  (Parallel 1, Perpendicular 2, Coincident 4, Distance 8, Tangent 32, ...) but accepted. It only takes effect when the hinge line is
+  selected with **mark 0** and the plane it is angled from with **mark 1** (line first), constraints `(Coincident, 0, Angle, radians)`.
+  Any other order or mark pair gives an untilted plane. Verified on SolidWorks 2025 SP5 by reading `IRefPlane.Transform`.
+- **Direction.** The rotation is right-handed about the hinge line's direction (start -> end): a line along +Y rotating the Right plane by
+  +40 deg leans its normal toward -Z. The compiler draws the hinge along `n0 x tilt`, so the normal leans toward `tilt`.
+- **Fix / rule.** `_SW.datum` (compile_solidworks.py): sketch the hinge on a plane parallel to the base through the datum origin, select
+  line (mark 0) + base plane (mark 1), `InsertRefPlane(4, 0, 16, rad, 0, 0)`, then READ BACK the plane (`IRefPlane.Transform` rows u, v, n,
+  origin): its normal must equal the plan's up to sign and the plan's origin must lie on it, otherwise undo and fail the feature. A
+  sketch on the plane maps points with `ModelToSketchTransform`, never an assumed orientation.
+- **Tests.** `tests/test_ir_datum.py` (model + CadQuery reference); the live SolidWorks build of `tests/golden/ir/datum_branch.json` and of
+  the user's inclined-branch drawing: `docs/test-reports/2026-12-09-reference-planes.md`.

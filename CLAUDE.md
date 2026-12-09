@@ -300,6 +300,18 @@ Hard rules learned (see `docs/solidflow-upgrades/api_validation.md`):
     document that was saved as a template. A dimension is `covered` only after its read-back value matches the exact model-space geometry in the view plane.
     Tolerances, finish, threads and datum intent are never invented: they become `review_required` items. Output is always `PRELIMINARY / FOR REVIEW`.
 
+## v12 additions (2026-12-09): reference planes for inclined features
+
+Spec: `docs/superpowers/specs/2026-12-09-reference-plane-datum-design.md`; error log E067. An inclined or oblique feature is **never
+"unsupported"**: the planner builds a `datum` (reference plane) square to its axis and sketches the feature on it
+(`"on": "datum(F###)"`). Rules:
+
+- **A datum is signless**: `base` plane + named `tilt` axis + `angle` in (0, 90] degrees; never a rotation sign.
+- **A feature on a datum** is a prism (circle/rect/polygon) with offset 0 and a finite depth along the plane's +normal, (u, v) local to the
+  plane. No `thru`, no patterns, no holes. Gate 1 rejects violations (`datum_*` codes).
+- **SolidWorks** builds the plane as a designer would (hinge line mark 0 + base plane mark 1, `InsertRefPlane(4, 0, 16, rad, 0, 0)`) and
+  READS IT BACK (normal, origin); a wrong plane is undone and the feature fails honestly. Never trust the return value (E067).
+
 ## v9 additions (2026-12-02): weldments
 
 Docs: `docs/weldments/` (README, API, ARCHITECTURE_DECISIONS, MIGRATION_MATRIX, TEST_REPORT). Code: `pipeline/weldments/`, `weldment_run.py`, `FINAL_UI/server/weldments_api.py`.

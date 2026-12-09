@@ -541,7 +541,7 @@ def check_containment(plan: BuildPlan, dims: dict[str, float], feature_map: dict
             continue
         st = starts.get(f.id)
         depth = _val(f.depth, dims)
-        if not st or "axis" not in st or depth is None:
+        if not st or st.get("axis") is None or depth is None:   # a datum start has no global axis
             continue
         a = st["axis"]
         c0, c1 = sorted((st["coord"], st["coord"] + st.get("dir", 1) * depth))

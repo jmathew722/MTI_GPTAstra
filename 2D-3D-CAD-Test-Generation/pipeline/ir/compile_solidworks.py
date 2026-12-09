@@ -36,7 +36,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from pipeline.ir.expr import evaluate
-from pipeline.ir.model import BuildPlan, EdgeOp, Hole, Pattern, Prism, Revolve, Structural, parse_ref
+from pipeline.ir.model import BuildPlan, Datum, EdgeOp, Hole, Pattern, Prism, Revolve, Structural, parse_ref
 from utils.logger import get_logger
 
 log = get_logger()
@@ -244,6 +244,7 @@ class _SW:
         self.cosmetic_threads = False
         self.weldment_feature = None         # the Weldment feature (weldment plans only)
         self.member_count: dict[str, int] = {}   # bodies named so far per member (B-1, B-2)
+        self.datum_planes: dict[str, dict] = {}  # reference planes built by Datum features (frame in model space)
 
     # ---------------------------------------------------------------- utils --
     def n(self, expr) -> float:
@@ -533,6 +534,10 @@ class _SW:
     def prism(self, f: Prism, shift: Vec = (0.0, 0.0, 0.0), flip: Optional[bool] = None) -> SwFeatureResult:
         """Build a prism; ``shift`` (IR units) and a fixed ``flip`` are used for pattern copies."""
         st = self.fmap["starts"][f.id]
+        if st.get("datum"):
+            if flip is not None or any(shift):
+                return SwFeatureResult(f.id, "failed", note="a pattern of a feature on a datum plane is not supported")
+            return self.prism_on_datum(f, st)
         axis, coord, d = st["axis"], st["coord"], st["dir"]
         ai = "XYZ".index(axis)
         coord += shift[ai] - self.shift[ai]
@@ -658,6 +663,136 @@ class _SW:
                     return res
             return res
         return self.with_retry(f.id, make)
+
+    # ----------------------------------------------------------- datum --
+    def _select_plane_marked(self, name: str, mark: int) -> bool:
+        """Append a base plane to the selection with a selection mark (InsertRefPlane reads the marks:
+        the hinge line 0, the plane it is angled from 1). Falls back to the plane's tree position."""
+        from pipeline.solidworks_builder import PLANE_TREE_INDEX, _g, _null_dispatch
+        if self.doc.Extension.SelectByID2(name, "PLANE", 0.0, 0.0, 0.0, True, mark, _null_dispatch(), 0):
+            return True
+        want, seen, feat = PLANE_TREE_INDEX.get(name, 0), 0, _g(self.doc, "FirstFeature")
+        while want and feat is not None:
+            if _g(feat, "GetTypeName2") == "RefPlane":
+                seen += 1
+                if seen == want:
+                    return bool(feat.Select2(True, mark))
+            feat = _g(feat, "GetNextFeature")
+        return False
+
+    def datum(self, f: Datum) -> SwFeatureResult:
+        """A reference plane tilted off a base plane (IR ``datum``), the way to reach geometry no base
+        plane or face is parallel to. Built as a SolidWorks designer would: sketch a hinge line through
+        the plane's origin on a plane parallel to the base, then Insert > Reference Geometry > Plane
+        with the line (Coincident) and the base plane (Angle). The line runs along n0 x tilt so the
+        right-hand rotation leans the normal toward ``tilt``; the result is read back (normal, and
+        that the origin lies on it) and never trusted from the return value (hard rule 16)."""
+        from pipeline.solidworks_builder import _g, _null_dispatch, typed
+        origin, u, v, n = f.frame(self.dims)
+        base_axis_letter = {"front": "Z", "top": "Y", "right": "X"}[parse_ref(f.base)[1][0]]
+        ai = "XYZ".index(base_axis_letter)
+        n0 = [0.0, 0.0, 0.0]
+        n0[ai] = 1.0
+        t = [{"X": (1, 0, 0), "Y": (0, 1, 0), "Z": (0, 0, 1)}[f.tilt[1]][i] * (1 if f.tilt[0] == "+" else -1)
+             for i in range(3)]
+        hinge = (n0[1] * t[2] - n0[2] * t[1], n0[2] * t[0] - n0[0] * t[2], n0[0] * t[1] - n0[1] * t[0])
+        plane, sign = self.pm.plane_for_ir_axis(base_axis_letter)
+        err = self.sketch_at(plane, self.local(origin)[ai] * self.k * sign)
+        if err:
+            return SwFeatureResult(f.id, "failed", note=err)
+        L = 0.01 / self.k    # a 10 mm hinge segment
+        (x1, y1) = self.pt(plane, origin)
+        (x2, y2) = self.pt(plane, tuple(origin[i] + L * hinge[i] for i in range(3)))
+        sm = self.doc.SketchManager
+        if not sm.CreateLine(x1, y1, 0, x2, y2, 0):
+            sm.InsertSketch(True)
+            return SwFeatureResult(f.id, "failed", note="could not sketch the datum's hinge line")
+        sm.InsertSketch(True)
+        sk_name = _g(typed(self.doc.FeatureByPositionReverse(0), "IFeature"), "Name")
+        self.doc.ClearSelection2(True)
+        ok_line = self.doc.Extension.SelectByID2(f"Line1@{sk_name}", "EXTSKETCHSEGMENT", 0.0, 0.0, 0.0, False, 0,
+                                                 _null_dispatch(), 0)
+        if not (ok_line and self._select_plane_marked(plane, 1)):
+            return SwFeatureResult(f.id, "failed", note=f"could not select the hinge line and {plane} for the datum")
+        angle = math.radians(self.n(f.angle))
+        if self.doc.FeatureManager.InsertRefPlane(REFPLANE_COINCIDENT, 0.0, REFPLANE_ANGLE, angle, 0, 0.0) is None:
+            return SwFeatureResult(f.id, "failed", note="InsertRefPlane refused the angled datum plane")
+        feat = typed(self.doc.FeatureByPositionReverse(0), "IFeature")
+        if feat.GetTypeName2() != "RefPlane":
+            return SwFeatureResult(f.id, "failed", note=f"expected the new reference plane, got {feat.GetTypeName2()}")
+        arr = typed(typed(feat.GetSpecificFeature2(), "IRefPlane").Transform, "IMathTransform").ArrayData
+        u_m, v_m, n_m, t_m = tuple(arr[0:3]), tuple(arr[3:6]), tuple(arr[6:9]), tuple(arr[9:12])
+        want_n = self.pm.to_model(n)
+        along = _dot(n_m, want_n)
+        o_m = self.pm.to_model(tuple(c * self.k for c in self.local(origin)))
+        off_plane = abs(_dot(tuple(o_m[i] - t_m[i] for i in range(3)), n_m))
+        if abs(abs(along) - 1.0) > 1e-6 or off_plane > 1e-6:
+            self.doc.EditUndo2(1)
+            return SwFeatureResult(f.id, "failed",
+                                   note=f"the datum plane read back wrong (normal . wanted = {along:.4f}, "
+                                        f"origin {off_plane * 1000:.4f} mm off the plane)")
+        self.datum_planes[f.id] = {"feat": feat, "origin": origin, "u": u, "v": v, "n": n,
+                                   "reversed": along < 0}
+        self.doc.ClearSelection2(True)
+        return SwFeatureResult(f.id, "built",
+                               note=f"datum plane {self.n(f.angle):g} deg off {f.base} toward {f.tilt}"
+                                    + (" (normal opposes the plan's; extrusion direction corrected)" if along < 0 else ""))
+
+    def prism_on_datum(self, f: Prism, st: dict) -> SwFeatureResult:
+        """A prism sketched on a datum plane. Its (u, v) are local to the plane, so every point is
+        mapped plan -> model -> the plane's own sketch frame through ModelToSketchTransform (never an
+        assumed axis orientation). Add and cut run along the plan's +normal for the finite depth."""
+        from pipeline.solidworks_builder import _g, com_doubles, typed
+        dp = self.datum_planes.get(st["datum"])
+        if dp is None:
+            return SwFeatureResult(f.id, "failed", note=f"datum {st['datum']} was not built in SolidWorks")
+        self.doc.ClearSelection2(True)
+        dp["feat"].Select2(False, 0)
+        sm = self.doc.SketchManager
+        sm.InsertSketch(True)
+        sk = typed(sm.ActiveSketch, "ISketch")
+        xf = sk.ModelToSketchTransform
+        mu = typed(_g(self.app, "GetMathUtility"), "IMathUtility")
+
+        def at(du: float, dv: float) -> tuple[float, float]:
+            ir = tuple(dp["origin"][i] + du * dp["u"][i] + dv * dp["v"][i] for i in range(3))
+            m = self.pm.to_model(tuple(c * self.k for c in self.local(ir)))
+            a = typed(typed(mu.CreatePoint(com_doubles(*m)), "IMathPoint").MultiplyTransform(xf), "IMathPoint").ArrayData
+            return a[0], a[1]
+
+        p = f.profile
+        pu = self.n(p.u) if hasattr(p, "u") else 0.0
+        pv = self.n(p.v) if hasattr(p, "v") else 0.0
+        if p.shape == "circle":
+            cx, cy = at(pu, pv)
+            sm.CreateCircleByRadius(cx, cy, 0, self.n(p.d) * self.k / 2)
+        elif p.shape == "rect":
+            w, h = self.n(p.w), self.n(p.h)
+            u0, v0 = (pu - w / 2, pv - h / 2) if p.anchor == "center" else (pu, pv)
+            pts = [at(u0, v0), at(u0 + w, v0), at(u0 + w, v0 + h), at(u0, v0 + h)]
+            for a, b in zip(pts, pts[1:] + pts[:1]):
+                sm.CreateLine(a[0], a[1], 0, b[0], b[1], 0)
+        elif p.shape == "polygon":
+            pts = [at(self.n(a), self.n(b)) for a, b in p.points]
+            for a, b in zip(pts, pts[1:] + pts[:1]):
+                sm.CreateLine(a[0], a[1], 0, b[0], b[1], 0)
+        else:
+            sm.InsertSketch(True)
+            return SwFeatureResult(f.id, "failed", note=f"profile {p.shape} is not compiled on a datum plane yet "
+                                                        "(circle, rect, polygon are)")
+        sm.InsertSketch(True)
+        depth = self.n(f.depth) * self.k
+        # FeatureExtrusion3 runs along the sketch normal, FeatureCut4 opposite to it (see prism)
+        want_reverse = dp["reversed"] != (f.op == "cut")
+        merge = not is_member(f)
+
+        def make(fl, end=None):
+            return self.extrude(cut=f.op == "cut", reverse=want_reverse != fl, depth=depth, start=0.0,
+                                thru=False, end=end, merge=merge)
+
+        res = self.with_retry(f.id, make)
+        res.note = (res.note + "; " if res.note else "") + f"on datum {st['datum']}"
+        return res
 
     def track_drift(self, fids: list[str]) -> None:
         """After a feature (built or not): how far the part is from the reference state."""
@@ -1805,6 +1940,7 @@ def csink_profile(center: tuple[float, float], axis: str, coord: float, into: in
 
 
 SLOT_STRAIGHT, SLOT_CENTER_TO_CENTER = 0, 0
+REFPLANE_ANGLE = 16   # InsertRefPlane's angle constraint (absent from swconst's enum, but accepted; verified live on SW 2025 SP5, 2026-12-09)
 REFPLANE_PERPENDICULAR, REFPLANE_COINCIDENT, REFPLANE_DISTANCE, REFPLANE_FLIP = 2, 4, 8, 256   # swRefPlaneReferenceConstraints_e (swconst.tlb)   # swSketchSlotCreationType_line, swSketchSlotLengthType_CenterCenter
 BAD_SKETCH_STATUS = (4, 5, 6)   # swConstrainedStatus_e: over-constrained, no / invalid solution
 FULLY_CONSTRAINED = 3           # swConstrainedStatus_e
@@ -2045,6 +2181,28 @@ def origin_centered(bbox: list[float], tol_m: float = 1e-6) -> bool:
     return all(abs(bbox[i] + bbox[i + 3]) / 2 <= tol_m for i in range(3))
 
 
+def hide_helper_planes(doc) -> int:
+    """Hide every reference plane after the three base planes (start-depth offsets, datum hinge planes and
+    the datum planes themselves): they stay in the feature tree, but a finished part must not wear them.
+    Best effort; returns how many were hidden."""
+    from pipeline.solidworks_builder import _g
+    n, seen, feat = 0, 0, _g(doc, "FirstFeature")
+    try:
+        doc.ClearSelection2(True)
+        while feat is not None:
+            if _g(feat, "GetTypeName2") == "RefPlane":
+                seen += 1
+                if seen > 3 and feat.Select2(True, 0):
+                    n += 1
+            feat = _g(feat, "GetNextFeature")
+        if n:
+            doc.BlankRefGeom()
+        doc.ClearSelection2(True)
+    except Exception as e:     # noqa: BLE001 - cosmetic only
+        log.warning("could not hide helper planes: %s", e)
+    return n
+
+
 def compile_solidworks(sw_app, plan: BuildPlan, dims: dict[str, float], fmap: dict[str, Any],
                        out_dir: Path, template: Optional[str] = None,
                        pmap: Optional[PlaneMap] = None, progress=None,
@@ -2156,6 +2314,7 @@ def compile_solidworks(sw_app, plan: BuildPlan, dims: dict[str, float], fmap: di
         ext = sorted((bb[i + 3] - bb[i]) / sw.k for i in range(3))
         ref = sorted(fmap["bbox"][i + 3] - fmap["bbox"][i] for i in range(3))
         sw.report.bbox_ok = all(abs(a - b) <= 1e-4 * max(1.0, b) for a, b in zip(ext, ref))
+    hide_helper_planes(sw.doc)             # offset / datum construction planes: kept in the tree, not drawn over the part
     sw.doc.SketchManager.AddToDB = False   # hand the part back with normal sketch behaviour
     _close_open_sketch(sw.doc)             # never export mid-sketch-edit (would mesh the sketch plane, not the solid)
     _g(sw.doc, "EditRebuild3")             # the exported mesh must reflect the finished, fully-resolved part

@@ -26,7 +26,7 @@ from typing import Any, Optional
 
 import cadquery as cq
 
-from pipeline.ir.model import CSINK_ANGLE_DEFAULT, edge_selector, parse_edge_query, parse_ref
+from pipeline.ir.model import CSINK_ANGLE_DEFAULT, datum_frame, edge_selector, parse_edge_query, parse_ref
 
 AXES = {"X": (1.0, 0.0, 0.0), "Y": (0.0, 1.0, 0.0), "Z": (0.0, 0.0, 1.0)}
 BOOL_FUZZY_MM = 0.01   # fuzzy tolerance for cuts (10 um, far below any drawing tolerance; E033)
@@ -99,6 +99,7 @@ class Model:
         self.cut_ops: set[str] = set()
         self.edge_points: dict[str, list[list[float]]] = {}
         self.skipped: dict[str, str] = {}
+        self.datums: dict[str, dict] = {}         # reference planes built by Datum features (mm)
         self.starts: dict[str, dict] = {}         # resolved start plane per prism/hole (drawing units)
         self.volume_after: dict[str, float] = {}  # solid volume after each feature (drawing units^3)
         self.base: Optional[dict] = None          # the first body (MTI: the origin centers on it)
@@ -189,17 +190,10 @@ class Model:
         return 4 * max(bb.xlen, bb.ylen, bb.zlen, 1.0)
 
     # -------------------------------------------------------------- prism --
-    @_guarded
-    def prism(self, fid: str, *, on: str, offset: float, profile: dict, depth, op: str,
-              member: str = "", taper: float = 0.0, side: str = "inside") -> None:
-        if member:
-            self.member_of[fid] = member
-        axis, coord, outward = self._start(on, offset)
-        is_face0 = parse_ref(on)[0] == "face"
-        self.starts[fid] = {"axis": axis, "coord": round(coord / self.k, 9),
-                            "dir": (outward if (op == "add" or not is_face0) else -outward),
-                            "thru": depth == "thru"}
-        wp = self._workplane(axis, coord)
+    def _draw_profile(self, wp, fid: str, profile: dict, axis_coord: Optional[tuple[str, float]]):
+        """Draw ``profile`` on the workplane ``wp``; (u, v) are the workplane's own coordinates.
+        ``axis_coord`` = (axis, coord) of a base-plane start (a circle then records its axis for
+        patterns); None on a datum plane."""
         k = self.k
         shape = profile["shape"]
         if shape == "rect":
@@ -207,7 +201,8 @@ class Model:
                 profile["w"] * k, profile["h"] * k, centered=profile["anchor"] == "center")
         elif shape == "circle":
             wp = wp.center(profile["u"] * k, profile["v"] * k).circle(profile["d"] * k / 2)
-            self.axes[fid] = (self._point(axis, coord, profile["u"] * k, profile["v"] * k), axis)
+            if axis_coord is not None:
+                self.axes[fid] = (self._point(axis_coord[0], axis_coord[1], profile["u"] * k, profile["v"] * k), axis_coord[0])
         elif shape == "slot":
             wp = wp.center(profile["u"] * k, profile["v"] * k).slot2D(
                 (profile["length"] + profile["width"]) * k, profile["width"] * k, profile["angle"])
@@ -238,6 +233,58 @@ class Model:
             wp = wp.center(cu * k, cv * k).rect(w * k, h * k).rect((w - 2 * t) * k, (h - 2 * t) * k)
         else:
             raise CompileError(f"{fid}: unknown profile {shape}")
+        return wp
+
+    # --------------------------------------------------------------- datum --
+    @_guarded
+    def datum(self, fid: str, *, base: str, tilt: str, angle: float, through: tuple) -> None:
+        """A reference plane tilted off a base plane (IR ``datum``; see model.datum_frame). Adds no
+        material: later prisms start on it (``on='datum(F###)'``), sketching in its local (u, v)."""
+        origin, u, v, n = datum_frame(base, tilt, angle, tuple(through))
+        self.datums[fid] = {"origin": tuple(c * self.k for c in origin), "u": u, "v": v, "n": n,
+                            "base": base, "tilt": tilt, "angle": angle,
+                            "through": tuple(through)}
+        self.notes[fid] = f"datum plane {angle:g} deg off {base} toward {tilt}"
+
+    def _datum_plane(self, ref: str) -> dict:
+        fid = parse_ref(ref)[1][0]
+        if fid not in self.datums:
+            raise CompileError(f"ref to datum {fid}, which was not built or was skipped")
+        return self.datums[fid]
+
+    def _prism_on_datum(self, fid: str, on: str, offset: float, profile: dict, depth, op: str,
+                        taper: float, side: str) -> None:
+        """A prism sketched on a datum plane: (u, v) are local to the plane, add and cut both go along
+        the plane's +normal for ``depth`` (a finite length; there is no 'thru' along a tilted axis)."""
+        d = self._datum_plane(on)
+        if abs(offset) > 1e-12:
+            raise CompileError(f"{fid}: a feature on a datum plane starts at it (offset 0)")
+        if depth == "thru":
+            raise CompileError(f"{fid}: depth 'thru' is not defined along a datum's normal")
+        if taper or side != "inside":
+            raise CompileError(f"{fid}: taper / outside cuts are not supported on a datum plane")
+        k = self.k
+        wp = cq.Workplane(cq.Plane(origin=d["origin"], xDir=d["u"], normal=d["n"]))
+        wp = self._draw_profile(wp, fid, profile, None)
+        tool = wp.extrude(depth * k).val()
+        self.starts[fid] = {"datum": parse_ref(on)[1][0], "axis": None, "coord": 0.0, "dir": 1,
+                            "thru": False}
+        self._apply(fid, tool, op)
+
+    @_guarded
+    def prism(self, fid: str, *, on: str, offset: float, profile: dict, depth, op: str,
+              member: str = "", taper: float = 0.0, side: str = "inside") -> None:
+        if member:
+            self.member_of[fid] = member
+        if parse_ref(on)[0] == "datum":
+            return self._prism_on_datum(fid, on, offset, profile, depth, op, taper, side)
+        axis, coord, outward = self._start(on, offset)
+        is_face0 = parse_ref(on)[0] == "face"
+        self.starts[fid] = {"axis": axis, "coord": round(coord / self.k, 9),
+                            "dir": (outward if (op == "add" or not is_face0) else -outward),
+                            "thru": depth == "thru"}
+        wp = self._draw_profile(self._workplane(axis, coord), fid, profile, (axis, coord))
+        k = self.k
         # From a face: add goes outward, cut goes into the material. From a base plane
         # there is no "outward", so both go along +normal (offset sets the start).
         is_face = parse_ref(on)[0] == "face"
@@ -490,8 +537,18 @@ class Model:
                     continue
                 if radius is not None and not _has_radius(f, radius):
                     continue
-                c = f.positionAt(0.5, 0.5)   # on the surface; a revolved face's Center() is on the axis
-                if cq.Vertex.makeVertex(c.x, c.y, c.z).distance(tool) < TOL * 10:
+                # Two probes, either may land on the tool: positionAt (on the surface; a revolved face's
+                # Center() is on the axis) and the middle of the face's own UV bounds. positionAt can
+                # fall OUTSIDE a face a later cut trimmed (the foot of a column split by a neck cut,
+                # inclined_branch_base_plate F013 2026-12-09: z 18.55 for a face spanning 19.05-44.45).
+                probes = [f.positionAt(0.5, 0.5)]
+                try:
+                    u0, u1, v0, v1 = f._uvBounds()
+                    p = f._geomAdaptor().Value((u0 + u1) / 2, (v0 + v1) / 2)
+                    probes.append(cq.Vector(p.X(), p.Y(), p.Z()))
+                except Exception:   # noqa: BLE001 - a surface type without bounds keeps the first probe
+                    pass
+                if any(cq.Vertex.makeVertex(c.x, c.y, c.z).distance(tool) < TOL * 10 for c in probes):
                     out.append(f)
             if radius is not None and any(f.geomType() == "CYLINDER" for f in out):
                 out = [f for f in out if f.geomType() == "CYLINDER"]   # cone rims only as a fallback
@@ -674,6 +731,8 @@ class Model:
             "holes": self.measure_holes(),
             "edge_points": self.edge_points,
             "starts": self.starts,
+            "datums": {fid: {k2: v for k2, v in d.items() if k2 in ("base", "tilt", "angle", "through")}
+                       for fid, d in self.datums.items()},
             "volume_after": self.volume_after,
             "base": self.base,
         }
