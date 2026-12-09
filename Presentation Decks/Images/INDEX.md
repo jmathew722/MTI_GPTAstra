@@ -1,0 +1,54 @@
+# Presentation images (Solid Flow UI, 1920x1080, taken 2026-12-09)
+
+Screenshots of the live UI at http://127.0.0.1:8200. Part 25207 is the inclined-branch demo part (fidelity 97.5). _full = full-page capture, hero_ = tight crops for slides.
+
+- 01_home
+- 02_workspace_empty
+- 03_scoring_overview
+- 04_scoring_overview_full
+- 05_scoring_results_table
+- 06_scoring_results_table_full
+- 07_scoring_methodology
+- 08_scoring_methodology_full
+- 09_scoring_worked_example
+- 10_scoring_worked_example_full
+- 11_scoring_part_detail_A001211E
+- 12_scoring_part_detail_A001211E_full
+- 13_projects
+- 14_pipeline_results
+- 15_recent_files
+- 16_weldments
+- 17_weldment_results
+- 18_three_d_to_two_d
+- 19_help
+- 20_settings
+- 21_results_25207_overview
+- 22_results_25207_extraction
+- 23_results_25207_resolved_extraction
+- 24_results_25207_build_plan
+- 25_results_25207_verification
+- 26_results_25207_material
+- 27_results_25207_engineering_flags
+- 28_results_25207_model_check
+- 29_results_25207_must_meet_specs
+- 30_results_25207_macros
+- 31_results_25207_files
+- 32_results_25207_cost
+- 33_results_25207_console
+- 34_results_25207_events
+- 35_results_25207_scoring_rubric
+- 36_workspace_25207_loaded
+- 37_workspace_25207_loaded_full
+- 38_hero_3d_model_STL_25207
+- 39_hero_2d_drawing_markup_25207
+- 40_hero_3d_view_front_25207
+- 41_hero_3d_view_top_25207
+- 42_hero_3d_view_right_25207
+- 43_workspace_drawing_overview_25207
+- 44_workspace_results_drawer_open_25207
+- 45_scoring_detail_25207
+- 46_scoring_detail_25207_full
+- 47_scoring_part_results_table_top
+- 48_three_d_to_two_d_run_open
+- 49_three_d_to_two_d_run_open_full
+- 50_weldment_results_page
