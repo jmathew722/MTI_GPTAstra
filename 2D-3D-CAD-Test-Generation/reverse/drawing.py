@@ -225,8 +225,12 @@ class DrawingDoc:
         if "iso" in r and views.get("iso"):
             iso_sc = float(self.plan.get("iso_scale") or sc)
             self.add_base("iso", views["iso"], ctr("iso"), iso_sc)
+            x0, y0, x1, y1 = r["iso"]
+            if planner.dq_layout_on():
+                snapped = self.snap_iso_top_right()
+                if snapped:
+                    x0, y0, x1, y1 = snapped
             if abs(iso_sc - sc) > 1e-9:       # a view at a different scale is labelled, per drafting practice
-                x0, y0, x1, y1 = r["iso"]
                 self.note(f"ISOMETRIC  SCALE {_ratio(iso_sc)}", x0 + 0.003, y0 + 0.003)
         for ev in extra:
             self.add_base(ev["role"], ev["sw_view"], ev["center"], float(ev.get("scale") or sc))
@@ -235,6 +239,32 @@ class DrawingDoc:
         except Exception:      # noqa: BLE001
             pass
         return {k: [round(x, 6) for x in self.s.typed(v, "IView").GetOutline()] for k, v in self.views.items()}
+
+    def snap_iso_top_right(self) -> Optional[list[float]]:
+        """DQ01 repair: the isometric's REAL outline (the planner only estimates it) is moved so its top-right corner sits ``DQ_ISO_INSET`` inside the usable
+        area's top-right corner.  The shift is undone if it would overlap another view or the title block.  Returns the final outline (sheet m), or None."""
+        v = self.views.get("iso")
+        if v is None:
+            return None
+        T = self.s.typed
+        tv = T(v, "IView")
+        try:
+            o = [float(x) for x in tv.GetOutline()]
+            ux0, uy0, ux1, uy1 = self.plan["regions_m"]["usable"]
+            dx, dy = (ux1 - planner.DQ_ISO_INSET) - o[2], (uy1 - planner.DQ_ISO_INSET) - o[3]
+            px, py = [float(c) for c in tv.Position]
+            tv.Position = com_doubles(px + dx, py + dy)
+            n = [float(x) for x in tv.GetOutline()]
+            keep = [self.plan["regions_m"]["title_block"]] + [[float(x) for x in T(w, "IView").GetOutline()] for k, w in self.views.items() if k != "iso"]
+            bad = any(n[0] < k[2] and k[0] < n[2] and n[1] < k[3] and k[1] < n[3] for k in keep) or n[0] < ux0 or n[2] > ux1 or n[1] < uy0 or n[3] > uy1
+            if bad:
+                tv.Position = com_doubles(px, py)
+                self.warnings.append("isometric could not be snapped to the top-right corner without overlap; left at the planned position")
+                return [float(x) for x in tv.GetOutline()]
+            return n
+        except Exception as e:      # noqa: BLE001 - the DQ01 gate re-measures the saved drawing; a failed snap is reported there
+            self.warnings.append(f"isometric snap failed: {type(e).__name__}: {e}")
+            return None
 
     def set_hidden_lines(self, role: str, visible: bool) -> dict:
         """Hidden lines of ONE view: visible (swHIDDEN_GREYED = 1, dashed) or removed (swHIDDEN = 2).  The mode is read back; the view is never given

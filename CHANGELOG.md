@@ -1,5 +1,11 @@
 # Changelog
 
+## v14 (2026-12-10, branch `Improvementsv13`): drawing-quality hard gates DQ01-DQ08 (3D -> 2D)
+- **Added:** `reverse/drawing_quality.py` (eight mandatory gates on the reopened drawing + exported PDF; unmeasured = fail; no aggregate score), `drawing_quality.json` + defect overlay PNG, UI "Drawing quality" card, production block in `engine._publish`.
+- **Changed:** planner anchors the isometric in the top-right corner of sheet 1 and centres the orthographic group (`SOLIDFLOW_DQ_LAYOUT=0` restores the old layout); sections slide along their parent alignment and keep their label on the sheet; reopen read-back records outline / display mode / orientation per view.
+- **Measured (6 live parts):** parts passing all gates 0 -> 1, blocking defects 86 -> 56; five parts remain BLOCKED (dimension lines through text, hole-depth callouts, lane width). Report `docs/solidflow-upgrades/iso-3d-to-2d/V3_FINAL_REPORT.md`.
+- **Tests:** `tests/test_drawing_quality.py` (36). Flags: `SOLIDFLOW_DQ_GATES`, `SOLIDFLOW_DQ_LAYOUT`.
+
 ## v10.3 (2026-12-08, branch `ImprovementsV10`): download the Engineering Markup as a PDF (plan `docs/product/engineering-markup-pdf-plan.md`)
 - **Added (UI):** a "download as PDF" control for the automatic Engineering Markup in three places: the 2D Drawing toolbar, the Export card ("Engineering markup (PDF)") and Results > Drawing flags ("Download markup as PDF"). Enabled only when a marked PDF exists; otherwise disabled with the reason (no flags, stale drawing revision, failed generation, not generated yet). `features/markuppdf.js`, pure state in `logic/markupview.js` (`pdfAction`, `pdfName`).
 - **Added (API):** `GET /api/parts/{session}/{part}/engineering-markup.pdf?download=true` sends an attachment named `<part>_engineering_markup.pdf`; the PDF is a copy with a provenance footer (PRELIMINARY / FOR REVIEW, part, run, drawing hash, generated/exported time, page n of N) and metadata; the stored artifact is untouched. 404 carries a reason in `detail`; a corrupt stored PDF is a 500. `pipeline.engineering_markup.export_pdf_bytes` / `pdf_filename`.

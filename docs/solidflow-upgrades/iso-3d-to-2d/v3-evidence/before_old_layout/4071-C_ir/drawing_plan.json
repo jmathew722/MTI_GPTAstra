@@ -1,0 +1,157 @@
+{
+  "profile": "us_third_angle_inch_c",
+  "projection": "third",
+  "units": "inch",
+  "sheet_size": "ANSI_C",
+  "paper": "ANSI C (22x17 in)",
+  "front_view": "*Top",
+  "views": {
+    "front": "*Top",
+    "top": "*Back",
+    "right": "*Right",
+    "iso": "*Isometric"
+  },
+  "scale": {
+    "num": 1,
+    "den": 1,
+    "label": "1:1"
+  },
+  "scale_fits": true,
+  "rects_m": {
+    "front": [
+      0.0487,
+      0.09199,
+      0.20775,
+      0.20659
+    ],
+    "top": [
+      0.0487,
+      0.25159,
+      0.20775,
+      0.312215
+    ],
+    "right": [
+      0.25275,
+      0.09199,
+      0.313375,
+      0.20659
+    ],
+    "iso": [
+      0.418366,
+      0.308104,
+      0.52995,
+      0.40295
+    ]
+  },
+  "iso_scale": 0.5,
+  "regions_m": {
+    "sheet": [
+      0,
+      0,
+      0.5588,
+      0.4318
+    ],
+    "usable": [
+      0.0127,
+      0.00635,
+      0.55245,
+      0.42545
+    ],
+    "title_block": [
+      0.38735,
+      0.00635,
+      0.55245,
+      0.04699
+    ],
+    "notes": [
+      0.28575,
+      0.00635,
+      0.38735,
+      0.04699
+    ]
+  },
+  "sheets": [
+    {
+      "index": 1,
+      "name": "Sheet1",
+      "contents": [
+        "front",
+        "top",
+        "right",
+        "iso"
+      ]
+    }
+  ],
+  "needs_section": false,
+  "bbox_m": [
+    0.14604999999999999,
+    0.047624999999999994,
+    0.1016
+  ],
+  "hole_axes": {
+    "x": 2,
+    "y": 8,
+    "z": 1
+  },
+  "notes": [
+    "The isometric view is shown at a smaller scale (0.5) than the orthographic views; it is labelled on the sheet."
+  ],
+  "basis": "front chosen for the largest silhouette (ties: the model's own Front); scale = largest standard scale that fits without collisions",
+  "extra_views": [
+    {
+      "role": "extra_front",
+      "sw_view": "*Front",
+      "center": [
+        0.450425,
+        0.23763749999999986
+      ],
+      "fits": true,
+      "rect": [
+        0.3709,
+        0.207325,
+        0.52995,
+        0.26795
+      ],
+      "scale": 1.0
+    }
+  ],
+  "sections": [
+    {
+      "label": "A",
+      "parent": "front",
+      "hole_ids": [
+        "H004",
+        "H005"
+      ],
+      "fits": true,
+      "role": "section_A",
+      "scale": 1.0,
+      "name": "Section View A-A",
+      "cut": {
+        "axis": "y",
+        "entry_side": "+",
+        "cut_along": "x",
+        "at_axis": "z",
+        "at_m": -0.026034999999999996
+      }
+    },
+    {
+      "label": "B",
+      "parent": "right",
+      "hole_ids": [
+        "H001"
+      ],
+      "fits": true,
+      "role": "section_B",
+      "scale": 0.5,
+      "name": "Section View B-B",
+      "cut": {
+        "axis": "x",
+        "entry_side": "+",
+        "cut_along": "y",
+        "at_axis": "z",
+        "at_m": -0.022224999999999998
+      }
+    }
+  ]
+}

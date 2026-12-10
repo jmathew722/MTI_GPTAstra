@@ -44,7 +44,7 @@ def analyse(plan: dict, inventory: dict) -> dict:
     ref_fixed = bool((plan.get("reference_layout") or {}).get("applied")) or cur.get("basis") == "explicit"
 
     def at(s: float):
-        lay = P.layout_at_scale(front, ext, s, proj, regions)
+        lay = P.layout_at_scale(front, ext, s, proj, regions, dq=P.dq_layout_on() and not ref_fixed)
         return None if lay is None else {"ratio": s, "utilisation": round(_utilisation(lay["rects"], regions), 4)}
 
     fits_all = [(n, d, r) for n, d in FINE_LADDER if (r := at(n / d))]

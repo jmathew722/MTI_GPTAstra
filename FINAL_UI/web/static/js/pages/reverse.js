@@ -502,6 +502,29 @@
     if (links.length) wrap.append(h('div', { class: 'rv-exp-b', role: 'group', 'aria-label': 'Fidelity downloads' }, links));
   }
 
+  /** Drawing Quality: the eight mandatory hard gates DQ01-DQ08 (reverse/drawing_quality.py). There is no blended score: one failed or unmeasured gate blocks production
+      export, and the card says so. Shown whenever the run produced drawing_quality (flag SOLIDFLOW_DQ_GATES, default on). */
+  function dqBlock(wrap, p, j) {
+    var dq = p.drawing_quality;
+    if (!dq) return;
+    var ok = !!dq.production_ready, gates = dq.gates || [];
+    wrap.append(h('h3', { class: 'sub-h', text: 'Drawing quality' }));
+    wrap.append(h('div', { class: 'rv-card', id: 'rv-dq' },
+      h('span', { class: 'rv-st', 'data-state': ok ? 'succeeded' : 'failed' }, ok ? 'All 8 mandatory gates passed' : 'Production export blocked'),
+      h('p', { class: 'reason', text: ok ? 'Every mandatory drawing-quality gate (DQ01-DQ08) passed on measured evidence. The drawing is still PRELIMINARY / FOR REVIEW: this is not manufacturing approval.'
+        : 'Failed or unmeasured gate(s): ' + (dq.failed_gates || []).join(', ') + '. The files are DRAFT / FOR REVIEW and must not be released to production. A passing score elsewhere cannot override a failed gate.' })));
+    wrap.append(h('div', { class: 'tbl-wrap', tabindex: '0', role: 'region', 'aria-label': 'Drawing quality gates' }, h('table', { class: 'tbl', id: 'rv-dq-gates' },
+      h('thead', null, h('tr', null, ['Gate', 'Requirement', 'Result', 'Evidence', 'Defects'].map(function (t) { return h('th', { scope: 'col', text: t }); }))),
+      h('tbody', null, gates.map(function (g) {
+        return h('tr', { 'data-status': g.status }, h('td', { class: 'mono', text: g.gate }), h('td', { text: g.title }),
+          h('td', null, h('span', { class: 'rv-st', 'data-state': g.passed ? 'succeeded' : 'failed' }, g.passed ? 'Pass' : (g.status === 'unmeasured' ? 'Unmeasured' : 'Fail'))),
+          h('td', { text: g.summary }), h('td', { class: 'mono', text: String(g.defects || 0) }));
+      })))));
+    var F = McA.referenceview, a = F.artifactOf(p, 'drawing_quality_json'), ov = F.artifactOf(p, 'drawing_quality_overlay');
+    if (ov) wrap.append(h('a', { class: 'rv-cmp-a', href: fileURL(j.job_id, ov.rel, ov.bytes), target: '_blank', rel: 'noopener', 'aria-label': 'Open the drawing with defects highlighted' }, h('img', { src: fileURL(j.job_id, ov.rel, ov.bytes), alt: 'The exported drawing with each located defect boxed in red (blocking) or amber', loading: 'lazy', decoding: 'async' }), h('span', { class: 'reason', text: 'Defect overlay: red = blocking (P0), amber = P1. Open to inspect.' })));
+    if (a) wrap.append(h('div', { class: 'rv-exp-b', role: 'group', 'aria-label': 'Drawing quality downloads' }, h('a', { class: 'btn secondary sm', href: fileURL(j.job_id, a.rel, a.bytes), download: '', 'aria-label': 'Download drawing quality report' }, 'Drawing quality (JSON: every defect with its location)')));
+  }
+
   /** Subproject 01: independent drawing review against the versioned rule registry (only when the run produced iso_review: flag SOLIDFLOW_ISO_REVIEW=1).
       Shows denominators, never a blended grade, and never says "ISO compliant". */
   function isoBlock(wrap, p, j) {
@@ -530,6 +553,7 @@
     wrap.append(h('div', { class: 'rv-card' }, h('span', { class: 'rv-st', 'data-state': info.tone === 'green' ? 'succeeded' : info.tone === 'red' ? 'failed' : info.tone === 'amber' ? 'warning' : 'pending' }, icon(info.icon, 13), info.label),
       p.reference && p.reference.mode === 'match' ? h('p', { class: 'reason', text: F.refStatusInfo(p.reference).label + (p.reference.filename ? ': ' + p.reference.filename : '') }) : h('p', { class: 'reason', text: 'No reference drawing was used (Standard mode).' })));
     fidelityBlock(wrap, p, j);
+    dqBlock(wrap, p, j);
     isoBlock(wrap, p, j);
     var lines = F.verificationLines(v);
     if (lines.length) wrap.append(h('dl', { class: 'rv-kv' }, lines.map(function (x) { return [h('dt', { text: x[0] }), h('dd', { text: x[1] })]; })));

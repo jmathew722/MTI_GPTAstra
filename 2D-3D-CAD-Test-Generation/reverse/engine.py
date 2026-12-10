@@ -498,6 +498,7 @@ class PartRunner:
                 self._final_measure(dd, self.stage_dir / "drawing.pdf")
                 if self.replicating:
                     self._replication_live_reads(dd)          # BEFORE the reopen: reopening the saved file returns the already-open document and closing it disconnects ours
+                self._annotation_inventory()
                 self.reopen_info = self._reopen_check(self.stage_dir / "drawing.slddrw", copy)
                 if self.replicating:
                     self._replication_report(dd, self.stage_dir / "drawing.pdf")
@@ -896,6 +897,18 @@ class PartRunner:
         except Exception:      # noqa: BLE001
             pass
 
+    MACHINING_NOTE = __import__("re").compile(r"\b(DRILL|DR\.?|THRU|THD|TAP|C'?BORE|CSK|CSINK|REAM|NPT|DP\.?|DEEP|HOLES?|HLS)\b", __import__("re").I)
+
+    def _annotation_inventory(self) -> None:
+        """Native attachment / leader facts for the DQ05 gate: every dimension (dangling, attached entity count) and every note (leader count, machining or not)."""
+        try:
+            dims = [{k: d.get(k) for k in ("id", "view", "dim_type_name", "dangling", "attached_entities", "value_m", "broken_leader")} for d in self.std.inventory() if "error" not in d]
+            notes = [{"id": n.get("id"), "view": n.get("view"), "text": n.get("text"), "leader_count": n.get("leader_count"),
+                      "machining": bool(self.MACHINING_NOTE.search(str(n.get("text") or "")))} for n in self.std.notes_inventory() if "error" not in n]
+            _write_json(self.stage_dir / "annotation_inventory.json", {"dimensions": dims, "notes": notes})
+        except Exception as e:      # noqa: BLE001 - DQ05 reports it as unmeasured
+            self.part.stages["verification"]["warnings"].append(f"annotation inventory: {type(e).__name__}: {e}")
+
     def _reopen_check(self, slddrw: Path, model_copy: Path) -> dict:
         """Reopen the saved drawing: it must open, its views must reference the model (not dangling), and dimensions must still be attached."""
         T = self.s.typed
@@ -920,7 +933,27 @@ class PartRunner:
                     sc_ = float(tv.ScaleDecimal)
                 except Exception:      # noqa: BLE001
                     sc_ = None
-                info["views"].append({"name": str(tv.GetName2()), "references": Path(ref).name, "ok": Path(ref).name.lower() == model_copy.name.lower(), "scale_decimal": sc_})
+                vrec = {"name": str(tv.GetName2()), "references": Path(ref).name, "ok": Path(ref).name.lower() == model_copy.name.lower(), "scale_decimal": sc_}
+                # DQ read-back: everything the drawing-quality gates need, read from the REOPENED document (never from the plan)
+                try:
+                    vrec["role"] = self.std.role_of(vrec["name"]) if getattr(self, "std", None) else None
+                except Exception:      # noqa: BLE001
+                    vrec["role"] = None
+                try:
+                    vrec["outline_m"] = [round(float(x), 6) for x in tv.GetOutline()]
+                except Exception:      # noqa: BLE001
+                    pass
+                try:
+                    vrec["display_mode"] = int(tv.GetDisplayMode2())
+                    vrec["edges_in_shaded"] = bool(tv.GetDisplayEdgesInShadedMode())
+                except Exception:      # noqa: BLE001
+                    pass
+                try:
+                    vrec["orientation"] = str(tv.GetOrientationName()) or None
+                except Exception:      # noqa: BLE001 - not every SOLIDWORKS build exposes it; DQ01 then relies on the creation path + outline
+                    vrec["orientation"] = None
+                vrec["sheet"] = 1
+                info["views"].append(vrec)
                 try:
                     info["notes"] = info.get("notes", 0) + len(tv.GetNotes() or ())
                 except Exception:      # noqa: BLE001
@@ -1042,12 +1075,27 @@ class PartRunner:
                                                                 for f in rep["findings"] if f["status"] in ("fail", "review")][:30]}
             except Exception as e:      # noqa: BLE001 - advisory report; never hides the drawing
                 self.issues.append(qa.issue("low", "ISO_REVIEW_FAILED", f"{type(e).__name__}: {e}", part_id=p.part_id))
+        if os.environ.get("SOLIDFLOW_DQ_GATES", "1") != "0":       # Drawing Quality hard gates DQ01-DQ08: default ON; unset/0 restores the previous behaviour
+            try:
+                from reverse import drawing_quality
+                dq = drawing_quality.write_quality(sd)
+                verification["drawing_quality"] = {"status": dq["status"], "production_ready": dq["production_ready"], "failed_gates": dq["failed_gates"],
+                                                   "gates": [{k: g[k] for k in ("gate", "title", "status", "passed", "summary")} | {"defects": len(g["defects"])} for g in dq["gates"]]}
+                verification["production"] = {"allowed": dq["production_ready"], "blocked_by": dq["failed_gates"],
+                                              "note": "Production export is blocked while any mandatory DQ gate fails or is unmeasured; the files are DRAFT / FOR REVIEW."}
+                if not dq["production_ready"] and verification.get("status") == "passed":
+                    verification["status"] = "needs_review"
+                    verification["reason"] = "Drawing-quality gate(s) not passed: " + ", ".join(dq["failed_gates"])
+            except Exception as e:      # noqa: BLE001 - a gate that cannot run blocks production, never passes
+                verification["production"] = {"allowed": False, "blocked_by": ["DQ_GATES_FAILED_TO_RUN"], "note": f"{type(e).__name__}: {e}"}
+                self.issues.append(qa.issue("medium", "DQ_GATES_FAILED", f"{type(e).__name__}: {e}", part_id=p.part_id))
         p.verification = verification
         # artifact set: only what exists
         names = {"model.stl": "model.stl", "drawing.slddrw": "drawing.slddrw", "drawing.pdf": "drawing.pdf", "inventory.json": "inventory.json",
                  "drawing_plan.json": "drawing_plan.json", "dimension_coverage.json": "dimension_coverage.json", "stl_validation.json": "stl_validation.json",
                  "pdf_check.json": "pdf_check.json", "reopen_check.json": "reopen_check.json", "layout_report.json": "layout_report.json",
-                 "fidelity.json": "fidelity.json", "fidelity.md": "fidelity.md", "drawing_ir.json": "drawing_ir.json", "iso_review.json": "iso_review.json"}
+                 "fidelity.json": "fidelity.json", "fidelity.md": "fidelity.md", "drawing_ir.json": "drawing_ir.json", "iso_review.json": "iso_review.json",
+                 "drawing_quality.json": "drawing_quality.json", "drawing_quality_overlay.png": "drawing_quality_overlay.png", "annotation_inventory.json": "annotation_inventory.json"}
         for n in names:
             src = sd / n
             if src.is_file():

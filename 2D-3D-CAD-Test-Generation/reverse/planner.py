@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import os
 from dataclasses import dataclass, asdict
 from typing import Optional
 
@@ -161,9 +162,60 @@ def _adjacent_ok(rects: dict, a: str, b: str, gap: float) -> bool:
     return not rects[a].overlaps(rects[b])
 
 
-def layout_at_scale(front: str, ext: dict, s: float, projection: str, regions: dict, gap: float = GAP_MIN) -> Optional[dict]:
+DQ_LANE = 0.030            # clear band kept inside the border around the orthographic group for dimension lanes (m)
+DQ_ISO_INSET = 0.008       # the isometric's outline sits this far inside the top-right corner of the usable area (m)
+DQ_ISO_FACTORS = (1.0, 0.75, 0.5, 0.35, 0.25)
+
+
+def dq_layout_on() -> bool:
+    """Drawing-quality layout (mandatory top-right isometric on sheet 1, group centred in the free area). SOLIDFLOW_DQ_LAYOUT=0 restores the previous placement (rollback)."""
+    return os.environ.get("SOLIDFLOW_DQ_LAYOUT", "1") != "0"
+
+
+def _layout_dq(front: str, ext: dict, s: float, projection: str, regions: dict, gap: float) -> Optional[dict]:
+    """Deterministic drawing-quality layout. The isometric is anchored in the TOP-RIGHT corner of the usable area FIRST (largest of ``DQ_ISO_FACTORS`` that
+    lets the orthographic group fit), then the aligned orthographic group is placed on a 5 mm grid at the valid position nearest the centre of the free
+    area, so the sheet is used evenly and dimension lanes stay clear.  There is never an 'isometric on a second sheet' outcome: if no iso size fits at this
+    scale the caller tries the next smaller scale."""
+    usable, title, notes = regions["usable"], regions["title_block"], regions["notes"]
+    keep_out = [title.grow(gap * 0.3), notes.grow(gap * 0.3)]
+    top_view, right_view = _projected_names(front)
+    inner = Rect(usable.x0 + DQ_LANE, usable.y0 + DQ_LANE, usable.x1 - DQ_LANE, usable.y1 - DQ_LANE)
+    free_c = ((usable.x0 + usable.x1) / 2, (usable.y0 + title.y1) / 2 + (usable.y1 - usable.y0) / 4)
+    step = 0.005
+    for factor in DQ_ISO_FACTORS:
+        side = max(ext.values()) * s * factor * 1.35 + 2 * VIEW_PAD
+        w, h = side, side * 0.85
+        iso = Rect(usable.x1 - DQ_ISO_INSET - w, usable.y1 - DQ_ISO_INSET - h, usable.x1 - DQ_ISO_INSET, usable.y1 - DQ_ISO_INSET)
+        if not iso.inside(usable) or any(iso.overlaps(k) for k in keep_out):
+            continue
+        blocked = keep_out + [iso.grow(gap * 0.4)]
+        best, best_d = None, None
+        x0 = inner.x0
+        while x0 < inner.x1:
+            y0 = inner.y0
+            while y0 < inner.y1:
+                r = _ortho_rects(front, ext, s, projection, x0, y0, gap)
+                if _ok(r, inner, blocked, gap):
+                    ux = [min(v.x0 for v in r.values()), min(v.y0 for v in r.values()), max(v.x1 for v in r.values()), max(v.y1 for v in r.values())]
+                    d = math.hypot((ux[0] + ux[2]) / 2 - free_c[0], (ux[1] + ux[3]) / 2 - free_c[1])
+                    if best_d is None or d < best_d - 1e-9:
+                        best, best_d = r, d
+                y0 += step
+            x0 += step
+        if best is not None:
+            rects = dict(best)
+            rects["iso"] = iso
+            return {"rects": rects, "views": {"front": front, "top": top_view, "right": right_view, "iso": "*Isometric"}, "iso_on_sheet": 1, "iso_scale": s * factor,
+                    "dq_layout": True}
+    return None
+
+
+def layout_at_scale(front: str, ext: dict, s: float, projection: str, regions: dict, gap: float = GAP_MIN, dq: bool = False) -> Optional[dict]:
     """Rects (sheet metres) for front + projected top + projected right at scale s, plus the isometric block when it fits (``iso`` is None when
     it does not: the plan then puts it on a second sheet instead of shrinking the drawing). None when the orthographic views cannot fit."""
+    if dq:
+        return _layout_dq(front, ext, s, projection, regions, gap)
     usable, title, notes = regions["usable"], regions["title_block"], regions["notes"]
     keep_out = [title.grow(gap * 0.3), notes.grow(gap * 0.3)]
     top_view, right_view = _projected_names(front)
@@ -212,7 +264,7 @@ def plan_views(bbox_m: tuple[float, float, float], profile: str = "us_third_angl
     scales = [scale_override] if scale_override else prof["scales"]
     chosen = None
     for num, den in scales:                       # largest scale first
-        lay = layout_at_scale(front, ext, num / den, prof["projection"], regions)
+        lay = layout_at_scale(front, ext, num / den, prof["projection"], regions, dq=dq_layout_on() and not scale_override)
         if lay is not None:
             chosen = ((num, den), lay)
             break

@@ -1,0 +1,311 @@
+{
+  "schema": "DrawingQuality/1",
+  "part": "25207_ir",
+  "production_ready": false,
+  "failed_gates": [
+    "DQ02",
+    "DQ03",
+    "DQ04"
+  ],
+  "status": "BLOCKED",
+  "gates": [
+    {
+      "gate": "DQ01",
+      "title": "Native isometric, top-right, Shaded With Edges (verified after reopen and in the PDF)",
+      "status": "pass",
+      "passed": true,
+      "summary": "isometric verified: native, top-right, Shaded With Edges after reopen, shaded in the PDF",
+      "defects": [],
+      "evidence": {
+        "iso_views": 1,
+        "view": "Drawing View4",
+        "display_mode": 3,
+        "edges_in_shaded": true,
+        "orientation": "*Isometric",
+        "outline_mm": [
+          381.61,
+          249.6,
+          544.45,
+          417.45
+        ],
+        "pdf_fill_fraction": 0.977
+      }
+    },
+    {
+      "gate": "DQ02",
+      "title": "No annotation / view collisions",
+      "status": "fail",
+      "passed": false,
+      "summary": "1 blocking collision(s), 5 warning(s) on 25 text boxes",
+      "defects": [
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'3X 2.500' touches '5 HOLES EQ SP ON DIA 2.6' (9%)",
+          "sheet": 1,
+          "bbox_mm": [
+            229.26,
+            318.77,
+            313.67,
+            330.31
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.375' touches 'VIEW FROM BOTTOM  SCALE ' (1%)",
+          "sheet": 1,
+          "bbox_mm": [
+            230.83,
+            406.08,
+            310.94,
+            418.52
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'SECTION A-A' touches 'SCALE 1 : 16' (29%)",
+          "sheet": 1,
+          "bbox_mm": [
+            266.58,
+            365.51,
+            295.49,
+            376.42
+          ]
+        },
+        {
+          "code": "TEXT_ON_VIEW",
+          "severity": "P1",
+          "message": "'B' is placed inside the front view outline.",
+          "sheet": 1,
+          "bbox_mm": [
+            176.34,
+            133.73,
+            179.02,
+            140.11
+          ]
+        },
+        {
+          "code": "TEXT_ON_VIEW",
+          "severity": "P1",
+          "message": "'B' is placed inside the front view outline.",
+          "sheet": 1,
+          "bbox_mm": [
+            249.12,
+            133.73,
+            251.79,
+            140.11
+          ]
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text 'SECTION A-A'.",
+          "sheet": 1,
+          "bbox_mm": [
+            266.58,
+            370.04,
+            295.49,
+            376.42
+          ],
+          "repair": "re-lane the dimension"
+        }
+      ],
+      "evidence": {
+        "text_boxes": 25,
+        "p0": 1
+      }
+    },
+    {
+      "gate": "DQ03",
+      "title": "No clipping, no title-block or border intrusion",
+      "status": "fail",
+      "passed": false,
+      "summary": "1 clipping / title-block defect(s)",
+      "defects": [
+        {
+          "code": "TEXT_OFF_SHEET",
+          "severity": "P0",
+          "message": "'SECTION B B' runs off the sheet.",
+          "sheet": 1,
+          "bbox_mm": [
+            201.1,
+            -3.21,
+            228.47,
+            3.17
+          ]
+        }
+      ],
+      "evidence": {}
+    },
+    {
+      "gate": "DQ04",
+      "title": "Complete feature dimension coverage (X/Y location, diameter, depth)",
+      "status": "fail",
+      "passed": false,
+      "summary": "28 of 39 applicable characteristics covered; 12 defect(s)",
+      "defects": [
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "body:extent_x: no view shows this extent as straight edges or a circle",
+          "sheet": 1,
+          "ref": "body:extent_x",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "body:extent_y: no view shows this extent as straight edges or a circle",
+          "sheet": 1,
+          "ref": "body:extent_y",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "HOLE_DEPTH_MISSING",
+          "severity": "P0",
+          "message": "H005:depth: blind-hole depth: the native callout is checked by the engineer (no section view is generated in this version)",
+          "sheet": 1,
+          "ref": "H005:depth",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "H005:counterbore: counterbore diameter and depth need a section or detail view",
+          "sheet": 1,
+          "ref": "H005:counterbore",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "H005:pitch_circle_diameter: no visible opposite pair of holes to dimension the bolt circle across",
+          "sheet": 1,
+          "ref": "H005:pitch_circle_diameter",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "HOLE_DEPTH_MISSING",
+          "severity": "P0",
+          "message": "H008:depth: RuntimeError: the cut edges needed for this dimension are not visible in the section",
+          "sheet": 1,
+          "ref": "H008:depth",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "BODY:fillets_chamfers: 1 toroidal faces (fillets/rounds): radii are not dimensioned automatically in this version",
+          "sheet": 1,
+          "ref": "BODY:fillets_chamfers",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "BOSS:6: a cylindrical boss/shaft diameter and length are not dimensioned automatically in this version",
+          "sheet": 1,
+          "ref": "BOSS:6",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "BOSS:13: a cylindrical boss/shaft diameter and length are not dimensioned automatically in this version",
+          "sheet": 1,
+          "ref": "BOSS:13",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "BOSS:15: a cylindrical boss/shaft diameter and length are not dimensioned automatically in this version",
+          "sheet": 1,
+          "ref": "BOSS:15",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "BOSS:17: a cylindrical boss/shaft diameter and length are not dimensioned automatically in this version",
+          "sheet": 1,
+          "ref": "BOSS:17",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "HOLE_LOCATION_UNPLANNED",
+          "severity": "P0",
+          "message": "H005: no X/Y location characteristic planned",
+          "sheet": 1,
+          "ref": "H005"
+        }
+      ],
+      "evidence": {
+        "covered": 28,
+        "applicable": 39,
+        "review_items_not_invented": [
+          "INTENT:tolerances",
+          "INTENT:surface finish",
+          "INTENT:thread specification",
+          "INTENT:datum scheme / GD&T"
+        ]
+      }
+    },
+    {
+      "gate": "DQ05",
+      "title": "Dimensions attached, machining notes carry leaders",
+      "status": "pass",
+      "passed": true,
+      "summary": "all dimensions attached, all machining notes leadered",
+      "defects": [],
+      "evidence": {
+        "dimensions": 11,
+        "notes": 19
+      }
+    },
+    {
+      "gate": "DQ06",
+      "title": "Engineering symbols resolved (no literal markup)",
+      "status": "pass",
+      "passed": true,
+      "summary": "no literal markup in 38 text lines; 3 diameter symbol(s) drawn",
+      "defects": [],
+      "evidence": {
+        "diameter_dims": 3,
+        "diameter_symbols": 3
+      }
+    },
+    {
+      "gate": "DQ07",
+      "title": "Correct projection and verbatim machining notes",
+      "status": "pass",
+      "passed": true,
+      "summary": "projection correct and aligned (reopened native outlines); 0 exact note(s) verbatim",
+      "defects": [],
+      "evidence": {
+        "basis": "reopened native outlines",
+        "exact_notes_checked": 0
+      }
+    },
+    {
+      "gate": "DQ08",
+      "title": "Balanced sheet utilisation",
+      "status": "pass",
+      "passed": true,
+      "summary": "utilisation 32.5%, spread 75%x93% (reopened native outlines)",
+      "defects": [],
+      "evidence": {
+        "utilisation": 0.3248,
+        "spread": [
+          0.748,
+          0.928
+        ],
+        "basis": "reopened native outlines"
+      }
+    }
+  ],
+  "note": "Mandatory gates only; no aggregate score. A failed or unmeasured gate blocks production export. This is a layout/annotation quality check, not manufacturing approval or ISO compliance.",
+  "overlay": "drawing_quality_overlay.png"
+}

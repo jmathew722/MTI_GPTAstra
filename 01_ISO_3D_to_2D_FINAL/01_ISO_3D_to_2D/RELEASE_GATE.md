@@ -12,3 +12,6 @@ Release only behind disabled-by-default flag until all mandatory gates pass. Doc
 
 
 **Status 2026-12-10: NOT RELEASED. Flag stays off by default; mandatory gates G3-G6 are partial or blocked.**
+
+
+**V3 status 2026-12-10: STILL NOT RELEASED as production-ready.** Gates DQ01-DQ08 implemented and fault-injection tested (36 tests); live A/B on 6 parts: 1 passes all gates, 5 are correctly BLOCKED. Open: DQ02 lane solver, DQ04 depth/counterbore callouts, UI screenshot verification, holdout/reference-lineage runs. Defaults: `SOLIDFLOW_DQ_GATES` on, `SOLIDFLOW_DQ_LAYOUT` on (both can be set to 0 to roll back).

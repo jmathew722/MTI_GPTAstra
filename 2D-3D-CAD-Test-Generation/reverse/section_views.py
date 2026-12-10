@@ -39,6 +39,42 @@ def parent_view_of(plan: dict, h: dict, have: dict) -> Optional[tuple[str, str]]
     return None
 
 
+SECTION_LABEL_BAND = 0.020      # SOLIDWORKS prints "SECTION A-A / SCALE n : m" below the view: that band must be clear and on the sheet too
+
+
+def _slide_along_alignment(pcx: float, pcy: float, horizontal: bool, w: float, h: float, placed: list, keep: list, usable: Rect, lane: float = 0.02, step: float = 0.004) -> Optional[Rect]:
+    """The free ``w`` x ``h`` rectangle nearest the parent that keeps the section ON the parent's alignment line: horizontal cut -> same centre x, y free;
+    vertical cut -> same centre y, x free. Every view (grown by the annotation lane), the title block / notes AND the label band under the view are
+    obstacles and must lie on the sheet. Returns the VIEW rectangle, or None when no position is clear."""
+    best, best_d = None, None
+
+    def clear(view: Rect) -> bool:
+        probe = Rect(view.x0, view.y0 - SECTION_LABEL_BAND, view.x1, view.y1)
+        return probe.inside(usable) and not any(probe.grow(lane).overlaps(o) for o in placed) and not any(probe.overlaps(k) for k in keep)
+
+    if horizontal:
+        x0 = pcx - w / 2
+        pos = usable.y0 + SECTION_LABEL_BAND
+        while pos + h <= usable.y1:
+            r = Rect(x0, pos, x0 + w, pos + h)
+            if clear(r):
+                d = abs((pos + h / 2) - pcy)
+                if best_d is None or d < best_d:
+                    best, best_d = r, d
+            pos += step
+    else:
+        y0 = pcy - h / 2
+        pos = usable.x0
+        while pos + w <= usable.x1:
+            r = Rect(pos, y0, pos + w, y0 + h)
+            if clear(r):
+                d = abs((pos + w / 2) - pcx)
+                if best_d is None or d < best_d:
+                    best, best_d = r, d
+            pos += step
+    return best
+
+
 def create_sections(dd, inv: dict, plan: dict, placed: dict[str, Rect], issues: list, part_id: str = "P") -> list[dict]:
     """Create the planned section views; returns [{label, role, parent, plan, hole_ids, fits}] (``fits`` False when there was no room)."""
     from reverse import qa
@@ -74,6 +110,14 @@ def create_sections(dd, inv: dict, plan: dict, placed: dict[str, Rect], issues: 
                 spot = r
                 break
         sec_scale, moved = scale, False
+        if spot is None:           # no room right beside the parent: slide the view ALONG its projection alignment (a section stays aligned with its parent, so the
+            #                        other coordinate is fixed by SOLIDWORKS) to the nearest position clear of every view and the title block; smaller labelled scale if needed
+            for f in (1.0, 0.5, 0.25):
+                ww, hf = w * f if horizontal else (ext[s["axis"]] * scale * f + 2 * planner.VIEW_PAD), (hh * f if horizontal else (y1 - y0) * f)
+                cand = _slide_along_alignment((x0 + x1) / 2, (y0 + y1) / 2, horizontal, ww, hf, list(placed.values()), keep, usable)
+                if cand is not None:
+                    spot, sec_scale, moved = cand, scale * f, True
+                    break
         if spot is None:           # no aligned room: take any free spot, at a smaller (labelled) scale if needed, and move the view there
             LANES = 0.030          # room for the dimension lanes and labels around every view (a section carries its own dimensions too)
             obstacles = [o.grow(LANES) for o in placed.values()]

@@ -187,7 +187,7 @@ def test_scale_is_the_largest_standard_one_that_fits_and_layout_has_no_collision
         larger = [s for s in planner.SCALES_INCH if s[0] / s[1] > pl["scale"]["num"] / pl["scale"]["den"]]
         if larger:
             nxt = larger[-1]
-            assert planner.layout_at_scale(pl["front_view"], planner.extents(bb), nxt[0] / nxt[1], "third", {k: Rect(*v) for k, v in pl["regions_m"].items()}) is None
+            assert planner.layout_at_scale(pl["front_view"], planner.extents(bb), nxt[0] / nxt[1], "third", {k: Rect(*v) for k, v in pl["regions_m"].items()}, dq=planner.dq_layout_on()) is None
 
 
 def test_third_angle_puts_top_above_and_right_beside_first_angle_swaps():

@@ -1,0 +1,261 @@
+{
+  "schema": "DrawingQuality/1",
+  "part": "115C_ir",
+  "production_ready": false,
+  "failed_gates": [
+    "DQ02",
+    "DQ04"
+  ],
+  "status": "BLOCKED",
+  "gates": [
+    {
+      "gate": "DQ01",
+      "title": "Native isometric, top-right, Shaded With Edges (verified after reopen and in the PDF)",
+      "status": "pass",
+      "passed": true,
+      "summary": "isometric verified: native, top-right, Shaded With Edges after reopen, shaded in the PDF",
+      "defects": [],
+      "evidence": {
+        "iso_views": 1,
+        "view": "Drawing View4",
+        "display_mode": 3,
+        "edges_in_shaded": true,
+        "orientation": "*Isometric",
+        "outline_mm": [
+          419.41,
+          306.86,
+          544.45,
+          417.45
+        ],
+        "pdf_fill_fraction": 0.973
+      }
+    },
+    {
+      "gate": "DQ02",
+      "title": "No annotation / view collisions",
+      "status": "fail",
+      "passed": false,
+      "summary": "4 blocking collision(s), 4 warning(s) on 32 text boxes",
+      "defects": [
+        {
+          "code": "TEXT_TOO_CLOSE",
+          "severity": "P1",
+          "message": "'0.111' is closer than 0.5 mm to '1.125'",
+          "sheet": 1,
+          "bbox_mm": [
+            170.14,
+            32.1,
+            190.36,
+            44.92
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'SECTION A-A' touches 'SCALE 1 : 2' (29%)",
+          "sheet": 1,
+          "bbox_mm": [
+            202.29,
+            17.13,
+            231.21,
+            28.04
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'SECTION B-B' touches 'SCALE 1 : 2' (29%)",
+          "sheet": 1,
+          "bbox_mm": [
+            478.15,
+            115.05,
+            505.52,
+            125.95
+          ]
+        },
+        {
+          "code": "TEXT_ON_VIEW",
+          "severity": "P1",
+          "message": "'A' is placed inside the right view outline.",
+          "sheet": 1,
+          "bbox_mm": [
+            408.56,
+            165.48,
+            412.01,
+            171.86
+          ]
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '2.375'.",
+          "sheet": 1,
+          "bbox_mm": [
+            209.64,
+            59.43,
+            223.86,
+            65.81
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '0.938'.",
+          "sheet": 1,
+          "bbox_mm": [
+            150.9,
+            65.43,
+            165.12,
+            71.81
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '0.111'.",
+          "sheet": 1,
+          "bbox_mm": [
+            176.14,
+            32.1,
+            190.36,
+            38.48
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '1.125'.",
+          "sheet": 1,
+          "bbox_mm": [
+            170.14,
+            38.54,
+            184.36,
+            44.92
+          ],
+          "repair": "re-lane the dimension"
+        }
+      ],
+      "evidence": {
+        "text_boxes": 32,
+        "p0": 4
+      }
+    },
+    {
+      "gate": "DQ03",
+      "title": "No clipping, no title-block or border intrusion",
+      "status": "pass",
+      "passed": true,
+      "summary": "nothing clipped, title block clear",
+      "defects": [],
+      "evidence": {}
+    },
+    {
+      "gate": "DQ04",
+      "title": "Complete feature dimension coverage (X/Y location, diameter, depth)",
+      "status": "fail",
+      "passed": false,
+      "summary": "24 of 28 applicable characteristics covered; 4 defect(s)",
+      "defects": [
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "BOSS:25: a cylindrical boss/shaft diameter and length are not dimensioned automatically in this version",
+          "sheet": 1,
+          "ref": "BOSS:25",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "BOSS:26: a cylindrical boss/shaft diameter and length are not dimensioned automatically in this version",
+          "sheet": 1,
+          "ref": "BOSS:26",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "BOSS:27: a cylindrical boss/shaft diameter and length are not dimensioned automatically in this version",
+          "sheet": 1,
+          "ref": "BOSS:27",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "DIM_MISSING",
+          "severity": "P0",
+          "message": "BOSS:28: a cylindrical boss/shaft diameter and length are not dimensioned automatically in this version",
+          "sheet": 1,
+          "ref": "BOSS:28",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        }
+      ],
+      "evidence": {
+        "covered": 24,
+        "applicable": 28,
+        "review_items_not_invented": [
+          "INTENT:tolerances",
+          "INTENT:surface finish",
+          "INTENT:thread specification",
+          "INTENT:datum scheme / GD&T"
+        ]
+      }
+    },
+    {
+      "gate": "DQ05",
+      "title": "Dimensions attached, machining notes carry leaders",
+      "status": "pass",
+      "passed": true,
+      "summary": "all dimensions attached, all machining notes leadered",
+      "defects": [],
+      "evidence": {
+        "dimensions": 20,
+        "notes": 18
+      }
+    },
+    {
+      "gate": "DQ06",
+      "title": "Engineering symbols resolved (no literal markup)",
+      "status": "pass",
+      "passed": true,
+      "summary": "no literal markup in 45 text lines; 4 diameter symbol(s) drawn",
+      "defects": [],
+      "evidence": {
+        "diameter_dims": 3,
+        "diameter_symbols": 4
+      }
+    },
+    {
+      "gate": "DQ07",
+      "title": "Correct projection and verbatim machining notes",
+      "status": "pass",
+      "passed": true,
+      "summary": "projection correct and aligned (reopened native outlines); 0 exact note(s) verbatim",
+      "defects": [],
+      "evidence": {
+        "basis": "reopened native outlines",
+        "exact_notes_checked": 0
+      }
+    },
+    {
+      "gate": "DQ08",
+      "title": "Balanced sheet utilisation",
+      "status": "pass",
+      "passed": true,
+      "summary": "utilisation 36.2%, spread 78%x93% (reopened native outlines)",
+      "defects": [],
+      "evidence": {
+        "utilisation": 0.3615,
+        "spread": [
+          0.776,
+          0.931
+        ],
+        "basis": "reopened native outlines"
+      }
+    }
+  ],
+  "note": "Mandatory gates only; no aggregate score. A failed or unmeasured gate blocks production export. This is a layout/annotation quality check, not manufacturing approval or ISO compliance.",
+  "overlay": "drawing_quality_overlay.png"
+}

@@ -1,0 +1,309 @@
+{
+  "schema": "DrawingQuality/1",
+  "part": "117-C_ir",
+  "production_ready": false,
+  "failed_gates": [
+    "DQ02",
+    "DQ04"
+  ],
+  "status": "BLOCKED",
+  "gates": [
+    {
+      "gate": "DQ01",
+      "title": "Native isometric, top-right, Shaded With Edges (verified after reopen and in the PDF)",
+      "status": "pass",
+      "passed": true,
+      "summary": "isometric verified: native, top-right, Shaded With Edges after reopen, shaded in the PDF",
+      "defects": [],
+      "evidence": {
+        "iso_views": 1,
+        "view": "Drawing View4",
+        "display_mode": 3,
+        "edges_in_shaded": true,
+        "orientation": "*Isometric",
+        "outline_mm": [
+          379.0,
+          293.9,
+          544.45,
+          417.45
+        ],
+        "pdf_fill_fraction": 0.976
+      }
+    },
+    {
+      "gate": "DQ02",
+      "title": "No annotation / view collisions",
+      "status": "fail",
+      "passed": false,
+      "summary": "8 blocking collision(s), 5 warning(s) on 52 text boxes",
+      "defects": [
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'1.905' touches '0.313' (4%)",
+          "sheet": 1,
+          "bbox_mm": [
+            233.88,
+            362.18,
+            250.48,
+            374.66
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.281' touches 'VIEW FROM BOTTOM  SCALE ' (5%)",
+          "sheet": 1,
+          "bbox_mm": [
+            268.46,
+            406.08,
+            339.42,
+            418.52
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.111' touches '0.500' (11%)",
+          "sheet": 1,
+          "bbox_mm": [
+            183.55,
+            34.82,
+            199.77,
+            46.73
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'SECTION A-A' touches 'SCALE 1 : 2' (29%)",
+          "sheet": 1,
+          "bbox_mm": [
+            226.1,
+            27.84,
+            255.01,
+            38.74
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'SECTION B-B' touches 'SCALE 1 : 2' (29%)",
+          "sheet": 1,
+          "bbox_mm": [
+            291.6,
+            359.76,
+            318.97,
+            370.66
+          ]
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '1.505'.",
+          "sheet": 1,
+          "bbox_mm": [
+            188.2,
+            51.43,
+            202.43,
+            57.81
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text 'B'.",
+          "sheet": 1,
+          "bbox_mm": [
+            324.21,
+            380.01,
+            326.89,
+            386.38
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '0.313'.",
+          "sheet": 1,
+          "bbox_mm": [
+            277.34,
+            49.63,
+            291.57,
+            56.01
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '0.111'.",
+          "sheet": 1,
+          "bbox_mm": [
+            185.55,
+            40.35,
+            199.77,
+            46.73
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text 'SECTION A-A'.",
+          "sheet": 1,
+          "bbox_mm": [
+            226.1,
+            32.36,
+            255.01,
+            38.74
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text 'SCALE 1 : 2'.",
+          "sheet": 1,
+          "bbox_mm": [
+            228.27,
+            27.84,
+            252.84,
+            34.22
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text 'SECTION B-B'.",
+          "sheet": 1,
+          "bbox_mm": [
+            291.6,
+            364.28,
+            318.97,
+            370.66
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text 'SCALE 1 : 2'.",
+          "sheet": 1,
+          "bbox_mm": [
+            293.0,
+            359.76,
+            317.57,
+            366.14
+          ],
+          "repair": "re-lane the dimension"
+        }
+      ],
+      "evidence": {
+        "text_boxes": 52,
+        "p0": 8
+      }
+    },
+    {
+      "gate": "DQ03",
+      "title": "No clipping, no title-block or border intrusion",
+      "status": "pass",
+      "passed": true,
+      "summary": "nothing clipped, title block clear",
+      "defects": [],
+      "evidence": {}
+    },
+    {
+      "gate": "DQ04",
+      "title": "Complete feature dimension coverage (X/Y location, diameter, depth)",
+      "status": "fail",
+      "passed": false,
+      "summary": "41 of 43 applicable characteristics covered; 2 defect(s)",
+      "defects": [
+        {
+          "code": "HOLE_DEPTH_MISSING",
+          "severity": "P0",
+          "message": "H002:depth: blind-hole depth: the native callout is checked by the engineer (no section view is generated in this version)",
+          "sheet": 1,
+          "ref": "H002:depth",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        },
+        {
+          "code": "HOLE_DEPTH_MISSING",
+          "severity": "P0",
+          "message": "H011:depth: blind-hole depth: the native callout is checked by the engineer (no section view is generated in this version)",
+          "sheet": 1,
+          "ref": "H011:depth",
+          "repair": "add a native dimension in a view where the feature is visible; use a hidden-line or section view for depths"
+        }
+      ],
+      "evidence": {
+        "covered": 41,
+        "applicable": 43,
+        "review_items_not_invented": [
+          "INTENT:tolerances",
+          "INTENT:surface finish",
+          "INTENT:thread specification",
+          "INTENT:datum scheme / GD&T"
+        ]
+      }
+    },
+    {
+      "gate": "DQ05",
+      "title": "Dimensions attached, machining notes carry leaders",
+      "status": "pass",
+      "passed": true,
+      "summary": "all dimensions attached, all machining notes leadered",
+      "defects": [],
+      "evidence": {
+        "dimensions": 34,
+        "notes": 18
+      }
+    },
+    {
+      "gate": "DQ06",
+      "title": "Engineering symbols resolved (no literal markup)",
+      "status": "pass",
+      "passed": true,
+      "summary": "no literal markup in 65 text lines; 8 diameter symbol(s) drawn",
+      "defects": [],
+      "evidence": {
+        "diameter_dims": 7,
+        "diameter_symbols": 8
+      }
+    },
+    {
+      "gate": "DQ07",
+      "title": "Correct projection and verbatim machining notes",
+      "status": "pass",
+      "passed": true,
+      "summary": "projection correct and aligned (reopened native outlines); 0 exact note(s) verbatim",
+      "defects": [],
+      "evidence": {
+        "basis": "reopened native outlines",
+        "exact_notes_checked": 0
+      }
+    },
+    {
+      "gate": "DQ08",
+      "title": "Balanced sheet utilisation",
+      "status": "pass",
+      "passed": true,
+      "summary": "utilisation 24.9%, spread 68%x92% (reopened native outlines)",
+      "defects": [],
+      "evidence": {
+        "utilisation": 0.2493,
+        "spread": [
+          0.683,
+          0.917
+        ],
+        "basis": "reopened native outlines"
+      }
+    }
+  ],
+  "note": "Mandatory gates only; no aggregate score. A failed or unmeasured gate blocks production export. This is a layout/annotation quality check, not manufacturing approval or ISO compliance.",
+  "overlay": "drawing_quality_overlay.png"
+}

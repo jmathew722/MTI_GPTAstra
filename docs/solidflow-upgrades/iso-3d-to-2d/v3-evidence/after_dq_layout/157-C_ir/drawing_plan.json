@@ -1,0 +1,102 @@
+{
+  "profile": "us_third_angle_inch_c",
+  "projection": "third",
+  "units": "inch",
+  "sheet_size": "ANSI_C",
+  "paper": "ANSI C (22x17 in)",
+  "front_view": "*Top",
+  "views": {
+    "front": "*Top",
+    "top": "*Back",
+    "right": "*Right",
+    "iso": "*Isometric"
+  },
+  "scale": {
+    "num": 1,
+    "den": 1,
+    "label": "1:1"
+  },
+  "scale_fits": true,
+  "rects_m": {
+    "front": [
+      0.0677,
+      0.08135,
+      0.3601,
+      0.2277
+    ],
+    "top": [
+      0.0677,
+      0.2727,
+      0.3601,
+      0.288367
+    ],
+    "right": [
+      0.4051,
+      0.08135,
+      0.420767,
+      0.2277
+    ],
+    "iso": [
+      0.399433,
+      0.294186,
+      0.54445,
+      0.41745
+    ]
+  },
+  "iso_scale": 0.35,
+  "regions_m": {
+    "sheet": [
+      0,
+      0,
+      0.5588,
+      0.4318
+    ],
+    "usable": [
+      0.0127,
+      0.00635,
+      0.55245,
+      0.42545
+    ],
+    "title_block": [
+      0.38735,
+      0.00635,
+      0.55245,
+      0.04699
+    ],
+    "notes": [
+      0.28575,
+      0.00635,
+      0.38735,
+      0.04699
+    ]
+  },
+  "sheets": [
+    {
+      "index": 1,
+      "name": "Sheet1",
+      "contents": [
+        "front",
+        "top",
+        "right",
+        "iso"
+      ]
+    }
+  ],
+  "needs_section": false,
+  "bbox_m": [
+    0.2794,
+    0.0026669999999999997,
+    0.13335
+  ],
+  "hole_axes": {
+    "x": 0,
+    "y": 5,
+    "z": 0
+  },
+  "notes": [
+    "The isometric view is shown at a smaller scale (0.35) than the orthographic views; it is labelled on the sheet."
+  ],
+  "basis": "front chosen for the largest silhouette (ties: the model's own Front); scale = largest standard scale that fits without collisions",
+  "extra_views": [],
+  "sections": []
+}

@@ -338,3 +338,15 @@ Rules (extend the hard rules above):
 16. **The final STL comes from the REOPENED saved native file** and is `final` only when its recorded native hash equals the saved file's. A mock run is never final and never earns a definitive score.
 17. **Never invent a weldment specification.** Missing profile / endpoints / units pause the run (`needs_input`); a missing weld size stays unknown; contact is not a weld; a weld the drawing requires modeled fails honestly (this build records welds, it does not model them).
 18. **Model pins and the materials module are v8's.** The branch's GPT-6.2 pin and `materials.py` were not ported (see `docs/weldments/MIGRATION_MATRIX.md`).
+
+## v14 additions (2026-12-10): drawing-quality hard gates (3D -> 2D)
+
+Contract `01_ISO_3D_to_2D_FINAL/01_ISO_3D_to_2D/DRAWING_QUALITY_CONTRACT.md`; code `reverse/drawing_quality.py` (gates DQ01-DQ08), layout in `reverse/planner.py::_layout_dq`,
+section placement in `reverse/section_views.py::_slide_along_alignment`. Rules:
+
+- **No score overrides a gate.** `production_ready` is the AND of eight measured gates; a failed *or unmeasured* gate blocks production and keeps the verification status off `passed`.
+- **The isometric is mandatory**: one native view, top-right of sheet 1, Shaded With Edges, proven by READ-BACK after reopen (`GetDisplayMode2`, `GetDisplayEdgesInShadedMode`, `GetOrientationName`, `GetOutline`) and by raster coverage in the exported PDF. Never a screenshot or overlay as a view.
+- **Evidence comes from the reopened drawing and the PDF, never from the plan.** `reopen_check.json` carries per-view outline / display mode / orientation; `annotation_inventory.json` carries attachment and leader counts.
+- **Tolerances, finish, thread specs and datums are never invented**: they stay review items and are excluded from DQ04's defect list (but listed in its evidence).
+- Flags: `SOLIDFLOW_DQ_GATES=0` (no gate evaluation), `SOLIDFLOW_DQ_LAYOUT=0` (previous planner placement). Reference replication keeps the source scale/layout and does not use the DQ layout.
+- A section view stays on its parent's alignment line; its label band (`SECTION_LABEL_BAND`) must be clear and on the sheet.
