@@ -1,5 +1,11 @@
 # Changelog
 
+## v14.1 (2026-12-10, branch `Improvementsv13`): DQ02 / DQ03 / DQ04 closure
+- **Added:** `reverse/lane_solver.py` (ring search + iteration budget), `reverse/callout_depth.py` (blind-depth evidence from the printed Hole Wizard callout), `planner.estimate_lanes`, `dimension.boss_kind/_boss_dims/_bolt_circle_radius/link_rounds`, `ViewCtx.real_axes`, `drawing_quality.raster_health`, `SOLIDFLOW_SW_PID`.
+- **Fixed:** DQ01 passed corrupt (black/empty) isometric rasters; the connector attached to a hidden SOLIDWORKS instance; section cut lines used the wrong axis on the turned right view; the repair loop retried rejected moves; the section free-space fallback needed a 60 mm band.
+- **Measured (6 live parts):** all-8-gates 1 -> 2; DQ02 1 -> 2; DQ03 4 -> 5; DQ04 1 -> 4. Four parts remain blocked (see `V3_FINAL_REPORT.md` addendum). Flag `SOLIDFLOW_DQ_SOLVER=0` restores the previous repair search.
+- **Tests:** `tests/test_dq_closure.py` (18), `tests/test_drawing_quality.py` (39).
+
 ## v14 (2026-12-10, branch `Improvementsv13`): drawing-quality hard gates DQ01-DQ08 (3D -> 2D)
 - **Added:** `reverse/drawing_quality.py` (eight mandatory gates on the reopened drawing + exported PDF; unmeasured = fail; no aggregate score), `drawing_quality.json` + defect overlay PNG, UI "Drawing quality" card, production block in `engine._publish`.
 - **Changed:** planner anchors the isometric in the top-right corner of sheet 1 and centres the orthographic group (`SOLIDFLOW_DQ_LAYOUT=0` restores the old layout); sections slide along their parent alignment and keep their label on the sheet; reopen read-back records outline / display mode / orientation per view.

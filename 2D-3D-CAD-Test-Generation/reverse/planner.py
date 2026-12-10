@@ -172,7 +172,34 @@ def dq_layout_on() -> bool:
     return os.environ.get("SOLIDFLOW_DQ_LAYOUT", "1") != "0"
 
 
-def _layout_dq(front: str, ext: dict, s: float, projection: str, regions: dict, gap: float) -> Optional[dict]:
+LANE_TIER = 0.011          # one stacked dimension line (matches reverse.dimension.LANE_STEP)
+LANE_BASE = 0.020          # first lane + text height + clearance
+LANE_MAX = 0.090
+
+
+def estimate_lanes(inv: dict) -> dict:
+    """{left, bottom, top, right} lane widths (m) the orthographic group needs for the dimensions the dimensioner WILL create, from the same inventory it reads: every distinct
+    hole row needs a stacked vertical dimension on the left, every distinct column a horizontal one below; the overall size takes one more tier; callouts with leaders need
+    room to the right and above.  A part with no holes keeps the plain 30 mm band.  Capped so one side cannot eat the sheet."""
+    holes = inv.get("holes") or []
+    if not holes:
+        return {"left": DQ_LANE, "bottom": DQ_LANE, "right": DQ_LANE, "top": DQ_LANE}
+    rows: dict[str, set] = {}
+    cols: dict[str, set] = {}
+    for h in holes:
+        c = h.get("center_m") or [0.0, 0.0]
+        rows.setdefault(h.get("axis", "?"), set()).add(round(c[1] / 1e-4))
+        cols.setdefault(h.get("axis", "?"), set()).add(round(c[0] / 1e-4))
+    n_rows = max((len(v) for v in rows.values()), default=0)
+    n_cols = max((len(v) for v in cols.values()), default=0)
+    left = min(LANE_MAX, LANE_BASE + LANE_TIER * (1 + min(n_rows, 6)))
+    bottom = min(LANE_MAX, LANE_BASE + LANE_TIER * (1 + min(n_cols, 6)))
+    right = 0.050 if holes else DQ_LANE
+    top = 0.030 if holes else DQ_LANE
+    return {"left": round(max(DQ_LANE, left), 4), "bottom": round(max(DQ_LANE, bottom), 4), "right": round(max(DQ_LANE, right), 4), "top": round(max(DQ_LANE, top), 4)}
+
+
+def _layout_dq(front: str, ext: dict, s: float, projection: str, regions: dict, gap: float, lanes: Optional[dict] = None) -> Optional[dict]:
     """Deterministic drawing-quality layout. The isometric is anchored in the TOP-RIGHT corner of the usable area FIRST (largest of ``DQ_ISO_FACTORS`` that
     lets the orthographic group fit), then the aligned orthographic group is placed on a 5 mm grid at the valid position nearest the centre of the free
     area, so the sheet is used evenly and dimension lanes stay clear.  There is never an 'isometric on a second sheet' outcome: if no iso size fits at this
@@ -180,7 +207,8 @@ def _layout_dq(front: str, ext: dict, s: float, projection: str, regions: dict, 
     usable, title, notes = regions["usable"], regions["title_block"], regions["notes"]
     keep_out = [title.grow(gap * 0.3), notes.grow(gap * 0.3)]
     top_view, right_view = _projected_names(front)
-    inner = Rect(usable.x0 + DQ_LANE, usable.y0 + DQ_LANE, usable.x1 - DQ_LANE, usable.y1 - DQ_LANE)
+    ln = {"left": DQ_LANE, "bottom": DQ_LANE, "right": DQ_LANE, "top": DQ_LANE, **(lanes or {})}
+    inner = Rect(usable.x0 + ln["left"], usable.y0 + ln["bottom"], usable.x1 - ln["right"], usable.y1 - ln["top"])
     free_c = ((usable.x0 + usable.x1) / 2, (usable.y0 + title.y1) / 2 + (usable.y1 - usable.y0) / 4)
     step = 0.005
     for factor in DQ_ISO_FACTORS:
@@ -211,11 +239,11 @@ def _layout_dq(front: str, ext: dict, s: float, projection: str, regions: dict, 
     return None
 
 
-def layout_at_scale(front: str, ext: dict, s: float, projection: str, regions: dict, gap: float = GAP_MIN, dq: bool = False) -> Optional[dict]:
+def layout_at_scale(front: str, ext: dict, s: float, projection: str, regions: dict, gap: float = GAP_MIN, dq: bool = False, lanes: Optional[dict] = None) -> Optional[dict]:
     """Rects (sheet metres) for front + projected top + projected right at scale s, plus the isometric block when it fits (``iso`` is None when
     it does not: the plan then puts it on a second sheet instead of shrinking the drawing). None when the orthographic views cannot fit."""
     if dq:
-        return _layout_dq(front, ext, s, projection, regions, gap)
+        return _layout_dq(front, ext, s, projection, regions, gap, lanes)
     usable, title, notes = regions["usable"], regions["title_block"], regions["notes"]
     keep_out = [title.grow(gap * 0.3), notes.grow(gap * 0.3)]
     top_view, right_view = _projected_names(front)
@@ -250,7 +278,8 @@ def _projected_names(front: str) -> tuple[str, str]:
 
 
 def plan_views(bbox_m: tuple[float, float, float], profile: str = "us_third_angle_inch", hole_axes: Optional[dict] = None,
-               front_override: Optional[str] = None, needs_section: bool = False, scale_override: Optional[tuple[int, int]] = None, force_scale: bool = False) -> dict:
+               front_override: Optional[str] = None, needs_section: bool = False, scale_override: Optional[tuple[int, int]] = None, force_scale: bool = False,
+               lanes: Optional[dict] = None) -> dict:
     """The complete view/sheet plan. Never silently crowds: if nothing fits at an acceptable scale, the isometric (and any section/detail) moves
     to an additional sheet; if even the orthographic block does not fit at the smallest scale, the plan says so and the job needs review."""
     if profile not in PROFILES:
@@ -264,7 +293,7 @@ def plan_views(bbox_m: tuple[float, float, float], profile: str = "us_third_angl
     scales = [scale_override] if scale_override else prof["scales"]
     chosen = None
     for num, den in scales:                       # largest scale first
-        lay = layout_at_scale(front, ext, num / den, prof["projection"], regions, dq=dq_layout_on() and not scale_override)
+        lay = layout_at_scale(front, ext, num / den, prof["projection"], regions, dq=dq_layout_on() and not scale_override, lanes=lanes)
         if lay is not None:
             chosen = ((num, den), lay)
             break
@@ -293,5 +322,5 @@ def plan_views(bbox_m: tuple[float, float, float], profile: str = "us_third_angl
     return {"profile": profile, "projection": prof["projection"], "units": prof["units"], "sheet_size": prof["sheet"], "paper": SHEETS[prof["sheet"]]["paper"],
             "front_view": front, "views": lay["views"], "scale": {"num": num, "den": den, "label": f"{num}:{den}"}, "scale_fits": scale_fit,
             "rects_m": rects, "iso_scale": iso_scale, "regions_m": {k: v.as_list() for k, v in regions.items()}, "sheets": sheets, "needs_section": needs_section,
-            "bbox_m": list(bbox_m), "hole_axes": hole_axes or {}, "notes": notes,
+            "bbox_m": list(bbox_m), "hole_axes": hole_axes or {}, "notes": notes, "lanes_m": lanes,
             "basis": "front chosen for the largest silhouette (ties: the model's own Front); scale = largest standard scale that fits without collisions"}

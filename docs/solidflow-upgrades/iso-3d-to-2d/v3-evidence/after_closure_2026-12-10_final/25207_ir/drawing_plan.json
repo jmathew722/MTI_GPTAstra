@@ -1,0 +1,242 @@
+{
+  "profile": "us_third_angle_inch_c",
+  "projection": "third",
+  "units": "inch",
+  "sheet_size": "ANSI_C",
+  "paper": "ANSI C (22x17 in)",
+  "front_view": "*Top",
+  "views": {
+    "front": "*Top",
+    "top": "*Back",
+    "right": "*Right",
+    "iso": "*Isometric"
+  },
+  "scale": {
+    "num": 1,
+    "den": 2,
+    "label": "1:2"
+  },
+  "scale_fits": true,
+  "rects_m": {
+    "front": [
+      0.1427,
+      0.09635,
+      0.285367,
+      0.18555
+    ],
+    "top": [
+      0.1427,
+      0.23055,
+      0.285367,
+      0.325039
+    ],
+    "right": [
+      0.330367,
+      0.09635,
+      0.424856,
+      0.18555
+    ],
+    "iso": [
+      0.3564,
+      0.257607,
+      0.54445,
+      0.41745
+    ]
+  },
+  "iso_scale": 0.5,
+  "regions_m": {
+    "sheet": [
+      0,
+      0,
+      0.5588,
+      0.4318
+    ],
+    "usable": [
+      0.0127,
+      0.00635,
+      0.55245,
+      0.42545
+    ],
+    "title_block": [
+      0.38735,
+      0.00635,
+      0.55245,
+      0.04699
+    ],
+    "notes": [
+      0.28575,
+      0.00635,
+      0.38735,
+      0.04699
+    ]
+  },
+  "sheets": [
+    {
+      "index": 1,
+      "name": "Sheet1",
+      "contents": [
+        "front",
+        "top",
+        "right",
+        "iso"
+      ]
+    }
+  ],
+  "needs_section": false,
+  "bbox_m": [
+    0.259334,
+    0.16297880614849158,
+    0.15239999999999998
+  ],
+  "hole_axes": {
+    "x": 0,
+    "y": 14,
+    "z": 0
+  },
+  "notes": [],
+  "lanes_m": {
+    "left": 0.09,
+    "bottom": 0.09,
+    "right": 0.05,
+    "top": 0.03
+  },
+  "basis": "front chosen for the largest silhouette (ties: the model's own Front); scale = largest standard scale that fits without collisions",
+  "extra_views": [
+    {
+      "role": "extra_bottom",
+      "sw_view": "*Bottom",
+      "center": [
+        0.06603324999999971,
+        0.37739999999999996
+      ],
+      "fits": true,
+      "rect": [
+        0.027116,
+        0.35185,
+        0.10495,
+        0.40295
+      ],
+      "scale": 0.25
+    }
+  ],
+  "sections": [
+    {
+      "label": "A",
+      "parent": "extra_bottom",
+      "hole_ids": [
+        "H001",
+        "H002",
+        "H003",
+        "H004"
+      ],
+      "fits": true,
+      "role": "section_A",
+      "name": "Section View A-A",
+      "cut": {
+        "axis": "y",
+        "entry_side": "-",
+        "cut_along": "x",
+        "at_axis": "z",
+        "at_m": -0.05588
+      }
+    },
+    {
+      "label": "B",
+      "parent": "extra_bottom",
+      "hole_ids": [
+        "H011",
+        "H012",
+        "H013",
+        "H014"
+      ],
+      "fits": true,
+      "role": "section_B",
+      "unaligned": true,
+      "scale": 0.1875,
+      "name": "Section View B-B",
+      "cut": {
+        "axis": "y",
+        "entry_side": "-",
+        "cut_along": "x",
+        "at_axis": "z",
+        "at_m": 0.05588
+      }
+    },
+    {
+      "label": "C",
+      "parent": "extra_bottom",
+      "hole_ids": [
+        "H005"
+      ],
+      "fits": true,
+      "role": "section_C",
+      "unaligned": true,
+      "scale": 0.1875,
+      "name": "Section View C-C",
+      "cut": {
+        "axis": "y",
+        "entry_side": "-",
+        "cut_along": "x",
+        "at_axis": "z",
+        "at_m": -0.031645453600000005
+      }
+    },
+    {
+      "label": "D",
+      "parent": "extra_bottom",
+      "hole_ids": [
+        "H006"
+      ],
+      "fits": true,
+      "role": "section_D",
+      "unaligned": true,
+      "scale": 0.125,
+      "name": "Section View D-D",
+      "cut": {
+        "axis": "y",
+        "entry_side": "-",
+        "cut_along": "x",
+        "at_axis": "z",
+        "at_m": -0.019557974599999996
+      }
+    },
+    {
+      "label": "E",
+      "parent": "extra_bottom",
+      "hole_ids": [
+        "H007"
+      ],
+      "fits": true,
+      "role": "section_E",
+      "unaligned": true,
+      "scale": 0.125,
+      "name": "Section View E-E",
+      "cut": {
+        "axis": "y",
+        "entry_side": "-",
+        "cut_along": "x",
+        "at_axis": "z",
+        "at_m": 0.0
+      }
+    },
+    {
+      "label": "F",
+      "parent": "front",
+      "hole_ids": [
+        "H008"
+      ],
+      "fits": true,
+      "role": "section_F",
+      "unaligned": true,
+      "scale": 0.125,
+      "name": "Section View F-F",
+      "cut": {
+        "axis": "y",
+        "entry_side": "?",
+        "cut_along": "x",
+        "at_axis": "z",
+        "at_m": 0.0
+      }
+    }
+  ]
+}

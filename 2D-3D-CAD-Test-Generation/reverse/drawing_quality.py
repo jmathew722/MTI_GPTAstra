@@ -182,6 +182,54 @@ def _pdf_fill_fraction(pdf: Path, bbox_mm: list) -> Optional[float]:
         return None
 
 
+RASTER_MAX_DARK = 0.05     # fraction of near-black pixels in a valid shaded raster (calibrated: valid 0.0, corrupt 0.19 - 1.0)
+RASTER_MIN_COVER, RASTER_MAX_COVER = 0.08, 0.85      # soft-mask coverage of a valid shaded raster (calibrated 0.27 - 0.47; corrupt 0.0 / 0.03 or > 0.9)
+
+
+def raster_health(pdf: Path, bbox_mm: Optional[list] = None) -> list[dict]:
+    """Integrity of every raster image on page 1 (or only those inside ``bbox_mm``): SOLIDWORKS exports a shaded view as an image + soft mask.  A healthy one is light with
+    a partial mask; an export that went wrong is solid black or empty.  Calibrated on live exports (see docs/solidflow-upgrades/iso-3d-to-2d/v3-evidence)."""
+    out: list[dict] = []
+    try:
+        import fitz
+        doc = fitz.open(str(pdf))
+        page = doc[0]
+        mm = 25.4 / 72.0
+        H = page.rect.height
+        region = None
+        if bbox_mm:
+            region = fitz.Rect((bbox_mm[0] - 1) / mm, H - (bbox_mm[3] + 1) / mm, (bbox_mm[2] + 1) / mm, H - (bbox_mm[1] - 1) / mm)
+        info = {i["number"]: i for i in page.get_image_info(xrefs=True)}
+        for im in page.get_images(full=True):
+            xref, smask = im[0], im[1]
+            meta = next((v for v in info.values() if v.get("xref") == xref), None)
+            if region is not None and meta is not None and (fitz.Rect(meta["bbox"]) & region).is_empty:
+                continue
+            pix = fitz.Pixmap(doc, xref)
+            if pix.alpha:
+                pix = fitz.Pixmap(pix, 0)
+            smp, n = pix.samples, pix.n
+            msk = fitz.Pixmap(doc, smask).samples if smask else None
+            total = pix.width * pix.height
+            seen = dark_n = vis = 0
+            for k in range(0, total, 5):          # every 5th pixel: colour at k*n, mask (when present) at k
+                seen += 1
+                if msk is not None and (k >= len(msk) or msk[k] <= 128):
+                    continue                       # transparent: not visible, whatever colour is stored under it
+                vis += 1
+                i = k * n
+                if smp[i] < 25 and smp[i + (1 if n > 1 else 0)] < 25 and smp[i + (2 if n > 2 else 0)] < 25:
+                    dark_n += 1
+            dark = dark_n / vis if vis else 0.0       # black fraction OF THE VISIBLE pixels
+            cov = (vis / seen) if (msk is not None and seen) else None
+            valid = dark <= RASTER_MAX_DARK and (cov is None or RASTER_MIN_COVER <= cov <= RASTER_MAX_COVER)
+            out.append({"xref": xref, "w": pix.width, "h": pix.height, "dark_fraction": round(dark, 3), "mask_coverage": None if cov is None else round(cov, 3), "valid": bool(valid)})
+        doc.close()
+    except Exception as e:      # noqa: BLE001
+        out.append({"valid": False, "error": f"{type(e).__name__}: {e}"})
+    return out
+
+
 def dq01(ev: Evidence) -> dict:
     if ev.reopen is None or not ev.views:
         return _res("DQ01", "unmeasured", "no reopen read-back of the native drawing (reopen_check.json has no view list)")
@@ -241,6 +289,16 @@ def dq01(ev: Evidence) -> dict:
             defects.append(_defect("ISO_PDF_NOT_SHADED", f"Only {frac:.0%} of the isometric region is shaded in the exported PDF.", where=[x * 1000.0 for x in box]))
     elif not ev.pdf:
         defects.append(_defect("ISO_PDF_MISSING", "No exported PDF to verify the isometric against."))
+    if ev.pdf and box:
+        rh = raster_health(ev.pdf, [x * 1000.0 for x in box])
+        evd["raster"] = rh
+        if not rh:
+            defects.append(_defect("ISO_RASTER_MISSING", "The exported PDF holds no shaded raster inside the isometric outline.", where=[x * 1000.0 for x in box]))
+        for r_ in rh:
+            if not r_.get("valid"):
+                defects.append(_defect("ISO_RASTER_INVALID", f"The isometric's shaded image in the PDF is corrupt ({r_.get('dark_fraction')} black, mask coverage {r_.get('mask_coverage')}); re-export required.",
+                                       where=[x * 1000.0 for x in box], repair="refresh the graphics, re-apply Shaded With Edges and export again"))
+                break
     return _res("DQ01", "fail" if defects else "pass",
                 "isometric verified: native, top-right, Shaded With Edges after reopen, shaded in the PDF" if not defects else f"{len(defects)} isometric defect(s)", defects, evd)
 
@@ -392,6 +450,10 @@ def dq04(ev: Evidence) -> dict:
         hid = h.get("id")
         chars = {str(i.get("characteristic")).split(":", 1)[-1] for i in by_feat.get(hid, [])}
         if chars & {"callout", "section"}:       # a pattern member is covered by its representative's callout / section
+            continue
+        if any(c.startswith("pitch_circle") for c in chars):      # a bolt-circle hole is located by the pitch circle (diameter, or radius from the pattern centre) + angles
+            if "diameter" not in chars:
+                defects.append(_defect("HOLE_DIAMETER_UNPLANNED", f"{hid}: no diameter characteristic planned", ref=str(hid)))
             continue
         if "diameter" not in chars:
             defects.append(_defect("HOLE_DIAMETER_UNPLANNED", f"{hid}: no diameter characteristic planned", ref=str(hid)))

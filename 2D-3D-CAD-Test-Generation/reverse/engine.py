@@ -433,6 +433,7 @@ class PartRunner:
                 reg_u = planner.Rect(*self.plan["regions_m"]["usable"])
                 res["layout_repair"] = dm.repair_layout(reg_u)
                 _write_json(self.stage_dir / "layout_repair.json", res["layout_repair"])
+                dimension.link_rounds(res["ledger"], getattr(self, "fillet", None))      # corner rounds are covered by the radius dimension, when it reads their radius
                 self.ledger_json = res["ledger"]
                 self.issues += res["issues"]
                 self.annotations = res["annotations"]
@@ -474,7 +475,7 @@ class PartRunner:
             # ---- 8 verification
             def verify():
                 dd.save_drawing(self.stage_dir / "drawing.slddrw")
-                dd.export_pdf(self.stage_dir / "drawing.pdf")
+                self._export_final_pdf(dd)
                 sheets = dd.sheet_count()
                 pdfq = qa.pdf_checks(self.stage_dir / "drawing.pdf", sheets, self.stage_dir / "preview")
                 self.pdfq = pdfq
@@ -897,6 +898,38 @@ class PartRunner:
         except Exception:      # noqa: BLE001
             pass
 
+    def _export_final_pdf(self, dd) -> None:
+        """The deliverable PDF.  The shaded isometric must come out as a healthy raster (``drawing_quality.raster_health``); when it does not, the graphics are refreshed, Shaded With
+        Edges is re-applied (and read back) and the sheet is exported again, up to 3 times.  The attempts are recorded in ``self.iso_export`` (and the DQ01 gate re-checks the file)."""
+        from reverse import drawing_quality
+        pdf = self.stage_dir / "drawing.pdf"
+        self.iso_export = {"attempts": []}
+        for attempt in range(1, 4):
+            if attempt > 1 or "iso" in dd.views:
+                try:
+                    if self.std is not None:
+                        self.std.apply_iso_style()
+                    dd.mdl.GraphicsRedraw2()
+                    dd.mdl.ViewZoomtofit2()
+                except Exception as e:      # noqa: BLE001
+                    self.iso_export["refresh_error"] = f"{type(e).__name__}: {e}"
+            dd.export_pdf(pdf)
+            if "iso" not in dd.views:
+                break
+            try:
+                o = dd.view_outline("iso")
+                health = drawing_quality.raster_health(pdf, [v * 1000.0 for v in o])
+            except Exception as e:      # noqa: BLE001
+                health = [{"valid": False, "error": f"{type(e).__name__}: {e}"}]
+            ok = bool(health) and all(h.get("valid") for h in health)
+            self.iso_export["attempts"].append({"attempt": attempt, "healthy": ok, "raster": health})
+            if ok:
+                break
+        self.iso_export["healthy"] = bool(self.iso_export["attempts"] and self.iso_export["attempts"][-1]["healthy"]) if "iso" in dd.views else None
+        if self.iso_export["healthy"] is False:
+            self.issues.append(qa.issue("high", "ISO_RASTER_INVALID", "The isometric's shaded image in the exported PDF is corrupt after 3 export attempts.", part_id=self.part.part_id,
+                                        next_action="Re-run the drawing; if it persists restart SOLIDWORKS."))
+
     MACHINING_NOTE = __import__("re").compile(r"\b(DRILL|DR\.?|THRU|THD|TAP|C'?BORE|CSK|CSINK|REAM|NPT|DP\.?|DEEP|HOLES?|HLS)\b", __import__("re").I)
 
     def _annotation_inventory(self) -> None:
@@ -1046,6 +1079,14 @@ class PartRunner:
         p = self.part
         out = self.out
         sd = self.stage_dir
+        try:        # blind depth / counterbore carried by the hole callout the PDF actually prints (measured evidence; a plain cut hole has no depth token and stays open)
+            from reverse import callout_depth
+            n_cd = callout_depth.apply(self.ledger_json, self.inv, getattr(self, "annotations", []) or [], sd / "drawing.pdf", self.plan["units"])
+            if n_cd:
+                _write_json(sd / "dimension_coverage.json", self.ledger_json)
+                p.coverage_pct = self.ledger_json["coverage"]["percent"]
+        except Exception as e:      # noqa: BLE001 - evidence only; a failure leaves the items open
+            self.issues.append(qa.issue("low", "CALLOUT_EVIDENCE_FAILED", f"{type(e).__name__}: {e}", part_id=p.part_id))
         ledger = self.ledger_json.get("coverage", {})
         hard = [i for i in self.issues if i["severity"] in ("critical",) or i["code"] in ("VALUE_MISMATCH", "PDF_PAGES", "DANGLING_VIEW", "REOPEN_FAILED", "VIEW_OVERLAP", "TEXT_OVERLAPS")
                 or i["code"].startswith("COLLISION_") or i["code"] in ("ISO_NOT_SHADED_WITH_EDGES", "ISO_NO_SHADING_IN_PDF", "REFERENCE_UNRELATED", "LAYOUT_UNMEASURED")]

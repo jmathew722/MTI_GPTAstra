@@ -70,3 +70,42 @@ Blocking (P0) defects over the 6 parts: **86 -> 56**. Parts passing all 8 gates:
 * Orientation read-back relies on `IView.GetOrientationName`, which is language dependent and empty for projected views (documented); DQ01 treats an empty iso orientation as a defect.
 * ISO clause text unavailable (see RESEARCH_LOG); thresholds are house rules; nothing claims ISO compliance.
 * Parts: A001651E (the supplied reference part's ring) is no longer in `FINAL_OUTPUTs`; A001151E (the supplied reference pair) was run.
+
+
+---
+# V3 closure execution (2026-12-10, second pass: DQ02 / DQ03 / DQ04)
+
+Design: `docs/superpowers/specs/2026-12-10-dq-lane-solver-and-coverage-design.md` (written before the code; section 4 records what the live runs forced). Evidence: `docs/solidflow-upgrades/iso-3d-to-2d/v3-evidence/` (`after_closure_2026-12-10_final`).
+
+## Implemented
+| Class | Change | Files |
+|---|---|---|
+| DQ04 depth/counterbore without a section | every hole that needs a section gets one (rows covered greedily, cap 6); callout evidence from the exported PDF for Hole Wizard callouts | `reverse/sections.py`, `reverse/callout_depth.py`, `engine._publish` |
+| DQ04 "bosses" | convex cylinders classified boss vs corner round; rounds covered by the exterior radius dimension when its read-back equals their radius; real bosses get native diameter + length dimensions | `reverse/dimension.py` (`boss_kind`, `_boss_dims`, `link_rounds`), `reverse/qa.py` |
+| DQ04 odd bolt circles | radius from the pattern centre (outer circle) to a hole, read back against pcd/2 | `dimension._bolt_circle_radius` |
+| DQ03 lanes | per-side lane widths estimated from the inventory; DQ layout reserves them | `planner.estimate_lanes`, `_layout_dq(lanes=)` |
+| DQ02 repair | ring search over a 4 mm grid within 100 mm, strict all-stroke prediction first, tabu list for rejected moves, 12 rounds | `reverse/lane_solver.py`, `refrun._layout_loop` |
+| Section placement | lane-aware adjacency; unaligned free-space fallback via documented `IView.RemoveAlignment`; 30 mm clear band; label band; real view axes | `reverse/section_views.py`, `dimension.ViewCtx.real_axes` |
+| DQ01 integrity (found while testing) | raster pixel health (calibrated on live exports); loop exports raster-free; verified final export with up to 3 retries | `drawing_quality.raster_health`, `refrun._iso_display`, `engine._export_final_pdf` |
+| Connector | hidden attached instance is made visible; `SOLIDFLOW_SW_PID` selects an instance | `pipeline/solidworks_builder.py` |
+
+## Live results (same 6 parts; 12 live arms were run during this pass)
+| Gate | Before closure (V3 first pass, stored) | After closure (final arm, current gates) |
+|---|---|---|
+| DQ01 isometric incl. raster health | 6/6 (old weaker check) | 6/6 |
+| DQ02 collisions | 1/6 | 2/6 (115C, 157-C) |
+| DQ03 clipping | 4/6 | 5/6 (122-D open) |
+| DQ04 coverage | 1/6 | 4/6 (115C, 117-C, 122-D, 157-C) |
+| DQ05-DQ08 | 6/6 | 6/6 |
+| All eight gates | 1/6 | **2/6** (115C, 157-C) |
+
+## Defects found in the existing system by this pass (all fixed, all with tests)
+1. The first DQ01 passed corrupt (black/empty) isometric rasters. 2. Those rasters came from a HIDDEN SOLIDWORKS instance. 3. Section cut lines used a standard-view axis table that is wrong for the turned projected view (coincident cut lines). 4. The repair loop re-proposed the identical rejected move every round. 5. The section free-space fallback demanded a 60 mm band and could place nothing on a busy sheet.
+
+## Still failing (honest)
+* **117-C** DQ02: one section-letter / "2X" callout overlap (2 P0). **122-D** (34 x 16 in plate, 1:4, 16+ callouts): 18 lines through text, 2 texts across the border; the repair loop plateaus at ~16 collisions. **4071-C**: 5 lines through "4.000"-type dimension texts, one counterbore hole (H010) without a section or callout evidence. **25207**: non-prismatic body (no straight-edged or circular extent), off-axis cylinders, bosses with no in-plane view: stays a review item by design; section cut-line letters still coincide in 2 pairs.
+* Root cause of the remaining DQ02: dimension LINE offsets are assigned in creation order (overall dimensions get the innermost lane) so extension lines of inner dimensions cross the overall dimension's text. Next design step: a post-creation lane re-assignment (small spans nearest, overall outermost) before the export loop; not built.
+* The hung SOLIDWORKS automation instance (PID 13700, left hung by an interrupted probe) could not be removed: a process kill was denied. The default `GetActiveObject` instance is therefore unusable on this machine until it is closed; all later runs used `SOLIDFLOW_SW_PID=19528`.
+
+## Test status at the end of the closure pass
+Per-file run of the whole suite: **1938 passed, 0 failed, 68 skipped**; one test (`test_the_hole_series_claim_is_rechecked_against_the_installed_type_library`, a live type-library query through the default SOLIDWORKS instance) could not run because that instance (PID 13700) is hung; it is BLOCKED, not passed. Run per file because that one test stalls a single pytest process.

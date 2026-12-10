@@ -483,10 +483,12 @@ def test_section_plan_cuts_through_the_row_with_the_most_holes_and_leaves_throug
           _hole("H3", "y", "-", False, 0.017, 0.03, ["x", "z"], cb={"diameter_m": 0.025}), _hole("H4", "y", "both", True, 0.03, 0.02, ["x", "z"]),
           _hole("H5", "x", "+", False, 0.0, 0.0, ["y", "z"])]
     p = sections.plan_sections(hs)
-    assert [s["label"] for s in p] == ["A", "B"]
+    assert [s["label"] for s in p] == ["A", "B", "C"]                # V3: every hole that needs a section gets one (H3 is on a second row)
     a = p[0]
     assert a["axis"] == "y" and a["cut_along"] == "x" and a["at_axis"] == "z" and a["covers"] == ["H1", "H2"] and a["at_m"] == 0.0
-    assert sections.uncovered(hs, p) == ["H3"]                    # off the cutting line: stays a review item, never silently dropped
+    assert sections.uncovered(hs, p) == []
+    capped = sections.plan_sections(hs, max_sections=2)             # beyond the cap a hole stays a review item, never silently dropped
+    assert sections.uncovered(hs, capped) == ["H3"]
     assert all(not sections.needs_section(h) for h in hs if h["id"] == "H4")
 
 

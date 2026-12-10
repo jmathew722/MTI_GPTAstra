@@ -251,6 +251,8 @@
 
 ## TL;DR
 
+**2026-12-10 closure pass.** Live A/B on 6 parts: all-8-gates 1 -> 2 (115C, 157-C); DQ04 1 -> 4, DQ03 4 -> 5, DQ02 1 -> 2. Four parts stay blocked (dimension-line lane order, one dense plate, one non-prismatic body). `SOLIDFLOW_SW_PID` selects a SOLIDWORKS instance; a hidden instance corrupts the isometric raster (now gated). See `V3_FINAL_REPORT.md` addendum.
+
 **2026-12-10 V3 drawing-quality gates (branch `Improvementsv13`).** `reverse/drawing_quality.py` adds eight mandatory gates DQ01-DQ08 (isometric top-right / Shaded With Edges after reopen, collisions, clipping, dimension coverage, leaders, symbols, projection + exact notes, sheet use); a failed or unmeasured gate blocks production. Live A/B on 6 parts: 1 passes all gates, 5 correctly BLOCKED (open: dimension-lane solver, hole-depth callouts). Report `docs/solidflow-upgrades/iso-3d-to-2d/V3_FINAL_REPORT.md`; contract `01_ISO_3D_to_2D_FINAL/01_ISO_3D_to_2D/DRAWING_QUALITY_CONTRACT.md`.
 
 **2026-12-02 QA pass (branch `ImprovementsV10`).** Every suite re-run to green (results and fixes: `docs/test-reports/2026-12-02-qa-report.md`). Run the browser suite with `FINAL_UI/tests/e2e/run_all.sh <port> [shard]` (isolated, seeded, hermetic; 2 shards at most on this machine). Nine product bugs fixed (Must-Meet Specs reachable before a run, Weldments run list state, weldment drawings kept out of the 2D to 3D list, reference match labelled with the part's own file name, and others).

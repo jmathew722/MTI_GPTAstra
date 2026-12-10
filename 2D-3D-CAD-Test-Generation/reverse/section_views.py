@@ -92,7 +92,7 @@ def create_sections(dd, inv: dict, plan: dict, placed: dict[str, Rect], issues: 
             continue
         role, swv = pv
         ctx = ViewCtx(dd, role, swv)
-        h_ax, v_ax, _ = VIEWS[swv]
+        h_ax, v_ax = ctx.real_axes()
         sx, sy = ctx.to_sheet(_hole_point(h))
         horizontal = s["cut_along"] == h_ax
         x0, y0, x1, y1 = ctx.outline
@@ -100,31 +100,37 @@ def create_sections(dd, inv: dict, plan: dict, placed: dict[str, Rect], issues: 
         ext = dict(zip("xyz", inv["size_m"]))
         # the section shows the cut plane: width along the cut direction, height along the hole axis
         w, hh = ((x1 - x0), ext[s["axis"]] * scale + 2 * planner.VIEW_PAD) if horizontal else (ext[s["axis"]] * scale + 2 * planner.VIEW_PAD, (y1 - y0))
-        spots = ([(Rect((x0 + x1) / 2 - w / 2, y0 - gap - hh, (x0 + x1) / 2 + w / 2, y0 - gap), "below"),
-                  (Rect((x0 + x1) / 2 - w / 2, y1 + gap, (x0 + x1) / 2 + w / 2, y1 + gap + hh), "above")] if horizontal else
-                 [(Rect(x1 + gap, (y0 + y1) / 2 - hh / 2, x1 + gap + w, (y0 + y1) / 2 + hh / 2), "right"),
-                  (Rect(x0 - gap - w, (y0 + y1) / 2 - hh / 2, x0 - gap, (y0 + y1) / 2 + hh / 2), "left")])
+        lanes = plan.get("lanes_m") or {}
+        # beside the parent, but clear of the dimension lanes the dimensioner will fill (the estimated lane width on that side + room for the label)
+        g_b, g_a = max(gap, lanes.get("bottom", 0.0) + 0.03), max(gap, lanes.get("top", 0.0) + 0.03)
+        g_r, g_l = max(gap, lanes.get("right", 0.0) + 0.03), max(gap, lanes.get("left", 0.0) + 0.03)
+        spots = ([(Rect((x0 + x1) / 2 - w / 2, y0 - g_b - hh, (x0 + x1) / 2 + w / 2, y0 - g_b), "below"),
+                  (Rect((x0 + x1) / 2 - w / 2, y1 + g_a, (x0 + x1) / 2 + w / 2, y1 + g_a + hh), "above")] if horizontal else
+                 [(Rect(x1 + g_r, (y0 + y1) / 2 - hh / 2, x1 + g_r + w, (y0 + y1) / 2 + hh / 2), "right"),
+                  (Rect(x0 - g_l - w, (y0 + y1) / 2 - hh / 2, x0 - g_l, (y0 + y1) / 2 + hh / 2), "left")])
         spot = None
         for r, _name in spots:
-            if r.inside(usable) and not any(r.grow(0.006).overlaps(o) for o in placed.values()) and not any(r.overlaps(k) for k in keep):
+            probe = Rect(r.x0, r.y0 - SECTION_LABEL_BAND, r.x1, r.y1)         # the "SECTION A-A / SCALE" label is printed under the view and must be on the sheet too
+            if probe.inside(usable) and not any(probe.grow(0.006).overlaps(o) for o in placed.values()) and not any(probe.overlaps(k) for k in keep):
                 spot = r
                 break
-        sec_scale, moved = scale, False
-        if spot is None:           # no room right beside the parent: slide the view ALONG its projection alignment (a section stays aligned with its parent, so the
-            #                        other coordinate is fixed by SOLIDWORKS) to the nearest position clear of every view and the title block; smaller labelled scale if needed
+        sec_scale, moved, unalign = scale, False, False
+        if spot is None:           # free sheet space away from the dimension lanes: the alignment is REMOVED (IView.RemoveAlignment) so the view may sit anywhere; its
+            #                        A-A letters and scale label identify it (standard practice for a section that does not fit beside its parent)
+            LANES = 0.015          # half of the clear band between two views (30 mm in total: room for the dimensions and the label of each)
+            obstacles = [o.grow(LANES) for o in placed.values()]
+            for f in (1.0, 0.75, 0.5, 0.35, 0.25):
+                ww, hf = (w * f, hh * f) if horizontal else (ext[s["axis"]] * scale * f + 2 * planner.VIEW_PAD, (y1 - y0) * f)
+                free = planner.find_spot(ww + 2 * LANES, hf + 2 * LANES + SECTION_LABEL_BAND, obstacles, keep, usable, 0.008)
+                if free is not None:
+                    spot, sec_scale, moved, unalign = Rect(free.x0 + LANES, free.y0 + LANES + SECTION_LABEL_BAND, free.x1 - LANES, free.y1 - LANES), scale * f, True, True
+                    break
+        if spot is None:           # last resort: slide ALONG the parent's alignment to the nearest clear position
             for f in (1.0, 0.5, 0.25):
                 ww, hf = w * f if horizontal else (ext[s["axis"]] * scale * f + 2 * planner.VIEW_PAD), (hh * f if horizontal else (y1 - y0) * f)
                 cand = _slide_along_alignment((x0 + x1) / 2, (y0 + y1) / 2, horizontal, ww, hf, list(placed.values()), keep, usable)
                 if cand is not None:
                     spot, sec_scale, moved = cand, scale * f, True
-                    break
-        if spot is None:           # no aligned room: take any free spot, at a smaller (labelled) scale if needed, and move the view there
-            LANES = 0.030          # room for the dimension lanes and labels around every view (a section carries its own dimensions too)
-            obstacles = [o.grow(LANES) for o in placed.values()]
-            for f in (1.0, 0.5, 0.25):
-                free = planner.find_spot(w * f + 2 * LANES, hh * f + 2 * LANES, obstacles, keep, usable, 0.008)      # the lane allowance is already in the padding
-                if free is not None:
-                    spot, sec_scale, moved = Rect(free.x0 + LANES, free.y0 + LANES, free.x1 - LANES, free.y1 - LANES), scale * f, True
                     break
         rec = {"label": s["label"], "parent": role, "plan": s, "hole_ids": s["covers"], "fits": spot is not None, "role": f"section_{s['label']}"}
         if spot is None:
@@ -164,6 +170,12 @@ def create_sections(dd, inv: dict, plan: dict, placed: dict[str, Rect], issues: 
             tv.ScaleDecimal = sec_scale
             if moved:
                 from reverse.drawing import com_doubles
+                if unalign:
+                    try:
+                        tv.RemoveAlignment()          # documented IView method; the move is read back below, so a refusal is reported, never assumed
+                    except Exception as e_:      # noqa: BLE001
+                        rec["unalign_error"] = f"{type(e_).__name__}: {e_}"
+                    rec["unaligned"] = True
                 tv.Position = com_doubles(cx, cy)
                 got = [float(c) for c in tv.Position]
                 if abs(got[0] - cx) > 2e-3 or abs(got[1] - cy) > 2e-3:

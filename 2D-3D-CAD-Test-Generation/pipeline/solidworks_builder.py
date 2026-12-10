@@ -22,6 +22,7 @@ Windows + SolidWorks 2024 to exercise the COM paths.
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 from typing import Any, Optional, Union
@@ -192,12 +193,34 @@ def connect_to_solidworks():
     pythoncom.CoInitialize()
     _ensure_constants_typelib(gencache)
 
+    # SOLIDFLOW_SW_PID picks one running instance explicitly (SolidWorks registers each as "SolidWorks_PID_<pid>" in the running object table): useful when several instances
+    # run and the default one is hidden or unresponsive. An unknown pid is an error, never a silent fallback to another instance.
+    active = None
+    want_pid = os.environ.get("SOLIDFLOW_SW_PID", "").strip()
+    if want_pid.isdigit():
+        rot = pythoncom.GetRunningObjectTable()
+        bind = pythoncom.CreateBindCtx(0)
+        for mk in rot.EnumRunning():
+            if mk.GetDisplayName(bind, None) == f"SolidWorks_PID_{want_pid}":
+                active = rot.GetObject(mk).QueryInterface(pythoncom.IID_IDispatch)
+                log.info("Using SolidWorks instance PID %s (SOLIDFLOW_SW_PID).", want_pid)
+                break
+        if active is None:
+            raise SolidWorksError(f"SOLIDFLOW_SW_PID={want_pid}: no running SolidWorks instance with that process id is registered.")
+
     sw_app = None
     try:
-        # Prefer an already-running instance.
-        active = win32com.client.GetActiveObject("SldWorks.Application")
+        # Prefer an already-running instance (an explicit SOLIDFLOW_SW_PID was resolved above).
+        if active is None:
+            active = win32com.client.GetActiveObject("SldWorks.Application")
         sw_app = win32com.client.Dispatch(active)
         log.info("Connected to existing SolidWorks instance.")
+        try:        # a HIDDEN instance cannot rasterise shaded views: the PDF export then carries a black / empty isometric (measured, see DQ01 raster health)
+            if not bool(sw_app.Visible):
+                sw_app.Visible = True
+                log.info("The attached SolidWorks instance was hidden; made it visible so shaded views export correctly.")
+        except Exception:      # noqa: BLE001
+            log.warning("Could not read or set the SolidWorks window visibility (continuing).")
     except Exception:
         try:
             sw_app = win32com.client.Dispatch("SldWorks.Application")

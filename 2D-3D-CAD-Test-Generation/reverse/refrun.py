@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from reverse import compare, layout, planner, qa, refextract, reflayout, safety, standards, state, worker
+from reverse import compare, layout, planner, qa, refextract, reflayout, safety, standards, state, worker, lane_solver
 
 log = logging.getLogger(__name__)
 
@@ -233,10 +233,10 @@ def plan_with_reference(r) -> dict:
                 dev.append(f"The reference suggests {want_sheet} but the matching Solid Flow template is not available here; the selected template's sheet format was kept.")
         ss = reflayout.reference_scale(r.ref_ex)
         scale_override = ss
-    plan = planner.plan_views(tuple(inv["size_m"]), prof, hole_axes=inv["hole_axes"], scale_override=scale_override)
+    plan = planner.plan_views(tuple(inv["size_m"]), prof, hole_axes=inv["hole_axes"], scale_override=scale_override, lanes=planner.estimate_lanes(inv))
     if ref_active and scale_override and not plan["scale_fits"]:
         dev.append(f"The reference scale {scale_override[0]}:{scale_override[1]} does not fit the model's views on this sheet; the largest scale that fits was used.")
-        plan = planner.plan_views(tuple(inv["size_m"]), prof, hole_axes=inv["hole_axes"])
+        plan = planner.plan_views(tuple(inv["size_m"]), prof, hole_axes=inv["hole_axes"], lanes=planner.estimate_lanes(inv))
     elif ref_active and scale_override is None:
         dev.append("The reference scale could not be read; the largest scale that fits was used.")
     r.profile_used = prof
@@ -434,10 +434,38 @@ def separate_views(r, dd) -> dict:
     return rep
 
 
+def _iso_display(r, dd, shaded: bool) -> bool:
+    """Shaded With Edges (mode 3 + edges) for the isometric, or hidden-lines-removed (mode 2, no raster) while the repair loop exports the sheet only to MEASURE text and strokes.
+    Every measurement export of a shaded view stresses SOLIDWORKS' raster path: live runs showed black / empty isometrics after many exports, so the loop never rasterises it."""
+    v = dd.views.get("iso")
+    if v is None:
+        return False
+    try:
+        return bool(dd.s.typed(v, "IView").SetDisplayMode3(False, 3 if shaded else 2, False, bool(shaded)))
+    except Exception:      # noqa: BLE001
+        return False
+
+
 def layout_loop(r, dd, st) -> dict:
+    swapped = lane_solver.solver_on() and _iso_display(r, dd, False)
+    try:
+        return _layout_loop(r, dd, st)
+    finally:
+        if swapped:
+            ok = _iso_display(r, dd, True)
+            try:
+                dd.mdl.GraphicsRedraw2()
+            except Exception:      # noqa: BLE001
+                pass
+            r.iso_restored = ok
+
+
+def _layout_loop(r, dd, st) -> dict:
     """Measured, bounded correction: native Auto Arrange evaluated on its own merits, then collision-aware moves; the best revision is kept."""
-    max_iter = int(r.job.options.get("max_iterations", DEFAULT_ITERATIONS))
-    rep: dict = {"max_iterations": max_iter, "history": [], "arrange": {}, "moves": []}
+    max_iter = lane_solver.iter_budget(r.job.options.get("max_iterations"), DEFAULT_ITERATIONS)
+    use_solver = lane_solver.solver_on()
+    ring = {True: None, False: None}          # candidate offsets per text direction, built once (see reverse/lane_solver.py)
+    rep: dict = {"max_iterations": max_iter, "history": [], "arrange": {}, "moves": [], "solver": "ring-search" if use_solver else "axis-candidates"}
     rep["views"] = separate_views(r, dd)
     outl = outlines(r, dd)
     # three views of the same truth: native inventory, exported PDF text, native outlines
@@ -482,6 +510,7 @@ def layout_loop(r, dd, st) -> dict:
     # own collision-aware correction rounds
     seen = {_pos_key(best["snap"])}
     stagnant = 0
+    tabu: dict[str, set] = {}          # annotation id -> offsets already tried and rejected by the measurement (never retried: the search must make progress)
     for it in range(1, max_iter + 1):
         if not [c for c in best["col"] if c.severity != "low"]:
             break
@@ -510,14 +539,30 @@ def layout_loop(r, dd, st) -> dict:
             if rec is None or tb is None:
                 continue
             others = [b for k, b in boxes.items() if k != tid and k not in moved_boxes] + list(moved_boxes.values())
-            for dx, dy in layout.propose_offsets(tb, tb.horizontal):
-                if layout.free_at(tb, dx, dy, others, strokes, {k: v for k, v in outl.items() if k != rec["view"] and rec.get("kind") != "note"}, (usable.x0, usable.y0, usable.x1, usable.y1), keep, cl, rec["view"]):
-                    nb = layout.TBox(tb.id, tb.text, tb.x0 + dx, tb.y0 + dy, tb.x1 + dx, tb.y1 + dy)
-                    moved_boxes[tid] = nb
-                    moves.append({"annotation": aid, "text": tb.text, "delta_mm": [round(dx * 1000, 1), round(dy * 1000, 1)], "kind": rec.get("kind", "dimension"),
-                                  "to": (round(rec["position_m"][0] + dx, 6), round(rec["position_m"][1] + dy, 6)), "select_name": rec.get("select_name"), "view_name": rec["view_name"],
-                                  "note_index": rec.get("note_index")})
+            if use_solver and ring[bool(tb.horizontal)] is None:
+                ring[bool(tb.horizontal)] = lane_solver.candidate_offsets(bool(tb.horizontal))
+            # strict prediction first: EVERY stroke on the sheet except those touching the text where it sits now (its own underline / leader, or the culprit it is leaving);
+            # then the relaxed one (model edges only), which was the only prediction before the solver
+            own_near = tb.grow(0.003)
+            strict = [sg for sg in pm.strokes if not (max(sg[0], sg[2]) >= own_near.x0 and min(sg[0], sg[2]) <= own_near.x1 and max(sg[1], sg[3]) >= own_near.y0 and min(sg[1], sg[3]) <= own_near.y1)]
+            tiers = ([strict, strokes] if use_solver else [strokes])
+            chosen = None
+            for stk in tiers:
+                for dx, dy in (ring[bool(tb.horizontal)] if use_solver else layout.propose_offsets(tb, tb.horizontal)):
+                    if use_solver and (round(dx, 6), round(dy, 6)) in tabu.get(aid, ()):
+                        continue
+                    if layout.free_at(tb, dx, dy, others, stk, {k: v for k, v in outl.items() if k != rec["view"] and rec.get("kind") != "note"}, (usable.x0, usable.y0, usable.x1, usable.y1), keep, cl, rec["view"]):
+                        chosen = (dx, dy)
+                        break
+                if chosen:
                     break
+            if chosen:
+                dx, dy = chosen
+                nb = layout.TBox(tb.id, tb.text, tb.x0 + dx, tb.y0 + dy, tb.x1 + dx, tb.y1 + dy)
+                moved_boxes[tid] = nb
+                moves.append({"annotation": aid, "text": tb.text, "delta_mm": [round(dx * 1000, 1), round(dy * 1000, 1)], "kind": rec.get("kind", "dimension"),
+                              "to": (round(rec["position_m"][0] + dx, 6), round(rec["position_m"][1] + dy, 6)), "select_name": rec.get("select_name"), "view_name": rec["view_name"],
+                              "note_index": rec.get("note_index")})
         if not moves:
             rep["history"].append({"iteration": it, "what": "no free position found for the colliding annotations", "collisions": len(best["col"]), "score": best["score"]})
             break
@@ -543,9 +588,11 @@ def layout_loop(r, dd, st) -> dict:
             stagnant = 0
         else:
             entry["rejected"] = "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+            for m_ in moves:
+                tabu.setdefault(m_["annotation"], set()).add((round(m_["delta_mm"][0] / 1000.0, 6), round(m_["delta_mm"][1] / 1000.0, 6)))
             restore_snapshot(dd, st, best["snap"])
             stagnant += 1
-            if stagnant >= 2:
+            if stagnant >= (3 if use_solver else 2):
                 break
     restore_snapshot(dd, st, best["snap"])        # the document ends on the best measured revision
     r.best_ours = best.get("ours", ours)

@@ -58,6 +58,37 @@ def point_distance(a, b, axis: Optional[int] = None) -> float:
     return _norm3(_sub(a, b))
 
 
+def boss_kind(b: dict) -> str:
+    """'boss' for a full cylinder (its face box spans the diameter on both axes perpendicular to the axis) or 'round' for a quarter / half cylinder: the corner
+    rounds of a plate are convex cylinders too, but they are fillets, dimensioned by the radius, not shafts with a diameter and a length."""
+    ax = "xyz".index(b["axis"])
+    r = float(b["radius_m"])
+    box = b["box_m"]
+    span = [box[i + 3] - box[i] for i in range(3) if i != ax]
+    return "boss" if all(sp >= 1.9 * r for sp in span) else "round"
+
+
+def link_rounds(ledger: dict, fillet: Optional[dict], tol_m: float = 5e-5) -> int:
+    """A ``ROUND:<face>`` item (a convex quarter/half cylinder: a corner round) is covered when the exterior radius dimension was created, its read-back value equals
+    the arc's radius, and that radius equals the round's radius. Returns the number of items changed; the ledger's coverage summary is recomputed."""
+    from reverse import qa
+    if not fillet or not fillet.get("added") or not fillet.get("value_matches_arc") or fillet.get("arc_radius_m") is None:
+        return 0
+    n = 0
+    for it in ledger.get("items", []):
+        if str(it.get("characteristic", "")).startswith("ROUND:") and it.get("status") != "covered" and it.get("value") is not None:
+            if abs(float(it["value"]) - float(fillet["arc_radius_m"])) <= tol_m:
+                it["status"] = "covered"
+                it["annotation_id"] = str(fillet.get("annotation_id") or "")
+                it["view"] = str(fillet.get("view") or "")
+                it["reason"] = ""
+                it["evidence"] = f"one exterior radius dimension ({fillet.get('annotation_id')}) reads {fillet['arc_radius_m'] * 1000:.4f} mm, equal to this round's radius"
+                n += 1
+    if n:
+        ledger["coverage"] = qa.coverage_from_items(ledger["items"])
+    return n
+
+
 class ViewCtx:
     """One drawing view: its visible edges mapped to sheet space, and lane counters for stacked dimensions."""
 
@@ -72,6 +103,22 @@ class ViewCtx:
         self.lanes = {"top": 0, "bottom": 0, "left": 0, "right": 0}
         self.edges: list[dict] = []
         self._read_edges()
+
+    def real_axes(self) -> tuple[str, str]:
+        """(horizontal, vertical) model axes of THIS view on the sheet, read from its own model-to-view transform. ``planner.VIEWS`` names the axes of a standard view, but the
+        view projected beside a *Top base is the *Right view turned, so its real axes differ; every placement and dimension decision must use these."""
+        if getattr(self, "_axes", None) is None:
+            o = self.to_sheet((0.0, 0.0, 0.0))
+            d = {}
+            for i, a in enumerate("xyz"):
+                q = [0.0, 0.0, 0.0]
+                q[i] = 1.0
+                pt = self.to_sheet(tuple(q))
+                d[a] = (pt[0] - o[0], pt[1] - o[1])
+            h = max("xyz", key=lambda a: abs(d[a][0]))
+            v = max((a for a in "xyz" if a != h), key=lambda a: abs(d[a][1]))
+            self._axes = (h, v)
+        return self._axes
 
     def to_sheet(self, p) -> tuple[float, float]:
         from pipeline.solidworks_builder import com_doubles
@@ -283,10 +330,10 @@ class Dimensioner:
             for role, swv in order:
                 if role not in self.dd.views:
                     continue
-                h_ax, v_ax, _ = VIEWS[swv]
+                ctx = self.view(role, swv)
+                h_ax, v_ax = ctx.real_axes()
                 if axis not in (h_ax, v_ax):
                     continue
-                ctx = self.view(role, swv)
                 orient = "horizontal" if axis == h_ax else "vertical"
                 a = ctx.silhouette("left" if orient == "horizontal" else "bottom")
                 b = ctx.silhouette("right" if orient == "horizontal" else "top")
@@ -495,8 +542,7 @@ class Dimensioner:
         pair = next(((a, b) for a, b in cp["opposite_pairs"] if circles.get(a) and circles.get(b)), None)
         item = self.ledger.add(LedgerItem(id=self._id("L"), characteristic=f"{h['id']}:pitch_circle_diameter", category="location", source="geometry_derived", value=cp["pcd_m"], feature_id=h["id"]))
         if pair is None:
-            item.status, item.reason = "review_required", "no visible opposite pair of holes to dimension the bolt circle across"
-            self._flag("medium", "BOLT_CIRCLE_REVIEW", f"{h['id']}: {cp['count']}-hole bolt circle (dia {cp['pcd_m'] * 1000:.3f} mm) has no visible opposite pair; dimension it manually", view=ctx.role)
+            self._bolt_circle_radius(h, ctx, cp, circles, item)
         else:
             c1, c2 = circles[pair[0]], circles[pair[1]]
             try:
@@ -530,6 +576,36 @@ class Dimensioner:
         else:
             ph.status, ph.reason = "review_required", "the pattern's angular position is not dimensioned"
             self._flag("medium", "BOLT_CIRCLE_PHASE", f"{h['id']}: the bolt circle's angular position is not dimensioned", view=ctx.role, next_action="Add an angular dimension from a datum.")
+
+    def _bolt_circle_radius(self, h: dict, ctx: "ViewCtx", cp: dict, circles: dict, item) -> None:
+        """No opposite hole pair (an odd number of holes): the bolt circle RADIUS from the pattern centre (the visible outer circle, when it is concentric with the
+        pattern) to one hole centre; read back against pcd / 2. Otherwise a review item."""
+        outer = ctx.outer_circle()
+        hole_c = next((c for c in circles.values() if c), None)
+        ax = "xyz".index(h["axis"])
+        try:
+            if outer is None or hole_c is None:
+                raise RuntimeError("no visible outer circle to measure the bolt circle from")
+            cc = cp.get("center_m")
+            if cc is not None:
+                p0 = [0.0, 0.0, 0.0]
+                for i, axn in enumerate(cp["axes"]):
+                    p0["xyz".index(axn)] = cc[i]
+                if point_distance(outer["center_m"], p0, ax) > 5e-4:
+                    raise RuntimeError("the outer circle is not concentric with the bolt circle")
+            if not self._select([outer["ent"], hole_c["ent"]]):
+                raise RuntimeError("could not select the outer circle and a hole circle")
+            x0, y0, x1, y1 = ctx.outline
+            dd_obj = self.dd.mdl.AddDimension2((x0 + x1) / 2, ctx.lane("bottom"), 0)
+            if dd_obj is None:
+                raise RuntimeError("no dimension created")
+            aid = self._id("D")
+            self._check(item, self._record(dd_obj, aid, "bolt circle radius", "h"), cp["pcd_m"] / 2.0, aid, ctx.role)
+            if item.status == "covered":
+                item.evidence += " (radius from the pattern centre; the bolt circle diameter is twice this value)"
+        except Exception as e:      # noqa: BLE001
+            item.status, item.reason = "review_required", f"no opposite hole pair and the radius route failed: {e}"
+            self._flag("medium", "BOLT_CIRCLE_REVIEW", f"{h['id']}: {cp['count']}-hole bolt circle (dia {cp['pcd_m'] * 1000:.3f} mm) could not be dimensioned natively: {e}", view=ctx.role)
 
     def _pitch_chain(self, h: dict, ctx: "ViewCtx", circles: list, orient: str, ax: int, uniform: bool) -> None:
         """Pitch dimensions between adjacent hole circles. Uniform spacing: ONE pitch, marked '(n-1)X'. Uneven spacing: every adjacent pitch, on ONE
@@ -637,11 +713,17 @@ class Dimensioner:
             self._flag("medium", "FILLETS_REVIEW", f"{inv['faces']['tori']} rounded faces (fillets) are present and not dimensioned", next_action="Add fillet radii (or a general note).")
         if inv["faces"]["cones"] and not any(h.get("cone") for h in inv["holes"]):
             self._flag("medium", "CONES_REVIEW", f"{inv['faces']['cones']} conical faces (chamfers/countersinks) are not dimensioned automatically", next_action="Dimension chamfers.")
-        for b in inv["bosses"]:
-            self.ledger.add(LedgerItem(id=self._id("L"), characteristic=f"BOSS:{b['face']}", category="feature", source="geometry_derived", status="review_required",
-                                       reason="a cylindrical boss/shaft diameter and length are not dimensioned automatically in this version"))
-        if inv["bosses"]:
-            self._flag("medium", "BOSSES_REVIEW", f"{len(inv['bosses'])} cylindrical bosses/shafts need diameters and axial lengths", next_action="Dimension revolved features.")
+        rounds = [b for b in inv["bosses"] if boss_kind(b) == "round"]
+        for b in rounds:
+            self.ledger.add(LedgerItem(id=self._id("L"), characteristic=f"ROUND:{b['face']}", category="feature", source="geometry_derived", value=float(b["radius_m"]),
+                                       feature_id=f"ROUND{b['face']}", status="review_required",
+                                       reason="convex rounded corner (quarter/half cylinder): covered when the exterior radius dimension reads this radius"))
+        for b in (b for b in inv["bosses"] if boss_kind(b) == "boss"):
+            self._boss_dims(b)
+        if any(boss_kind(b) == "boss" for b in inv["bosses"]):
+            unresolved = [i for i in self.ledger.items if i.characteristic.startswith("BOSS:") and i.status != "covered"]
+            if unresolved:
+                self._flag("medium", "BOSSES_REVIEW", f"{len(unresolved)} boss/shaft dimension(s) could not be created natively", next_action="Dimension revolved features.")
         for u in inv["unsupported"]:
             self._flag("medium", "UNSUPPORTED_GEOMETRY", u["note"], source_ref=str(u.get("face")), next_action="Review this feature manually.")
         if inv.get("freeform_or_multibody"):
@@ -651,6 +733,51 @@ class Dimensioner:
                                        reason=f"{what} are manufacturing intent that geometry cannot supply; not invented"))
         self._flag("info", "DESIGN_INTENT", "Tolerances, surface finish, thread specifications and datum scheme/GD&T are not in the part geometry and were not invented.",
                    next_action="Add them from the source design intent before release.")
+
+    def _boss_dims(self, b: dict) -> None:
+        """Diameter and axial length of a cylindrical boss / shaft from straight silhouette edges of a view that shows its axis in-plane. Both values are read back
+        and compared with the boss's exact geometry; a failure is a review item with the reason (never a silent pass)."""
+        ax = "xyz".index(b["axis"])
+        box = b["box_m"]
+        lo, hi, r = box[ax], box[ax + 3], float(b["radius_m"])
+        views = self.plan["views"]
+        order = [("front", views["front"]), ("top", views["top"]), ("right", views["right"])]
+        for ex_ in self.plan.get("extra_views", []):
+            if ex_.get("fits") and ex_["role"] in self.dd.views:
+                order.append((ex_["role"], ex_["sw_view"]))
+        for charac, expected, kind in ((f"BOSS:{b['face']}:diameter", 2 * r, "wall"), (f"BOSS:{b['face']}:length", hi - lo, "floor")):
+            item = self.ledger.add(LedgerItem(id=self._id("L"), characteristic=charac, category="feature", source="geometry_derived", value=expected, feature_id=f"BOSS{b['face']}"))
+            reason = "no view shows this boss with its axis in the sheet plane and straight edges at both ends"
+            for role, swv in order:
+                if role not in self.dd.views:
+                    continue
+                ctx = self.view(role, swv)
+                h_ax, v_ax = ctx.real_axes()
+                if b["axis"] not in (h_ax, v_ax):
+                    continue
+                u_name = h_ax if b["axis"] == v_ax else v_ax
+                u_i = "xyz".index(u_name)
+                cu = (box[u_i] + box[u_i + 3]) / 2
+                try:
+                    if kind == "wall":
+                        pair = self._section_line_pair(ctx, ax, "wall", cu - r, cu + r, u_i, (lo, hi))
+                    else:
+                        pair = self._section_line_pair(ctx, ax, "floor", lo, hi, u_i, (-1e9, 1e9))
+                    if pair is None:
+                        continue
+                    dd_obj = self._dim_pair(ctx, *pair)
+                    if dd_obj is None:
+                        reason = "SOLIDWORKS did not create the dimension"
+                        continue
+                    aid = self._id("D")
+                    self._check(item, self._record(dd_obj, aid, charac, getattr(self, "_last_pair_orient", "h")), expected, aid, role)
+                    reason = ""
+                    break
+                except Exception as e:      # noqa: BLE001
+                    reason = f"{type(e).__name__}: {e}"
+            if reason:
+                item.status, item.reason = "review_required", reason
+        self._clear()
 
     def _section_line_pair(self, ctx: "ViewCtx", ax: int, kind: str, coord_a: float, coord_b: float, u_i: int, a_range: tuple[float, float]):
         """Two straight edges of a section view in exact model space.

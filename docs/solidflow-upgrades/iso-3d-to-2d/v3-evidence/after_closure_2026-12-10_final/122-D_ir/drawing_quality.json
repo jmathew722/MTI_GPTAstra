@@ -1,0 +1,1009 @@
+{
+  "schema": "DrawingQuality/1",
+  "part": "122-D_ir",
+  "production_ready": false,
+  "failed_gates": [
+    "DQ02",
+    "DQ03"
+  ],
+  "status": "BLOCKED",
+  "gates": [
+    {
+      "gate": "DQ01",
+      "title": "Native isometric, top-right, Shaded With Edges (verified after reopen and in the PDF)",
+      "status": "pass",
+      "passed": true,
+      "summary": "isometric verified: native, top-right, Shaded With Edges after reopen, shaded in the PDF",
+      "defects": [],
+      "evidence": {
+        "iso_views": 1,
+        "view": "Drawing View4",
+        "display_mode": 3,
+        "edges_in_shaded": true,
+        "orientation": "*Isometric",
+        "outline_mm": [
+          402.86,
+          327.44,
+          544.45,
+          417.45
+        ],
+        "pdf_fill_fraction": 0.965,
+        "raster": [
+          {
+            "xref": 32,
+            "w": 536,
+            "h": 340,
+            "dark_fraction": 0.0,
+            "mask_coverage": 0.332,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "gate": "DQ02",
+      "title": "No annotation / view collisions",
+      "status": "fail",
+      "passed": false,
+      "summary": "18 blocking collision(s), 51 warning(s) on 87 text boxes",
+      "defects": [
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'2 x' touches '8-32 UNC' (9%)",
+          "sheet": 1,
+          "bbox_mm": [
+            81.72,
+            275.83,
+            106.92,
+            287.82
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'2 x' touches '0.375' (18%)",
+          "sheet": 1,
+          "bbox_mm": [
+            75.01,
+            281.44,
+            89.23,
+            293.06
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.136' touches '8-32 UNC' (11%)",
+          "sheet": 1,
+          "bbox_mm": [
+            83.43,
+            275.83,
+            108.63,
+            287.82
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.375' touches '0.328' (10%)",
+          "sheet": 1,
+          "bbox_mm": [
+            111.92,
+            275.83,
+            126.56,
+            287.82
+          ]
+        },
+        {
+          "code": "TEXT_TOO_CLOSE",
+          "severity": "P1",
+          "message": "'8-32 UNC' is closer than 0.5 mm to '0.201'",
+          "sheet": 1,
+          "bbox_mm": [
+            75.51,
+            269.44,
+            106.92,
+            282.21
+          ]
+        },
+        {
+          "code": "TEXT_TOO_CLOSE",
+          "severity": "P1",
+          "message": "'8-32 UNC' is closer than 0.5 mm to '0.375'",
+          "sheet": 1,
+          "bbox_mm": [
+            83.43,
+            269.44,
+            107.67,
+            282.21
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'4X' touches '2.820 THRU' (6%)",
+          "sheet": 1,
+          "bbox_mm": [
+            319.87,
+            251.83,
+            343.86,
+            264.21
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'4X' touches '1/4-20 UNC' (6%)",
+          "sheet": 1,
+          "bbox_mm": [
+            314.24,
+            257.83,
+            342.36,
+            270.21
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.161 THRU' touches '2.820 THRU' (3%)",
+          "sheet": 1,
+          "bbox_mm": [
+            319.87,
+            251.83,
+            356.46,
+            264.21
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.161 THRU' touches '1/4-20 UNC' (2%)",
+          "sheet": 1,
+          "bbox_mm": [
+            314.24,
+            257.83,
+            356.46,
+            270.21
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.161 THRU' touches '0.500' (4%)",
+          "sheet": 1,
+          "bbox_mm": [
+            332.46,
+            257.83,
+            360.29,
+            270.21
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'4X' touches '0.375' (17%)",
+          "sheet": 1,
+          "bbox_mm": [
+            59.67,
+            237.84,
+            76.21,
+            248.21
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'2.062' touches '1.750' (6%)",
+          "sheet": 1,
+          "bbox_mm": [
+            98.63,
+            62.43,
+            112.85,
+            74.81
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'1.875' touches '1.750' (0%)",
+          "sheet": 1,
+          "bbox_mm": [
+            98.63,
+            74.43,
+            125.94,
+            86.81
+          ]
+        },
+        {
+          "code": "TEXT_TOO_CLOSE",
+          "severity": "P1",
+          "message": "'9.625' is closer than 0.5 mm to '3 HOLES EQ SP ON DIA 4.5'",
+          "sheet": 1,
+          "bbox_mm": [
+            114.56,
+            52.43,
+            188.25,
+            65.65
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.531 THRU' touches '0.375' (14%)",
+          "sheet": 1,
+          "bbox_mm": [
+            75.01,
+            286.68,
+            102.82,
+            298.21
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'12.750' touches '12.250' (5%)",
+          "sheet": 1,
+          "bbox_mm": [
+            149.69,
+            26.43,
+            168.09,
+            38.81
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'12.750' touches '16.400' (2%)",
+          "sheet": 1,
+          "bbox_mm": [
+            151.28,
+            20.43,
+            179.67,
+            32.81
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'17.375' touches '16.400' (5%)",
+          "sheet": 1,
+          "bbox_mm": [
+            162.87,
+            8.43,
+            182.77,
+            20.81
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'3 x' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            27.15,
+            232.23,
+            55.27,
+            244.22
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.201' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            27.15,
+            232.23,
+            55.27,
+            244.22
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.375' touches '0.500' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            59.67,
+            232.23,
+            73.2,
+            244.22
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'1.750' touches '1.750' (6%)",
+          "sheet": 1,
+          "bbox_mm": [
+            98.63,
+            68.43,
+            112.85,
+            80.81
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'3 x' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            62.22,
+            263.83,
+            90.34,
+            275.82
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.201' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            62.22,
+            263.83,
+            90.34,
+            275.82
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.375' touches '0.500' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            94.74,
+            263.83,
+            108.27,
+            275.82
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'12.250' touches '12.250' (6%)",
+          "sheet": 1,
+          "bbox_mm": [
+            149.69,
+            32.43,
+            166.5,
+            44.81
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'4 x' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            314.24,
+            263.83,
+            342.36,
+            275.82
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.201' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            314.24,
+            263.83,
+            342.36,
+            275.82
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.375' touches '0.500' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            346.76,
+            263.83,
+            360.29,
+            275.82
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'16.400' touches '16.400' (6%)",
+          "sheet": 1,
+          "bbox_mm": [
+            162.87,
+            14.43,
+            179.67,
+            26.81
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'4 x' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            347.48,
+            208.17,
+            375.6,
+            220.16
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.201' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            347.48,
+            208.17,
+            375.6,
+            220.16
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.375' touches '0.500' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            380.0,
+            208.17,
+            393.53,
+            220.16
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'4 x' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            63.4,
+            2.48,
+            91.51,
+            14.47
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.201' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            63.4,
+            2.48,
+            91.51,
+            14.47
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.375' touches '0.500' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            95.91,
+            2.48,
+            109.45,
+            14.47
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'4 x' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            336.13,
+            92.48,
+            364.25,
+            104.47
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.201' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            336.13,
+            92.48,
+            364.25,
+            104.47
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.375' touches '0.500' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            368.65,
+            92.48,
+            382.18,
+            104.47
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.201' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            39.15,
+            69.68,
+            67.27,
+            81.67
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.375' touches '0.500' (8%)",
+          "sheet": 1,
+          "bbox_mm": [
+            67.96,
+            69.68,
+            85.2,
+            81.67
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'3 x' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            128.63,
+            104.48,
+            156.75,
+            116.47
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.201' touches '1/4-20 UNC' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            128.63,
+            104.48,
+            156.75,
+            116.47
+          ]
+        },
+        {
+          "code": "TEXT_TOUCHING",
+          "severity": "P1",
+          "message": "'0.375' touches '0.500' (12%)",
+          "sheet": 1,
+          "bbox_mm": [
+            161.15,
+            104.48,
+            174.68,
+            116.47
+          ]
+        },
+        {
+          "code": "TEXT_ON_VIEW",
+          "severity": "P1",
+          "message": "'4 x' is placed inside the front view outline.",
+          "sheet": 1,
+          "bbox_mm": [
+            336.73,
+            98.09,
+            344.15,
+            104.47
+          ]
+        },
+        {
+          "code": "TEXT_ON_VIEW",
+          "severity": "P1",
+          "message": "'3 x' is placed inside the front view outline.",
+          "sheet": 1,
+          "bbox_mm": [
+            129.23,
+            110.09,
+            136.65,
+            116.47
+          ]
+        },
+        {
+          "code": "TEXT_ON_VIEW",
+          "severity": "P1",
+          "message": "'0.201' is placed inside the front view outline.",
+          "sheet": 1,
+          "bbox_mm": [
+            141.93,
+            110.09,
+            156.15,
+            116.47
+          ]
+        },
+        {
+          "code": "TEXT_ON_VIEW",
+          "severity": "P1",
+          "message": "'0.375' is placed inside the front view outline.",
+          "sheet": 1,
+          "bbox_mm": [
+            161.15,
+            110.09,
+            174.08,
+            116.47
+          ]
+        },
+        {
+          "code": "TEXT_ON_VIEW",
+          "severity": "P1",
+          "message": "'1/4-20 UNC' is placed inside the front view outline.",
+          "sheet": 1,
+          "bbox_mm": [
+            128.63,
+            104.48,
+            156.75,
+            110.86
+          ]
+        },
+        {
+          "code": "TEXT_ON_VIEW",
+          "severity": "P1",
+          "message": "'0.500' is placed inside the front view outline.",
+          "sheet": 1,
+          "bbox_mm": [
+            161.75,
+            104.48,
+            174.68,
+            110.86
+          ]
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '0.328'.",
+          "sheet": 1,
+          "bbox_mm": [
+            111.92,
+            275.83,
+            124.85,
+            282.21
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '2.281'.",
+          "sheet": 1,
+          "bbox_mm": [
+            95.24,
+            217.28,
+            101.62,
+            231.5
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '4.000'.",
+          "sheet": 1,
+          "bbox_mm": [
+            272.43,
+            92.43,
+            286.65,
+            98.81
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '1.875'.",
+          "sheet": 1,
+          "bbox_mm": [
+            111.72,
+            80.43,
+            125.94,
+            86.81
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '3.000'.",
+          "sheet": 1,
+          "bbox_mm": [
+            121.61,
+            50.43,
+            135.84,
+            56.81
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '0.531 THRU'.",
+          "sheet": 1,
+          "bbox_mm": [
+            78.83,
+            291.83,
+            102.82,
+            298.21
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '16.000'.",
+          "sheet": 1,
+          "bbox_mm": [
+            271.93,
+            78.43,
+            288.74,
+            84.81
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '0.375'.",
+          "sheet": 1,
+          "bbox_mm": [
+            59.67,
+            237.84,
+            72.6,
+            244.22
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '1/4-20 UNC'.",
+          "sheet": 1,
+          "bbox_mm": [
+            27.15,
+            232.23,
+            55.27,
+            238.61
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '0.500'.",
+          "sheet": 1,
+          "bbox_mm": [
+            60.27,
+            232.23,
+            73.2,
+            238.61
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '11.094'.",
+          "sheet": 1,
+          "bbox_mm": [
+            15.35,
+            129.37,
+            32.16,
+            135.74
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '1/4-20 UNC'.",
+          "sheet": 1,
+          "bbox_mm": [
+            63.4,
+            2.48,
+            91.51,
+            8.86
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '0.500'.",
+          "sheet": 1,
+          "bbox_mm": [
+            96.52,
+            2.48,
+            109.45,
+            8.86
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '3 x'.",
+          "sheet": 1,
+          "bbox_mm": [
+            129.23,
+            110.09,
+            136.65,
+            116.47
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '0.201'.",
+          "sheet": 1,
+          "bbox_mm": [
+            141.93,
+            110.09,
+            156.15,
+            116.47
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '1/4-20 UNC'.",
+          "sheet": 1,
+          "bbox_mm": [
+            128.63,
+            104.48,
+            156.75,
+            110.86
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text '3 HOLES EQ SP ON DIA 4.5'.",
+          "sheet": 1,
+          "bbox_mm": [
+            114.56,
+            59.27,
+            188.25,
+            65.65
+          ],
+          "repair": "re-lane the dimension"
+        },
+        {
+          "code": "LINE_THROUGH_TEXT",
+          "severity": "P0",
+          "message": "A line crosses the text 'PRELIMINARY / FOR REVIEW'.",
+          "sheet": 1,
+          "bbox_mm": [
+            287.35,
+            39.6,
+            319.56,
+            42.97
+          ],
+          "repair": "re-lane the dimension"
+        }
+      ],
+      "evidence": {
+        "text_boxes": 87,
+        "p0": 18
+      }
+    },
+    {
+      "gate": "DQ03",
+      "title": "No clipping, no title-block or border intrusion",
+      "status": "fail",
+      "passed": false,
+      "summary": "2 clipping / title-block defect(s)",
+      "defects": [
+        {
+          "code": "TEXT_OUTSIDE_BORDER",
+          "severity": "P0",
+          "message": "'1/4-20 UNC' crosses the drawing border.",
+          "sheet": 1,
+          "bbox_mm": [
+            63.4,
+            2.48,
+            91.51,
+            8.86
+          ]
+        },
+        {
+          "code": "TEXT_OUTSIDE_BORDER",
+          "severity": "P0",
+          "message": "'0.500' crosses the drawing border.",
+          "sheet": 1,
+          "bbox_mm": [
+            96.52,
+            2.48,
+            109.45,
+            8.86
+          ]
+        }
+      ],
+      "evidence": {}
+    },
+    {
+      "gate": "DQ04",
+      "title": "Complete feature dimension coverage (X/Y location, diameter, depth)",
+      "status": "pass",
+      "passed": true,
+      "summary": "71 of 71 applicable characteristics covered",
+      "defects": [],
+      "evidence": {
+        "covered": 71,
+        "applicable": 71,
+        "review_items_not_invented": [
+          "INTENT:tolerances",
+          "INTENT:surface finish",
+          "INTENT:thread specification",
+          "INTENT:datum scheme / GD&T"
+        ]
+      }
+    },
+    {
+      "gate": "DQ05",
+      "title": "Dimensions attached, machining notes carry leaders",
+      "status": "pass",
+      "passed": true,
+      "summary": "all dimensions attached, all machining notes leadered",
+      "defects": [],
+      "evidence": {
+        "dimensions": 57,
+        "notes": 17
+      }
+    },
+    {
+      "gate": "DQ06",
+      "title": "Engineering symbols resolved (no literal markup)",
+      "status": "pass",
+      "passed": true,
+      "summary": "no literal markup in 100 text lines; 16 diameter symbol(s) drawn",
+      "defects": [],
+      "evidence": {
+        "diameter_dims": 16,
+        "diameter_symbols": 16
+      }
+    },
+    {
+      "gate": "DQ07",
+      "title": "Correct projection and verbatim machining notes",
+      "status": "pass",
+      "passed": true,
+      "summary": "projection correct and aligned (reopened native outlines); 0 exact note(s) verbatim",
+      "defects": [],
+      "evidence": {
+        "basis": "reopened native outlines",
+        "exact_notes_checked": 0
+      }
+    },
+    {
+      "gate": "DQ08",
+      "title": "Balanced sheet utilisation",
+      "status": "pass",
+      "passed": true,
+      "summary": "utilisation 25.4%, spread 80%x77% (reopened native outlines)",
+      "defects": [],
+      "evidence": {
+        "utilisation": 0.2543,
+        "spread": [
+          0.804,
+          0.771
+        ],
+        "basis": "reopened native outlines"
+      }
+    }
+  ],
+  "note": "Mandatory gates only; no aggregate score. A failed or unmeasured gate blocks production export. This is a layout/annotation quality check, not manufacturing approval or ISO compliance.",
+  "overlay": "drawing_quality_overlay.png"
+}

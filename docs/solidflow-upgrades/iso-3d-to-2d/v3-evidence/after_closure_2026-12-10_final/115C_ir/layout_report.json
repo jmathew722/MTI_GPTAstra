@@ -1,0 +1,946 @@
+{
+  "max_iterations": 12,
+  "history": [
+    {
+      "iteration": 0,
+      "what": "as generated",
+      "collisions": 6,
+      "score": 16.0
+    },
+    {
+      "iteration": 0,
+      "what": "native Auto Arrange",
+      "collisions": 4,
+      "score": 12.0,
+      "accepted": true
+    },
+    {
+      "iteration": 1,
+      "what": "collision-aware moves",
+      "moved": 4,
+      "moves": [
+        {
+          "annotation": "front/RD9",
+          "text": "0.938",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "top/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            0.0,
+            16.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD2",
+          "text": "0.111",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD3",
+          "text": "1.125",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 4,
+      "score": 12.0,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 2,
+      "what": "collision-aware moves",
+      "moved": 4,
+      "moves": [
+        {
+          "annotation": "front/RD9",
+          "text": "0.938",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "top/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            -4.0,
+            16.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD2",
+          "text": "0.111",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD3",
+          "text": "1.125",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 3,
+      "score": 9.0
+    },
+    {
+      "iteration": 3,
+      "what": "collision-aware moves",
+      "moved": 3,
+      "moves": [
+        {
+          "annotation": "front/RD9",
+          "text": "0.938",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD2",
+          "text": "0.111",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD3",
+          "text": "1.125",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 3,
+      "score": 9.0,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 4,
+      "what": "collision-aware moves",
+      "moved": 3,
+      "moves": [
+        {
+          "annotation": "front/RD9",
+          "text": "0.938",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD2",
+          "text": "0.111",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD3",
+          "text": "1.125",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 2,
+      "score": 6.0
+    },
+    {
+      "iteration": 5,
+      "what": "collision-aware moves",
+      "moved": 2,
+      "moves": [
+        {
+          "annotation": "front/RD9",
+          "text": "0.938",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD2",
+          "text": "0.111",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 0,
+      "score": 0
+    }
+  ],
+  "arrange": {
+    "views": [
+      {
+        "view": "front",
+        "dimensions": 12,
+        "selected": 12,
+        "returned": true,
+        "error": null
+      },
+      {
+        "view": "top",
+        "dimensions": 1,
+        "selected": 0,
+        "returned": null,
+        "error": null,
+        "skipped": "fewer than two dimensions: nothing to arrange"
+      },
+      {
+        "view": "right",
+        "dimensions": 3,
+        "selected": 3,
+        "returned": true,
+        "error": null
+      },
+      {
+        "view": "section_A",
+        "dimensions": 3,
+        "selected": 3,
+        "returned": true,
+        "error": null
+      },
+      {
+        "view": "section_B",
+        "dimensions": 1,
+        "selected": 0,
+        "returned": null,
+        "error": null,
+        "skipped": "fewer than two dimensions: nothing to arrange"
+      }
+    ],
+    "moved": 18,
+    "integrity": {
+      "ok": true,
+      "lost": [],
+      "added": [],
+      "value_changed": [],
+      "dangling": [],
+      "count_before": 20,
+      "count_after": 20
+    },
+    "collisions_before": 6,
+    "collisions_after": 4,
+    "score_before": 16.0,
+    "score_after": 12.0,
+    "accepted": true,
+    "decision": "kept: measured collisions did not increase and every dimension id, value and attachment is intact",
+    "inventory_before": [
+      {
+        "id": "front/RD1",
+        "value_m": 0.08255,
+        "position_m": [
+          0.21575,
+          0.249186
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD2",
+        "value_m": 0.06985,
+        "position_m": [
+          0.100122,
+          0.15219
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD3",
+        "value_m": 0.01031875,
+        "position_m": [
+          0.319936,
+          0.211325
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD4",
+        "value_m": 0.0111125,
+        "position_m": [
+          0.144313,
+          0.066214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD5",
+        "value_m": 0.060325,
+        "position_m": [
+          0.21575,
+          0.055214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD6",
+        "value_m": 0.0111125,
+        "position_m": [
+          0.089122,
+          0.093452
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD7",
+        "value_m": 0.047625,
+        "position_m": [
+          0.078122,
+          0.15219
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD8",
+        "value_m": 0.014684375,
+        "position_m": [
+          0.330936,
+          0.1637
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD9",
+        "value_m": 0.0238125,
+        "position_m": [
+          0.157012,
+          0.044214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD10",
+        "value_m": 0.034925,
+        "position_m": [
+          0.21575,
+          0.033214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD11",
+        "value_m": 0.034925,
+        "position_m": [
+          0.067122,
+          0.117265
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD12",
+        "value_m": 0.00635,
+        "position_m": [
+          0.318936,
+          0.067214
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "top/RD1",
+        "value_m": 0.0381,
+        "position_m": [
+          0.100122,
+          0.31814
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "right/RD1",
+        "value_m": 0.014684375,
+        "position_m": [
+          0.454136,
+          0.1637
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "right/RD2",
+        "value_m": 0.01905,
+        "position_m": [
+          0.37535,
+          0.066214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "right/RD3",
+        "value_m": 0.034925,
+        "position_m": [
+          0.323222,
+          0.117265
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD1",
+        "value_m": 0.0254508,
+        "position_m": [
+          0.056922,
+          0.4152
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD2",
+        "value_m": 0.0028194,
+        "position_m": [
+          0.020519,
+          0.385102
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD3",
+        "value_m": 0.028575,
+        "position_m": [
+          0.031089,
+          0.391541
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_B/RD1",
+        "value_m": 0.060325,
+        "position_m": [
+          0.076194,
+          0.342611
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      }
+    ],
+    "inventory_after": [
+      {
+        "id": "front/RD1",
+        "value_m": 0.08255,
+        "position_m": [
+          0.21575,
+          0.23755
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD2",
+        "value_m": 0.06985,
+        "position_m": [
+          0.039758,
+          0.15219
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD3",
+        "value_m": 0.01031875,
+        "position_m": [
+          0.3263,
+          0.240355
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD4",
+        "value_m": 0.0111125,
+        "position_m": [
+          0.144313,
+          0.07785
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD5",
+        "value_m": 0.060325,
+        "position_m": [
+          0.21575,
+          0.05985
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD6",
+        "value_m": 0.0111125,
+        "position_m": [
+          0.111758,
+          0.093452
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD7",
+        "value_m": 0.047625,
+        "position_m": [
+          0.063758,
+          0.15219
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD8",
+        "value_m": 0.014684375,
+        "position_m": [
+          0.321412,
+          0.10288
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD9",
+        "value_m": 0.0238125,
+        "position_m": [
+          0.157012,
+          0.06585
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD10",
+        "value_m": 0.034925,
+        "position_m": [
+          0.21575,
+          0.07785
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD11",
+        "value_m": 0.034925,
+        "position_m": [
+          0.087758,
+          0.117265
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD12",
+        "value_m": 0.00635,
+        "position_m": [
+          0.316829,
+          0.080628
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "top/RD1",
+        "value_m": 0.0381,
+        "position_m": [
+          0.100122,
+          0.31814
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "right/RD1",
+        "value_m": 0.014684375,
+        "position_m": [
+          0.452251,
+          0.208605
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "right/RD2",
+        "value_m": 0.01905,
+        "position_m": [
+          0.37535,
+          0.07785
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "right/RD3",
+        "value_m": 0.034925,
+        "position_m": [
+          0.334858,
+          0.117265
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD1",
+        "value_m": 0.0254508,
+        "position_m": [
+          0.034459,
+          0.414825
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD2",
+        "value_m": 0.0028194,
+        "position_m": [
+          0.032155,
+          0.385102
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD3",
+        "value_m": 0.028575,
+        "position_m": [
+          0.026155,
+          0.391541
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_B/RD1",
+        "value_m": 0.060325,
+        "position_m": [
+          0.076194,
+          0.342611
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      }
+    ]
+  },
+  "moves": [
+    {
+      "annotation": "front/RD9",
+      "text": "0.938",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "top/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        0.0,
+        16.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD2",
+      "text": "0.111",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD3",
+      "text": "1.125",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD9",
+      "text": "0.938",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "top/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        -4.0,
+        16.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD2",
+      "text": "0.111",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD3",
+      "text": "1.125",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD9",
+      "text": "0.938",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD2",
+      "text": "0.111",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD3",
+      "text": "1.125",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD9",
+      "text": "0.938",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD2",
+      "text": "0.111",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD3",
+      "text": "1.125",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD9",
+      "text": "0.938",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD2",
+      "text": "0.111",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    }
+  ],
+  "solver": "ring-search",
+  "views": {
+    "moved": [],
+    "unresolved": []
+  },
+  "before": {
+    "count": 6,
+    "by_kind": {
+      "text_text": 1,
+      "text_stroke": 5
+    },
+    "clearance_mm": 1.5,
+    "items": [
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t7_0",
+        "b": "p1t12_3",
+        "severity": "medium",
+        "a_text": "2X",
+        "b_text": "B",
+        "box_a_mm": [
+          317.82,
+          161.96,
+          325.84,
+          165.42
+        ],
+        "box_b_mm": [
+          319.38,
+          166.89,
+          322.06,
+          170.34
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t6_0",
+        "severity": "high",
+        "a_text": "1.875",
+        "box_a_mm": [
+          71.01,
+          150.42,
+          85.23,
+          153.88
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t7_0",
+        "severity": "high",
+        "a_text": "2X",
+        "box_a_mm": [
+          317.82,
+          161.96,
+          325.84,
+          165.42
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t13_0",
+        "severity": "high",
+        "a_text": "1.500",
+        "box_a_mm": [
+          93.01,
+          316.37,
+          107.23,
+          319.83
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t19_0",
+        "severity": "high",
+        "a_text": "0.111",
+        "box_a_mm": [
+          13.41,
+          383.34,
+          27.63,
+          386.79
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t20_0",
+        "severity": "high",
+        "a_text": "1.125",
+        "box_a_mm": [
+          23.98,
+          389.78,
+          38.2,
+          393.23
+        ],
+        "detail": "a drawn line runs through this text"
+      }
+    ],
+    "advisory": [],
+    "truncated": 0,
+    "exemptions": [
+      "strokes touching a text box edge (leader tip / extension line) are not collisions",
+      "shaded isometric fills are not strokes",
+      "the template's own title block and border are part of the sheet format"
+    ]
+  },
+  "after": {
+    "count": 0,
+    "by_kind": {},
+    "clearance_mm": 1.5,
+    "items": [],
+    "advisory": [],
+    "truncated": 0,
+    "exemptions": [
+      "strokes touching a text box edge (leader tip / extension line) are not collisions",
+      "shaded isometric fills are not strokes",
+      "the template's own title block and border are part of the sheet format"
+    ]
+  },
+  "best": "correction 5",
+  "iterations_used": 5,
+  "unresolved": []
+}

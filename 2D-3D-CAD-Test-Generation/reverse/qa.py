@@ -93,6 +93,18 @@ class Ledger:
         return {"items": [asdict(i) for i in self.items], "coverage": self.coverage(), "duplicates": self.duplicates()}
 
 
+def coverage_from_items(items: list[dict]) -> dict:
+    """Same summary as ``Ledger.coverage`` for a ledger already serialised to JSON (used when a later step changes item statuses)."""
+    applicable = [i for i in items if i.get("status") != "not_applicable"]
+    covered = [i for i in applicable if i.get("status") == "covered"]
+    by: dict[str, int] = {}
+    for i in items:
+        by[i.get("status", "?")] = by.get(i.get("status", "?"), 0) + 1
+    return {"covered": len(covered), "applicable": len(applicable), "percent": (100.0 * len(covered) / len(applicable)) if applicable else None, "by_status": by,
+            "excluded": [{"id": i.get("id"), "characteristic": i.get("characteristic"), "reason": i.get("reason")} for i in items if i.get("status") == "not_applicable"],
+            "note": "Diagnostic only: geometric coverage is not manufacturing completeness or approval."}
+
+
 # ---------------------------------------------------------------- layout / text-box collisions
 
 @dataclass

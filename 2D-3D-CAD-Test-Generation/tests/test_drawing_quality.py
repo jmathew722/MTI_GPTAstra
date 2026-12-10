@@ -46,6 +46,22 @@ GOOD = {
 }
 
 
+def _raster(kind) -> "fitz.Pixmap":
+    """A shaded-view stand-in: RGBA image, light grey where the part is (an ellipse: ~45 % mask coverage). 'black' = a corrupt all-black export, 'blank' = fully transparent."""
+    w = h = 120
+    data = bytearray()
+    for y in range(h):
+        for x in range(w):
+            inside = ((x - w / 2) / (w * 0.34)) ** 2 + ((y - h / 2) / (h * 0.34)) ** 2 <= 1.0
+            if kind == "black":
+                data += bytes((0, 0, 0, 255))
+            elif kind == "blank":
+                data += bytes((255, 255, 255, 0))
+            else:
+                data += bytes((200, 202, 214, 255)) if inside else bytes((255, 255, 255, 0))
+    return fitz.Pixmap(fitz.csRGB, w, h, bytes(data), True)
+
+
 def _build(tmp_path: Path, spec: dict) -> Path:
     d = tmp_path / "part" / "active"
     d.mkdir(parents=True)
@@ -62,7 +78,8 @@ def _build(tmp_path: Path, spec: dict) -> Path:
         page.insert_text((_pt(x), _pt(SHEET_H - y)), text, fontsize=10, fontname="helv")
     if spec.get("iso_fill"):
         b = spec["reopen"]["views"][-1]["outline_m"] if spec.get("reopen") else spec["plan"]["rects_m"]["iso"]
-        page.draw_rect(fitz.Rect(_pt(b[0] * 1000), _pt(SHEET_H - b[3] * 1000), _pt(b[2] * 1000), _pt(SHEET_H - b[1] * 1000)), color=(0, 0, 0), fill=(0.55, 0.58, 0.7))
+        rect = fitz.Rect(_pt(b[0] * 1000), _pt(SHEET_H - b[3] * 1000), _pt(b[2] * 1000), _pt(SHEET_H - b[1] * 1000))
+        page.insert_image(rect, pixmap=_raster(spec["iso_fill"]))
     for ex in spec.get("lines", []):
         page.draw_line((_pt(ex[0]), _pt(SHEET_H - ex[1])), (_pt(ex[2]), _pt(SHEET_H - ex[3])), color=(0, 0, 0), width=0.5)
     doc.save(str(d / "drawing.pdf"))
@@ -314,3 +331,24 @@ def test_section_slides_along_its_alignment_and_keeps_its_label_on_the_sheet():
     assert not spot.overlaps(front)
     boxed = [Rect(0.0, 0.0, 0.6, 0.4)]                                         # nothing free anywhere -> None, never an overlapping position
     assert sv._slide_along_alignment(0.21, 0.225, True, 0.10, 0.04, boxed, [], usable) is None
+
+
+@pytest.mark.parametrize("kind", ["black", "blank"])
+def test_dq01_corrupt_shaded_raster_in_the_pdf_is_rejected(tmp_path, kind):
+    """Live finding: repeated exports left the isometric's image black (or empty) while its bounding box still looked 'shaded'. The gate must read the pixels."""
+    rep = dq.evaluate(_build(tmp_path, _spec(iso_fill=kind)))
+    assert "ISO_RASTER_INVALID" in _codes(rep, "DQ01") and not rep["production_ready"]
+
+
+def test_raster_health_accepts_a_healthy_shaded_image(tmp_path):
+    d = _build(tmp_path, _spec())
+    h = dq.raster_health(d / "drawing.pdf")
+    assert h and all(x["valid"] for x in h) and 0.3 < h[0]["mask_coverage"] < 0.6 and h[0]["dark_fraction"] == 0.0
+
+
+def test_engine_exports_the_final_pdf_through_the_raster_check_and_loop_exports_stay_raster_free():
+    root = Path(__file__).resolve().parents[1] / "reverse"
+    eng = (root / "engine.py").read_text(encoding="utf-8")
+    assert "def _export_final_pdf" in eng and "drawing_quality.raster_health" in eng and "self._export_final_pdf(dd)" in eng
+    ref = (root / "refrun.py").read_text(encoding="utf-8")
+    assert "def _iso_display" in ref and "_iso_display(r, dd, False)" in ref and "_iso_display(r, dd, True)" in ref

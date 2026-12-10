@@ -36,3 +36,17 @@ The first baseline (default B profile on a C template) had the isometric mid-she
 
 ## Rollback
 `SOLIDFLOW_DQ_LAYOUT=0` (previous placement) and/or `SOLIDFLOW_DQ_GATES=0` (no gate evaluation). Artifacts of earlier runs are untouched; the new JSON/PNG are additive.
+
+
+## Addendum: closure pass for DQ02 / DQ03 / DQ04 (2026-12-10)
+
+Design `docs/superpowers/specs/2026-12-10-dq-lane-solver-and-coverage-design.md`; ledger section "V3 closure execution"; evidence `v3-evidence/after_closure_2026-12-10_final`.
+
+| Over the same 6 live parts | First V3 pass | After closure |
+|---|---|---|
+| All 8 gates pass | 1 (157-C) | **2** (115C, 157-C) |
+| DQ02 / DQ03 / DQ04 pass | 1 / 4 / 1 | 2 / 5 / 4 |
+
+New: ring-search repair with tabu memory, per-side lane estimation, full section coverage, boss / corner-round / odd-bolt-circle dimensions, PDF callout evidence for blind depth, real view axes, free-space sections via `IView.RemoveAlignment`, DQ01 raster-integrity gate, verified final export, `SOLIDFLOW_SW_PID`.
+Found and fixed on the way: the first DQ01 passed corrupt isometric rasters (hidden SOLIDWORKS instance); section cut lines were drawn along the wrong axis on the turned right view.
+Not met: 117-C (1 overlap), 122-D (dense plate), 4071-C (dimension-text crossings, one counterbore), 25207 (non-prismatic body). The remaining DQ02 cause and the next design step are listed in the ledger.

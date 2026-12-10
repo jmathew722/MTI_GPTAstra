@@ -1,0 +1,134 @@
+{
+  "schema": "DrawingQuality/1",
+  "part": "157-C_ir",
+  "production_ready": true,
+  "failed_gates": [],
+  "status": "PRODUCTION_READY",
+  "gates": [
+    {
+      "gate": "DQ01",
+      "title": "Native isometric, top-right, Shaded With Edges (verified after reopen and in the PDF)",
+      "status": "pass",
+      "passed": true,
+      "summary": "isometric verified: native, top-right, Shaded With Edges after reopen, shaded in the PDF",
+      "defects": [],
+      "evidence": {
+        "iso_views": 1,
+        "view": "Drawing View4",
+        "display_mode": 3,
+        "edges_in_shaded": true,
+        "orientation": "*Isometric",
+        "outline_mm": [
+          454.21,
+          357.51,
+          544.45,
+          417.45
+        ],
+        "pdf_fill_fraction": 0.953,
+        "raster": [
+          {
+            "xref": 32,
+            "w": 344,
+            "h": 226,
+            "dark_fraction": 0.0,
+            "mask_coverage": 0.239,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "gate": "DQ02",
+      "title": "No annotation / view collisions",
+      "status": "pass",
+      "passed": true,
+      "summary": "15 text boxes, no collisions",
+      "defects": [],
+      "evidence": {
+        "text_boxes": 15,
+        "p0": 0
+      }
+    },
+    {
+      "gate": "DQ03",
+      "title": "No clipping, no title-block or border intrusion",
+      "status": "pass",
+      "passed": true,
+      "summary": "nothing clipped, title block clear",
+      "defects": [],
+      "evidence": {}
+    },
+    {
+      "gate": "DQ04",
+      "title": "Complete feature dimension coverage (X/Y location, diameter, depth)",
+      "status": "pass",
+      "passed": true,
+      "summary": "14 of 14 applicable characteristics covered",
+      "defects": [],
+      "evidence": {
+        "covered": 14,
+        "applicable": 14,
+        "review_items_not_invented": [
+          "INTENT:tolerances",
+          "INTENT:surface finish",
+          "INTENT:thread specification",
+          "INTENT:datum scheme / GD&T"
+        ]
+      }
+    },
+    {
+      "gate": "DQ05",
+      "title": "Dimensions attached, machining notes carry leaders",
+      "status": "pass",
+      "passed": true,
+      "summary": "all dimensions attached, all machining notes leadered",
+      "defects": [],
+      "evidence": {
+        "dimensions": 11,
+        "notes": 16
+      }
+    },
+    {
+      "gate": "DQ06",
+      "title": "Engineering symbols resolved (no literal markup)",
+      "status": "pass",
+      "passed": true,
+      "summary": "no literal markup in 28 text lines; 2 diameter symbol(s) drawn",
+      "defects": [],
+      "evidence": {
+        "diameter_dims": 2,
+        "diameter_symbols": 2
+      }
+    },
+    {
+      "gate": "DQ07",
+      "title": "Correct projection and verbatim machining notes",
+      "status": "pass",
+      "passed": true,
+      "summary": "projection correct and aligned (reopened native outlines); 0 exact note(s) verbatim",
+      "defects": [],
+      "evidence": {
+        "basis": "reopened native outlines",
+        "exact_notes_checked": 0
+      }
+    },
+    {
+      "gate": "DQ08",
+      "title": "Balanced sheet utilisation",
+      "status": "pass",
+      "passed": true,
+      "summary": "utilisation 26.9%, spread 81%x81% (reopened native outlines)",
+      "defects": [],
+      "evidence": {
+        "utilisation": 0.2689,
+        "spread": [
+          0.815,
+          0.809
+        ],
+        "basis": "reopened native outlines"
+      }
+    }
+  ],
+  "note": "Mandatory gates only; no aggregate score. A failed or unmeasured gate blocks production export. This is a layout/annotation quality check, not manufacturing approval or ISO compliance.",
+  "overlay": "drawing_quality_overlay.png"
+}

@@ -1,0 +1,2614 @@
+{
+  "max_iterations": 12,
+  "history": [
+    {
+      "iteration": 0,
+      "what": "as generated",
+      "collisions": 21,
+      "score": 53.1
+    },
+    {
+      "iteration": 0,
+      "what": "native Auto Arrange",
+      "collisions": 22,
+      "score": 54.1,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "what": "collision-aware moves",
+      "moved": 10,
+      "moves": [
+        {
+          "annotation": "front/RD1",
+          "text": "6.000",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD2",
+          "text": "1.250",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "3X 2.500",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "0.800",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD5",
+          "text": "4.400",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD1",
+          "text": "0.750",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_B/RD1",
+          "text": "0.750",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_C/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_E/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 21,
+      "score": 55.1,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 2,
+      "what": "collision-aware moves",
+      "moved": 10,
+      "moves": [
+        {
+          "annotation": "front/RD1",
+          "text": "6.000",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD2",
+          "text": "1.250",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "3X 2.500",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "0.800",
+          "delta_mm": [
+            4.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD5",
+          "text": "4.400",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD1",
+          "text": "0.750",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_B/RD1",
+          "text": "0.750",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_C/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_E/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 20,
+      "score": 52.1
+    },
+    {
+      "iteration": 3,
+      "what": "collision-aware moves",
+      "moved": 9,
+      "moves": [
+        {
+          "annotation": "front/RD1",
+          "text": "6.000",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD2",
+          "text": "1.250",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "3X 2.500",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "0.800",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD5",
+          "text": "4.400",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD1",
+          "text": "0.750",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_B/RD1",
+          "text": "0.750",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_E/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 20,
+      "score": 52.1,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 4,
+      "what": "collision-aware moves",
+      "moved": 9,
+      "moves": [
+        {
+          "annotation": "front/RD1",
+          "text": "6.000",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD2",
+          "text": "1.250",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "3X 2.500",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "0.800",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD5",
+          "text": "4.400",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_A/RD1",
+          "text": "0.750",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_B/RD1",
+          "text": "0.750",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_E/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 18,
+      "score": 46.1
+    },
+    {
+      "iteration": 5,
+      "what": "collision-aware moves",
+      "moved": 7,
+      "moves": [
+        {
+          "annotation": "front/RD1",
+          "text": "6.000",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD2",
+          "text": "1.250",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "3X 2.500",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "0.800",
+          "delta_mm": [
+            0.0,
+            -8.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD5",
+          "text": "4.400",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_E/RD1",
+          "text": "1.500",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 15,
+      "score": 37.1
+    },
+    {
+      "iteration": 6,
+      "what": "collision-aware moves",
+      "moved": 4,
+      "moves": [
+        {
+          "annotation": "extra_bottom/RD2",
+          "text": "1.250",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "3X 2.500",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "0.800",
+          "delta_mm": [
+            0.0,
+            -12.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD5",
+          "text": "4.400",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 15,
+      "score": 37.1,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 7,
+      "what": "collision-aware moves",
+      "moved": 4,
+      "moves": [
+        {
+          "annotation": "extra_bottom/RD2",
+          "text": "1.250",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "3X 2.500",
+          "delta_mm": [
+            -4.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "0.800",
+          "delta_mm": [
+            4.0,
+            -12.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD5",
+          "text": "4.400",
+          "delta_mm": [
+            -4.0,
+            4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 15,
+      "score": 37.1,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 8,
+      "what": "collision-aware moves",
+      "moved": 4,
+      "moves": [
+        {
+          "annotation": "extra_bottom/RD2",
+          "text": "1.250",
+          "delta_mm": [
+            -4.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "3X 2.500",
+          "delta_mm": [
+            4.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "0.800",
+          "delta_mm": [
+            4.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD5",
+          "text": "4.400",
+          "delta_mm": [
+            4.0,
+            4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 14,
+      "score": 34.1
+    },
+    {
+      "iteration": 9,
+      "what": "collision-aware moves",
+      "moved": 3,
+      "moves": [
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "3X 2.500",
+          "delta_mm": [
+            4.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "0.800",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD5",
+          "text": "4.400",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 14,
+      "score": 34.1,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 10,
+      "what": "collision-aware moves",
+      "moved": 3,
+      "moves": [
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "3X 2.500",
+          "delta_mm": [
+            4.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "0.800",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD5",
+          "text": "4.400",
+          "delta_mm": [
+            -4.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 14,
+      "score": 34.1,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 11,
+      "what": "collision-aware moves",
+      "moved": 3,
+      "moves": [
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "3X 2.500",
+          "delta_mm": [
+            0.0,
+            -8.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "0.800",
+          "delta_mm": [
+            -4.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD5",
+          "text": "4.400",
+          "delta_mm": [
+            4.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 14,
+      "score": 34.1,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    }
+  ],
+  "arrange": {
+    "views": [
+      {
+        "view": "front",
+        "dimensions": 4,
+        "selected": 4,
+        "returned": true,
+        "error": null
+      },
+      {
+        "view": "extra_bottom",
+        "dimensions": 6,
+        "selected": 6,
+        "returned": true,
+        "error": null
+      },
+      {
+        "view": "section_A",
+        "dimensions": 1,
+        "selected": 0,
+        "returned": null,
+        "error": null,
+        "skipped": "fewer than two dimensions: nothing to arrange"
+      },
+      {
+        "view": "section_B",
+        "dimensions": 1,
+        "selected": 0,
+        "returned": null,
+        "error": null,
+        "skipped": "fewer than two dimensions: nothing to arrange"
+      },
+      {
+        "view": "section_C",
+        "dimensions": 1,
+        "selected": 0,
+        "returned": null,
+        "error": null,
+        "skipped": "fewer than two dimensions: nothing to arrange"
+      },
+      {
+        "view": "section_D",
+        "dimensions": 1,
+        "selected": 0,
+        "returned": null,
+        "error": null,
+        "skipped": "fewer than two dimensions: nothing to arrange"
+      },
+      {
+        "view": "section_E",
+        "dimensions": 1,
+        "selected": 0,
+        "returned": null,
+        "error": null,
+        "skipped": "fewer than two dimensions: nothing to arrange"
+      }
+    ],
+    "moved": 10,
+    "integrity": {
+      "ok": true,
+      "lost": [],
+      "added": [],
+      "value_changed": [],
+      "dangling": [],
+      "count_before": 15,
+      "count_after": 15
+    },
+    "collisions_before": 21,
+    "collisions_after": 22,
+    "score_before": 53.1,
+    "score_after": 54.1,
+    "accepted": false,
+    "decision": "rejected and positions restored: measured collision score would increase",
+    "inventory_before": [
+      {
+        "id": "front/RD1",
+        "value_m": 0.1524,
+        "position_m": [
+          0.116122,
+          0.13544
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD2",
+        "value_m": 0.03175,
+        "position_m": [
+          0.300503,
+          0.14695
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD3",
+        "value_m": 0.1905,
+        "position_m": [
+          0.196825,
+          0.081214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD4",
+        "value_m": 0.0762,
+        "position_m": [
+          0.105122,
+          0.11639
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD1",
+        "value_m": 0.0127,
+        "position_m": [
+          0.120086,
+          0.39737
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD2",
+        "value_m": 0.03175,
+        "position_m": [
+          0.037585,
+          0.336714
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD3",
+        "value_m": 0.0635,
+        "position_m": [
+          0.049491,
+          0.347714
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD4",
+        "value_m": 0.02032,
+        "position_m": [
+          0.017229,
+          0.358135
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD5",
+        "value_m": 0.11176,
+        "position_m": [
+          0.028229,
+          0.374645
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD6",
+        "value_m": 0.009525,
+        "position_m": [
+          0.131086,
+          0.3834
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD1",
+        "value_m": 0.01905,
+        "position_m": [
+          0.064051,
+          0.183495
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_B/RD1",
+        "value_m": 0.01905,
+        "position_m": [
+          0.459672,
+          0.188844
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_C/RD1",
+        "value_m": 0.0381,
+        "position_m": [
+          0.037947,
+          0.109466
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_D/RD1",
+        "value_m": 0.0381,
+        "position_m": [
+          0.052569,
+          0.295127
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_E/RD1",
+        "value_m": 0.0381,
+        "position_m": [
+          0.482569,
+          0.115127
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      }
+    ],
+    "inventory_after": [
+      {
+        "id": "front/RD1",
+        "value_m": 0.1524,
+        "position_m": [
+          0.103758,
+          0.13544
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD2",
+        "value_m": 0.03175,
+        "position_m": [
+          0.305644,
+          0.099338
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD3",
+        "value_m": 0.1905,
+        "position_m": [
+          0.196825,
+          0.09285
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD4",
+        "value_m": 0.0762,
+        "position_m": [
+          0.127758,
+          0.11639
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD1",
+        "value_m": 0.0127,
+        "position_m": [
+          0.122259,
+          0.409255
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD2",
+        "value_m": 0.03175,
+        "position_m": [
+          0.020155,
+          0.33635
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD3",
+        "value_m": 0.0635,
+        "position_m": [
+          0.024731,
+          0.32435
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD4",
+        "value_m": 0.02032,
+        "position_m": [
+          0.017895,
+          0.358135
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD5",
+        "value_m": 0.11176,
+        "position_m": [
+          0.017895,
+          0.374645
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD6",
+        "value_m": 0.009525,
+        "position_m": [
+          0.015648,
+          0.409255
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD1",
+        "value_m": 0.01905,
+        "position_m": [
+          0.064051,
+          0.183495
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_B/RD1",
+        "value_m": 0.01905,
+        "position_m": [
+          0.459672,
+          0.188844
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_C/RD1",
+        "value_m": 0.0381,
+        "position_m": [
+          0.037947,
+          0.109466
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_D/RD1",
+        "value_m": 0.0381,
+        "position_m": [
+          0.052569,
+          0.295127
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_E/RD1",
+        "value_m": 0.0381,
+        "position_m": [
+          0.482569,
+          0.115127
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      }
+    ]
+  },
+  "moves": [
+    {
+      "annotation": "front/RD1",
+      "text": "6.000",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD2",
+      "text": "1.250",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "3X 2.500",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "0.800",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD5",
+      "text": "4.400",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD1",
+      "text": "0.750",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_B/RD1",
+      "text": "0.750",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_C/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_E/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD1",
+      "text": "6.000",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD2",
+      "text": "1.250",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "3X 2.500",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "0.800",
+      "delta_mm": [
+        4.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD5",
+      "text": "4.400",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD1",
+      "text": "0.750",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_B/RD1",
+      "text": "0.750",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_C/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_E/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD1",
+      "text": "6.000",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD2",
+      "text": "1.250",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "3X 2.500",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "0.800",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD5",
+      "text": "4.400",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD1",
+      "text": "0.750",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_B/RD1",
+      "text": "0.750",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_E/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD1",
+      "text": "6.000",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD2",
+      "text": "1.250",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "3X 2.500",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "0.800",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD5",
+      "text": "4.400",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_A/RD1",
+      "text": "0.750",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_B/RD1",
+      "text": "0.750",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_E/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD1",
+      "text": "6.000",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD2",
+      "text": "1.250",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "3X 2.500",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "0.800",
+      "delta_mm": [
+        0.0,
+        -8.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD5",
+      "text": "4.400",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_E/RD1",
+      "text": "1.500",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD2",
+      "text": "1.250",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "3X 2.500",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "0.800",
+      "delta_mm": [
+        0.0,
+        -12.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD5",
+      "text": "4.400",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD2",
+      "text": "1.250",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "3X 2.500",
+      "delta_mm": [
+        -4.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "0.800",
+      "delta_mm": [
+        4.0,
+        -12.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD5",
+      "text": "4.400",
+      "delta_mm": [
+        -4.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD2",
+      "text": "1.250",
+      "delta_mm": [
+        -4.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "3X 2.500",
+      "delta_mm": [
+        4.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "0.800",
+      "delta_mm": [
+        4.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD5",
+      "text": "4.400",
+      "delta_mm": [
+        4.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "3X 2.500",
+      "delta_mm": [
+        4.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "0.800",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD5",
+      "text": "4.400",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "3X 2.500",
+      "delta_mm": [
+        4.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "0.800",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD5",
+      "text": "4.400",
+      "delta_mm": [
+        -4.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "3X 2.500",
+      "delta_mm": [
+        0.0,
+        -8.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "0.800",
+      "delta_mm": [
+        -4.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD5",
+      "text": "4.400",
+      "delta_mm": [
+        4.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    }
+  ],
+  "solver": "ring-search",
+  "views": {
+    "moved": [],
+    "unresolved": []
+  },
+  "before": {
+    "count": 19,
+    "by_kind": {
+      "text_text": 8,
+      "text_stroke": 10,
+      "envelope_touch": 2,
+      "clipped": 1
+    },
+    "clearance_mm": 1.5,
+    "items": [
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t11_0",
+        "b": "p1t12_2",
+        "severity": "high",
+        "a_text": "A",
+        "b_text": "C",
+        "box_a_mm": [
+          70.53,
+          384.14,
+          73.98,
+          387.59
+        ],
+        "box_b_mm": [
+          73.96,
+          386.59,
+          77.76,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t11_0",
+        "b": "p1t12_4",
+        "severity": "medium",
+        "a_text": "A",
+        "b_text": "D",
+        "box_a_mm": [
+          70.53,
+          384.14,
+          73.98,
+          387.59
+        ],
+        "box_b_mm": [
+          74.44,
+          386.59,
+          77.92,
+          390.04
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t12_1",
+        "b": "p1t12_3",
+        "severity": "high",
+        "a_text": "C",
+        "b_text": "D",
+        "box_a_mm": [
+          61.32,
+          386.59,
+          65.11,
+          390.04
+        ],
+        "box_b_mm": [
+          61.18,
+          386.59,
+          64.65,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t12_1",
+        "b": "p1t12_5",
+        "severity": "high",
+        "a_text": "C",
+        "b_text": "E",
+        "box_a_mm": [
+          61.32,
+          386.59,
+          65.11,
+          390.04
+        ],
+        "box_b_mm": [
+          60.77,
+          386.59,
+          63.27,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t12_2",
+        "b": "p1t12_4",
+        "severity": "high",
+        "a_text": "C",
+        "b_text": "D",
+        "box_a_mm": [
+          73.96,
+          386.59,
+          77.76,
+          390.04
+        ],
+        "box_b_mm": [
+          74.44,
+          386.59,
+          77.92,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t12_2",
+        "b": "p1t12_6",
+        "severity": "high",
+        "a_text": "C",
+        "b_text": "E",
+        "box_a_mm": [
+          73.96,
+          386.59,
+          77.76,
+          390.04
+        ],
+        "box_b_mm": [
+          75.88,
+          386.59,
+          78.38,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t12_3",
+        "b": "p1t12_5",
+        "severity": "high",
+        "a_text": "D",
+        "b_text": "E",
+        "box_a_mm": [
+          61.18,
+          386.59,
+          64.65,
+          390.04
+        ],
+        "box_b_mm": [
+          60.77,
+          386.59,
+          63.27,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t12_4",
+        "b": "p1t12_6",
+        "severity": "high",
+        "a_text": "D",
+        "b_text": "E",
+        "box_a_mm": [
+          74.44,
+          386.59,
+          77.92,
+          390.04
+        ],
+        "box_b_mm": [
+          75.88,
+          386.59,
+          78.38,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t0_0",
+        "severity": "high",
+        "a_text": "6.000",
+        "box_a_mm": [
+          109.01,
+          133.67,
+          123.23,
+          137.13
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t6_0",
+        "severity": "high",
+        "a_text": "1.250",
+        "box_a_mm": [
+          30.47,
+          337.73,
+          44.7,
+          341.18
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t7_0",
+        "severity": "high",
+        "a_text": "3X 2.500",
+        "box_a_mm": [
+          39.02,
+          348.73,
+          59.96,
+          352.18
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t8_0",
+        "severity": "high",
+        "a_text": "0.800",
+        "box_a_mm": [
+          10.12,
+          356.37,
+          24.34,
+          359.82
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t9_0",
+        "severity": "high",
+        "a_text": "4.400",
+        "box_a_mm": [
+          21.12,
+          372.88,
+          35.34,
+          376.33
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t13_0",
+        "severity": "high",
+        "a_text": "0.750",
+        "box_a_mm": [
+          56.94,
+          181.73,
+          71.16,
+          185.18
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t15_0",
+        "severity": "high",
+        "a_text": "0.750",
+        "box_a_mm": [
+          452.56,
+          187.08,
+          466.78,
+          190.53
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t17_0",
+        "severity": "high",
+        "a_text": "1.500",
+        "box_a_mm": [
+          30.83,
+          107.7,
+          45.06,
+          111.16
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t19_0",
+        "severity": "high",
+        "a_text": "1.500",
+        "box_a_mm": [
+          45.46,
+          293.36,
+          59.68,
+          296.82
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t22_0",
+        "severity": "high",
+        "a_text": "1.500",
+        "box_a_mm": [
+          475.46,
+          113.36,
+          489.68,
+          116.82
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "clipped",
+        "page": 1,
+        "a": "p1t8_0",
+        "severity": "medium",
+        "a_text": "0.800",
+        "box_a_mm": [
+          10.12,
+          356.37,
+          24.34,
+          359.82
+        ],
+        "detail": "text outside the drawing border"
+      }
+    ],
+    "advisory": [
+      {
+        "kind": "envelope_touch",
+        "page": 1,
+        "a": "front",
+        "b": "section_A",
+        "severity": "low",
+        "box_a_mm": [
+          140.56,
+          94.21,
+          287.5,
+          187.69
+        ],
+        "box_b_mm": [
+          79.3,
+          184.24,
+          142.39,
+          245.74
+        ],
+        "detail": "view envelopes overlap inside the centre-mark allowance; drawn geometry does not"
+      },
+      {
+        "kind": "envelope_touch",
+        "page": 1,
+        "a": "top",
+        "b": "section_A",
+        "severity": "low",
+        "box_a_mm": [
+          140.56,
+          228.41,
+          287.5,
+          327.18
+        ],
+        "box_b_mm": [
+          79.3,
+          184.24,
+          142.39,
+          245.74
+        ],
+        "detail": "view envelopes overlap inside the centre-mark allowance; drawn geometry does not"
+      }
+    ],
+    "truncated": 0,
+    "exemptions": [
+      "strokes touching a text box edge (leader tip / extension line) are not collisions",
+      "shaded isometric fills are not strokes",
+      "the template's own title block and border are part of the sheet format"
+    ]
+  },
+  "after": {
+    "count": 12,
+    "by_kind": {
+      "text_text": 8,
+      "text_stroke": 4,
+      "envelope_touch": 2
+    },
+    "clearance_mm": 1.5,
+    "items": [
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t10_0",
+        "b": "p1t11_2",
+        "severity": "high",
+        "a_text": "A",
+        "b_text": "C",
+        "box_a_mm": [
+          70.53,
+          384.14,
+          73.98,
+          387.59
+        ],
+        "box_b_mm": [
+          73.96,
+          386.59,
+          77.76,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t10_0",
+        "b": "p1t11_4",
+        "severity": "medium",
+        "a_text": "A",
+        "b_text": "D",
+        "box_a_mm": [
+          70.53,
+          384.14,
+          73.98,
+          387.59
+        ],
+        "box_b_mm": [
+          74.44,
+          386.59,
+          77.92,
+          390.04
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t11_1",
+        "b": "p1t11_3",
+        "severity": "high",
+        "a_text": "C",
+        "b_text": "D",
+        "box_a_mm": [
+          61.32,
+          386.59,
+          65.11,
+          390.04
+        ],
+        "box_b_mm": [
+          61.18,
+          386.59,
+          64.65,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t11_1",
+        "b": "p1t11_5",
+        "severity": "high",
+        "a_text": "C",
+        "b_text": "E",
+        "box_a_mm": [
+          61.32,
+          386.59,
+          65.11,
+          390.04
+        ],
+        "box_b_mm": [
+          60.77,
+          386.59,
+          63.27,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t11_2",
+        "b": "p1t11_4",
+        "severity": "high",
+        "a_text": "C",
+        "b_text": "D",
+        "box_a_mm": [
+          73.96,
+          386.59,
+          77.76,
+          390.04
+        ],
+        "box_b_mm": [
+          74.44,
+          386.59,
+          77.92,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t11_2",
+        "b": "p1t11_6",
+        "severity": "high",
+        "a_text": "C",
+        "b_text": "E",
+        "box_a_mm": [
+          73.96,
+          386.59,
+          77.76,
+          390.04
+        ],
+        "box_b_mm": [
+          75.88,
+          386.59,
+          78.38,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t11_3",
+        "b": "p1t11_5",
+        "severity": "high",
+        "a_text": "D",
+        "b_text": "E",
+        "box_a_mm": [
+          61.18,
+          386.59,
+          64.65,
+          390.04
+        ],
+        "box_b_mm": [
+          60.77,
+          386.59,
+          63.27,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t11_4",
+        "b": "p1t11_6",
+        "severity": "high",
+        "a_text": "D",
+        "b_text": "E",
+        "box_a_mm": [
+          74.44,
+          386.59,
+          77.92,
+          390.04
+        ],
+        "box_b_mm": [
+          75.88,
+          386.59,
+          78.38,
+          390.04
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t7_0",
+        "severity": "high",
+        "a_text": "3X 2.500",
+        "box_a_mm": [
+          35.02,
+          348.73,
+          55.96,
+          352.18
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t7_1",
+        "severity": "high",
+        "a_text": "0.800",
+        "box_a_mm": [
+          18.12,
+          344.37,
+          32.34,
+          347.82
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t8_0",
+        "severity": "high",
+        "a_text": "4.400",
+        "box_a_mm": [
+          29.12,
+          376.88,
+          43.34,
+          380.33
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t13_0",
+        "severity": "high",
+        "a_text": "SCALE 1 : 4",
+        "box_a_mm": [
+          98.56,
+          178.67,
+          123.13,
+          182.12
+        ],
+        "detail": "a drawn line runs through this text"
+      }
+    ],
+    "advisory": [
+      {
+        "kind": "envelope_touch",
+        "page": 1,
+        "a": "front",
+        "b": "section_A",
+        "severity": "low",
+        "box_a_mm": [
+          140.56,
+          94.21,
+          287.5,
+          187.69
+        ],
+        "box_b_mm": [
+          79.3,
+          184.24,
+          142.39,
+          245.74
+        ],
+        "detail": "view envelopes overlap inside the centre-mark allowance; drawn geometry does not"
+      },
+      {
+        "kind": "envelope_touch",
+        "page": 1,
+        "a": "top",
+        "b": "section_A",
+        "severity": "low",
+        "box_a_mm": [
+          140.56,
+          228.41,
+          287.5,
+          327.18
+        ],
+        "box_b_mm": [
+          79.3,
+          184.24,
+          142.39,
+          245.74
+        ],
+        "detail": "view envelopes overlap inside the centre-mark allowance; drawn geometry does not"
+      }
+    ],
+    "truncated": 0,
+    "exemptions": [
+      "strokes touching a text box edge (leader tip / extension line) are not collisions",
+      "shaded isometric fills are not strokes",
+      "the template's own title block and border are part of the sheet format"
+    ]
+  },
+  "best": "correction 8",
+  "iterations_used": 11,
+  "unresolved": [
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t10_0",
+      "b": "p1t11_2",
+      "severity": "high",
+      "a_text": "A",
+      "b_text": "C",
+      "box_a_mm": [
+        70.53,
+        384.14,
+        73.98,
+        387.59
+      ],
+      "box_b_mm": [
+        73.96,
+        386.59,
+        77.76,
+        390.04
+      ],
+      "detail": "overlap"
+    },
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t10_0",
+      "b": "p1t11_4",
+      "severity": "medium",
+      "a_text": "A",
+      "b_text": "D",
+      "box_a_mm": [
+        70.53,
+        384.14,
+        73.98,
+        387.59
+      ],
+      "box_b_mm": [
+        74.44,
+        386.59,
+        77.92,
+        390.04
+      ],
+      "detail": "closer than 1.5 mm"
+    },
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t11_1",
+      "b": "p1t11_3",
+      "severity": "high",
+      "a_text": "C",
+      "b_text": "D",
+      "box_a_mm": [
+        61.32,
+        386.59,
+        65.11,
+        390.04
+      ],
+      "box_b_mm": [
+        61.18,
+        386.59,
+        64.65,
+        390.04
+      ],
+      "detail": "overlap"
+    },
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t11_1",
+      "b": "p1t11_5",
+      "severity": "high",
+      "a_text": "C",
+      "b_text": "E",
+      "box_a_mm": [
+        61.32,
+        386.59,
+        65.11,
+        390.04
+      ],
+      "box_b_mm": [
+        60.77,
+        386.59,
+        63.27,
+        390.04
+      ],
+      "detail": "overlap"
+    },
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t11_2",
+      "b": "p1t11_4",
+      "severity": "high",
+      "a_text": "C",
+      "b_text": "D",
+      "box_a_mm": [
+        73.96,
+        386.59,
+        77.76,
+        390.04
+      ],
+      "box_b_mm": [
+        74.44,
+        386.59,
+        77.92,
+        390.04
+      ],
+      "detail": "overlap"
+    },
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t11_2",
+      "b": "p1t11_6",
+      "severity": "high",
+      "a_text": "C",
+      "b_text": "E",
+      "box_a_mm": [
+        73.96,
+        386.59,
+        77.76,
+        390.04
+      ],
+      "box_b_mm": [
+        75.88,
+        386.59,
+        78.38,
+        390.04
+      ],
+      "detail": "overlap"
+    },
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t11_3",
+      "b": "p1t11_5",
+      "severity": "high",
+      "a_text": "D",
+      "b_text": "E",
+      "box_a_mm": [
+        61.18,
+        386.59,
+        64.65,
+        390.04
+      ],
+      "box_b_mm": [
+        60.77,
+        386.59,
+        63.27,
+        390.04
+      ],
+      "detail": "overlap"
+    },
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t11_4",
+      "b": "p1t11_6",
+      "severity": "high",
+      "a_text": "D",
+      "b_text": "E",
+      "box_a_mm": [
+        74.44,
+        386.59,
+        77.92,
+        390.04
+      ],
+      "box_b_mm": [
+        75.88,
+        386.59,
+        78.38,
+        390.04
+      ],
+      "detail": "overlap"
+    },
+    {
+      "kind": "text_stroke",
+      "page": 1,
+      "a": "p1t7_0",
+      "severity": "high",
+      "a_text": "3X 2.500",
+      "box_a_mm": [
+        35.02,
+        348.73,
+        55.96,
+        352.18
+      ],
+      "detail": "a drawn line runs through this text"
+    },
+    {
+      "kind": "text_stroke",
+      "page": 1,
+      "a": "p1t7_1",
+      "severity": "high",
+      "a_text": "0.800",
+      "box_a_mm": [
+        18.12,
+        344.37,
+        32.34,
+        347.82
+      ],
+      "detail": "a drawn line runs through this text"
+    },
+    {
+      "kind": "text_stroke",
+      "page": 1,
+      "a": "p1t8_0",
+      "severity": "high",
+      "a_text": "4.400",
+      "box_a_mm": [
+        29.12,
+        376.88,
+        43.34,
+        380.33
+      ],
+      "detail": "a drawn line runs through this text"
+    },
+    {
+      "kind": "text_stroke",
+      "page": 1,
+      "a": "p1t13_0",
+      "severity": "high",
+      "a_text": "SCALE 1 : 4",
+      "box_a_mm": [
+        98.56,
+        178.67,
+        123.13,
+        182.12
+      ],
+      "detail": "a drawn line runs through this text"
+    }
+  ]
+}

@@ -1,0 +1,2580 @@
+{
+  "max_iterations": 12,
+  "history": [
+    {
+      "iteration": 0,
+      "what": "as generated",
+      "collisions": 25,
+      "score": 71.0
+    },
+    {
+      "iteration": 0,
+      "what": "native Auto Arrange",
+      "collisions": 18,
+      "score": 52.0,
+      "accepted": true
+    },
+    {
+      "iteration": 1,
+      "what": "collision-aware moves",
+      "moved": 12,
+      "moves": [
+        {
+          "annotation": "front/RD17",
+          "text": "1.908",
+          "delta_mm": [
+            0.0,
+            -8.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "note"
+        },
+        {
+          "annotation": "section_A/RD3",
+          "text": "0.111",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_B/RD2",
+          "text": "0.313",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "front/RD15",
+          "text": "1.505",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "front/RD16",
+          "text": "1.810",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "1.905",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD7",
+          "text": "1.905",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD10",
+          "text": "3.185",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_B/RD1",
+          "text": "0.500",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_C/RD1",
+          "text": "0.313",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        }
+      ],
+      "collisions": 12,
+      "score": 36.0
+    },
+    {
+      "iteration": 2,
+      "what": "collision-aware moves",
+      "moved": 10,
+      "moves": [
+        {
+          "annotation": "front/RD15",
+          "text": "1.505",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "front/RD16",
+          "text": "1.810",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "1.905",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD7",
+          "text": "1.905",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD10",
+          "text": "3.185",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_B/RD1",
+          "text": "0.500",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_B/RD2",
+          "text": "0.313",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_C/RD1",
+          "text": "0.313",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "collisions": 12,
+      "score": 36.0,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 3,
+      "what": "collision-aware moves",
+      "moved": 10,
+      "moves": [
+        {
+          "annotation": "front/RD15",
+          "text": "1.505",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "front/RD16",
+          "text": "1.810",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD4",
+          "text": "1.905",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD7",
+          "text": "1.905",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD10",
+          "text": "3.185",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_B/RD1",
+          "text": "0.500",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_B/RD2",
+          "text": "0.313",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_C/RD1",
+          "text": "0.313",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "collisions": 8,
+      "score": 24.0
+    },
+    {
+      "iteration": 4,
+      "what": "collision-aware moves",
+      "moved": 6,
+      "moves": [
+        {
+          "annotation": "front/RD15",
+          "text": "1.505",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "front/RD16",
+          "text": "1.810",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_B/RD2",
+          "text": "0.313",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_C/RD1",
+          "text": "0.313",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "collisions": 7,
+      "score": 21.0
+    },
+    {
+      "iteration": 5,
+      "what": "collision-aware moves",
+      "moved": 5,
+      "moves": [
+        {
+          "annotation": "front/RD15",
+          "text": "1.505",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "front/RD16",
+          "text": "1.810",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_C/RD1",
+          "text": "0.313",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "collisions": 6,
+      "score": 18.0
+    },
+    {
+      "iteration": 6,
+      "what": "collision-aware moves",
+      "moved": 4,
+      "moves": [
+        {
+          "annotation": "front/RD16",
+          "text": "1.810",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_C/RD1",
+          "text": "0.313",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "collisions": 5,
+      "score": 15.0
+    },
+    {
+      "iteration": 7,
+      "what": "collision-aware moves",
+      "moved": 3,
+      "moves": [
+        {
+          "annotation": "front/RD16",
+          "text": "1.810",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            0.0,
+            4.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "collisions": 5,
+      "score": 15.0,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 8,
+      "what": "collision-aware moves",
+      "moved": 3,
+      "moves": [
+        {
+          "annotation": "front/RD16",
+          "text": "1.810",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            -4.0,
+            0.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "collisions": 5,
+      "score": 15.0,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 9,
+      "what": "collision-aware moves",
+      "moved": 3,
+      "moves": [
+        {
+          "annotation": "front/RD16",
+          "text": "1.810",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            -4.0,
+            4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "collisions": 4,
+      "score": 12.0
+    },
+    {
+      "iteration": 10,
+      "what": "collision-aware moves",
+      "moved": 2,
+      "moves": [
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            0.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            4.0,
+            0.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "collisions": 4,
+      "score": 12.0,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 11,
+      "what": "collision-aware moves",
+      "moved": 2,
+      "moves": [
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            -4.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            -4.0,
+            -4.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "collisions": 4,
+      "score": 12.0,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    },
+    {
+      "iteration": 12,
+      "what": "collision-aware moves",
+      "moved": 2,
+      "moves": [
+        {
+          "annotation": "extra_bottom/RD3",
+          "text": "1.810",
+          "delta_mm": [
+            4.0,
+            -4.0
+          ],
+          "kind": "dimension"
+        },
+        {
+          "annotation": "section_D/note2",
+          "text": "VIEW FROM BOTTOM  SCALE 1:2",
+          "delta_mm": [
+            -4.0,
+            4.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "collisions": 4,
+      "score": 12.0,
+      "rejected": "did not improve the measured layout (or repeated an earlier arrangement); positions restored to the best revision"
+    }
+  ],
+  "arrange": {
+    "views": [
+      {
+        "view": "front",
+        "dimensions": 17,
+        "selected": 17,
+        "returned": true,
+        "error": null
+      },
+      {
+        "view": "top",
+        "dimensions": 1,
+        "selected": 0,
+        "returned": null,
+        "error": null,
+        "skipped": "fewer than two dimensions: nothing to arrange"
+      },
+      {
+        "view": "extra_bottom",
+        "dimensions": 10,
+        "selected": 10,
+        "returned": true,
+        "error": null
+      },
+      {
+        "view": "section_A",
+        "dimensions": 4,
+        "selected": 4,
+        "returned": true,
+        "error": null
+      },
+      {
+        "view": "section_B",
+        "dimensions": 2,
+        "selected": 2,
+        "returned": true,
+        "error": null
+      },
+      {
+        "view": "section_C",
+        "dimensions": 1,
+        "selected": 0,
+        "returned": null,
+        "error": null,
+        "skipped": "fewer than two dimensions: nothing to arrange"
+      }
+    ],
+    "moved": 33,
+    "integrity": {
+      "ok": true,
+      "lost": [],
+      "added": [],
+      "value_changed": [],
+      "dangling": [],
+      "count_before": 35,
+      "count_after": 35
+    },
+    "collisions_before": 25,
+    "collisions_after": 18,
+    "score_before": 71.0,
+    "score_after": 52.0,
+    "accepted": true,
+    "decision": "kept: measured collisions did not increase and every dimension id, value and attachment is intact",
+    "inventory_before": [
+      {
+        "id": "front/RD1",
+        "value_m": 0.1127125,
+        "position_m": [
+          0.239557,
+          0.221323
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD2",
+        "value_m": 0.0968375,
+        "position_m": [
+          0.150122,
+          0.145758
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD3",
+        "value_m": 0.01666875,
+        "position_m": [
+          0.317549,
+          0.189812
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD4",
+        "value_m": 0.015875,
+        "position_m": [
+          0.191138,
+          0.081214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD5",
+        "value_m": 0.081026,
+        "position_m": [
+          0.239588,
+          0.070214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD6",
+        "value_m": 0.0159385,
+        "position_m": [
+          0.139122,
+          0.105309
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD7",
+        "value_m": 0.065024,
+        "position_m": [
+          0.128122,
+          0.14579
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD8",
+        "value_m": 0.00635,
+        "position_m": [
+          0.328549,
+          0.200812
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD9",
+        "value_m": 0.056261,
+        "position_m": [
+          0.211331,
+          0.059214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD10",
+        "value_m": 0.0809625,
+        "position_m": [
+          0.117122,
+          0.137821
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD11",
+        "value_m": 0.00635,
+        "position_m": [
+          0.339549,
+          0.1573
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD12",
+        "value_m": 0.007239,
+        "position_m": [
+          0.18682,
+          0.048214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD13",
+        "value_m": 0.0484505,
+        "position_m": [
+          0.106122,
+          0.121565
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD14",
+        "value_m": 0.02301875,
+        "position_m": [
+          0.350549,
+          0.1683
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD15",
+        "value_m": 0.038227,
+        "position_m": [
+          0.202314,
+          0.037214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD16",
+        "value_m": 0.045974,
+        "position_m": [
+          0.244414,
+          0.026214
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD17",
+        "value_m": 0.0484505,
+        "position_m": [
+          0.095122,
+          0.121565
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "top/RD1",
+        "value_m": 0.0254,
+        "position_m": [
+          0.150122,
+          0.264877
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD1",
+        "value_m": 0.02301875,
+        "position_m": [
+          0.355086,
+          0.378225
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD2",
+        "value_m": 0.028575,
+        "position_m": [
+          0.284237,
+          0.326395
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD3",
+        "value_m": 0.045974,
+        "position_m": [
+          0.302875,
+          0.315395
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD4",
+        "value_m": 0.048387,
+        "position_m": [
+          0.249737,
+          0.357373
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD5",
+        "value_m": 0.00714375,
+        "position_m": [
+          0.366086,
+          0.389225
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD6",
+        "value_m": 0.105537,
+        "position_m": [
+          0.303478,
+          0.304395
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD7",
+        "value_m": 0.048387,
+        "position_m": [
+          0.238737,
+          0.357373
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD8",
+        "value_m": 0.00714375,
+        "position_m": [
+          0.377086,
+          0.405481
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD9",
+        "value_m": 0.056515,
+        "position_m": [
+          0.291222,
+          0.293395
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD10",
+        "value_m": 0.080899,
+        "position_m": [
+          0.227737,
+          0.365501
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD1",
+        "value_m": 0.0079375,
+        "position_m": [
+          0.079023,
+          0.373008
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD2",
+        "value_m": 0.0332994,
+        "position_m": [
+          0.150328,
+          0.4152
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD3",
+        "value_m": 0.0028194,
+        "position_m": [
+          0.068023,
+          0.370449
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD4",
+        "value_m": 0.0127,
+        "position_m": [
+          0.057023,
+          0.37539
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_B/RD1",
+        "value_m": 0.0127,
+        "position_m": [
+          0.049704,
+          0.31267
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_B/RD2",
+        "value_m": 0.0079375,
+        "position_m": [
+          0.038704,
+          0.311479
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_C/RD1",
+        "value_m": 0.0079375,
+        "position_m": [
+          0.017221,
+          0.246369
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      }
+    ],
+    "inventory_after": [
+      {
+        "id": "front/RD1",
+        "value_m": 0.1127125,
+        "position_m": [
+          0.239557,
+          0.209687
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD2",
+        "value_m": 0.0968375,
+        "position_m": [
+          0.065758,
+          0.145758
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD3",
+        "value_m": 0.01666875,
+        "position_m": [
+          0.323913,
+          0.212429
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD4",
+        "value_m": 0.015875,
+        "position_m": [
+          0.191138,
+          0.07485
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD5",
+        "value_m": 0.081026,
+        "position_m": [
+          0.239588,
+          0.04485
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD6",
+        "value_m": 0.0159385,
+        "position_m": [
+          0.161758,
+          0.105309
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD7",
+        "value_m": 0.065024,
+        "position_m": [
+          0.113758,
+          0.14579
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD8",
+        "value_m": 0.00635,
+        "position_m": [
+          0.190809,
+          0.218492
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD9",
+        "value_m": 0.056261,
+        "position_m": [
+          0.211331,
+          0.05685
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD10",
+        "value_m": 0.0809625,
+        "position_m": [
+          0.089758,
+          0.137821
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD11",
+        "value_m": 0.00635,
+        "position_m": [
+          0.156423,
+          0.171344
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD12",
+        "value_m": 0.007239,
+        "position_m": [
+          0.169738,
+          0.08685
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD13",
+        "value_m": 0.0484505,
+        "position_m": [
+          0.137758,
+          0.121565
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD14",
+        "value_m": 0.02301875,
+        "position_m": [
+          0.323913,
+          0.192617
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "front/RD15",
+        "value_m": 0.038227,
+        "position_m": [
+          0.202314,
+          0.06285
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD16",
+        "value_m": 0.045974,
+        "position_m": [
+          0.244414,
+          0.09285
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "front/RD17",
+        "value_m": 0.0484505,
+        "position_m": [
+          0.137758,
+          0.121565
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "top/RD1",
+        "value_m": 0.0254,
+        "position_m": [
+          0.150122,
+          0.264877
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD1",
+        "value_m": 0.02301875,
+        "position_m": [
+          0.36145,
+          0.345948
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD2",
+        "value_m": 0.028575,
+        "position_m": [
+          0.284237,
+          0.338031
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD3",
+        "value_m": 0.045974,
+        "position_m": [
+          0.302875,
+          0.332031
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD4",
+        "value_m": 0.048387,
+        "position_m": [
+          0.243373,
+          0.357373
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD5",
+        "value_m": 0.00714375,
+        "position_m": [
+          0.358934,
+          0.361442
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD6",
+        "value_m": 0.105537,
+        "position_m": [
+          0.303478,
+          0.308031
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD7",
+        "value_m": 0.048387,
+        "position_m": [
+          0.261373,
+          0.357373
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD8",
+        "value_m": 0.00714375,
+        "position_m": [
+          0.338804,
+          0.409255
+        ],
+        "attached_entities": 1,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD9",
+        "value_m": 0.056515,
+        "position_m": [
+          0.291222,
+          0.320031
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "extra_bottom/RD10",
+        "value_m": 0.080899,
+        "position_m": [
+          0.225373,
+          0.365501
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD1",
+        "value_m": 0.0079375,
+        "position_m": [
+          0.084659,
+          0.373008
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD2",
+        "value_m": 0.0332994,
+        "position_m": [
+          0.150328,
+          0.40995
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD3",
+        "value_m": 0.0028194,
+        "position_m": [
+          0.090659,
+          0.370449
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_A/RD4",
+        "value_m": 0.0127,
+        "position_m": [
+          0.060659,
+          0.37539
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_B/RD1",
+        "value_m": 0.0127,
+        "position_m": [
+          0.05534,
+          0.31267
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_B/RD2",
+        "value_m": 0.0079375,
+        "position_m": [
+          0.06134,
+          0.311479
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      },
+      {
+        "id": "section_C/RD1",
+        "value_m": 0.0079375,
+        "position_m": [
+          0.017221,
+          0.246369
+        ],
+        "attached_entities": 2,
+        "dangling": false
+      }
+    ]
+  },
+  "moves": [
+    {
+      "annotation": "front/RD17",
+      "text": "1.908",
+      "delta_mm": [
+        0.0,
+        -8.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "note"
+    },
+    {
+      "annotation": "section_A/RD3",
+      "text": "0.111",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_B/RD2",
+      "text": "0.313",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD15",
+      "text": "1.505",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD16",
+      "text": "1.810",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "1.905",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD7",
+      "text": "1.905",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD10",
+      "text": "3.185",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_B/RD1",
+      "text": "0.500",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_C/RD1",
+      "text": "0.313",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD15",
+      "text": "1.505",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD16",
+      "text": "1.810",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "1.905",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD7",
+      "text": "1.905",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD10",
+      "text": "3.185",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_B/RD1",
+      "text": "0.500",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_B/RD2",
+      "text": "0.313",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_C/RD1",
+      "text": "0.313",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "note"
+    },
+    {
+      "annotation": "front/RD15",
+      "text": "1.505",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD16",
+      "text": "1.810",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD4",
+      "text": "1.905",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD7",
+      "text": "1.905",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD10",
+      "text": "3.185",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_B/RD1",
+      "text": "0.500",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_B/RD2",
+      "text": "0.313",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_C/RD1",
+      "text": "0.313",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "note"
+    },
+    {
+      "annotation": "front/RD15",
+      "text": "1.505",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD16",
+      "text": "1.810",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_B/RD2",
+      "text": "0.313",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_C/RD1",
+      "text": "0.313",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "note"
+    },
+    {
+      "annotation": "front/RD15",
+      "text": "1.505",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "front/RD16",
+      "text": "1.810",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_C/RD1",
+      "text": "0.313",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "note"
+    },
+    {
+      "annotation": "front/RD16",
+      "text": "1.810",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_C/RD1",
+      "text": "0.313",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "note"
+    },
+    {
+      "annotation": "front/RD16",
+      "text": "1.810",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        0.0,
+        4.0
+      ],
+      "kind": "note"
+    },
+    {
+      "annotation": "front/RD16",
+      "text": "1.810",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        -4.0,
+        0.0
+      ],
+      "kind": "note"
+    },
+    {
+      "annotation": "front/RD16",
+      "text": "1.810",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        -4.0,
+        4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "note"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        0.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        4.0,
+        0.0
+      ],
+      "kind": "note"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        -4.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        -4.0,
+        -4.0
+      ],
+      "kind": "note"
+    },
+    {
+      "annotation": "extra_bottom/RD3",
+      "text": "1.810",
+      "delta_mm": [
+        4.0,
+        -4.0
+      ],
+      "kind": "dimension"
+    },
+    {
+      "annotation": "section_D/note2",
+      "text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "delta_mm": [
+        -4.0,
+        4.0
+      ],
+      "kind": "note"
+    }
+  ],
+  "solver": "ring-search",
+  "views": {
+    "moved": [],
+    "unresolved": []
+  },
+  "before": {
+    "count": 25,
+    "by_kind": {
+      "text_text": 5,
+      "text_stroke": 19,
+      "clipped": 1
+    },
+    "clearance_mm": 1.5,
+    "items": [
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t2_0",
+        "b": "p1t18_1",
+        "severity": "medium",
+        "a_text": "4X",
+        "b_text": "C",
+        "box_a_mm": [
+          299.55,
+          188.07,
+          306.27,
+          191.53
+        ],
+        "box_b_mm": [
+          305.27,
+          193.0,
+          309.07,
+          196.45
+        ],
+        "detail": "closer than 1.5 mm"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t12_0",
+        "b": "p1t16_0",
+        "severity": "high",
+        "a_text": "1.908",
+        "b_text": "1.908",
+        "box_a_mm": [
+          99.01,
+          119.8,
+          113.23,
+          123.25
+        ],
+        "box_b_mm": [
+          88.01,
+          119.8,
+          102.23,
+          123.25
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t23_0",
+        "b": "p1t26_0",
+        "severity": "high",
+        "a_text": "1.905",
+        "b_text": "1.905",
+        "box_a_mm": [
+          242.62,
+          355.61,
+          256.85,
+          359.06
+        ],
+        "box_b_mm": [
+          231.62,
+          355.61,
+          245.85,
+          359.06
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t32_0",
+        "b": "p1t34_0",
+        "severity": "high",
+        "a_text": "0.313",
+        "b_text": "0.111",
+        "box_a_mm": [
+          71.91,
+          371.24,
+          86.13,
+          374.7
+        ],
+        "box_b_mm": [
+          60.91,
+          368.68,
+          75.13,
+          372.14
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t36_0",
+        "b": "p1t36_1",
+        "severity": "high",
+        "a_text": "0.500",
+        "b_text": "0.313",
+        "box_a_mm": [
+          42.59,
+          310.9,
+          56.82,
+          314.36
+        ],
+        "box_b_mm": [
+          31.59,
+          309.71,
+          45.82,
+          313.17
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t3_0",
+        "severity": "high",
+        "a_text": "0.625",
+        "box_a_mm": [
+          184.03,
+          82.23,
+          198.25,
+          85.68
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t4_0",
+        "severity": "high",
+        "a_text": "3.190",
+        "box_a_mm": [
+          232.48,
+          71.23,
+          246.7,
+          74.68
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t6_0",
+        "severity": "high",
+        "a_text": "2.560",
+        "box_a_mm": [
+          121.01,
+          144.03,
+          135.23,
+          147.48
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t9_0",
+        "severity": "high",
+        "a_text": "3.188",
+        "box_a_mm": [
+          110.01,
+          136.06,
+          124.23,
+          139.51
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t10_1",
+        "severity": "high",
+        "a_text": "0.313",
+        "box_a_mm": [
+          344.69,
+          155.56,
+          356.33,
+          159.02
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t11_0",
+        "severity": "high",
+        "a_text": "0.285",
+        "box_a_mm": [
+          179.71,
+          49.23,
+          193.93,
+          52.68
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t12_0",
+        "severity": "high",
+        "a_text": "1.908",
+        "box_a_mm": [
+          99.01,
+          119.8,
+          113.23,
+          123.25
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t13_1",
+        "severity": "high",
+        "a_text": "0.906 THRU",
+        "box_a_mm": [
+          344.55,
+          166.56,
+          368.55,
+          170.02
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t20_0",
+        "severity": "high",
+        "a_text": "2X",
+        "box_a_mm": [
+          337.09,
+          376.49,
+          343.81,
+          379.94
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t22_0",
+        "severity": "high",
+        "a_text": "1.810",
+        "box_a_mm": [
+          295.76,
+          316.41,
+          309.99,
+          319.86
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t23_0",
+        "severity": "high",
+        "a_text": "1.905",
+        "box_a_mm": [
+          242.62,
+          355.61,
+          256.85,
+          359.06
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t25_0",
+        "severity": "high",
+        "a_text": "4.155",
+        "box_a_mm": [
+          296.37,
+          305.41,
+          310.59,
+          308.86
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t26_0",
+        "severity": "high",
+        "a_text": "1.905",
+        "box_a_mm": [
+          231.62,
+          355.61,
+          245.85,
+          359.06
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t29_0",
+        "severity": "high",
+        "a_text": "3.185",
+        "box_a_mm": [
+          220.62,
+          363.74,
+          234.85,
+          367.19
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t32_0",
+        "severity": "high",
+        "a_text": "0.313",
+        "box_a_mm": [
+          71.91,
+          371.24,
+          86.13,
+          374.7
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t34_0",
+        "severity": "high",
+        "a_text": "0.111",
+        "box_a_mm": [
+          60.91,
+          368.68,
+          75.13,
+          372.14
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t36_0",
+        "severity": "high",
+        "a_text": "0.500",
+        "box_a_mm": [
+          42.59,
+          310.9,
+          56.82,
+          314.36
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t36_1",
+        "severity": "high",
+        "a_text": "0.313",
+        "box_a_mm": [
+          31.59,
+          309.71,
+          45.82,
+          313.17
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t39_0",
+        "severity": "high",
+        "a_text": "0.313",
+        "box_a_mm": [
+          10.11,
+          244.6,
+          24.33,
+          248.06
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "clipped",
+        "page": 1,
+        "a": "p1t39_0",
+        "severity": "medium",
+        "a_text": "0.313",
+        "box_a_mm": [
+          10.11,
+          244.6,
+          24.33,
+          248.06
+        ],
+        "detail": "text outside the drawing border"
+      }
+    ],
+    "advisory": [],
+    "truncated": 0,
+    "exemptions": [
+      "strokes touching a text box edge (leader tip / extension line) are not collisions",
+      "shaded isometric fills are not strokes",
+      "the template's own title block and border are part of the sheet format"
+    ]
+  },
+  "after": {
+    "count": 4,
+    "by_kind": {
+      "text_text": 1,
+      "text_stroke": 3
+    },
+    "clearance_mm": 1.5,
+    "items": [
+      {
+        "kind": "text_text",
+        "page": 1,
+        "a": "p1t13_0",
+        "b": "p1t17_1",
+        "severity": "high",
+        "a_text": "2X",
+        "b_text": "C",
+        "box_a_mm": [
+          305.91,
+          190.88,
+          312.64,
+          194.33
+        ],
+        "box_b_mm": [
+          305.27,
+          193.0,
+          309.07,
+          196.45
+        ],
+        "detail": "overlap"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t13_0",
+        "severity": "high",
+        "a_text": "2X",
+        "box_a_mm": [
+          305.91,
+          190.88,
+          312.64,
+          194.33
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t19_3",
+        "severity": "high",
+        "a_text": "1.810",
+        "box_a_mm": [
+          275.76,
+          333.04,
+          289.99,
+          336.5
+        ],
+        "detail": "a drawn line runs through this text"
+      },
+      {
+        "kind": "text_stroke",
+        "page": 1,
+        "a": "p1t41_0",
+        "severity": "high",
+        "a_text": "VIEW FROM BOTTOM  SCALE 1:2",
+        "box_a_mm": [
+          256.46,
+          401.57,
+          327.42,
+          405.03
+        ],
+        "detail": "a drawn line runs through this text"
+      }
+    ],
+    "advisory": [],
+    "truncated": 0,
+    "exemptions": [
+      "strokes touching a text box edge (leader tip / extension line) are not collisions",
+      "shaded isometric fills are not strokes",
+      "the template's own title block and border are part of the sheet format"
+    ]
+  },
+  "best": "correction 9",
+  "iterations_used": 12,
+  "unresolved": [
+    {
+      "kind": "text_text",
+      "page": 1,
+      "a": "p1t13_0",
+      "b": "p1t17_1",
+      "severity": "high",
+      "a_text": "2X",
+      "b_text": "C",
+      "box_a_mm": [
+        305.91,
+        190.88,
+        312.64,
+        194.33
+      ],
+      "box_b_mm": [
+        305.27,
+        193.0,
+        309.07,
+        196.45
+      ],
+      "detail": "overlap"
+    },
+    {
+      "kind": "text_stroke",
+      "page": 1,
+      "a": "p1t13_0",
+      "severity": "high",
+      "a_text": "2X",
+      "box_a_mm": [
+        305.91,
+        190.88,
+        312.64,
+        194.33
+      ],
+      "detail": "a drawn line runs through this text"
+    },
+    {
+      "kind": "text_stroke",
+      "page": 1,
+      "a": "p1t19_3",
+      "severity": "high",
+      "a_text": "1.810",
+      "box_a_mm": [
+        275.76,
+        333.04,
+        289.99,
+        336.5
+      ],
+      "detail": "a drawn line runs through this text"
+    },
+    {
+      "kind": "text_stroke",
+      "page": 1,
+      "a": "p1t41_0",
+      "severity": "high",
+      "a_text": "VIEW FROM BOTTOM  SCALE 1:2",
+      "box_a_mm": [
+        256.46,
+        401.57,
+        327.42,
+        405.03
+      ],
+      "detail": "a drawn line runs through this text"
+    }
+  ]
+}
