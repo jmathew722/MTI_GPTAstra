@@ -502,6 +502,27 @@
     if (links.length) wrap.append(h('div', { class: 'rv-exp-b', role: 'group', 'aria-label': 'Fidelity downloads' }, links));
   }
 
+  /** Subproject 01: independent drawing review against the versioned rule registry (only when the run produced iso_review: flag SOLIDFLOW_ISO_REVIEW=1).
+      Shows denominators, never a blended grade, and never says "ISO compliant". */
+  function isoBlock(wrap, p, j) {
+    var iso = p.iso_review;
+    if (!iso) return;
+    var c = iso.conformance || {};
+    wrap.append(h('h3', { class: 'sub-h', text: 'Drawing standards review' }));
+    wrap.append(h('div', { class: 'rv-card', id: 'rv-iso' },
+      h('span', { class: 'rv-st', 'data-state': c.failed ? 'warning' : 'succeeded' }, c.failed ? 'Findings to review' : 'No failed checks'),
+      h('p', { class: 'reason', text: (c.passed || 0) + ' of ' + (c.evaluated || 0) + ' evaluated rules passed · ' + (c.failed || 0) + ' failed · ' + (c.review || 0) + ' need review · ' + (c.blocked || 0) + ' blocked (data not recorded) · ' + (c.not_applicable || 0) + ' not applicable to this profile.' }),
+      h('p', { class: 'reason', text: 'Sheet utilisation ' + (iso.mean_utilisation == null ? 'not measured' : (Math.round(iso.mean_utilisation * 1000) / 10) + '% (orthographic views only)') + (iso.scale_verdict ? ' · scale: ' + iso.scale_verdict : '') + '.' }),
+      iso.underdimensioned && iso.underdimensioned.length ? h('p', { class: 'reason is-warn', text: 'Features with no covered dimension: ' + iso.underdimensioned.join(', ') }) : null,
+      h('p', { class: 'reason', text: 'Registry ' + (iso.registry_version || '?') + '. Rules marked "unverified" are house or readability checks; this review makes no ISO compliance or manufacturing-approval claim.' })));
+    var rows = iso.open_findings || [];
+    if (rows.length) wrap.append(h('div', { class: 'tbl-wrap', tabindex: '0', role: 'region', 'aria-label': 'Open drawing review findings' }, h('table', { class: 'tbl', id: 'rv-iso-find' },
+      h('thead', null, h('tr', null, ['Rule', 'Result', 'Severity', 'Finding', 'Basis'].map(function (t) { return h('th', { scope: 'col', text: t }); }))),
+      h('tbody', null, rows.map(function (f) { return h('tr', { 'data-status': f.status }, h('td', { class: 'mono', text: f.rule_id }), h('td', { text: f.status }), h('td', { text: f.severity }), h('td', { text: f.message }), h('td', { text: String(f.verification_status || '').replace(/-/g, ' ') })); })))));
+    var F = McA.referenceview, links = [['iso_review_json', 'Standards review (JSON)'], ['drawing_ir_json', 'DrawingIR (JSON)']].map(function (x) { var a = F.artifactOf(p, x[0]); return a ? h('a', { class: 'btn secondary sm', href: fileURL(j.job_id, a.rel, a.bytes), download: '', 'aria-label': 'Download ' + x[1] }, x[1]) : null; }).filter(Boolean);
+    if (links.length) wrap.append(h('div', { class: 'rv-exp-b', role: 'group', 'aria-label': 'Standards review downloads' }, links));
+  }
+
   /** Reference-match verification (V7_CONTRACT 4): shown in the Verification tab only when the backend supplied it. */
   function verificationBlock(wrap, p, j) {
     var F = McA.referenceview, v = p.verification, info = F.verificationInfo(v);
@@ -509,6 +530,7 @@
     wrap.append(h('div', { class: 'rv-card' }, h('span', { class: 'rv-st', 'data-state': info.tone === 'green' ? 'succeeded' : info.tone === 'red' ? 'failed' : info.tone === 'amber' ? 'warning' : 'pending' }, icon(info.icon, 13), info.label),
       p.reference && p.reference.mode === 'match' ? h('p', { class: 'reason', text: F.refStatusInfo(p.reference).label + (p.reference.filename ? ': ' + p.reference.filename : '') }) : h('p', { class: 'reason', text: 'No reference drawing was used (Standard mode).' })));
     fidelityBlock(wrap, p, j);
+    isoBlock(wrap, p, j);
     var lines = F.verificationLines(v);
     if (lines.length) wrap.append(h('dl', { class: 'rv-kv' }, lines.map(function (x) { return [h('dt', { text: x[0] }), h('dd', { text: x[1] })]; })));
     var un = (v && v.coverage && v.coverage.unresolved) || [];

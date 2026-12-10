@@ -1,0 +1,836 @@
+{
+  "schema": "IsoReview/1",
+  "registry_version": "1.0.0",
+  "ir_hash": "d20dc0153cce65f23a257ed55fe5ebaf5434fb5b901f7142c8e5ded3f8e8b868",
+  "standard_profile": {
+    "profile": "us_third_angle_inch_c",
+    "family": "ansi",
+    "projection": "third",
+    "units": "inch",
+    "sheet_size": "ANSI_C"
+  },
+  "lineage": {
+    "model_hash": "605417a5dfda0d13a08e8133447301857d84adeeed4dc83139bdab9c6b48cc20",
+    "model_name": "115C_ir.SLDPRT",
+    "configuration": "Default",
+    "template": "SOLIDWORKS stock drawing template",
+    "template_hash": "22b0f578f4d2b3b8731e3c55f2995a06f7a4879e3f1bb32fece61ba8222fb273",
+    "job_id": "r3d_4e39983024a1f0f4",
+    "part_id": "115C_ir",
+    "solidworks": "None"
+  },
+  "conformance": {
+    "rules_total": 18,
+    "evaluated": 15,
+    "passed": 11,
+    "failed": 0,
+    "review": 4,
+    "blocked": 1,
+    "not_applicable": 2,
+    "pass_rate": 0.7333,
+    "open_findings_by_severity": {
+      "high": 2,
+      "medium": 3
+    },
+    "note": "Pass rate = rules passed of the rules that could be evaluated for this profile. Blocked rules lacked recorded data; not-applicable rules do not apply to this profile. This is not an ISO compliance claim."
+  },
+  "layout": {
+    "sheets": [
+      {
+        "sheet": 1,
+        "measured_views": 3,
+        "utilisation": 0.0811,
+        "view_cluster_bbox_mm": [
+          143.56,
+          192.28,
+          318.93,
+          355.61
+        ],
+        "balance_offset_mm": 75.42,
+        "usable_free_area_mm2": 209996.4,
+        "views_area_mm2": 17032.6
+      }
+    ],
+    "mean_utilisation": 0.0811,
+    "note": "Views the worker did not record an extent for (the shaded isometric) are not counted, so utilisation is a lower bound.",
+    "scale_analysis": {
+      "status": "ok",
+      "front": "*Top",
+      "projection": "third",
+      "current": {
+        "scale": "1:1",
+        "ratio": 1.0,
+        "utilisation": 0.0776
+      },
+      "reference_scale_fixed": true,
+      "largest_preferred": {
+        "scale": "2:1",
+        "ratio": 2.0,
+        "utilisation": 0.2583
+      },
+      "largest_any_ratio": {
+        "scale": "2:1",
+        "ratio": 2.0,
+        "utilisation": 0.2583
+      },
+      "verdict": "reference scale preserved (replication mode keeps the source's scale)",
+      "note": "Utilisation = orthographic view area / usable area minus the title block, at the planner's own spacing. Informational: the planner's rule is the largest standard scale that fits without collisions."
+    }
+  },
+  "coverage_matrix": {
+    "views": [
+      "V-front",
+      "V-top",
+      "V-right"
+    ],
+    "rows": {
+      "BODY": {
+        "views": {
+          "V-front": [
+            "D002",
+            "D006"
+          ],
+          "V-top": [
+            "D004"
+          ]
+        },
+        "covered": 3,
+        "open": 8
+      },
+      "H001": {
+        "views": {
+          "V-right": [
+            "C008",
+            "D011",
+            "D013"
+          ]
+        },
+        "covered": 3,
+        "open": 1
+      },
+      "H002": {
+        "views": {
+          "V-front": [
+            "C015",
+            "D017",
+            "D019",
+            "D021",
+            "D023"
+          ]
+        },
+        "covered": 5,
+        "open": 0
+      },
+      "H003": {
+        "views": {
+          "?": [
+            "L024"
+          ]
+        },
+        "covered": 1,
+        "open": 0
+      },
+      "H004": {
+        "views": {
+          "V-front": [
+            "C026",
+            "D030",
+            "D032",
+            "D034"
+          ]
+        },
+        "covered": 4,
+        "open": 2
+      },
+      "H005": {
+        "views": {
+          "?": [
+            "L035"
+          ]
+        },
+        "covered": 1,
+        "open": 0
+      },
+      "H006": {
+        "views": {
+          "?": [
+            "L036"
+          ]
+        },
+        "covered": 1,
+        "open": 0
+      },
+      "H007": {
+        "views": {
+          "?": [
+            "L037"
+          ]
+        },
+        "covered": 1,
+        "open": 0
+      }
+    },
+    "underdimensioned": []
+  },
+  "findings": [
+    {
+      "rule_id": "ISO-SHEET-SIZE",
+      "status": "not_applicable",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "ISO 5457 / ISO 216",
+      "verification_status": "secondary-source",
+      "message": "rule applies to ['iso'], profile family is ansi",
+      "ref": "",
+      "evidence": {}
+    },
+    {
+      "rule_id": "ISO-SCALE-SERIES",
+      "status": "not_applicable",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "ISO 5455",
+      "verification_status": "secondary-source",
+      "message": "rule applies to ['iso'], profile family is ansi",
+      "ref": "",
+      "evidence": {}
+    },
+    {
+      "rule_id": "ISO-PROJECTION-METHOD",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "ISO 5456-2",
+      "verification_status": "secondary-source",
+      "message": "bottom view is placed below the front view (third angle puts a bottom view below it)",
+      "ref": "V-top",
+      "evidence": {
+        "front": [
+          143.558,
+          272.763,
+          239.108,
+          355.613
+        ],
+        "bottom": [
+          143.558,
+          192.277,
+          239.108,
+          243.377
+        ]
+      }
+    },
+    {
+      "rule_id": "ISO-PROJECTION-METHOD",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "ISO 5456-2",
+      "verification_status": "secondary-source",
+      "message": "right view is placed to the right of the front view (third angle puts a right view to the right of it)",
+      "ref": "V-right",
+      "evidence": {
+        "front": [
+          143.558,
+          272.763,
+          239.108,
+          355.613
+        ],
+        "right": [
+          267.829,
+          272.763,
+          318.929,
+          355.613
+        ]
+      }
+    },
+    {
+      "rule_id": "ISO-PROJECTION-ALIGN",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "ISO 5456-2",
+      "verification_status": "secondary-source",
+      "message": "top view is 0.00 mm from sharing the front view's horizontal centre line or an edge (limit 0.5 mm)",
+      "ref": "V-top",
+      "evidence": {
+        "centre_offset_mm": 0.0,
+        "edge_offset_mm": 0.0
+      }
+    },
+    {
+      "rule_id": "ISO-PROJECTION-ALIGN",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "ISO 5456-2",
+      "verification_status": "secondary-source",
+      "message": "right view is 0.00 mm from sharing the front view's vertical centre line or an edge (limit 0.5 mm)",
+      "ref": "V-right",
+      "evidence": {
+        "centre_offset_mm": 0.0,
+        "edge_offset_mm": 0.0
+      }
+    },
+    {
+      "rule_id": "SF-SCALE-CONSISTENT",
+      "status": "pass",
+      "severity": "info",
+      "class": "house",
+      "standard": "ISO 5455 (intent) / house",
+      "verification_status": "unverified-standard-not-accessed",
+      "message": "principal views use 1 distinct scale(s)",
+      "ref": "",
+      "evidence": {
+        "ratios": [
+          1.0
+        ]
+      }
+    },
+    {
+      "rule_id": "SF-CLIP",
+      "status": "review",
+      "severity": "high",
+      "class": "house",
+      "standard": "house (ISO 5457 frame intent)",
+      "verification_status": "geometry-local",
+      "message": "text 'CHARTPAK LEEDS, MASS. SPH 1073' lies outside the usable area (inside the margin band)",
+      "ref": "p1t30_0",
+      "evidence": {
+        "bbox": [
+          432.025,
+          5.2,
+          461.71,
+          6.893
+        ]
+      }
+    },
+    {
+      "rule_id": "SF-TEXT-OVERLAP",
+      "status": "pass",
+      "severity": "info",
+      "class": "house",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "52 text boxes, none overlapping",
+      "ref": "",
+      "evidence": {}
+    },
+    {
+      "rule_id": "SF-TEXT-ON-VIEW",
+      "status": "review",
+      "severity": "medium",
+      "class": "house",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "'2X' sits inside the front view outline (acceptable for a leader or section label, else move it)",
+      "ref": "p1t5_1",
+      "evidence": {
+        "text": [
+          224.132,
+          318.45,
+          232.148,
+          321.904
+        ],
+        "view": [
+          143.558,
+          272.763,
+          239.108,
+          355.613
+        ]
+      }
+    },
+    {
+      "rule_id": "SF-TEXT-ON-VIEW",
+      "status": "review",
+      "severity": "medium",
+      "class": "house",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "'0.938' sits inside the top view outline (acceptable for a leader or section label, else move it)",
+      "ref": "p1t6_0",
+      "evidence": {
+        "text": [
+          154.852,
+          236.64,
+          169.076,
+          240.094
+        ],
+        "view": [
+          143.558,
+          192.277,
+          239.108,
+          243.377
+        ]
+      }
+    },
+    {
+      "rule_id": "SF-TITLE-BLOCK-CLEAR",
+      "status": "pass",
+      "severity": "info",
+      "class": "house",
+      "standard": "ISO 7200 (intent) / house",
+      "verification_status": "geometry-local",
+      "message": "3 view(s) clear of the title block",
+      "ref": "",
+      "evidence": {}
+    },
+    {
+      "rule_id": "ISO-TEXT-HEIGHT",
+      "status": "review",
+      "severity": "medium",
+      "class": "house",
+      "standard": "ISO 3098",
+      "verification_status": "unverified-standard-not-accessed",
+      "message": "5 of 52 text items are below 2.5 mm (smallest 1.76 mm)",
+      "ref": "",
+      "evidence": {
+        "examples": [
+          "THE INFORMATION HERE",
+          "TECHNOLOGY INC. AND ",
+          "MISSION, ANY COPYING",
+          "EXCEPT THAT FOR WHIC",
+          "CHARTPAK LEEDS, MASS"
+        ]
+      }
+    },
+    {
+      "rule_id": "SF-DIM-NO-INVENTED-TOL",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house (never invent tolerances)",
+      "verification_status": "geometry-local",
+      "message": "0 toleranced / 30 dimensions; every tolerance has a source",
+      "ref": "",
+      "evidence": {}
+    },
+    {
+      "rule_id": "SF-DIM-VALUE-MODEL",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "19 covered dimensions: 0 read back directly, 15 verified by the worker's measured-vs-source evidence, 4 without an independent reading",
+      "ref": "",
+      "evidence": {
+        "covered": 19,
+        "no_independent_reading": 4
+      }
+    },
+    {
+      "rule_id": "SF-DIM-DUPLICATE",
+      "status": "pass",
+      "severity": "info",
+      "class": "house",
+      "standard": "ISO 129-1 (intent) / house",
+      "verification_status": "unverified-standard-not-accessed",
+      "message": "no characteristic dimensioned twice in one view",
+      "ref": "",
+      "evidence": {}
+    },
+    {
+      "rule_id": "SF-DIM-COVERAGE",
+      "status": "review",
+      "severity": "high",
+      "class": "house",
+      "standard": "ISO 129-1 (intent) / house",
+      "verification_status": "geometry-local",
+      "message": "11 of 30 applicable characteristic(s) are not covered: BOSS:25, BOSS:26, BOSS:27, BOSS:28, H001:depth, H004:counterbore",
+      "ref": "",
+      "evidence": {
+        "covered": 19,
+        "applicable": 30,
+        "open": [
+          "H001:depth",
+          "H004:depth",
+          "H004:counterbore",
+          "BOSS:25",
+          "BOSS:26",
+          "BOSS:27",
+          "BOSS:28",
+          "INTENT:tolerances",
+          "INTENT:surface finish",
+          "INTENT:thread specification",
+          "INTENT:datum scheme / GD&T"
+        ]
+      }
+    },
+    {
+      "rule_id": "SF-DIM-DANGLING",
+      "status": "blocked",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "attachment state is not recorded in the IR (see reopen_check.json for the native read-back)",
+      "ref": "",
+      "evidence": {}
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N001 '1018' is on the sheet verbatim",
+      "ref": "N001",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N002 'UNLESS OTHERWISE SPECIFIED:' is on the sheet verbatim",
+      "ref": "N002",
+      "evidence": {
+        "lines": 6,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N003 'SCALE 1=1' is on the sheet verbatim",
+      "ref": "N003",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N004 'HEAT TREATMENT' is on the sheet verbatim",
+      "ref": "N004",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N005 'MATERIAL' is on the sheet verbatim",
+      "ref": "N005",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N006 'CHG.' is on the sheet verbatim",
+      "ref": "N006",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N007 'DATE' is on the sheet verbatim",
+      "ref": "N007",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N008 'DATE: JAN.15-77' is on the sheet verbatim",
+      "ref": "N008",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N009 'DRN: D. LING' is on the sheet verbatim",
+      "ref": "N009",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N010 'CHK:' is on the sheet verbatim",
+      "ref": "N010",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N011 'APP'D:' is on the sheet verbatim",
+      "ref": "N011",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N012 'MANUFACTURING TECHNOLOGY INC.' is on the sheet verbatim",
+      "ref": "N012",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N013 'THE INFORMATION HEREON IS THE PROPERTY O' is on the sheet verbatim",
+      "ref": "N013",
+      "evidence": {
+        "lines": 4,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N014 'CHECK BYPASS' is on the sheet verbatim",
+      "ref": "N014",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N015 'REPLACES C5G-805 CHECK VALVE' is on the sheet verbatim",
+      "ref": "N015",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N016 '115 C' is on the sheet verbatim",
+      "ref": "N016",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N017 'MODEL NO. 90 B' is on the sheet verbatim",
+      "ref": "N017",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note N018 'CHARTPAK LEEDS, MASS. SPH 10732' is on the sheet verbatim",
+      "ref": "N018",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note A003 '13/32 DR. THRU.' is on the sheet verbatim",
+      "ref": "A003",
+      "evidence": {
+        "lines": 2,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note A008 '.50' is on the sheet verbatim",
+      "ref": "A008",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note A013 '37/64 DR. 2.38 DP.' is on the sheet verbatim",
+      "ref": "A013",
+      "evidence": {
+        "lines": 2,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note A014 '37/64 DRILL 1.12 DP. &' is on the sheet verbatim",
+      "ref": "A014",
+      "evidence": {
+        "lines": 3,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-NOTE-EXACT",
+      "status": "pass",
+      "severity": "info",
+      "class": "mandatory",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "note A015 'GR. FLAT' is on the sheet verbatim",
+      "ref": "A015",
+      "evidence": {
+        "lines": 1,
+        "missing": []
+      }
+    },
+    {
+      "rule_id": "SF-VIEW-COVERAGE",
+      "status": "pass",
+      "severity": "info",
+      "class": "house",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "11 features (boss, hole) across 4 views",
+      "ref": "",
+      "evidence": {}
+    },
+    {
+      "rule_id": "SF-SHEET-UTILISATION",
+      "status": "pass",
+      "severity": "info",
+      "class": "metric",
+      "standard": "house",
+      "verification_status": "geometry-local",
+      "message": "mean sheet utilisation 8.1% (orthographic views only)",
+      "ref": "",
+      "evidence": {
+        "sheets": [
+          {
+            "sheet": 1,
+            "measured_views": 3,
+            "utilisation": 0.0811,
+            "view_cluster_bbox_mm": [
+              143.56,
+              192.28,
+              318.93,
+              355.61
+            ],
+            "balance_offset_mm": 75.42,
+            "usable_free_area_mm2": 209996.4,
+            "views_area_mm2": 17032.6
+          }
+        ],
+        "mean_utilisation": 0.0811,
+        "note": "Views the worker did not record an extent for (the shaded isometric) are not counted, so utilisation is a lower bound."
+      }
+    }
+  ],
+  "gaps": [],
+  "claims": "No claim of ISO compliance or manufacturing approval is made. Rules marked unverified-standard-not-accessed are house or readability checks."
+}

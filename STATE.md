@@ -4,6 +4,10 @@
 (independent copy, forked from the original `INDL-AILOT/mti-2d-3d` at `eea7e45` on 2026-11-15)
 **Contributors to date:** Joe Mathew (original pipeline), Brad Sandberg (repo setup), ggould / MalteseWarrior (research direction)
 
+> **2026-12-10: ISO-aware 3D -> 2D review layer (branch `Improvementsv13`, feature flag, not released)**
+> - Subproject 01 plan: `01_ISO_3D_to_2D_FINAL/`. Added a versioned rule registry (`config/iso_rules/registry.json`), `DrawingIR/1` (`reverse/drawing_ir.py`), an independent review (`reverse/iso_review.py`) and scale/utilisation analysis (`reverse/iso_layout.py`), integrated behind `SOLIDFLOW_ISO_REVIEW=1` (default off) with a "Drawing standards review" block in the 3D -> 2D Verification tab.
+> - Live: 2 SolidWorks drawings + an HTTP end-to-end run produced and displayed the review; 6 real frozen drawings reviewed. Report, limits and BLOCKED items: `docs/solidflow-upgrades/iso-3d-to-2d/FINAL_REPORT.md`. No ISO clause text was verified; the review makes no compliance claim. Not done: applying a new scale/layout to the native drawing, new section/detail views, an ISO-template live run.
+
 > **2026-12-09: reference planes for inclined features (branch `ImprovementsV12`)**
 > - New IR feature `datum` (a reference plane tilted off a base plane); a prism starts on it with `on: "datum(F###)"`. The planner builds an inclined
 >   branch / oblique bore on a datum instead of marking it `unsupported`. Spec `docs/superpowers/specs/2026-12-09-reference-plane-datum-design.md`; error log E067.

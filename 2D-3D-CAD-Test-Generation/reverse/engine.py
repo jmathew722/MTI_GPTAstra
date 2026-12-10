@@ -1030,12 +1030,24 @@ class PartRunner:
                 verification["reason"] = f"Drawing fidelity gate: {fid['state_reason']}"
         except Exception as e:      # noqa: BLE001 - the report is evidence; a failure to build it must not hide the drawing
             self.issues.append(qa.issue("medium", "FIDELITY_REPORT_FAILED", f"{type(e).__name__}: {e}", part_id=p.part_id))
+        if os.environ.get("SOLIDFLOW_ISO_REVIEW", "0") == "1":     # Subproject 01: DrawingIR + independent rule review; feature flag, default OFF
+            try:
+                from reverse import iso_review
+                rep = iso_review.write_review(sd)
+                verification["iso_review"] = {"registry_version": rep["registry_version"], "conformance": rep["conformance"],
+                                              "mean_utilisation": rep["layout"].get("mean_utilisation"),
+                                              "scale_verdict": (rep["layout"].get("scale_analysis") or {}).get("verdict"),
+                                              "underdimensioned": rep["coverage_matrix"]["underdimensioned"],
+                                              "open_findings": [{k: f[k] for k in ("rule_id", "status", "severity", "message", "verification_status")}
+                                                                for f in rep["findings"] if f["status"] in ("fail", "review")][:30]}
+            except Exception as e:      # noqa: BLE001 - advisory report; never hides the drawing
+                self.issues.append(qa.issue("low", "ISO_REVIEW_FAILED", f"{type(e).__name__}: {e}", part_id=p.part_id))
         p.verification = verification
         # artifact set: only what exists
         names = {"model.stl": "model.stl", "drawing.slddrw": "drawing.slddrw", "drawing.pdf": "drawing.pdf", "inventory.json": "inventory.json",
                  "drawing_plan.json": "drawing_plan.json", "dimension_coverage.json": "dimension_coverage.json", "stl_validation.json": "stl_validation.json",
                  "pdf_check.json": "pdf_check.json", "reopen_check.json": "reopen_check.json", "layout_report.json": "layout_report.json",
-                 "fidelity.json": "fidelity.json", "fidelity.md": "fidelity.md"}
+                 "fidelity.json": "fidelity.json", "fidelity.md": "fidelity.md", "drawing_ir.json": "drawing_ir.json", "iso_review.json": "iso_review.json"}
         for n in names:
             src = sd / n
             if src.is_file():

@@ -312,6 +312,14 @@ Spec: `docs/superpowers/specs/2026-12-09-reference-plane-datum-design.md`; error
 - **SolidWorks** builds the plane as a designer would (hinge line mark 0 + base plane mark 1, `InsertRefPlane(4, 0, 16, rad, 0, 0)`) and
   READS IT BACK (normal, origin); a wrong plane is undone and the feature fails honestly. Never trust the return value (E067).
 
+## v13 additions (2026-12-10): drawing standards review (3D -> 2D)
+
+Report `docs/solidflow-upgrades/iso-3d-to-2d/FINAL_REPORT.md`, runbook `RUNBOOK.md`. Rules:
+
+- **Advisory and flagged.** `SOLIDFLOW_ISO_REVIEW=1` writes `drawing_ir.json` + `iso_review.json`; default off. The review never changes a verification status.
+- **No compliance claims.** Every rule in `config/iso_rules/registry.json` carries a `verification_status`; none says "ISO compliant". Do not copy standard text into the repo. `blocked` (data not recorded) is never a pass.
+- **A new rule needs a check in `reverse/iso_review.CHECKS` and a named test** (a meta-test enforces both).
+
 ## v9 additions (2026-12-02): weldments
 
 Docs: `docs/weldments/` (README, API, ARCHITECTURE_DECISIONS, MIGRATION_MATRIX, TEST_REPORT). Code: `pipeline/weldments/`, `weldment_run.py`, `FINAL_UI/server/weldments_api.py`.

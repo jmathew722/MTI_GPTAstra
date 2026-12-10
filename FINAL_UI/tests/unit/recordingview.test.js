@@ -95,7 +95,7 @@ test('speedOf only offers 1x, 2x and 4x', () => {
 test('checkbox: disabled with a concrete reason until recording is possible', () => {
   const on = { available: true, backend: 'wgc', encoder: 'h264', reason: '' };
   assert.deepEqual(RV.checkbox(on, { reachable: true, running: false }).disabled, false);
-  assert.match(RV.checkbox(on, { reachable: true }).hint, /only the SolidWorks window/);
+  assert.match(RV.checkbox(on, { reachable: true }).hint, /Records the SolidWorks build window/);
   assert.equal(RV.checkbox(on, { reachable: true, running: true }).disabled, true);
   assert.equal(RV.checkbox(on, { reachable: true, running: true }).reason, 'A run is in progress.');
   assert.equal(RV.checkbox(on, { reachable: false }).reason, 'Server unreachable.');

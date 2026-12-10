@@ -248,6 +248,7 @@ class ReverseService:
             pj["verification"] = p.verification or {"status": "not_run"}
             pj["replication"] = (p.verification or {}).get("replication")
             pj["fidelity"] = (p.verification or {}).get("fidelity")
+            pj["iso_review"] = (p.verification or {}).get("iso_review")
             pj["fidelity_stages"] = state.fidelity_stages(p)
         self._add_accounting(j, d)
         d.pop("output_root", None)
@@ -277,7 +278,8 @@ class ReverseService:
 
     ALIASES = {"usage_log": "usage/usage_ledger.jsonl", "slddrw": "drawing.slddrw", "pdf": "drawing.pdf", "source_pdf": "reference/source.pdf", "stl": "model.stl", "qa_json": "qa.json",
                "drawing_spec": "reference/drawing_spec.json", "replication_report": "replication/report.json",
-               "fidelity_json": "fidelity.json", "fidelity_md": "fidelity.md"}
+               "fidelity_json": "fidelity.json", "fidelity_md": "fidelity.md",
+               "drawing_ir_json": "drawing_ir.json", "iso_review_json": "iso_review.json"}
 
     def part_files(self, job: state.Job, part: state.PartState) -> dict:
         """Only files that exist, with their sizes: the UI must never advertise an absent file. v7 adds stable aliases (slddrw, pdf, source_pdf, stl,
@@ -298,7 +300,7 @@ class ReverseService:
 
     @staticmethod
     def files_availability(files: dict) -> dict:
-        return {k: (k in files) for k in ("slddrw", "pdf", "source_pdf", "stl", "qa_json", "comparison_images", "drawing_spec", "replication_report", "usage_log", "fidelity_json", "fidelity_md")}
+        return {k: (k in files) for k in ("slddrw", "pdf", "source_pdf", "stl", "qa_json", "comparison_images", "drawing_spec", "replication_report", "usage_log", "fidelity_json", "fidelity_md", "drawing_ir_json", "iso_review_json")}
 
     def artifact_path(self, job_id: str, rel: str) -> Path:
         """A downloadable artifact: must be a listed artifact of a part of this job, inside the job folder, a regular file."""
