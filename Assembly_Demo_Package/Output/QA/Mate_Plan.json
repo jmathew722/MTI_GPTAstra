@@ -1,0 +1,2711 @@
+{
+  "base": "01_Housing",
+  "steps": [
+    {
+      "order": 0,
+      "part": "01_Housing",
+      "role": "base (largest volume): fixed at the origin",
+      "s": 1,
+      "dz": 0.0,
+      "mates": []
+    },
+    {
+      "order": 1,
+      "part": "02_Lower_Bushing",
+      "ranked_candidates": [
+        {
+          "s": 1,
+          "dz": -3.0,
+          "contact_mm2": 427.257,
+          "engaged_mm": 12.0,
+          "interference_mm3": 0.0,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "01_Housing",
+              "p_sig": [
+                "plane",
+                1.0,
+                3.0,
+                432.0
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                3525.7
+              ],
+              "z_world": 0.0,
+              "area_mm2": 427.2566008882119,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                14.95,
+                false,
+                3.0,
+                15.0
+              ],
+              "q_sig": [
+                "cyl",
+                15.0,
+                true,
+                0.0,
+                40.0
+              ],
+              "clearance_mm": 0.05000000000000071,
+              "engaged_mm": 12.0,
+              "p_r": 14.95,
+              "q_r": 15.0,
+              "q_part": "01_Housing"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 43.0,
+          "contact_mm2": 427.257,
+          "engaged_mm": 12.0,
+          "interference_mm3": 0.0,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "01_Housing",
+              "p_sig": [
+                "plane",
+                1.0,
+                3.0,
+                432.0
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                40.0,
+                1102.7
+              ],
+              "z_world": 40.0,
+              "area_mm2": 427.2566008882119,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                14.95,
+                false,
+                3.0,
+                15.0
+              ],
+              "q_sig": [
+                "cyl",
+                15.0,
+                true,
+                0.0,
+                40.0
+              ],
+              "clearance_mm": 0.05000000000000071,
+              "engaged_mm": 12.0,
+              "p_r": 14.95,
+              "q_r": 15.0,
+              "q_part": "01_Housing"
+            }
+          ]
+        }
+      ],
+      "fallbacks_used": [
+        "tie broken by the part name (Lower / Upper): the explicit intent in CLAUDE.md"
+      ],
+      "ambiguous": "2 geometrically valid seats with identical contact area",
+      "s": 1,
+      "dz": -3.0,
+      "basis": "face seat + concentric engagement, zero interference by exact B-rep",
+      "mates": [
+        {
+          "type": "concentric",
+          "p": {
+            "sig": [
+              "cyl",
+              14.95,
+              false,
+              3.0,
+              15.0
+            ],
+            "r": 14.95
+          },
+          "q_part": "01_Housing",
+          "q": {
+            "sig": [
+              "cyl",
+              15.0,
+              true,
+              0.0,
+              40.0
+            ],
+            "r": 15.0
+          },
+          "clearance_mm": 0.05000000000000071
+        },
+        {
+          "type": "coincident",
+          "p": {
+            "sig": [
+              "plane",
+              1.0,
+              3.0,
+              432.0
+            ],
+            "outward": 1
+          },
+          "q_part": "01_Housing",
+          "q": {
+            "sig": [
+              "plane",
+              -1.0,
+              0.0,
+              3525.7
+            ],
+            "outward": -1
+          },
+          "area_mm2": 427.2566008882119,
+          "align": "anti_aligned"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "part": "03_Upper_Bushing",
+      "ranked_candidates": [
+        {
+          "s": -1,
+          "dz": 15.0,
+          "contact_mm2": 431.961,
+          "engaged_mm": 12.0,
+          "interference_mm3": 4618.1412007770905,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                1.0,
+                15.0,
+                816.8
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                3.0,
+                432.0
+              ],
+              "z_world": 0.0,
+              "area_mm2": 431.96113588696267,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                14.95,
+                false,
+                0.0,
+                12.0
+              ],
+              "q_sig": [
+                "cyl",
+                15.0,
+                true,
+                0.0,
+                40.0
+              ],
+              "clearance_mm": 0.05000000000000071,
+              "engaged_mm": 12.0,
+              "p_r": 14.95,
+              "q_r": 15.0,
+              "q_part": "01_Housing"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 9.0,
+          "contact_mm2": 431.961,
+          "engaged_mm": 9.0,
+          "interference_mm3": 4618.1412007770905,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                12.0,
+                432.0
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                816.8
+              ],
+              "z_world": -3.0,
+              "area_mm2": 431.96113588696267,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                14.95,
+                false,
+                0.0,
+                12.0
+              ],
+              "q_sig": [
+                "cyl",
+                15.0,
+                true,
+                0.0,
+                40.0
+              ],
+              "clearance_mm": 0.05000000000000071,
+              "engaged_mm": 9.0,
+              "p_r": 14.95,
+              "q_r": 15.0,
+              "q_part": "01_Housing"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": 28.0,
+          "contact_mm2": 427.257,
+          "engaged_mm": 12.0,
+          "interference_mm3": 0.0,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "01_Housing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                12.0,
+                432.0
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                40.0,
+                1102.7
+              ],
+              "z_world": 40.0,
+              "area_mm2": 427.2566008882119,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                14.95,
+                false,
+                0.0,
+                12.0
+              ],
+              "q_sig": [
+                "cyl",
+                15.0,
+                true,
+                0.0,
+                40.0
+              ],
+              "clearance_mm": 0.05000000000000071,
+              "engaged_mm": 12.0,
+              "p_r": 14.95,
+              "q_r": 15.0,
+              "q_part": "01_Housing"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 12.0,
+          "contact_mm2": 427.257,
+          "engaged_mm": 12.0,
+          "interference_mm3": 7068.559908632266,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "01_Housing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                12.0,
+                432.0
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                3525.7
+              ],
+              "z_world": 0.0,
+              "area_mm2": 427.2566008882119,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                14.95,
+                false,
+                0.0,
+                12.0
+              ],
+              "q_sig": [
+                "cyl",
+                15.0,
+                true,
+                0.0,
+                40.0
+              ],
+              "clearance_mm": 0.05000000000000071,
+              "engaged_mm": 12.0,
+              "p_r": 14.95,
+              "q_r": 15.0,
+              "q_part": "01_Housing"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": 12.0,
+          "contact_mm2": 384.845,
+          "engaged_mm": 12.0,
+          "interference_mm3": 1281.7698026646642,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                384.8
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                384.8
+              ],
+              "z_world": 12.0,
+              "area_mm2": 384.84510006474954,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                14.95,
+                false,
+                0.0,
+                12.0
+              ],
+              "q_sig": [
+                "cyl",
+                15.0,
+                true,
+                0.0,
+                40.0
+              ],
+              "clearance_mm": 0.05000000000000071,
+              "engaged_mm": 12.0,
+              "p_r": 14.95,
+              "q_r": 15.0,
+              "q_part": "01_Housing"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 27.0,
+          "contact_mm2": 384.845,
+          "engaged_mm": 12.0,
+          "interference_mm3": 1281.7698026646647,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                1.0,
+                15.0,
+                816.8
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                384.8
+              ],
+              "z_world": 12.0,
+              "area_mm2": 384.84510006474954,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                14.95,
+                false,
+                0.0,
+                12.0
+              ],
+              "q_sig": [
+                "cyl",
+                15.0,
+                true,
+                0.0,
+                40.0
+              ],
+              "clearance_mm": 0.05000000000000071,
+              "engaged_mm": 12.0,
+              "p_r": 14.95,
+              "q_r": 15.0,
+              "q_part": "01_Housing"
+            }
+          ]
+        }
+      ],
+      "fallbacks_used": [],
+      "s": 1,
+      "dz": 28.0,
+      "basis": "face seat + concentric engagement, zero interference by exact B-rep",
+      "mates": [
+        {
+          "type": "concentric",
+          "p": {
+            "sig": [
+              "cyl",
+              14.95,
+              false,
+              0.0,
+              12.0
+            ],
+            "r": 14.95
+          },
+          "q_part": "01_Housing",
+          "q": {
+            "sig": [
+              "cyl",
+              15.0,
+              true,
+              0.0,
+              40.0
+            ],
+            "r": 15.0
+          },
+          "clearance_mm": 0.05000000000000071
+        },
+        {
+          "type": "coincident",
+          "p": {
+            "sig": [
+              "plane",
+              -1.0,
+              12.0,
+              432.0
+            ],
+            "outward": -1
+          },
+          "q_part": "01_Housing",
+          "q": {
+            "sig": [
+              "plane",
+              1.0,
+              40.0,
+              1102.7
+            ],
+            "outward": 1
+          },
+          "area_mm2": 427.2566008882119,
+          "align": "anti_aligned"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "part": "04_Shaft",
+      "ranked_candidates": [],
+      "fallbacks_used": [
+        "axial position ASSUMED from symmetry (centred on the base mid-plane); a distance mate holds it"
+      ],
+      "s": 1,
+      "dz": -15.0,
+      "basis": "no face seat exists; axial position by symmetry about the base mid-plane (free-sliding fit)",
+      "mates": [
+        {
+          "type": "concentric",
+          "p": {
+            "sig": [
+              "cyl",
+              10.0,
+              false,
+              0.5,
+              69.5
+            ],
+            "r": 10.0
+          },
+          "q_part": "02_Lower_Bushing",
+          "q": {
+            "sig": [
+              "cyl",
+              10.05,
+              true,
+              0.0,
+              15.0
+            ],
+            "r": 10.05
+          },
+          "clearance_mm": 0.05000000000000071
+        },
+        {
+          "type": "distance",
+          "p": {
+            "sig": [
+              "plane",
+              -1.0,
+              0.0,
+              283.5
+            ],
+            "outward": -1
+          },
+          "q_part": "01_Housing",
+          "q": {
+            "sig": [
+              "plane",
+              -1.0,
+              0.0,
+              3525.7
+            ],
+            "outward": -1
+          },
+          "distance_mm": 15.0,
+          "align": "aligned"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "part": "05_Lower_Washer",
+      "ranked_candidates": [
+        {
+          "s": 1,
+          "dz": -5.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 0.0,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                816.8
+              ],
+              "z_world": -3.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": 43.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 0.0,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "03_Upper_Bushing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                816.8
+              ],
+              "z_world": 43.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 45.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 0.0,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "03_Upper_Bushing",
+              "p_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                816.8
+              ],
+              "z_world": 43.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": -3.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 0.0,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                816.8
+              ],
+              "z_world": -3.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": 26.0,
+          "contact_mm2": 378.499,
+          "engaged_mm": 2.0,
+          "interference_mm3": 194.77874452257117,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "03_Upper_Bushing",
+              "p_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                384.8
+              ],
+              "z_world": 28.0,
+              "area_mm2": 378.4990829044984,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": 12.0,
+          "contact_mm2": 378.499,
+          "engaged_mm": 2.0,
+          "interference_mm3": 194.77874452257117,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                384.8
+              ],
+              "z_world": 12.0,
+              "area_mm2": 378.4990829044984,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 14.0,
+          "contact_mm2": 378.499,
+          "engaged_mm": 2.0,
+          "interference_mm3": 194.77874452257117,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                384.8
+              ],
+              "z_world": 12.0,
+              "area_mm2": 378.4990829044984,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 28.0,
+          "contact_mm2": 378.499,
+          "engaged_mm": 2.0,
+          "interference_mm3": 194.7787445225714,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "03_Upper_Bushing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                384.8
+              ],
+              "z_world": 28.0,
+              "area_mm2": 378.4990829044984,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        }
+      ],
+      "fallbacks_used": [
+        "tie broken by the part name (Lower / Upper): the explicit intent in CLAUDE.md",
+        "symmetric part: the identity orientation is preferred over a half turn"
+      ],
+      "ambiguous": "4 geometrically valid seats with identical contact area",
+      "s": 1,
+      "dz": -5.0,
+      "basis": "face seat + concentric engagement, zero interference by exact B-rep",
+      "mates": [
+        {
+          "type": "concentric",
+          "p": {
+            "sig": [
+              "cyl",
+              10.15,
+              true,
+              0.0,
+              2.0
+            ],
+            "r": 10.149999999999999
+          },
+          "q_part": "04_Shaft",
+          "q": {
+            "sig": [
+              "cyl",
+              10.0,
+              false,
+              0.5,
+              69.5
+            ],
+            "r": 10.0
+          },
+          "clearance_mm": 0.14999999999999858
+        },
+        {
+          "type": "coincident",
+          "p": {
+            "sig": [
+              "plane",
+              1.0,
+              2.0,
+              480.6
+            ],
+            "outward": 1
+          },
+          "q_part": "02_Lower_Bushing",
+          "q": {
+            "sig": [
+              "plane",
+              -1.0,
+              0.0,
+              816.8
+            ],
+            "outward": -1
+          },
+          "area_mm2": 480.5929901645328,
+          "align": "anti_aligned"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "part": "06_Upper_Washer",
+      "ranked_candidates": [
+        {
+          "s": 1,
+          "dz": -7.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 0.0,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "05_Lower_Washer",
+              "p_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "z_world": -5.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": 43.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 0.0,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "03_Upper_Bushing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                816.8
+              ],
+              "z_world": 43.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 45.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 0.0,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "03_Upper_Bushing",
+              "p_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                816.8
+              ],
+              "z_world": 43.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": -5.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 0.0,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "05_Lower_Washer",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "z_world": -5.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": -5.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 961.1859803290863,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                816.8
+              ],
+              "z_world": -3.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": -3.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 961.1859803290863,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "05_Lower_Washer",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "z_world": -3.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": -1.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 961.1859803290863,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "05_Lower_Washer",
+              "p_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "z_world": -3.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": -3.0,
+          "contact_mm2": 480.593,
+          "engaged_mm": 2.0,
+          "interference_mm3": 961.1859803290864,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                816.8
+              ],
+              "z_world": -3.0,
+              "area_mm2": 480.5929901645328,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.15,
+                true,
+                0.0,
+                2.0
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.14999999999999858,
+              "engaged_mm": 2.0,
+              "p_r": 10.149999999999999,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        }
+      ],
+      "fallbacks_used": [
+        "tie broken by the part name (Lower / Upper): the explicit intent in CLAUDE.md",
+        "symmetric part: the identity orientation is preferred over a half turn"
+      ],
+      "ambiguous": "4 geometrically valid seats with identical contact area",
+      "s": 1,
+      "dz": 43.0,
+      "basis": "face seat + concentric engagement, zero interference by exact B-rep",
+      "mates": [
+        {
+          "type": "concentric",
+          "p": {
+            "sig": [
+              "cyl",
+              10.15,
+              true,
+              0.0,
+              2.0
+            ],
+            "r": 10.149999999999999
+          },
+          "q_part": "04_Shaft",
+          "q": {
+            "sig": [
+              "cyl",
+              10.0,
+              false,
+              0.5,
+              69.5
+            ],
+            "r": 10.0
+          },
+          "clearance_mm": 0.14999999999999858
+        },
+        {
+          "type": "coincident",
+          "p": {
+            "sig": [
+              "plane",
+              -1.0,
+              0.0,
+              480.6
+            ],
+            "outward": -1
+          },
+          "q_part": "03_Upper_Bushing",
+          "q": {
+            "sig": [
+              "plane",
+              1.0,
+              15.0,
+              816.8
+            ],
+            "outward": 1
+          },
+          "area_mm2": 480.5929901645328,
+          "align": "anti_aligned"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "part": "07_Lower_Collar",
+      "ranked_candidates": [
+        {
+          "s": 1,
+          "dz": -13.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 0.0,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "05_Lower_Washer",
+              "p_sig": [
+                "plane",
+                1.0,
+                8.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "z_world": -5.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.199999999999999,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": 45.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 0.0,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "06_Upper_Washer",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "z_world": 45.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.200000000000003,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 53.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 0.0,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "06_Upper_Washer",
+              "p_sig": [
+                "plane",
+                1.0,
+                8.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "z_world": 45.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.200000000000003,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": -5.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 0.0,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "05_Lower_Washer",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                480.6
+              ],
+              "z_world": -5.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.199999999999999,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": 43.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 949.2594474185548,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "03_Upper_Bushing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                816.8
+              ],
+              "z_world": 43.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.200000000000003,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": -3.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 949.2594474185552,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                816.8
+              ],
+              "z_world": -3.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.199999999999999,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 51.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 949.2594474185632,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "03_Upper_Bushing",
+              "p_sig": [
+                "plane",
+                1.0,
+                8.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                816.8
+              ],
+              "z_world": 43.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.200000000000003,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": -11.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 949.2594474185639,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "02_Lower_Bushing",
+              "p_sig": [
+                "plane",
+                1.0,
+                8.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                816.8
+              ],
+              "z_world": -3.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.199999999999999,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        }
+      ],
+      "fallbacks_used": [
+        "tie broken by the part name (Lower / Upper): the explicit intent in CLAUDE.md",
+        "symmetric part: the identity orientation is preferred over a half turn"
+      ],
+      "ambiguous": "4 geometrically valid seats with identical contact area",
+      "s": 1,
+      "dz": -13.0,
+      "basis": "face seat + concentric engagement, zero interference by exact B-rep",
+      "mates": [
+        {
+          "type": "concentric",
+          "p": {
+            "sig": [
+              "cyl",
+              10.1,
+              true,
+              0.4,
+              7.6
+            ],
+            "r": 10.1
+          },
+          "q_part": "04_Shaft",
+          "q": {
+            "sig": [
+              "cyl",
+              10.0,
+              false,
+              0.5,
+              69.5
+            ],
+            "r": 10.0
+          },
+          "clearance_mm": 0.09999999999999964
+        },
+        {
+          "type": "coincident",
+          "p": {
+            "sig": [
+              "plane",
+              1.0,
+              8.0,
+              418.2
+            ],
+            "outward": 1
+          },
+          "q_part": "05_Lower_Washer",
+          "q": {
+            "sig": [
+              "plane",
+              -1.0,
+              0.0,
+              480.6
+            ],
+            "outward": -1
+          },
+          "area_mm2": 418.17739811933706,
+          "align": "anti_aligned"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "part": "08_Upper_Collar",
+      "ranked_candidates": [
+        {
+          "s": 1,
+          "dz": -21.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 1.1,
+          "interference_mm3": 0.0,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "07_Lower_Collar",
+              "p_sig": [
+                "plane",
+                1.0,
+                8.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                418.2
+              ],
+              "z_world": -13.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 1.0999999999999996,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": 45.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 0.0,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "06_Upper_Washer",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "z_world": 45.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.200000000000003,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 53.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 0.0,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "06_Upper_Washer",
+              "p_sig": [
+                "plane",
+                1.0,
+                8.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                2.0,
+                480.6
+              ],
+              "z_world": 45.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.200000000000003,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": -13.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 1.1,
+          "interference_mm3": 0.0,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "07_Lower_Collar",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                418.2
+              ],
+              "z_world": -13.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": 1,
+              "q_outward": -1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 1.0999999999999996,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": 43.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 949.2594474185548,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "03_Upper_Bushing",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                816.8
+              ],
+              "z_world": 43.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.200000000000003,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 51.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 949.2594474185632,
+          "hint_ok": true,
+          "seats": [
+            {
+              "q_part": "03_Upper_Bushing",
+              "p_sig": [
+                "plane",
+                1.0,
+                8.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                15.0,
+                816.8
+              ],
+              "z_world": 43.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.200000000000003,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": -1,
+          "dz": 3.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 2591.2175602061793,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "07_Lower_Collar",
+              "p_sig": [
+                "plane",
+                1.0,
+                8.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                8.0,
+                418.2
+              ],
+              "z_world": -5.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.199999999999999,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        },
+        {
+          "s": 1,
+          "dz": -5.0,
+          "contact_mm2": 418.177,
+          "engaged_mm": 7.2,
+          "interference_mm3": 2591.2175602061843,
+          "hint_ok": false,
+          "seats": [
+            {
+              "q_part": "07_Lower_Collar",
+              "p_sig": [
+                "plane",
+                -1.0,
+                0.0,
+                418.2
+              ],
+              "q_sig": [
+                "plane",
+                1.0,
+                8.0,
+                418.2
+              ],
+              "z_world": -5.0,
+              "area_mm2": 418.17739811933706,
+              "p_outward": -1,
+              "q_outward": 1
+            }
+          ],
+          "concentric": [
+            {
+              "p_sig": [
+                "cyl",
+                10.1,
+                true,
+                0.4,
+                7.6
+              ],
+              "q_sig": [
+                "cyl",
+                10.0,
+                false,
+                0.5,
+                69.5
+              ],
+              "clearance_mm": 0.09999999999999964,
+              "engaged_mm": 7.199999999999999,
+              "p_r": 10.1,
+              "q_r": 10.0,
+              "q_part": "04_Shaft"
+            }
+          ]
+        }
+      ],
+      "fallbacks_used": [
+        "tie broken by the part name (Lower / Upper): the explicit intent in CLAUDE.md",
+        "symmetric part: the identity orientation is preferred over a half turn"
+      ],
+      "ambiguous": "4 geometrically valid seats with identical contact area",
+      "s": 1,
+      "dz": 45.0,
+      "basis": "face seat + concentric engagement, zero interference by exact B-rep",
+      "mates": [
+        {
+          "type": "concentric",
+          "p": {
+            "sig": [
+              "cyl",
+              10.1,
+              true,
+              0.4,
+              7.6
+            ],
+            "r": 10.1
+          },
+          "q_part": "04_Shaft",
+          "q": {
+            "sig": [
+              "cyl",
+              10.0,
+              false,
+              0.5,
+              69.5
+            ],
+            "r": 10.0
+          },
+          "clearance_mm": 0.09999999999999964
+        },
+        {
+          "type": "coincident",
+          "p": {
+            "sig": [
+              "plane",
+              -1.0,
+              0.0,
+              418.2
+            ],
+            "outward": -1
+          },
+          "q_part": "06_Upper_Washer",
+          "q": {
+            "sig": [
+              "plane",
+              1.0,
+              2.0,
+              480.6
+            ],
+            "outward": 1
+          },
+          "area_mm2": 418.17739811933706,
+          "align": "anti_aligned"
+        }
+      ]
+    }
+  ],
+  "planned_pairwise": [
+    {
+      "a": "01_Housing",
+      "b": "02_Lower_Bushing",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.0
+    },
+    {
+      "a": "01_Housing",
+      "b": "03_Upper_Bushing",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.0
+    },
+    {
+      "a": "01_Housing",
+      "b": "04_Shaft",
+      "intersection_mm3": 0.0,
+      "distance_mm": 4.999999999999998
+    },
+    {
+      "a": "01_Housing",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0,
+      "distance_mm": 3.0
+    },
+    {
+      "a": "01_Housing",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0,
+      "distance_mm": 3.0
+    },
+    {
+      "a": "01_Housing",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 5.0
+    },
+    {
+      "a": "01_Housing",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 5.0
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "03_Upper_Bushing",
+      "intersection_mm3": 0.0,
+      "distance_mm": 16.0
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "04_Shaft",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.049999999999908895
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.0
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0,
+      "distance_mm": 31.0
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 2.0
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 33.0
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "04_Shaft",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.04999999999992883
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0,
+      "distance_mm": 31.0
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.0
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 33.0
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 2.0
+    },
+    {
+      "a": "04_Shaft",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.14999999999992653
+    },
+    {
+      "a": "04_Shaft",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.14999999999992572
+    },
+    {
+      "a": "04_Shaft",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.09999999999992475
+    },
+    {
+      "a": "04_Shaft",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.09999999999992468
+    },
+    {
+      "a": "05_Lower_Washer",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0,
+      "distance_mm": 46.0
+    },
+    {
+      "a": "05_Lower_Washer",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.0
+    },
+    {
+      "a": "05_Lower_Washer",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 48.0
+    },
+    {
+      "a": "06_Upper_Washer",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 48.0
+    },
+    {
+      "a": "06_Upper_Washer",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 0.0
+    },
+    {
+      "a": "07_Lower_Collar",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "distance_mm": 50.0
+    }
+  ],
+  "note": "Derived from the Phase-1 geometry inventory and exact B-rep tests of the STEP solids only; Reference/ was not read for the plan."
+}

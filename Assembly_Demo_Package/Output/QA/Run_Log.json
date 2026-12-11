@@ -1,0 +1,62 @@
+{
+  "started": "2026-12-10T20:50:44-0500",
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "inputs": {
+    "01_Housing.step": {
+      "sha256": "760b0316d29f2290a2ac3b42b0c4dda7136b9e569d795019d53de7b379721f19",
+      "bytes": 53686
+    },
+    "02_Lower_Bushing.step": {
+      "sha256": "0fa593f23cd828398dcafbb243c67091f2972895f636c37a1751d919087a828b",
+      "bytes": 13531
+    },
+    "03_Upper_Bushing.step": {
+      "sha256": "43777eefdd1304c0a31995615f4db9380eac28f5b7fc15ca415289fa1713ae18",
+      "bytes": 13536
+    },
+    "04_Shaft.step": {
+      "sha256": "bf8e9be94064e1123b8bd6b0d78eb646f187683d01a52919dfd3aee1b7e916b7",
+      "bytes": 10923
+    },
+    "05_Lower_Washer.step": {
+      "sha256": "d3afba8a0c53b20c416a024bbedca95e4979e0104ca86aa6ba2f42efd586fb16",
+      "bytes": 9585
+    },
+    "06_Upper_Washer.step": {
+      "sha256": "689d57e73a69781ead15712676f2e7064b50ef4eb1ab820a5145de5a2a93cf74",
+      "bytes": 9585
+    },
+    "07_Lower_Collar.step": {
+      "sha256": "a6342dc792949d6c22039c7400d0f047f69d92ddbfdc0d27fb38c64dcd7ea727",
+      "bytes": 20108
+    },
+    "08_Upper_Collar.step": {
+      "sha256": "22db9dac81d5050ead0c870e09cb7161b7f819634e4142f18307e3c13d7cccf3",
+      "bytes": 20108
+    }
+  },
+  "license": "CC0 1.0 (original generated geometry, see README)",
+  "reference_sha256": {
+    "Reference_Assembly.step": "c9fac5df3cee897657836d80c36898c228f2dd1b5c2aff895061c4fd503695d6",
+    "verification.json": "002c39f74c5d4040abe643e03189361be8afd4d333a529f9ae920fcb296b46fb"
+  },
+  "solidworks": {
+    "revision": "33.5.0",
+    "visible": true,
+    "default_assembly_template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2025\\templates\\Assembly.asmdot",
+    "default_part_template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2025\\templates\\Part.prtdot"
+  },
+  "cadquery": "2.8.0",
+  "obs": {
+    "available": true,
+    "engine": "obs",
+    "installed": true,
+    "running": true,
+    "version": "33.0.1",
+    "reason": "",
+    "install": "OBSProject.OBSStudio_Microsoft.Winget.Source_8wekyb3d8bbwe"
+  },
+  "obs_note": "The SolidFlow recorder talks to its OWN dedicated portable OBS profile/scene ('SolidFlow') with a locally generated websocket password stored in the gitignored config/obs/obs_local.json; OBS_PASSWORD is not needed and no user OBS setting is touched. OBS_PASSWORD in the environment: not set",
+  "units": "mm in the files; the SolidWorks API is metres (volumes converted with 1e-9)"
+}

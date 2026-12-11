@@ -1,0 +1,693 @@
+{
+  "checks": {
+    "assembly_reopens": true,
+    "eight_components": true,
+    "all_fully_resolved": true,
+    "parts_resolve_to_Output_Parts": true,
+    "exactly_one_fixed_housing": true,
+    "mate_count_matches_plan": true,
+    "no_suppressed_or_error_mates": true,
+    "axial_within_0.02mm": true,
+    "coaxial_within_0.02mm": true,
+    "axis_angle_within_0.05deg": true,
+    "orientation_matches_plan": true,
+    "no_pairwise_interference_exact_brep": true,
+    "solidworks_interference_zero": true,
+    "solved_positions_match_reference": true,
+    "shaft_rotation_remains_free": true,
+    "step_exported": true,
+    "step_has_8_solids": true,
+    "all_input_hashes_unchanged": true
+  },
+  "numbers": {
+    "mates_expected": 14,
+    "mates_found": 14,
+    "contact_pairs": [
+      "01_Housing | 02_Lower_Bushing",
+      "01_Housing | 03_Upper_Bushing",
+      "02_Lower_Bushing | 05_Lower_Washer",
+      "03_Upper_Bushing | 06_Upper_Washer",
+      "05_Lower_Washer | 07_Lower_Collar",
+      "06_Upper_Washer | 08_Upper_Collar"
+    ],
+    "solidworks_interference_count": 0,
+    "step_solids": 8,
+    "asm_sha256": "84ab1924b4cd077736dce9cd4838a8fcaed9ab0ea68c28a03311c61de94e6086"
+  },
+  "components": [
+    {
+      "name": "02_Lower_Bushing-1",
+      "path": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\Assembly_Demo_Package\\Output\\Parts\\02_Lower_Bushing.SLDPRT",
+      "suppression": 2,
+      "fixed": false,
+      "constrained_status": 2,
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        0.0,
+        0.0,
+        -3.0
+      ]
+    },
+    {
+      "name": "04_Shaft-1",
+      "path": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\Assembly_Demo_Package\\Output\\Parts\\04_Shaft.SLDPRT",
+      "suppression": 2,
+      "fixed": false,
+      "constrained_status": 2,
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        9.087467620510998e-14,
+        7.479397218527e-16,
+        -15.0
+      ]
+    },
+    {
+      "name": "05_Lower_Washer-1",
+      "path": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\Assembly_Demo_Package\\Output\\Parts\\05_Lower_Washer.SLDPRT",
+      "suppression": 2,
+      "fixed": false,
+      "constrained_status": 2,
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        1.5379510530600002e-14,
+        3.0385051200260003e-16,
+        -5.0
+      ]
+    },
+    {
+      "name": "01_Housing-1",
+      "path": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\Assembly_Demo_Package\\Output\\Parts\\01_Housing.SLDPRT",
+      "suppression": 2,
+      "fixed": true,
+      "constrained_status": 3,
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "06_Upper_Washer-1",
+      "path": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\Assembly_Demo_Package\\Output\\Parts\\06_Upper_Washer.SLDPRT",
+      "suppression": 2,
+      "fixed": false,
+      "constrained_status": 2,
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        1.5379510530600002e-14,
+        3.0385051200260003e-16,
+        43.0
+      ]
+    },
+    {
+      "name": "07_Lower_Collar-1",
+      "path": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\Assembly_Demo_Package\\Output\\Parts\\07_Lower_Collar.SLDPRT",
+      "suppression": 2,
+      "fixed": false,
+      "constrained_status": 2,
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        1.5379510530600002e-14,
+        3.0385051200260003e-16,
+        -13.0
+      ]
+    },
+    {
+      "name": "03_Upper_Bushing-1",
+      "path": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\Assembly_Demo_Package\\Output\\Parts\\03_Upper_Bushing.SLDPRT",
+      "suppression": 2,
+      "fixed": false,
+      "constrained_status": 2,
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        0.0,
+        0.0,
+        28.0
+      ]
+    },
+    {
+      "name": "08_Upper_Collar-1",
+      "path": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\Assembly_Demo_Package\\Output\\Parts\\08_Upper_Collar.SLDPRT",
+      "suppression": 2,
+      "fixed": false,
+      "constrained_status": 2,
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        1.5379510530600002e-14,
+        3.0385051200260003e-16,
+        45.0
+      ]
+    }
+  ],
+  "mates": [
+    {
+      "name": "Concentric1",
+      "type_name": "MateConcentric",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Coincident1",
+      "type_name": "MateCoincident",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Concentric2",
+      "type_name": "MateConcentric",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Coincident2",
+      "type_name": "MateCoincident",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Concentric3",
+      "type_name": "MateConcentric",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Distance1",
+      "type_name": "MateDistanceDim",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Concentric4",
+      "type_name": "MateConcentric",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Coincident3",
+      "type_name": "MateCoincident",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Concentric5",
+      "type_name": "MateConcentric",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Coincident4",
+      "type_name": "MateCoincident",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Concentric6",
+      "type_name": "MateConcentric",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Coincident5",
+      "type_name": "MateCoincident",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Concentric7",
+      "type_name": "MateConcentric",
+      "suppressed": false,
+      "error_code": 0
+    },
+    {
+      "name": "Coincident6",
+      "type_name": "MateCoincident",
+      "suppressed": false,
+      "error_code": 0
+    }
+  ],
+  "alignment": [
+    {
+      "part": "01_Housing",
+      "axial_error_mm": 0.0,
+      "coaxial_offset_mm": 0.0,
+      "angle_deg": 0.0,
+      "flip_matches_plan": "True",
+      "z_mm": 0.0
+    },
+    {
+      "part": "02_Lower_Bushing",
+      "axial_error_mm": 0.0,
+      "coaxial_offset_mm": 0.0,
+      "angle_deg": 0.0,
+      "flip_matches_plan": "True",
+      "z_mm": -3.0
+    },
+    {
+      "part": "03_Upper_Bushing",
+      "axial_error_mm": 0.0,
+      "coaxial_offset_mm": 0.0,
+      "angle_deg": 0.0,
+      "flip_matches_plan": "True",
+      "z_mm": 28.0
+    },
+    {
+      "part": "04_Shaft",
+      "axial_error_mm": 0.0,
+      "coaxial_offset_mm": 9.087775409422873e-14,
+      "angle_deg": 0.0,
+      "flip_matches_plan": "True",
+      "z_mm": -15.0
+    },
+    {
+      "part": "05_Lower_Washer",
+      "axial_error_mm": 0.0,
+      "coaxial_offset_mm": 1.538251180056367e-14,
+      "angle_deg": 0.0,
+      "flip_matches_plan": "True",
+      "z_mm": -5.0
+    },
+    {
+      "part": "06_Upper_Washer",
+      "axial_error_mm": 0.0,
+      "coaxial_offset_mm": 1.538251180056367e-14,
+      "angle_deg": 0.0,
+      "flip_matches_plan": "True",
+      "z_mm": 43.0
+    },
+    {
+      "part": "07_Lower_Collar",
+      "axial_error_mm": 0.0,
+      "coaxial_offset_mm": 1.538251180056367e-14,
+      "angle_deg": 0.0,
+      "flip_matches_plan": "True",
+      "z_mm": -13.0
+    },
+    {
+      "part": "08_Upper_Collar",
+      "axial_error_mm": 0.0,
+      "coaxial_offset_mm": 1.538251180056367e-14,
+      "angle_deg": 0.0,
+      "flip_matches_plan": "True",
+      "z_mm": 45.0
+    }
+  ],
+  "pairwise": [
+    {
+      "a": "01_Housing",
+      "b": "02_Lower_Bushing",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.0,
+      "contact": true
+    },
+    {
+      "a": "01_Housing",
+      "b": "03_Upper_Bushing",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.0,
+      "contact": true
+    },
+    {
+      "a": "01_Housing",
+      "b": "04_Shaft",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 4.999999999999908,
+      "contact": false
+    },
+    {
+      "a": "01_Housing",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 3.0,
+      "contact": false
+    },
+    {
+      "a": "01_Housing",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 3.0,
+      "contact": false
+    },
+    {
+      "a": "01_Housing",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 5.0,
+      "contact": false
+    },
+    {
+      "a": "01_Housing",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 5.0,
+      "contact": false
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "03_Upper_Bushing",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 16.0,
+      "contact": false
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "04_Shaft",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.049999999999910116,
+      "contact": false
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.0,
+      "contact": true
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 31.0,
+      "contact": false
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 2.0,
+      "contact": false
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 33.0,
+      "contact": false
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "04_Shaft",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.049999999999910116,
+      "contact": false
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 31.0,
+      "contact": false
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.0,
+      "contact": true
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 33.0,
+      "contact": false
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 2.0,
+      "contact": false
+    },
+    {
+      "a": "04_Shaft",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.14999999999992575,
+      "contact": false
+    },
+    {
+      "a": "04_Shaft",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.14999999999992575,
+      "contact": false
+    },
+    {
+      "a": "04_Shaft",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.09999999999992504,
+      "contact": false
+    },
+    {
+      "a": "04_Shaft",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.09999999999992504,
+      "contact": false
+    },
+    {
+      "a": "05_Lower_Washer",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 46.0,
+      "contact": false
+    },
+    {
+      "a": "05_Lower_Washer",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.0,
+      "contact": true
+    },
+    {
+      "a": "05_Lower_Washer",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 48.0,
+      "contact": false
+    },
+    {
+      "a": "06_Upper_Washer",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 48.0,
+      "contact": false
+    },
+    {
+      "a": "06_Upper_Washer",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 0.0,
+      "contact": true
+    },
+    {
+      "a": "07_Lower_Collar",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0,
+      "min_distance_mm": 50.0,
+      "contact": false
+    }
+  ],
+  "reference_comparison": [
+    {
+      "part": "01_Housing",
+      "solved_z_mm": 0.0,
+      "reference_z_mm": 0,
+      "delta_mm": 0.0,
+      "match": true
+    },
+    {
+      "part": "02_Lower_Bushing",
+      "solved_z_mm": -3.0,
+      "reference_z_mm": -3,
+      "delta_mm": 0.0,
+      "match": true
+    },
+    {
+      "part": "03_Upper_Bushing",
+      "solved_z_mm": 28.0,
+      "reference_z_mm": 28,
+      "delta_mm": 0.0,
+      "match": true
+    },
+    {
+      "part": "04_Shaft",
+      "solved_z_mm": -15.0,
+      "reference_z_mm": -15,
+      "delta_mm": 0.0,
+      "match": true
+    },
+    {
+      "part": "05_Lower_Washer",
+      "solved_z_mm": -5.0,
+      "reference_z_mm": -5,
+      "delta_mm": 0.0,
+      "match": true
+    },
+    {
+      "part": "06_Upper_Washer",
+      "solved_z_mm": 43.0,
+      "reference_z_mm": 43,
+      "delta_mm": 0.0,
+      "match": true
+    },
+    {
+      "part": "07_Lower_Collar",
+      "solved_z_mm": -13.0,
+      "reference_z_mm": -13,
+      "delta_mm": 0.0,
+      "match": true
+    },
+    {
+      "part": "08_Upper_Collar",
+      "solved_z_mm": 45.0,
+      "reference_z_mm": 45,
+      "delta_mm": 0.0,
+      "match": true
+    }
+  ],
+  "dof": {
+    "per_component_native_status": {
+      "02_Lower_Bushing-1": 2,
+      "04_Shaft-1": 2,
+      "05_Lower_Washer-1": 2,
+      "01_Housing-1": 3,
+      "06_Upper_Washer-1": 2,
+      "07_Lower_Collar-1": 2,
+      "03_Upper_Bushing-1": 2,
+      "08_Upper_Collar-1": 2
+    },
+    "expected": "7 components with one free rotation about the shaft axis each (concentric + planar / distance leave the spin free); housing fixed",
+    "shaft_rotation_free": true
+  }
+}

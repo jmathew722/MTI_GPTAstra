@@ -1,0 +1,680 @@
+{
+  "steps": [
+    {
+      "part": "01_Housing",
+      "fixed": true,
+      "name": "01_Housing-1",
+      "screenshot": "Output\\Screenshots\\step_00_01_Housing.png",
+      "seconds": 2.93
+    },
+    {
+      "part": "02_Lower_Bushing",
+      "name": "02_Lower_Bushing-1",
+      "mates_ok": true,
+      "pose": {
+        "tz_mm": -3.0,
+        "lateral_mm": 0.0,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "constrained_status": 2,
+      "screenshot": "Output\\Screenshots\\step_01_02_Lower_Bushing.png",
+      "seconds": 7.76
+    },
+    {
+      "part": "03_Upper_Bushing",
+      "name": "03_Upper_Bushing-1",
+      "mates_ok": true,
+      "pose": {
+        "tz_mm": 28.0,
+        "lateral_mm": 0.0,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "constrained_status": 2,
+      "screenshot": "Output\\Screenshots\\step_02_03_Upper_Bushing.png",
+      "seconds": 6.79
+    },
+    {
+      "part": "04_Shaft",
+      "name": "04_Shaft-1",
+      "mates_ok": true,
+      "pose": {
+        "tz_mm": -15.0,
+        "lateral_mm": 9.087775409422873e-14,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "constrained_status": 2,
+      "screenshot": "Output\\Screenshots\\step_03_04_Shaft.png",
+      "seconds": 7.23
+    },
+    {
+      "part": "05_Lower_Washer",
+      "name": "05_Lower_Washer-1",
+      "mates_ok": true,
+      "pose": {
+        "tz_mm": -5.0,
+        "lateral_mm": 1.538251180056367e-14,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "constrained_status": 2,
+      "screenshot": "Output\\Screenshots\\step_04_05_Lower_Washer.png",
+      "seconds": 6.67
+    },
+    {
+      "part": "06_Upper_Washer",
+      "name": "06_Upper_Washer-1",
+      "mates_ok": true,
+      "pose": {
+        "tz_mm": 43.0,
+        "lateral_mm": 1.538251180056367e-14,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "constrained_status": 2,
+      "screenshot": "Output\\Screenshots\\step_05_06_Upper_Washer.png",
+      "seconds": 6.66
+    },
+    {
+      "part": "07_Lower_Collar",
+      "name": "07_Lower_Collar-1",
+      "mates_ok": true,
+      "pose": {
+        "tz_mm": -13.0,
+        "lateral_mm": 1.538251180056367e-14,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "constrained_status": 2,
+      "screenshot": "Output\\Screenshots\\step_06_07_Lower_Collar.png",
+      "seconds": 6.85
+    },
+    {
+      "part": "08_Upper_Collar",
+      "name": "08_Upper_Collar-1",
+      "mates_ok": true,
+      "pose": {
+        "tz_mm": 45.0,
+        "lateral_mm": 1.538251180056367e-14,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "constrained_status": 2,
+      "screenshot": "Output\\Screenshots\\step_07_08_Upper_Collar.png",
+      "seconds": 6.93
+    }
+  ],
+  "mates": [
+    {
+      "part": "02_Lower_Bushing",
+      "type": "concentric",
+      "q_part": "01_Housing",
+      "align": 2,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": -2.98,
+        "lateral_mm": 0.0,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.020000000000000018,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "02_Lower_Bushing",
+      "type": "coincident",
+      "q_part": "01_Housing",
+      "align": 1,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": -3.0,
+        "lateral_mm": 0.0,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "03_Upper_Bushing",
+      "type": "concentric",
+      "q_part": "01_Housing",
+      "align": 2,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": 28.02,
+        "lateral_mm": 0.0,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.019999999999999574,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "03_Upper_Bushing",
+      "type": "coincident",
+      "q_part": "01_Housing",
+      "align": 1,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": 28.0,
+        "lateral_mm": 0.0,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "04_Shaft",
+      "type": "concentric",
+      "q_part": "02_Lower_Bushing",
+      "align": 2,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": -14.98,
+        "lateral_mm": 0.0,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.019999999999999574,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "04_Shaft",
+      "type": "distance",
+      "q_part": "01_Housing",
+      "align": 0,
+      "error_code": 1,
+      "added": true,
+      "flipped": true,
+      "readback": {
+        "tz_mm": -15.0,
+        "lateral_mm": 9.087775409422873e-14,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "05_Lower_Washer",
+      "type": "concentric",
+      "q_part": "04_Shaft",
+      "align": 2,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": -4.98,
+        "lateral_mm": 0.0,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.019999999999999574,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "05_Lower_Washer",
+      "type": "coincident",
+      "q_part": "02_Lower_Bushing",
+      "align": 1,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": -5.0,
+        "lateral_mm": 1.538251180056367e-14,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "06_Upper_Washer",
+      "type": "concentric",
+      "q_part": "04_Shaft",
+      "align": 2,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": 43.02,
+        "lateral_mm": 0.0,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.020000000000003126,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "06_Upper_Washer",
+      "type": "coincident",
+      "q_part": "03_Upper_Bushing",
+      "align": 1,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": 43.0,
+        "lateral_mm": 1.538251180056367e-14,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "07_Lower_Collar",
+      "type": "concentric",
+      "q_part": "04_Shaft",
+      "align": 2,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": -12.98,
+        "lateral_mm": 0.0,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.019999999999999574,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "07_Lower_Collar",
+      "type": "coincident",
+      "q_part": "05_Lower_Washer",
+      "align": 1,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": -13.0,
+        "lateral_mm": 1.538251180056367e-14,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "08_Upper_Collar",
+      "type": "concentric",
+      "q_part": "04_Shaft",
+      "align": 2,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": 45.02,
+        "lateral_mm": 0.0,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.020000000000003126,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    },
+    {
+      "part": "08_Upper_Collar",
+      "type": "coincident",
+      "q_part": "06_Upper_Washer",
+      "align": 1,
+      "error_code": 1,
+      "added": true,
+      "readback": {
+        "tz_mm": 45.0,
+        "lateral_mm": 1.538251180056367e-14,
+        "angle_deg": 0.0,
+        "axis_dir_z": 1.0,
+        "axial_error_mm": 0.0,
+        "flip_matches_plan": "True"
+      },
+      "status": "ok"
+    }
+  ],
+  "blockers": [],
+  "recording": {
+    "schema_version": 1,
+    "status": "ready",
+    "run_id": "assembly-demo",
+    "part": "Flanged_Shaft_Support",
+    "source_sha256": "",
+    "video": "solidworks_recording.mp4",
+    "poster": "solidworks_recording_poster.jpg",
+    "backend": "obs-wgc",
+    "engine": "obs",
+    "obs_version": "33.0.1",
+    "capture_method": "OBS Studio window capture (Windows Graphics Capture) of ONE validated window; no desktop capture; no window moved, resized or activated",
+    "target": {
+      "pid": 3952,
+      "hwnd": 198764,
+      "exe": "SLDWORKS.exe",
+      "window_class": "Afx:0000000140000000:8:0000000000010003:0000000000000000:0000000000021907",
+      "title_prefix": "SOLIDWORKS",
+      "identity_ok": true,
+      "identity_checks": {
+        "visible": true,
+        "top_level": true,
+        "unowned": true,
+        "solidworks_exe": true,
+        "same_session": true,
+        "main_window_class": true
+      }
+    },
+    "source_size": [
+      1920,
+      1032
+    ],
+    "title_rebinds": 0,
+    "warnings": [],
+    "started_at": "2026-12-10T20:51:33-0500",
+    "ended_at": "2026-12-10T20:52:34-0500",
+    "started_epoch": 1796953893.899,
+    "verified": true,
+    "probe": {
+      "ok": true,
+      "frames": 1809,
+      "fps": 30.0,
+      "width": 1920,
+      "height": 1032,
+      "duration_s": 60.3,
+      "expected_s": 60.31,
+      "samples_read": 9,
+      "black_fraction": 0.0,
+      "distinct_samples": 9,
+      "dropped_frames": 0,
+      "reason": ""
+    },
+    "fps": 30,
+    "width": 1920,
+    "height": 1032,
+    "frames": 1809,
+    "dropped_frames": 0,
+    "duration_s": 60.3,
+    "bytes": 1531473,
+    "sha256": "4e92a80625caf34ed0c447f127850b626db2a73732024d7010a728dbcb6c9d9d",
+    "paced": false,
+    "build_outcome": "completed",
+    "build_error": "",
+    "chapters": [
+      {
+        "id": "insert",
+        "label": "01_Housing: inserting (plan: s=+1, dz=+0.000 mm)",
+        "status": "ok",
+        "t": 1.06
+      },
+      {
+        "id": "fixed",
+        "label": "01_Housing: fixed at the origin (IsFixed=True)",
+        "status": "ok",
+        "t": 3.99
+      },
+      {
+        "id": "insert",
+        "label": "02_Lower_Bushing: inserting (plan: s=+1, dz=-3.000 mm)",
+        "status": "ok",
+        "t": 3.99
+      },
+      {
+        "id": "approach",
+        "label": "02_Lower_Bushing: separated pose shown, approaching the axis",
+        "status": "ok",
+        "t": 6.09
+      },
+      {
+        "id": "mate",
+        "label": "02_Lower_Bushing: concentric with 01_Housing -> ok",
+        "status": "ok",
+        "t": 9.35
+      },
+      {
+        "id": "mate",
+        "label": "02_Lower_Bushing: coincident with 01_Housing -> ok",
+        "status": "ok",
+        "t": 9.49
+      },
+      {
+        "id": "step",
+        "label": "02_Lower_Bushing: placed, axial error 0.00000 mm, lateral 0.00000 mm, ",
+        "status": "ok",
+        "t": 11.75
+      },
+      {
+        "id": "insert",
+        "label": "03_Upper_Bushing: inserting (plan: s=+1, dz=+28.000 mm)",
+        "status": "ok",
+        "t": 11.75
+      },
+      {
+        "id": "approach",
+        "label": "03_Upper_Bushing: separated pose shown, approaching the axis",
+        "status": "ok",
+        "t": 13.42
+      },
+      {
+        "id": "mate",
+        "label": "03_Upper_Bushing: concentric with 01_Housing -> ok",
+        "status": "ok",
+        "t": 16.19
+      },
+      {
+        "id": "mate",
+        "label": "03_Upper_Bushing: coincident with 01_Housing -> ok",
+        "status": "ok",
+        "t": 16.32
+      },
+      {
+        "id": "step",
+        "label": "03_Upper_Bushing: placed, axial error 0.00000 mm, lateral 0.00000 mm, ",
+        "status": "ok",
+        "t": 18.54
+      },
+      {
+        "id": "insert",
+        "label": "04_Shaft: inserting (plan: s=+1, dz=-15.000 mm)",
+        "status": "ok",
+        "t": 18.54
+      },
+      {
+        "id": "approach",
+        "label": "04_Shaft: separated pose shown, approaching the axis",
+        "status": "ok",
+        "t": 20.71
+      },
+      {
+        "id": "mate",
+        "label": "04_Shaft: concentric with 02_Lower_Bushing -> ok",
+        "status": "ok",
+        "t": 23.32
+      },
+      {
+        "id": "mate",
+        "label": "04_Shaft: distance with 01_Housing -> ok",
+        "status": "ok",
+        "t": 23.53
+      },
+      {
+        "id": "step",
+        "label": "04_Shaft: placed, axial error 0.00000 mm, lateral 0.00000 mm, angle 0.",
+        "status": "ok",
+        "t": 25.78
+      },
+      {
+        "id": "insert",
+        "label": "05_Lower_Washer: inserting (plan: s=+1, dz=-5.000 mm)",
+        "status": "ok",
+        "t": 25.78
+      },
+      {
+        "id": "approach",
+        "label": "05_Lower_Washer: separated pose shown, approaching the axis",
+        "status": "ok",
+        "t": 27.46
+      },
+      {
+        "id": "mate",
+        "label": "05_Lower_Washer: concentric with 04_Shaft -> ok",
+        "status": "ok",
+        "t": 30.09
+      },
+      {
+        "id": "mate",
+        "label": "05_Lower_Washer: coincident with 02_Lower_Bushing -> ok",
+        "status": "ok",
+        "t": 30.2
+      },
+      {
+        "id": "step",
+        "label": "05_Lower_Washer: placed, axial error 0.00000 mm, lateral 0.00000 mm, a",
+        "status": "ok",
+        "t": 32.45
+      },
+      {
+        "id": "insert",
+        "label": "06_Upper_Washer: inserting (plan: s=+1, dz=+43.000 mm)",
+        "status": "ok",
+        "t": 32.45
+      },
+      {
+        "id": "approach",
+        "label": "06_Upper_Washer: separated pose shown, approaching the axis",
+        "status": "ok",
+        "t": 34.19
+      },
+      {
+        "id": "mate",
+        "label": "06_Upper_Washer: concentric with 04_Shaft -> ok",
+        "status": "ok",
+        "t": 36.76
+      },
+      {
+        "id": "mate",
+        "label": "06_Upper_Washer: coincident with 03_Upper_Bushing -> ok",
+        "status": "ok",
+        "t": 36.86
+      },
+      {
+        "id": "step",
+        "label": "06_Upper_Washer: placed, axial error 0.00000 mm, lateral 0.00000 mm, a",
+        "status": "ok",
+        "t": 39.11
+      },
+      {
+        "id": "insert",
+        "label": "07_Lower_Collar: inserting (plan: s=+1, dz=-13.000 mm)",
+        "status": "ok",
+        "t": 39.11
+      },
+      {
+        "id": "approach",
+        "label": "07_Lower_Collar: separated pose shown, approaching the axis",
+        "status": "ok",
+        "t": 40.78
+      },
+      {
+        "id": "mate",
+        "label": "07_Lower_Collar: concentric with 04_Shaft -> ok",
+        "status": "ok",
+        "t": 43.6
+      },
+      {
+        "id": "mate",
+        "label": "07_Lower_Collar: coincident with 05_Lower_Washer -> ok",
+        "status": "ok",
+        "t": 43.71
+      },
+      {
+        "id": "step",
+        "label": "07_Lower_Collar: placed, axial error 0.00000 mm, lateral 0.00000 mm, a",
+        "status": "ok",
+        "t": 45.96
+      },
+      {
+        "id": "insert",
+        "label": "08_Upper_Collar: inserting (plan: s=+1, dz=+45.000 mm)",
+        "status": "ok",
+        "t": 45.96
+      },
+      {
+        "id": "approach",
+        "label": "08_Upper_Collar: separated pose shown, approaching the axis",
+        "status": "ok",
+        "t": 47.68
+      },
+      {
+        "id": "mate",
+        "label": "08_Upper_Collar: concentric with 04_Shaft -> ok",
+        "status": "ok",
+        "t": 50.52
+      },
+      {
+        "id": "mate",
+        "label": "08_Upper_Collar: coincident with 06_Upper_Washer -> ok",
+        "status": "ok",
+        "t": 50.64
+      },
+      {
+        "id": "step",
+        "label": "08_Upper_Collar: placed, axial error 0.00000 mm, lateral 0.00000 mm, a",
+        "status": "ok",
+        "t": 52.89
+      },
+      {
+        "id": "save",
+        "label": "assembly saved to Flanged_Shaft_Support.SLDASM (SaveAs3 0) exists=True",
+        "status": "ok",
+        "t": 54.05
+      },
+      {
+        "id": "hold",
+        "label": "final isometric held for 5 s",
+        "status": "ok",
+        "t": 55.31
+      }
+    ],
+    "code": "",
+    "reason": "",
+    "generation_key": "72eba7806287"
+  },
+  "recording_start": {
+    "started": true,
+    "status": "recording",
+    "code": "",
+    "reason": "",
+    "outputActive": true,
+    "window": "SOLIDWORKS Student Edition - Academic Use Only - [Assem12]:Afx#3A0000000140000000#3A8#3A0000000000010003#3A0000000000000000#3A0000000000021907:SLDWORKS.exe"
+  },
+  "final_isometric": "Output\\Screenshots\\final_isometric.png",
+  "saved": true,
+  "tree_expand": "root item read",
+  "build_seconds": 63.2
+}

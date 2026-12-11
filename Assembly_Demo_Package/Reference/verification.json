@@ -1,0 +1,196 @@
+{
+  "parts": [
+    {
+      "file": "01_Housing.step",
+      "z_mm": 0,
+      "material": "steel",
+      "volume_mm3": 63492.3161191697
+    },
+    {
+      "file": "02_Lower_Bushing.step",
+      "z_mm": -3,
+      "material": "bronze",
+      "volume_mm3": 7068.559908632132
+    },
+    {
+      "file": "03_Upper_Bushing.step",
+      "z_mm": 28,
+      "material": "bronze",
+      "volume_mm3": 7068.559908632132
+    },
+    {
+      "file": "04_Shaft.step",
+      "z_mm": -15,
+      "material": "steel",
+      "volume_mm3": 21975.702411248407
+    },
+    {
+      "file": "05_Lower_Washer.step",
+      "z_mm": -5,
+      "material": "steel",
+      "volume_mm3": 961.1859803290649
+    },
+    {
+      "file": "06_Upper_Washer.step",
+      "z_mm": 43,
+      "material": "steel",
+      "volume_mm3": 961.1859803290649
+    },
+    {
+      "file": "07_Lower_Collar.step",
+      "z_mm": -13,
+      "material": "steel",
+      "volume_mm3": 3843.9522399675557
+    },
+    {
+      "file": "08_Upper_Collar.step",
+      "z_mm": 45,
+      "material": "steel",
+      "volume_mm3": 3843.9522399675557
+    }
+  ],
+  "pairwise_intersections": [
+    {
+      "a": "01_Housing",
+      "b": "02_Lower_Bushing",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "01_Housing",
+      "b": "03_Upper_Bushing",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "01_Housing",
+      "b": "04_Shaft",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "01_Housing",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "01_Housing",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "01_Housing",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "01_Housing",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "03_Upper_Bushing",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "04_Shaft",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "02_Lower_Bushing",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "04_Shaft",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "03_Upper_Bushing",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "04_Shaft",
+      "b": "05_Lower_Washer",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "04_Shaft",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "04_Shaft",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "04_Shaft",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "05_Lower_Washer",
+      "b": "06_Upper_Washer",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "05_Lower_Washer",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "05_Lower_Washer",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "06_Upper_Washer",
+      "b": "07_Lower_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "06_Upper_Washer",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0
+    },
+    {
+      "a": "07_Lower_Collar",
+      "b": "08_Upper_Collar",
+      "intersection_mm3": 0.0
+    }
+  ],
+  "status": "PASS",
+  "note": "Geometric reference only; no native SolidWorks mates. Collars are simplified slip-fit rings, not load-rated locking devices."
+}
