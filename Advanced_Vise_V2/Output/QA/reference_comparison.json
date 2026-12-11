@@ -1,0 +1,280 @@
+{
+  "step_reimport": {
+    "solids": 24,
+    "volume_mm3": 524643.6117049764,
+    "expected_volume_mm3": 524643.5858701054,
+    "ok": true
+  },
+  "reference": "Reference/Vise.step (holdout, opened after construction)",
+  "datum": "base centroid",
+  "assignment": "volume + relative centroid (Hungarian)",
+  "reference_solids": 24,
+  "rows": [
+    {
+      "part": "01_Base",
+      "ref_index": 0,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "02_End_support",
+      "ref_index": 2,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "03_End_support",
+      "ref_index": 1,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "21_Support_fastener",
+      "ref_index": 23,
+      "volume_rel_diff": 3.917705847637107e-14,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "22_Support_fastener",
+      "ref_index": 22,
+      "volume_rel_diff": 3.9177058476371066e-14,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "23_Support_fastener",
+      "ref_index": 21,
+      "volume_rel_diff": 3.917705847637107e-14,
+      "centroid_delta_mm": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "24_Support_fastener",
+      "ref_index": 20,
+      "volume_rel_diff": 3.9177058476371066e-14,
+      "centroid_delta_mm": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "04_Guide_rod",
+      "ref_index": 4,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "05_Guide_rod",
+      "ref_index": 3,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "10_Lead_screw_simplified",
+      "ref_index": 9,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "11_Thrust_collar",
+      "ref_index": 11,
+      "volume_rel_diff": 3.8092257237644083e-16,
+      "centroid_delta_mm": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "12_Thrust_collar",
+      "ref_index": 10,
+      "volume_rel_diff": 3.8092257237644083e-16,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "06_Sliding_jaw",
+      "ref_index": 6,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "07_Sliding_jaw",
+      "ref_index": 5,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "08_Jaw_plate",
+      "ref_index": 8,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "09_Jaw_plate",
+      "ref_index": 7,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "17_Jaw_fastener",
+      "ref_index": 19,
+      "volume_rel_diff": 3.2353811250683124e-14,
+      "centroid_delta_mm": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "18_Jaw_fastener",
+      "ref_index": 18,
+      "volume_rel_diff": 3.2353811250683124e-14,
+      "centroid_delta_mm": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "19_Jaw_fastener",
+      "ref_index": 17,
+      "volume_rel_diff": 3.2353811250683124e-14,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "20_Jaw_fastener",
+      "ref_index": 16,
+      "volume_rel_diff": 3.2353811250683124e-14,
+      "centroid_delta_mm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "13_Handle_hub",
+      "ref_index": 12,
+      "volume_rel_diff": 1.2885161492447194e-14,
+      "centroid_delta_mm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "14_Crossbar",
+      "ref_index": 13,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "15_Handle_knob",
+      "ref_index": 15,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    },
+    {
+      "part": "16_Handle_knob",
+      "ref_index": 14,
+      "volume_rel_diff": 0.0,
+      "centroid_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "norm_mm": 0.0
+    }
+  ],
+  "max_norm_mm": 0.0,
+  "all_within_0.05mm": true
+}

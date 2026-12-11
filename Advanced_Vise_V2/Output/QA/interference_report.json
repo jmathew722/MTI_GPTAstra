@@ -1,0 +1,214 @@
+{
+  "method_exact_brep": "OCC B-rep common volume of every pair at the planned (and SolidWorks-read-back verified, 0.0000 mm) poses; threshold 0.001 mm3",
+  "pairs_checked_with_overlapping_bbox": 47,
+  "positive_intersections": [],
+  "contact_pairs_zero_volume": 47,
+  "contact_pairs": [
+    [
+      "01_Base",
+      "02_End_support"
+    ],
+    [
+      "01_Base",
+      "03_End_support"
+    ],
+    [
+      "01_Base",
+      "21_Support_fastener"
+    ],
+    [
+      "01_Base",
+      "22_Support_fastener"
+    ],
+    [
+      "01_Base",
+      "23_Support_fastener"
+    ],
+    [
+      "01_Base",
+      "24_Support_fastener"
+    ],
+    [
+      "01_Base",
+      "06_Sliding_jaw"
+    ],
+    [
+      "01_Base",
+      "07_Sliding_jaw"
+    ],
+    [
+      "02_End_support",
+      "21_Support_fastener"
+    ],
+    [
+      "02_End_support",
+      "22_Support_fastener"
+    ],
+    [
+      "02_End_support",
+      "04_Guide_rod"
+    ],
+    [
+      "02_End_support",
+      "05_Guide_rod"
+    ],
+    [
+      "02_End_support",
+      "10_Lead_screw_simplified"
+    ],
+    [
+      "02_End_support",
+      "11_Thrust_collar"
+    ],
+    [
+      "03_End_support",
+      "23_Support_fastener"
+    ],
+    [
+      "03_End_support",
+      "24_Support_fastener"
+    ],
+    [
+      "03_End_support",
+      "04_Guide_rod"
+    ],
+    [
+      "03_End_support",
+      "05_Guide_rod"
+    ],
+    [
+      "03_End_support",
+      "10_Lead_screw_simplified"
+    ],
+    [
+      "03_End_support",
+      "12_Thrust_collar"
+    ],
+    [
+      "21_Support_fastener",
+      "04_Guide_rod"
+    ],
+    [
+      "22_Support_fastener",
+      "05_Guide_rod"
+    ],
+    [
+      "23_Support_fastener",
+      "04_Guide_rod"
+    ],
+    [
+      "24_Support_fastener",
+      "05_Guide_rod"
+    ],
+    [
+      "04_Guide_rod",
+      "06_Sliding_jaw"
+    ],
+    [
+      "04_Guide_rod",
+      "07_Sliding_jaw"
+    ],
+    [
+      "05_Guide_rod",
+      "06_Sliding_jaw"
+    ],
+    [
+      "05_Guide_rod",
+      "07_Sliding_jaw"
+    ],
+    [
+      "10_Lead_screw_simplified",
+      "11_Thrust_collar"
+    ],
+    [
+      "10_Lead_screw_simplified",
+      "12_Thrust_collar"
+    ],
+    [
+      "10_Lead_screw_simplified",
+      "06_Sliding_jaw"
+    ],
+    [
+      "10_Lead_screw_simplified",
+      "07_Sliding_jaw"
+    ],
+    [
+      "10_Lead_screw_simplified",
+      "13_Handle_hub"
+    ],
+    [
+      "11_Thrust_collar",
+      "13_Handle_hub"
+    ],
+    [
+      "06_Sliding_jaw",
+      "08_Jaw_plate"
+    ],
+    [
+      "06_Sliding_jaw",
+      "17_Jaw_fastener"
+    ],
+    [
+      "06_Sliding_jaw",
+      "18_Jaw_fastener"
+    ],
+    [
+      "07_Sliding_jaw",
+      "09_Jaw_plate"
+    ],
+    [
+      "07_Sliding_jaw",
+      "19_Jaw_fastener"
+    ],
+    [
+      "07_Sliding_jaw",
+      "20_Jaw_fastener"
+    ],
+    [
+      "08_Jaw_plate",
+      "17_Jaw_fastener"
+    ],
+    [
+      "08_Jaw_plate",
+      "18_Jaw_fastener"
+    ],
+    [
+      "09_Jaw_plate",
+      "19_Jaw_fastener"
+    ],
+    [
+      "09_Jaw_plate",
+      "20_Jaw_fastener"
+    ],
+    [
+      "13_Handle_hub",
+      "14_Crossbar"
+    ],
+    [
+      "14_Crossbar",
+      "15_Handle_knob"
+    ],
+    [
+      "14_Crossbar",
+      "16_Handle_knob"
+    ]
+  ],
+  "solidworks_interference_detection": {
+    "after_build": {
+      "count": 0,
+      "interferences": [],
+      "coincidence_treated_as_interference": false
+    },
+    "after_reopen": {
+      "count": 0,
+      "interferences": [],
+      "coincidence_treated_as_interference": false
+    },
+    "after_explode_reopen": {
+      "count": 0,
+      "interferences": [],
+      "coincidence_treated_as_interference": false
+    }
+  },
+  "no_unintended_interference": true
+}

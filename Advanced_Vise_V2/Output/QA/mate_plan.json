@@ -1,0 +1,3390 @@
+{
+  "order": [
+    "01_Base",
+    "02_End_support",
+    "03_End_support",
+    "21_Support_fastener",
+    "22_Support_fastener",
+    "23_Support_fastener",
+    "24_Support_fastener",
+    "04_Guide_rod",
+    "05_Guide_rod",
+    "10_Lead_screw_simplified",
+    "11_Thrust_collar",
+    "12_Thrust_collar",
+    "06_Sliding_jaw",
+    "07_Sliding_jaw",
+    "08_Jaw_plate",
+    "09_Jaw_plate",
+    "17_Jaw_fastener",
+    "18_Jaw_fastener",
+    "19_Jaw_fastener",
+    "20_Jaw_fastener",
+    "13_Handle_hub",
+    "14_Crossbar",
+    "15_Handle_knob",
+    "16_Handle_knob"
+  ],
+  "design_frame": "X along rods and screw, Y along the crossbar, Z = base normal (measured from the face axes, not from the screen)",
+  "design_to_world": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "poses_design_mm": {
+    "01_Base": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "02_End_support": [
+      76.0,
+      0.0,
+      26.0
+    ],
+    "03_End_support": [
+      -76.0,
+      0.0,
+      26.0
+    ],
+    "04_Guide_rod": [
+      0.0,
+      24.0,
+      26.000000000000007
+    ],
+    "05_Guide_rod": [
+      0.0,
+      -24.0,
+      26.000000000000007
+    ],
+    "06_Sliding_jaw": [
+      36.0,
+      0.0,
+      25.92228876783
+    ],
+    "07_Sliding_jaw": [
+      -36.0,
+      0.0,
+      25.92228876783
+    ],
+    "08_Jaw_plate": [
+      36.0,
+      0.0,
+      51.0
+    ],
+    "09_Jaw_plate": [
+      -35.99999999999999,
+      0.0,
+      51.0
+    ],
+    "10_Lead_screw_simplified": [
+      0.0,
+      3.3392180727057e-15,
+      26.000000000000007
+    ],
+    "11_Thrust_collar": [
+      88.0,
+      9.20058300011e-16,
+      26.000000000000007
+    ],
+    "12_Thrust_collar": [
+      -88.0,
+      9.20058300011e-16,
+      26.000000000000007
+    ],
+    "13_Handle_hub": [
+      101.102695156029,
+      -6.1131962784253296e-06,
+      26.000032202974744
+    ],
+    "14_Crossbar": [
+      103.99999999999999,
+      0.0,
+      26.000000000000007
+    ],
+    "15_Handle_knob": [
+      103.99999999999999,
+      40.0,
+      26.000000000000007
+    ],
+    "16_Handle_knob": [
+      103.99999999999999,
+      -40.0,
+      26.000000000000007
+    ],
+    "17_Jaw_fastener": [
+      36.0,
+      18.0,
+      51.604651162791
+    ],
+    "18_Jaw_fastener": [
+      36.00000000000001,
+      -18.000000000000007,
+      51.604651162791
+    ],
+    "19_Jaw_fastener": [
+      -35.999999999999986,
+      18.0,
+      51.604651162791
+    ],
+    "20_Jaw_fastener": [
+      -35.999999999999986,
+      -18.000000000000007,
+      51.604651162791
+    ],
+    "21_Support_fastener": [
+      76.0,
+      34.00000000000001,
+      30.782608695652
+    ],
+    "22_Support_fastener": [
+      76.0,
+      -34.00000000000001,
+      30.782608695652
+    ],
+    "23_Support_fastener": [
+      -76.00000000000003,
+      34.00000000000001,
+      30.782608695652
+    ],
+    "24_Support_fastener": [
+      -76.00000000000003,
+      -34.00000000000001,
+      30.782608695652
+    ]
+  },
+  "mates": {
+    "02_End_support": [
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          1159.5,
+          0.0,
+          0.0,
+          -20.0
+        ],
+        "q_part": "01_Base",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          14918.9,
+          0.0,
+          0.0,
+          6.0
+        ],
+        "distance_mm": 0.0,
+        "why": "seat on the base top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      },
+      {
+        "type": "distance",
+        "p": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          2659.9,
+          8.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "01_Base",
+        "q": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          1008.0,
+          90.0,
+          0.0,
+          0.0
+        ],
+        "distance_mm": 6.0,
+        "why": "distance to the base end",
+        "align": "aligned",
+        "expected_signed_offset_mm": -6.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      },
+      {
+        "type": "distance",
+        "p": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          640.0,
+          0.0,
+          38.0,
+          0.0
+        ],
+        "q_part": "01_Base",
+        "q": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          2160.0,
+          0.0,
+          42.0,
+          0.0
+        ],
+        "distance_mm": 4.0,
+        "why": "symmetric lateral position",
+        "align": "aligned",
+        "expected_signed_offset_mm": -4.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "03_End_support": [
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          1159.5,
+          0.0,
+          0.0,
+          -20.0
+        ],
+        "q_part": "01_Base",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          14918.9,
+          0.0,
+          0.0,
+          6.0
+        ],
+        "distance_mm": 0.0,
+        "why": "seat on the base top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      },
+      {
+        "type": "distance",
+        "p": [
+          "plane",
+          -1.0,
+          0.0,
+          0.0,
+          2659.9,
+          -8.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "01_Base",
+        "q": [
+          "plane",
+          -1.0,
+          0.0,
+          0.0,
+          1008.0,
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "distance_mm": 6.0,
+        "why": "distance to the base end",
+        "align": "aligned",
+        "expected_signed_offset_mm": -6.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      },
+      {
+        "type": "distance",
+        "p": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          640.0,
+          0.0,
+          38.0,
+          0.0
+        ],
+        "q_part": "01_Base",
+        "q": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          2160.0,
+          0.0,
+          42.0,
+          0.0
+        ],
+        "distance_mm": 4.0,
+        "why": "symmetric lateral position",
+        "align": "aligned",
+        "expected_signed_offset_mm": -4.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "21_Support_fastener": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          3.0,
+          false,
+          0.0,
+          -0.0,
+          -4.78
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "cyl",
+          3.0,
+          true,
+          0.0,
+          34.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          50.3,
+          0.0,
+          -0.0,
+          15.22
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          1159.5,
+          0.0,
+          0.0,
+          20.0
+        ],
+        "distance_mm": 0.0,
+        "why": "head underside on the support top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "22_Support_fastener": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          3.0,
+          false,
+          0.0,
+          0.0,
+          -4.78
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "cyl",
+          3.0,
+          true,
+          0.0,
+          -34.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          50.3,
+          0.0,
+          0.0,
+          15.22
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          1159.5,
+          0.0,
+          0.0,
+          20.0
+        ],
+        "distance_mm": 0.0,
+        "why": "head underside on the support top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "23_Support_fastener": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          3.0,
+          false,
+          0.0,
+          -0.0,
+          -4.78
+        ],
+        "q_part": "03_End_support",
+        "q": [
+          "cyl",
+          3.0,
+          true,
+          -0.0,
+          34.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          50.3,
+          0.0,
+          -0.0,
+          15.22
+        ],
+        "q_part": "03_End_support",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          1159.5,
+          0.0,
+          0.0,
+          20.0
+        ],
+        "distance_mm": 0.0,
+        "why": "head underside on the support top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "24_Support_fastener": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          3.0,
+          false,
+          0.0,
+          0.0,
+          -4.78
+        ],
+        "q_part": "03_End_support",
+        "q": [
+          "cyl",
+          3.0,
+          true,
+          -0.0,
+          -34.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          50.3,
+          0.0,
+          0.0,
+          15.22
+        ],
+        "q_part": "03_End_support",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          1159.5,
+          0.0,
+          0.0,
+          20.0
+        ],
+        "distance_mm": 0.0,
+        "why": "head underside on the support top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "04_Guide_rod": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          6.0,
+          false,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "cyl",
+          6.0,
+          true,
+          0.0,
+          24.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          113.1,
+          84.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          2659.9,
+          8.0,
+          0.0,
+          0.0
+        ],
+        "distance_mm": 0.0,
+        "why": "rod end flush with the support outer face",
+        "align": "aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "05_Guide_rod": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          6.0,
+          false,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "cyl",
+          6.0,
+          true,
+          0.0,
+          -24.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          113.1,
+          84.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          2659.9,
+          8.0,
+          0.0,
+          0.0
+        ],
+        "distance_mm": 0.0,
+        "why": "rod end flush with the support outer face",
+        "align": "aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "10_Lead_screw_simplified": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          7.0,
+          false,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "cyl",
+          7.0,
+          true,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "distance",
+        "p": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          153.9,
+          98.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          2659.9,
+          8.0,
+          0.0,
+          0.0
+        ],
+        "distance_mm": 14.0,
+        "why": "screw end protrudes symmetrically",
+        "align": "aligned",
+        "expected_signed_offset_mm": 14.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "11_Thrust_collar": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          7.0,
+          true,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "10_Lead_screw_simplified",
+        "q": [
+          "cyl",
+          7.0,
+          false,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          -1.0,
+          0.0,
+          0.0,
+          298.5,
+          -4.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          2659.9,
+          8.0,
+          0.0,
+          0.0
+        ],
+        "distance_mm": 0.0,
+        "why": "collar inner face on the support outer face",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "12_Thrust_collar": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          7.0,
+          true,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "10_Lead_screw_simplified",
+        "q": [
+          "cyl",
+          7.0,
+          false,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          298.5,
+          4.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "03_End_support",
+        "q": [
+          "plane",
+          -1.0,
+          0.0,
+          0.0,
+          2659.9,
+          -8.0,
+          0.0,
+          0.0
+        ],
+        "distance_mm": 0.0,
+        "why": "collar inner face on the support outer face",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "06_Sliding_jaw": [
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          1872.0,
+          0.0,
+          0.0,
+          -19.92
+        ],
+        "q_part": "01_Base",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          14918.9,
+          0.0,
+          0.0,
+          6.0
+        ],
+        "distance_mm": 0.0,
+        "why": "bottom seated on the base top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      },
+      {
+        "type": "distance",
+        "p": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          1040.0,
+          0.0,
+          36.0,
+          0.08
+        ],
+        "q_part": "01_Base",
+        "q": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          2160.0,
+          0.0,
+          42.0,
+          0.0
+        ],
+        "distance_mm": 6.0,
+        "why": "symmetric lateral datum",
+        "align": "aligned",
+        "expected_signed_offset_mm": -6.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      },
+      {
+        "type": "distance",
+        "p": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          2499.9,
+          13.0,
+          0.0,
+          0.08
+        ],
+        "q_part": "02_End_support",
+        "q": [
+          "plane",
+          -1.0,
+          0.0,
+          0.0,
+          2659.9,
+          -8.0,
+          0.0,
+          0.0
+        ],
+        "distance_mm": 19.0,
+        "why": "jaw centre 36 mm from the base centre",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 19.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "07_Sliding_jaw": [
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          1872.0,
+          0.0,
+          0.0,
+          -19.92
+        ],
+        "q_part": "01_Base",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          14918.9,
+          0.0,
+          0.0,
+          6.0
+        ],
+        "distance_mm": 0.0,
+        "why": "bottom seated on the base top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      },
+      {
+        "type": "distance",
+        "p": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          1040.0,
+          0.0,
+          36.0,
+          0.08
+        ],
+        "q_part": "01_Base",
+        "q": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          2160.0,
+          0.0,
+          42.0,
+          0.0
+        ],
+        "distance_mm": 6.0,
+        "why": "symmetric lateral datum",
+        "align": "aligned",
+        "expected_signed_offset_mm": -6.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      },
+      {
+        "type": "distance",
+        "p": [
+          "plane",
+          -1.0,
+          0.0,
+          0.0,
+          2499.9,
+          -13.0,
+          0.0,
+          0.08
+        ],
+        "q_part": "03_End_support",
+        "q": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          2659.9,
+          8.0,
+          0.0,
+          0.0
+        ],
+        "distance_mm": 19.0,
+        "why": "jaw centre 36 mm from the base centre",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 19.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "08_Jaw_plate": [
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          1832.7,
+          0.0,
+          0.0,
+          -5.0
+        ],
+        "q_part": "06_Sliding_jaw",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          1832.7,
+          0.0,
+          0.0,
+          20.08
+        ],
+        "distance_mm": 0.0,
+        "why": "plate on the jaw top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      },
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          2.5,
+          true,
+          0.0,
+          18.0,
+          0.0
+        ],
+        "q_part": "06_Sliding_jaw",
+        "q": [
+          "cyl",
+          2.5,
+          true,
+          0.0,
+          18.0,
+          16.08
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      }
+    ],
+    "09_Jaw_plate": [
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          1832.7,
+          0.0,
+          0.0,
+          -5.0
+        ],
+        "q_part": "07_Sliding_jaw",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          1832.7,
+          0.0,
+          0.0,
+          20.08
+        ],
+        "distance_mm": 0.0,
+        "why": "plate on the jaw top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      },
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          2.5,
+          true,
+          0.0,
+          18.0,
+          0.0
+        ],
+        "q_part": "07_Sliding_jaw",
+        "q": [
+          "cyl",
+          2.5,
+          true,
+          0.0,
+          18.0,
+          16.08
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      }
+    ],
+    "17_Jaw_fastener": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          2.5,
+          false,
+          0.0,
+          0.0,
+          -4.6
+        ],
+        "q_part": "08_Jaw_plate",
+        "q": [
+          "cyl",
+          2.5,
+          true,
+          0.0,
+          18.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          44.0,
+          0.0,
+          0.0,
+          4.4
+        ],
+        "q_part": "08_Jaw_plate",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          1832.7,
+          0.0,
+          0.0,
+          5.0
+        ],
+        "distance_mm": 0.0,
+        "why": "head underside on the plate top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "18_Jaw_fastener": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          2.5,
+          false,
+          -0.0,
+          0.0,
+          -4.6
+        ],
+        "q_part": "08_Jaw_plate",
+        "q": [
+          "cyl",
+          2.5,
+          true,
+          0.0,
+          -18.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          44.0,
+          -0.0,
+          0.0,
+          4.4
+        ],
+        "q_part": "08_Jaw_plate",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          1832.7,
+          0.0,
+          0.0,
+          5.0
+        ],
+        "distance_mm": 0.0,
+        "why": "head underside on the plate top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "19_Jaw_fastener": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          2.5,
+          false,
+          0.0,
+          0.0,
+          -4.6
+        ],
+        "q_part": "09_Jaw_plate",
+        "q": [
+          "cyl",
+          2.5,
+          true,
+          0.0,
+          18.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          44.0,
+          0.0,
+          0.0,
+          4.4
+        ],
+        "q_part": "09_Jaw_plate",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          1832.7,
+          0.0,
+          0.0,
+          5.0
+        ],
+        "distance_mm": 0.0,
+        "why": "head underside on the plate top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "20_Jaw_fastener": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          2.5,
+          false,
+          0.0,
+          0.0,
+          -4.6
+        ],
+        "q_part": "09_Jaw_plate",
+        "q": [
+          "cyl",
+          2.5,
+          true,
+          0.0,
+          -18.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          0.0,
+          -1.0,
+          44.0,
+          0.0,
+          0.0,
+          4.4
+        ],
+        "q_part": "09_Jaw_plate",
+        "q": [
+          "plane",
+          0.0,
+          0.0,
+          1.0,
+          1832.7,
+          0.0,
+          0.0,
+          5.0
+        ],
+        "distance_mm": 0.0,
+        "why": "head underside on the plate top",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "13_Handle_hub": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          7.0,
+          true,
+          -6.1,
+          0.0,
+          -0.0
+        ],
+        "q_part": "10_Lead_screw_simplified",
+        "q": [
+          "cyl",
+          7.0,
+          false,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 3.4257795241197664e-22,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          -1.0,
+          0.0,
+          0.0,
+          153.9,
+          -3.1,
+          0.0,
+          -0.0
+        ],
+        "q_part": "10_Lead_screw_simplified",
+        "q": [
+          "plane",
+          1.0,
+          0.0,
+          0.0,
+          153.9,
+          98.0,
+          0.0,
+          0.0
+        ],
+        "distance_mm": 0.0,
+        "why": "screw end seated on the blind-bore bottom",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "14_Crossbar": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          4.0,
+          false,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "13_Handle_hub",
+        "q": [
+          "cyl",
+          4.0,
+          true,
+          2.88,
+          -0.0,
+          -0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "distance",
+        "p": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          50.3,
+          0.0,
+          35.0,
+          0.0
+        ],
+        "q_part": "01_Base",
+        "q": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          2160.0,
+          0.0,
+          42.0,
+          0.0
+        ],
+        "distance_mm": 7.0,
+        "why": "crossbar centred (symmetric about the base centre line)",
+        "align": "aligned",
+        "expected_signed_offset_mm": -7.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "15_Handle_knob": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          8.0,
+          false,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "14_Crossbar",
+        "q": [
+          "cyl",
+          4.0,
+          false,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          -1.0,
+          0.0,
+          201.1,
+          0.0,
+          -5.0,
+          0.0
+        ],
+        "q_part": "14_Crossbar",
+        "q": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          50.3,
+          0.0,
+          35.0,
+          0.0
+        ],
+        "distance_mm": 0.0,
+        "why": "knob end-to-end on the crossbar",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ],
+    "16_Handle_knob": [
+      {
+        "type": "concentric",
+        "p": [
+          "cyl",
+          8.0,
+          false,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q_part": "14_Crossbar",
+        "q": [
+          "cyl",
+          4.0,
+          false,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lock_rotation": true,
+        "planned_residual": {
+          "axis_offset_mm": 0.0,
+          "axis_parallel_error": 0.0
+        }
+      },
+      {
+        "type": "coincident",
+        "p": [
+          "plane",
+          0.0,
+          1.0,
+          0.0,
+          201.1,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "q_part": "14_Crossbar",
+        "q": [
+          "plane",
+          0.0,
+          -1.0,
+          0.0,
+          50.3,
+          0.0,
+          -35.0,
+          0.0
+        ],
+        "distance_mm": 0.0,
+        "why": "knob end-to-end on the crossbar",
+        "align": "anti_aligned",
+        "expected_signed_offset_mm": 0.0,
+        "planned_residual": {
+          "normals_parallel": true
+        }
+      }
+    ]
+  },
+  "derivation": {
+    "formulas": {
+      "support_centre_x": "rod half length 84.0 - support half thickness 8.0 = 76.0 (rod ends flush with the support outer faces)",
+      "support_centre_z": "base top 6.0 + support half height 20.0 = 26.0 (support bottom seated on the base top)",
+      "support_to_base_end_mm": "base end 90.0 - support outer face 84.0 = 6.0",
+      "support_to_base_side_mm": "base side 42.0 - support half width 38.0 = 4.0 (symmetric about the base centre line)",
+      "rod_y": "centres of the two support bores (r=6): [-24.0, 24.0]",
+      "screw_protrusion_mm": "screw half length 98.0 - support outer face 84.0 = 14.0 (symmetric)",
+      "collar_centre_x": "support outer face 84.0 + half collar thickness 4.0 = 88.0",
+      "jaw_centre_z": "base top 6.0 - jaw bottom -19.92228876783 = 25.92228876783",
+      "jaw_to_support_gap_mm": "support inner face 68.0 - jaw outer face 49.0 = 19.0",
+      "jaw_to_base_side_mm": "base side 42.0 - jaw half width 36.0 = 6.0",
+      "jaw_bore_axis_z_vs_rod_axis_z": "jaw bore axis 26.0000 vs rod axis 26.0000: delta -0.00000 mm",
+      "plate_centre_z": "jaw top 46.0 + half plate thickness 5.0 = 51.0",
+      "jaw_fastener_fit": "shank 18.00 = plate 10.00 + blind hole depth 8.00",
+      "support_fastener": "head underside on support top 46.0; shank end at 6.000 (base top 6.0)",
+      "hub_x": "screw end 98.0 - hub bore bottom -3.1026951560290006 = 101.102695156029",
+      "crossbar_x": "hub x 101.102695156029 + cross-bore axis x 2.8973048439710003 = 104.0",
+      "crossbar_end_to_base_side_mm": "base side 42.0 - crossbar half length 35.0 = 7.0 (centred)",
+      "jaw_fastener_y": "plate / jaw hole pattern y = [-17.999999999999996, 17.999999999999996]",
+      "axis_offsets_absorbed_by_concentric_mates_mm": {
+        "13_Handle_hub": 3.2778083395504766e-05
+      }
+    },
+    "base": {
+      "top_z": 6.0,
+      "end_x": 90.0,
+      "side_y": 42.0
+    }
+  },
+  "validation": {
+    "max_pairwise_intersection_mm3": 0.0,
+    "pairs": [
+      {
+        "a": "01_Base",
+        "b": "02_End_support",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "01_Base",
+        "b": "03_End_support",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "01_Base",
+        "b": "21_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "01_Base",
+        "b": "22_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "01_Base",
+        "b": "23_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "01_Base",
+        "b": "24_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "01_Base",
+        "b": "04_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 14.000000000000007
+      },
+      {
+        "a": "01_Base",
+        "b": "05_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 14.000000000000007
+      },
+      {
+        "a": "01_Base",
+        "b": "10_Lead_screw_simplified",
+        "intersection_mm3": 0.0,
+        "distance_mm": 13.000000000000007
+      },
+      {
+        "a": "01_Base",
+        "b": "11_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 8.000000000000007
+      },
+      {
+        "a": "01_Base",
+        "b": "12_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 8.000000000000007
+      },
+      {
+        "a": "01_Base",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "01_Base",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "01_Base",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 40.0
+      },
+      {
+        "a": "01_Base",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 40.0
+      },
+      {
+        "a": "01_Base",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 32.000000000001
+      },
+      {
+        "a": "01_Base",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 32.000000000001
+      },
+      {
+        "a": "01_Base",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 32.000000000001
+      },
+      {
+        "a": "01_Base",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 32.000000000001
+      },
+      {
+        "a": "01_Base",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 5.385164807134511
+      },
+      {
+        "a": "01_Base",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 20.413111231467415
+      },
+      {
+        "a": "01_Base",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 16.41311123146741
+      },
+      {
+        "a": "01_Base",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 16.41311123146741
+      },
+      {
+        "a": "02_End_support",
+        "b": "03_End_support",
+        "intersection_mm3": 0.0,
+        "distance_mm": 136.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "21_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "22_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "23_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 139.00000000000003
+      },
+      {
+        "a": "02_End_support",
+        "b": "24_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 139.00000000000003
+      },
+      {
+        "a": "02_End_support",
+        "b": "04_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "05_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "10_Lead_screw_simplified",
+        "intersection_mm3": 0.0,
+        "distance_mm": 3.552713678800501e-15
+      },
+      {
+        "a": "02_End_support",
+        "b": "11_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "12_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 152.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 19.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 91.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 19.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 91.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 29.261749776799064
+      },
+      {
+        "a": "02_End_support",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 29.261749776799057
+      },
+      {
+        "a": "02_End_support",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 100.00124999218758
+      },
+      {
+        "a": "02_End_support",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 100.00124999218758
+      },
+      {
+        "a": "02_End_support",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 8.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 16.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 12.0
+      },
+      {
+        "a": "02_End_support",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 12.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "21_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 139.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "22_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 139.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "23_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "24_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "04_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "05_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "10_Lead_screw_simplified",
+        "intersection_mm3": 0.0,
+        "distance_mm": 3.552713678800501e-15
+      },
+      {
+        "a": "03_End_support",
+        "b": "11_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 152.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "12_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 91.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 19.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 91.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 19.000000000000007
+      },
+      {
+        "a": "03_End_support",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 100.0012499921876
+      },
+      {
+        "a": "03_End_support",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 100.0012499921876
+      },
+      {
+        "a": "03_End_support",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 29.261749776799082
+      },
+      {
+        "a": "03_End_support",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 29.261749776799082
+      },
+      {
+        "a": "03_End_support",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 160.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 168.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 164.0
+      },
+      {
+        "a": "03_End_support",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 164.0
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "22_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 58.0
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "23_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 142.00000000000003
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "24_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 156.5172663719892
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "04_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.0
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "05_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 49.0
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "10_Lead_screw_simplified",
+        "intersection_mm3": 0.0,
+        "distance_mm": 23.999999999999996
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "11_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 20.40939982143925
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "12_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 157.35582320583046
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 22.0
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 94.0
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 22.0
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 94.0
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 34.113119900055395
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 56.42479349114969
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 103.81062269918665
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 114.14060165363664
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 21.83948469674865
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 21.0
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 17.024984394500787
+      },
+      {
+        "a": "21_Support_fastener",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 68.84010022264724
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "23_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 156.5172663719892
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "24_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 142.00000000000003
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "04_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 49.0
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "05_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.0000000000000266
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "10_Lead_screw_simplified",
+        "intersection_mm3": 0.0,
+        "distance_mm": 24.000000000000004
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "11_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 20.409399821439255
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "12_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 157.35582320583046
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 22.0
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 94.0
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 22.0
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 94.0
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 56.42479349114969
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 34.1131199000554
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 114.14060165363664
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 103.81062269918665
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 21.839484696748443
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 21.0
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 68.84010022264724
+      },
+      {
+        "a": "22_Support_fastener",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 17.024984394500787
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "24_Support_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 58.0
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "04_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.0
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "05_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 49.0
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "10_Lead_screw_simplified",
+        "intersection_mm3": 0.0,
+        "distance_mm": 23.999999999999996
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "11_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 157.3558232058305
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "12_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 20.409399821439234
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 94.00000000000003
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 22.00000000000003
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 94.00000000000003
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 22.000000000000036
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 103.81062269918672
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 114.1406016536367
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 34.113119900055445
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 56.42479349114972
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 164.78293061069084
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 172.13914953808538
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 168.1420368218797
+      },
+      {
+        "a": "23_Support_fastener",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 181.3796303738411
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "04_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 49.0
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "05_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.0
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "10_Lead_screw_simplified",
+        "intersection_mm3": 0.0,
+        "distance_mm": 24.000000000000018
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "11_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 157.3558232058305
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "12_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 20.409399821439244
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 94.00000000000003
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 22.00000000000003
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 94.00000000000003
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 22.000000000000036
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 114.1406016536367
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 103.81062269918672
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 56.42479349114972
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 34.11311990005544
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 164.7829306106908
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 172.13914953808538
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 181.3796303738411
+      },
+      {
+        "a": "24_Support_fastener",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 168.1420368218797
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "05_Guide_rod",
+        "intersection_mm3": 0.0,
+        "distance_mm": 36.0
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "10_Lead_screw_simplified",
+        "intersection_mm3": 0.0,
+        "distance_mm": 10.999999999999996
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "11_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 5.999999999999998
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "12_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 5.999999999999998
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.3500311979441904e-13
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.3500311979441904e-13
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 13.999999999999993
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 13.999999999999993
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 6.500000000000956
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 35.28256290493631
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 6.500000000000956
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 35.28256290493631
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 8.54400374531763
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 16.0
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 13.0
+      },
+      {
+        "a": "04_Guide_rod",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 54.3415126767741
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "10_Lead_screw_simplified",
+        "intersection_mm3": 0.0,
+        "distance_mm": 11.000000000000004
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "11_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 6.0000000000000036
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "12_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 6.0000000000000036
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.3500311979441904e-13
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.3500311979441904e-13
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 13.999999999999993
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 13.999999999999993
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 35.28256290493631
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 6.500000000000956
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 35.28256290493631
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 6.500000000000956
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 8.544003745317532
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 16.0
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 54.3415126767741
+      },
+      {
+        "a": "05_Guide_rod",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 13.0
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "11_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 2.6645352591003757e-15
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "12_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 2.6645352591003757e-15
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.3504985793665164e-13
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.3504985793665164e-13
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 12.999999999999993
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 12.999999999999993
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 12.602295783913267
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 12.60229578391327
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 12.602295783913267
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 12.60229578391327
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 2.0
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 27.999999999999996
+      },
+      {
+        "a": "10_Lead_screw_simplified",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 28.000000000000004
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "12_Thrust_collar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 168.0
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 35.0
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 107.0
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 35.90264614203248
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 107.29864864013899
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 46.47254870092859
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 46.47254870092859
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 117.74256284026289
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 117.74256284026289
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 8.0
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 23.345235059857504
+      },
+      {
+        "a": "11_Thrust_collar",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 23.345235059857508
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "06_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 107.0
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 35.0
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 107.29864864013899
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 35.90264614203249
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 117.7425628402629
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 117.7425628402629
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 46.47254870092862
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 46.47254870092861
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 176.0
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 184.0
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 181.46349495146399
+      },
+      {
+        "a": "12_Thrust_collar",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 181.46349495146399
+      },
+      {
+        "a": "06_Sliding_jaw",
+        "b": "07_Sliding_jaw",
+        "intersection_mm3": 0.0,
+        "distance_mm": 46.0
+      },
+      {
+        "a": "06_Sliding_jaw",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "06_Sliding_jaw",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 45.99999999999999
+      },
+      {
+        "a": "06_Sliding_jaw",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "06_Sliding_jaw",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 7.105427357601002e-15
+      },
+      {
+        "a": "06_Sliding_jaw",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 55.409836671840125
+      },
+      {
+        "a": "06_Sliding_jaw",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 55.409836671840125
+      },
+      {
+        "a": "06_Sliding_jaw",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 43.0
+      },
+      {
+        "a": "06_Sliding_jaw",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 51.0
+      },
+      {
+        "a": "06_Sliding_jaw",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 47.0
+      },
+      {
+        "a": "06_Sliding_jaw",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 47.0
+      },
+      {
+        "a": "07_Sliding_jaw",
+        "b": "08_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 46.0
+      },
+      {
+        "a": "07_Sliding_jaw",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 7.105427357601002e-15
+      },
+      {
+        "a": "07_Sliding_jaw",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 55.40983667184014
+      },
+      {
+        "a": "07_Sliding_jaw",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 55.40983667184014
+      },
+      {
+        "a": "07_Sliding_jaw",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.4210854715202004e-14
+      },
+      {
+        "a": "07_Sliding_jaw",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.4210854715202004e-14
+      },
+      {
+        "a": "07_Sliding_jaw",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 115.0
+      },
+      {
+        "a": "07_Sliding_jaw",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 123.0
+      },
+      {
+        "a": "07_Sliding_jaw",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 119.0
+      },
+      {
+        "a": "07_Sliding_jaw",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 119.0
+      },
+      {
+        "a": "08_Jaw_plate",
+        "b": "09_Jaw_plate",
+        "intersection_mm3": 0.0,
+        "distance_mm": 45.99999999999999
+      },
+      {
+        "a": "08_Jaw_plate",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "08_Jaw_plate",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "08_Jaw_plate",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 54.499999999999986
+      },
+      {
+        "a": "08_Jaw_plate",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 54.499999999999986
+      },
+      {
+        "a": "08_Jaw_plate",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 43.289721643826724
+      },
+      {
+        "a": "08_Jaw_plate",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 54.523499553598114
+      },
+      {
+        "a": "08_Jaw_plate",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 50.52349955359813
+      },
+      {
+        "a": "08_Jaw_plate",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 50.52349955359813
+      },
+      {
+        "a": "09_Jaw_plate",
+        "b": "17_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 54.49999999999999
+      },
+      {
+        "a": "09_Jaw_plate",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 54.49999999999999
+      },
+      {
+        "a": "09_Jaw_plate",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "09_Jaw_plate",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "09_Jaw_plate",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 115.10864433221339
+      },
+      {
+        "a": "09_Jaw_plate",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 124.56515857727551
+      },
+      {
+        "a": "09_Jaw_plate",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 120.5651585772755
+      },
+      {
+        "a": "09_Jaw_plate",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 120.5651585772755
+      },
+      {
+        "a": "17_Jaw_fastener",
+        "b": "18_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 27.0
+      },
+      {
+        "a": "17_Jaw_fastener",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 62.999999999999986
+      },
+      {
+        "a": "17_Jaw_fastener",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 71.4984471899924
+      },
+      {
+        "a": "17_Jaw_fastener",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 53.896948597932735
+      },
+      {
+        "a": "17_Jaw_fastener",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 62.59016443890211
+      },
+      {
+        "a": "17_Jaw_fastener",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 60.90995688804636
+      },
+      {
+        "a": "17_Jaw_fastener",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 78.36892581209166
+      },
+      {
+        "a": "18_Jaw_fastener",
+        "b": "19_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 71.4984471899924
+      },
+      {
+        "a": "18_Jaw_fastener",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 62.999999999999986
+      },
+      {
+        "a": "18_Jaw_fastener",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 53.896948597932735
+      },
+      {
+        "a": "18_Jaw_fastener",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 62.5901644389021
+      },
+      {
+        "a": "18_Jaw_fastener",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 78.36892581209165
+      },
+      {
+        "a": "18_Jaw_fastener",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 60.90995688804636
+      },
+      {
+        "a": "19_Jaw_fastener",
+        "b": "20_Jaw_fastener",
+        "intersection_mm3": 0.0,
+        "distance_mm": 27.0
+      },
+      {
+        "a": "19_Jaw_fastener",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 125.09167004623444
+      },
+      {
+        "a": "19_Jaw_fastener",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 134.0226430698964
+      },
+      {
+        "a": "19_Jaw_fastener",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 131.10849696427428
+      },
+      {
+        "a": "19_Jaw_fastener",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 140.22726143692574
+      },
+      {
+        "a": "20_Jaw_fastener",
+        "b": "13_Handle_hub",
+        "intersection_mm3": 0.0,
+        "distance_mm": 125.09167004623444
+      },
+      {
+        "a": "20_Jaw_fastener",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 134.0226430698964
+      },
+      {
+        "a": "20_Jaw_fastener",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 140.22726143692574
+      },
+      {
+        "a": "20_Jaw_fastener",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 131.10849696427428
+      },
+      {
+        "a": "13_Handle_hub",
+        "b": "14_Crossbar",
+        "intersection_mm3": 0.0,
+        "distance_mm": 1.7763568394002505e-15
+      },
+      {
+        "a": "13_Handle_hub",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 20.000000000000277
+      },
+      {
+        "a": "13_Handle_hub",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 20.000000000000004
+      },
+      {
+        "a": "14_Crossbar",
+        "b": "15_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "14_Crossbar",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 0.0
+      },
+      {
+        "a": "15_Handle_knob",
+        "b": "16_Handle_knob",
+        "intersection_mm3": 0.0,
+        "distance_mm": 70.0
+      }
+    ],
+    "plan_self_consistency_failures": [],
+    "contact_pairs": [
+      "01_Base | 02_End_support",
+      "01_Base | 03_End_support",
+      "01_Base | 21_Support_fastener",
+      "01_Base | 22_Support_fastener",
+      "01_Base | 23_Support_fastener",
+      "01_Base | 24_Support_fastener",
+      "01_Base | 06_Sliding_jaw",
+      "01_Base | 07_Sliding_jaw",
+      "02_End_support | 21_Support_fastener",
+      "02_End_support | 22_Support_fastener",
+      "02_End_support | 04_Guide_rod",
+      "02_End_support | 05_Guide_rod",
+      "02_End_support | 10_Lead_screw_simplified",
+      "02_End_support | 11_Thrust_collar",
+      "03_End_support | 23_Support_fastener",
+      "03_End_support | 24_Support_fastener",
+      "03_End_support | 04_Guide_rod",
+      "03_End_support | 05_Guide_rod",
+      "03_End_support | 10_Lead_screw_simplified",
+      "03_End_support | 12_Thrust_collar",
+      "04_Guide_rod | 06_Sliding_jaw",
+      "04_Guide_rod | 07_Sliding_jaw",
+      "05_Guide_rod | 06_Sliding_jaw",
+      "05_Guide_rod | 07_Sliding_jaw",
+      "10_Lead_screw_simplified | 11_Thrust_collar",
+      "10_Lead_screw_simplified | 12_Thrust_collar",
+      "10_Lead_screw_simplified | 06_Sliding_jaw",
+      "10_Lead_screw_simplified | 07_Sliding_jaw",
+      "10_Lead_screw_simplified | 13_Handle_hub",
+      "11_Thrust_collar | 13_Handle_hub",
+      "06_Sliding_jaw | 08_Jaw_plate",
+      "06_Sliding_jaw | 17_Jaw_fastener",
+      "06_Sliding_jaw | 18_Jaw_fastener",
+      "07_Sliding_jaw | 09_Jaw_plate",
+      "07_Sliding_jaw | 19_Jaw_fastener",
+      "07_Sliding_jaw | 20_Jaw_fastener",
+      "08_Jaw_plate | 17_Jaw_fastener",
+      "08_Jaw_plate | 18_Jaw_fastener",
+      "09_Jaw_plate | 19_Jaw_fastener",
+      "09_Jaw_plate | 20_Jaw_fastener",
+      "13_Handle_hub | 14_Crossbar",
+      "14_Crossbar | 15_Handle_knob",
+      "14_Crossbar | 16_Handle_knob"
+    ]
+  },
+  "note": "Derived from Native_Parts inventory only; Reference/verification.json and the Vise*.step files were not opened."
+}

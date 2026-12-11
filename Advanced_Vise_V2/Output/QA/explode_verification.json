@@ -1,0 +1,85 @@
+{
+  "view_name": "Automatic_Service_Exploded",
+  "native_view_persists_after_reopen": true,
+  "view_names_after_reopen": [
+    "Automatic_Service_Exploded"
+  ],
+  "explode_steps_created": 13,
+  "steps_all_created_without_api_error": true,
+  "steps_all_readback_ok": true,
+  "steps_after_reopen": 13,
+  "default_steps_removed_before_planned_steps": [
+    "Chain1"
+  ],
+  "components_covered": true,
+  "components_total": 24,
+  "base_stationary": "01_Base",
+  "base_moved": false,
+  "clearance_mm": 10.0,
+  "swept_path_collisions": 0,
+  "endpoint_intersections": 0,
+  "baseline_vs_collapsed_transforms": {
+    "max_position_diff_mm": 0.0,
+    "max_rotation_matrix_diff": 0.0,
+    "ok": true,
+    "exploded_flag": false,
+    "tolerance_mm": 0.01
+  },
+  "after_reopen_max_position_diff_mm": 0.0,
+  "mates_after_explode_reopen": 50,
+  "fixed_components": [
+    "01_Base-1"
+  ],
+  "not_fully_constrained_after_explode_reopen": [],
+  "auto_space": {
+    "api_flag_AutoSpaceComponentsOnDrag_set_true_on_steps": [
+      0,
+      4,
+      5,
+      7,
+      11,
+      12
+    ],
+    "note": "set on the multi-component steps (parallel groups at one distance, read back with 0.0000 mm error). No step contains 3+ components in series on one line, so spacing was NOT derived from auto-space; distances are the planner's. The effect of the flag itself is not separately observable."
+  },
+  "explode_lines": {
+    "native_explode_line_sketch_opened": true,
+    "lines": 23,
+    "method": "ISketchManager.InsertExplodeLineSketch + CreateLine (native 3D explode sketch). The 'Smart Explode Lines...' PropertyManager was NOT driven."
+  },
+  "animation": {
+    "method": "ConfigurationManager context menu 'Animate collapse' / 'Animate explode' (no API exists); the native Animation Controller opened (4.00 s) in the recording",
+    "evidence": [
+      "Screenshots/anim_collapse_menu.png",
+      "Screenshots/anim_collapse_menu_playing.png",
+      "Screenshots/anim_explode_menu.png",
+      "Screenshots/anim_explode_menu_playing.png",
+      "OBS/assembly.mp4 ~t=280-320 s"
+    ],
+    "api_readback": {
+      "Animate collapse": {
+        "exploded_before": true,
+        "exploded_after": false,
+        "seconds_observed": 12.1
+      },
+      "Animate explode": {
+        "exploded_before": false,
+        "exploded_after": false,
+        "seconds_observed": 12.1
+      }
+    },
+    "limitation": "IModelDoc2.IsExploded is not a reliable read-back after the animation (reported False after 'Animate explode'); proof is the screenshot/video, not an API flag."
+  },
+  "explode_step_editor_screenshot": "Screenshots/explode_step_editor.png (captured after the run, outside the recording; cancelled, file unmodified)",
+  "gates": {
+    "native_view_and_steps": true,
+    "coverage_24": true,
+    "persistence": true,
+    "transforms_restored_within_0.01mm": true,
+    "no_endpoint_clash": true,
+    "mates_and_definition_preserved": true,
+    "explode_lines_native": true,
+    "animation_native_ui_driven": true,
+    "auto_space_on_collinear_groups": "not applicable (no eligible collinear series group); flag set on multi-component steps"
+  }
+}

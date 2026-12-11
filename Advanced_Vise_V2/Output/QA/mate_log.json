@@ -1,0 +1,2427 @@
+{
+  "mates": [
+    {
+      "part": "02_End_support",
+      "mate_index": 0,
+      "type": "coincident",
+      "q_part": "01_Base",
+      "intent": "seat on the base top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        1159.5,
+        0.0,
+        0.0,
+        -20.0
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        14918.9,
+        0.0,
+        0.0,
+        6.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 3.552713678800501e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "02_End_support",
+      "mate_index": 1,
+      "type": "distance",
+      "q_part": "01_Base",
+      "intent": "distance to the base end",
+      "p_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        2659.9,
+        8.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        1008.0,
+        90.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 0,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -6.0,
+        "expected_mm": -6.0,
+        "relation": "aligned",
+        "expected_relation": "aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "02_End_support",
+      "mate_index": 2,
+      "type": "distance",
+      "q_part": "01_Base",
+      "intent": "symmetric lateral position",
+      "p_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        640.0,
+        0.0,
+        38.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        2160.0,
+        0.0,
+        42.0,
+        0.0
+      ],
+      "align_enum": 0,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -4.0,
+        "expected_mm": -4.0,
+        "relation": "aligned",
+        "expected_relation": "aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "03_End_support",
+      "mate_index": 0,
+      "type": "coincident",
+      "q_part": "01_Base",
+      "intent": "seat on the base top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        1159.5,
+        0.0,
+        0.0,
+        -20.0
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        14918.9,
+        0.0,
+        0.0,
+        6.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 3.552713678800501e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "03_End_support",
+      "mate_index": 1,
+      "type": "distance",
+      "q_part": "01_Base",
+      "intent": "distance to the base end",
+      "p_face": [
+        "plane",
+        -1.0,
+        0.0,
+        0.0,
+        2659.9,
+        -8.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        -1.0,
+        0.0,
+        0.0,
+        1008.0,
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 0,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -6.0,
+        "expected_mm": -6.0,
+        "relation": "aligned",
+        "expected_relation": "aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "03_End_support",
+      "mate_index": 2,
+      "type": "distance",
+      "q_part": "01_Base",
+      "intent": "symmetric lateral position",
+      "p_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        640.0,
+        0.0,
+        38.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        2160.0,
+        0.0,
+        42.0,
+        0.0
+      ],
+      "align_enum": 0,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -4.0,
+        "expected_mm": -4.0,
+        "relation": "aligned",
+        "expected_relation": "aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "21_Support_fastener",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "02_End_support",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        3.0,
+        false,
+        0.0,
+        -0.0,
+        -4.78
+      ],
+      "q_face": [
+        "cyl",
+        3.0,
+        true,
+        0.0,
+        34.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "21_Support_fastener",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "02_End_support",
+      "intent": "head underside on the support top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        50.3,
+        0.0,
+        -0.0,
+        15.22
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        1159.5,
+        0.0,
+        0.0,
+        20.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 7.105427357601002e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "22_Support_fastener",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "02_End_support",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        3.0,
+        false,
+        0.0,
+        0.0,
+        -4.78
+      ],
+      "q_face": [
+        "cyl",
+        3.0,
+        true,
+        0.0,
+        -34.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "22_Support_fastener",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "02_End_support",
+      "intent": "head underside on the support top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        50.3,
+        0.0,
+        0.0,
+        15.22
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        1159.5,
+        0.0,
+        0.0,
+        20.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 7.105427357601002e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "23_Support_fastener",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "03_End_support",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        3.0,
+        false,
+        0.0,
+        -0.0,
+        -4.78
+      ],
+      "q_face": [
+        "cyl",
+        3.0,
+        true,
+        -0.0,
+        34.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "23_Support_fastener",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "03_End_support",
+      "intent": "head underside on the support top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        50.3,
+        0.0,
+        -0.0,
+        15.22
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        1159.5,
+        0.0,
+        0.0,
+        20.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 7.105427357601002e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "24_Support_fastener",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "03_End_support",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        3.0,
+        false,
+        0.0,
+        0.0,
+        -4.78
+      ],
+      "q_face": [
+        "cyl",
+        3.0,
+        true,
+        -0.0,
+        -34.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "24_Support_fastener",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "03_End_support",
+      "intent": "head underside on the support top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        50.3,
+        0.0,
+        0.0,
+        15.22
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        1159.5,
+        0.0,
+        0.0,
+        20.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 7.105427357601002e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "04_Guide_rod",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "02_End_support",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        6.0,
+        false,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "cyl",
+        6.0,
+        true,
+        0.0,
+        24.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "04_Guide_rod",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "02_End_support",
+      "intent": "rod end flush with the support outer face",
+      "p_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        113.1,
+        84.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        2659.9,
+        8.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 0,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -1.4210854715202004e-14,
+        "expected_mm": 0.0,
+        "relation": "aligned",
+        "expected_relation": "aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "05_Guide_rod",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "02_End_support",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        6.0,
+        false,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "cyl",
+        6.0,
+        true,
+        0.0,
+        -24.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "05_Guide_rod",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "02_End_support",
+      "intent": "rod end flush with the support outer face",
+      "p_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        113.1,
+        84.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        2659.9,
+        8.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 0,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -1.4210854715202004e-14,
+        "expected_mm": 0.0,
+        "relation": "aligned",
+        "expected_relation": "aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "10_Lead_screw_simplified",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "02_End_support",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        7.0,
+        false,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "cyl",
+        7.0,
+        true,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "10_Lead_screw_simplified",
+      "mate_index": 1,
+      "type": "distance",
+      "q_part": "02_End_support",
+      "intent": "screw end protrudes symmetrically",
+      "p_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        153.9,
+        98.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        2659.9,
+        8.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 0,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "flipped": true,
+      "readback": {
+        "signed_offset_mm": 14.0,
+        "expected_mm": 14.0,
+        "relation": "aligned",
+        "expected_relation": "aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "11_Thrust_collar",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "10_Lead_screw_simplified",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        7.0,
+        true,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "cyl",
+        7.0,
+        false,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "11_Thrust_collar",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "02_End_support",
+      "intent": "collar inner face on the support outer face",
+      "p_face": [
+        "plane",
+        -1.0,
+        0.0,
+        0.0,
+        298.5,
+        -4.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        2659.9,
+        8.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 0.0,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "12_Thrust_collar",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "10_Lead_screw_simplified",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        7.0,
+        true,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "cyl",
+        7.0,
+        false,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "12_Thrust_collar",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "03_End_support",
+      "intent": "collar inner face on the support outer face",
+      "p_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        298.5,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        -1.0,
+        0.0,
+        0.0,
+        2659.9,
+        -8.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 0.0,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "06_Sliding_jaw",
+      "mate_index": 0,
+      "type": "coincident",
+      "q_part": "01_Base",
+      "intent": "bottom seated on the base top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        1872.0,
+        0.0,
+        0.0,
+        -19.92
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        14918.9,
+        0.0,
+        0.0,
+        6.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 3.552713678800501e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "06_Sliding_jaw",
+      "mate_index": 1,
+      "type": "distance",
+      "q_part": "01_Base",
+      "intent": "symmetric lateral datum",
+      "p_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        1040.0,
+        0.0,
+        36.0,
+        0.08
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        2160.0,
+        0.0,
+        42.0,
+        0.0
+      ],
+      "align_enum": 0,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -6.0,
+        "expected_mm": -6.0,
+        "relation": "aligned",
+        "expected_relation": "aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "06_Sliding_jaw",
+      "mate_index": 2,
+      "type": "distance",
+      "q_part": "02_End_support",
+      "intent": "jaw centre 36 mm from the base centre",
+      "p_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        2499.9,
+        13.0,
+        0.0,
+        0.08
+      ],
+      "q_face": [
+        "plane",
+        -1.0,
+        0.0,
+        0.0,
+        2659.9,
+        -8.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 19.0,
+        "expected_mm": 19.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "07_Sliding_jaw",
+      "mate_index": 0,
+      "type": "coincident",
+      "q_part": "01_Base",
+      "intent": "bottom seated on the base top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        1872.0,
+        0.0,
+        0.0,
+        -19.92
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        14918.9,
+        0.0,
+        0.0,
+        6.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 3.552713678800501e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "07_Sliding_jaw",
+      "mate_index": 1,
+      "type": "distance",
+      "q_part": "01_Base",
+      "intent": "symmetric lateral datum",
+      "p_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        1040.0,
+        0.0,
+        36.0,
+        0.08
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        2160.0,
+        0.0,
+        42.0,
+        0.0
+      ],
+      "align_enum": 0,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -6.0,
+        "expected_mm": -6.0,
+        "relation": "aligned",
+        "expected_relation": "aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "07_Sliding_jaw",
+      "mate_index": 2,
+      "type": "distance",
+      "q_part": "03_End_support",
+      "intent": "jaw centre 36 mm from the base centre",
+      "p_face": [
+        "plane",
+        -1.0,
+        0.0,
+        0.0,
+        2499.9,
+        -13.0,
+        0.0,
+        0.08
+      ],
+      "q_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        2659.9,
+        8.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 19.0,
+        "expected_mm": 19.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "08_Jaw_plate",
+      "mate_index": 0,
+      "type": "coincident",
+      "q_part": "06_Sliding_jaw",
+      "intent": "plate on the jaw top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        1832.7,
+        0.0,
+        0.0,
+        -5.0
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        1832.7,
+        0.0,
+        0.0,
+        20.08
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 7.105427357601002e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "08_Jaw_plate",
+      "mate_index": 1,
+      "type": "concentric",
+      "q_part": "06_Sliding_jaw",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        2.5,
+        true,
+        0.0,
+        18.0,
+        0.0
+      ],
+      "q_face": [
+        "cyl",
+        2.5,
+        true,
+        0.0,
+        18.0,
+        16.08
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "09_Jaw_plate",
+      "mate_index": 0,
+      "type": "coincident",
+      "q_part": "07_Sliding_jaw",
+      "intent": "plate on the jaw top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        1832.7,
+        0.0,
+        0.0,
+        -5.0
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        1832.7,
+        0.0,
+        0.0,
+        20.08
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 7.105427357601002e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "09_Jaw_plate",
+      "mate_index": 1,
+      "type": "concentric",
+      "q_part": "07_Sliding_jaw",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        2.5,
+        true,
+        0.0,
+        18.0,
+        0.0
+      ],
+      "q_face": [
+        "cyl",
+        2.5,
+        true,
+        0.0,
+        18.0,
+        16.08
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "17_Jaw_fastener",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "08_Jaw_plate",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        2.5,
+        false,
+        0.0,
+        0.0,
+        -4.6
+      ],
+      "q_face": [
+        "cyl",
+        2.5,
+        true,
+        0.0,
+        18.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "17_Jaw_fastener",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "08_Jaw_plate",
+      "intent": "head underside on the plate top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        44.0,
+        0.0,
+        0.0,
+        4.4
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        1832.7,
+        0.0,
+        0.0,
+        5.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -7.105427357601002e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "18_Jaw_fastener",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "08_Jaw_plate",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        2.5,
+        false,
+        -0.0,
+        0.0,
+        -4.6
+      ],
+      "q_face": [
+        "cyl",
+        2.5,
+        true,
+        0.0,
+        -18.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "18_Jaw_fastener",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "08_Jaw_plate",
+      "intent": "head underside on the plate top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        44.0,
+        -0.0,
+        0.0,
+        4.4
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        1832.7,
+        0.0,
+        0.0,
+        5.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -7.105427357601002e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "19_Jaw_fastener",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "09_Jaw_plate",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        2.5,
+        false,
+        0.0,
+        0.0,
+        -4.6
+      ],
+      "q_face": [
+        "cyl",
+        2.5,
+        true,
+        0.0,
+        18.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "19_Jaw_fastener",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "09_Jaw_plate",
+      "intent": "head underside on the plate top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        44.0,
+        0.0,
+        0.0,
+        4.4
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        1832.7,
+        0.0,
+        0.0,
+        5.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -7.105427357601002e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "20_Jaw_fastener",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "09_Jaw_plate",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        2.5,
+        false,
+        0.0,
+        0.0,
+        -4.6
+      ],
+      "q_face": [
+        "cyl",
+        2.5,
+        true,
+        0.0,
+        -18.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "20_Jaw_fastener",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "09_Jaw_plate",
+      "intent": "head underside on the plate top",
+      "p_face": [
+        "plane",
+        0.0,
+        0.0,
+        -1.0,
+        44.0,
+        0.0,
+        0.0,
+        4.4
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        0.0,
+        1.0,
+        1832.7,
+        0.0,
+        0.0,
+        5.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -7.105427357601002e-15,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "13_Handle_hub",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "10_Lead_screw_simplified",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        7.0,
+        true,
+        -6.1,
+        0.0,
+        -0.0
+      ],
+      "q_face": [
+        "cyl",
+        7.0,
+        false,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 5.044549948423237e-22,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "13_Handle_hub",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "10_Lead_screw_simplified",
+      "intent": "screw end seated on the blind-bore bottom",
+      "p_face": [
+        "plane",
+        -1.0,
+        0.0,
+        0.0,
+        153.9,
+        -3.1,
+        0.0,
+        -0.0
+      ],
+      "q_face": [
+        "plane",
+        1.0,
+        0.0,
+        0.0,
+        153.9,
+        98.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 0.0,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "14_Crossbar",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "13_Handle_hub",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        4.0,
+        false,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "cyl",
+        4.0,
+        true,
+        2.88,
+        -0.0,
+        -0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "14_Crossbar",
+      "mate_index": 1,
+      "type": "distance",
+      "q_part": "01_Base",
+      "intent": "crossbar centred (symmetric about the base centre line)",
+      "p_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        50.3,
+        0.0,
+        35.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        2160.0,
+        0.0,
+        42.0,
+        0.0
+      ],
+      "align_enum": 0,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": -7.0,
+        "expected_mm": -7.0,
+        "relation": "aligned",
+        "expected_relation": "aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "15_Handle_knob",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "14_Crossbar",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        8.0,
+        false,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "cyl",
+        4.0,
+        false,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "15_Handle_knob",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "14_Crossbar",
+      "intent": "knob end-to-end on the crossbar",
+      "p_face": [
+        "plane",
+        0.0,
+        -1.0,
+        0.0,
+        201.1,
+        0.0,
+        -5.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        50.3,
+        0.0,
+        35.0,
+        0.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 0.0,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "16_Handle_knob",
+      "mate_index": 0,
+      "type": "concentric",
+      "q_part": "14_Crossbar",
+      "intent": "coaxial, rotation locked",
+      "p_face": [
+        "cyl",
+        8.0,
+        false,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_face": [
+        "cyl",
+        4.0,
+        false,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "align_enum": 2,
+      "lock_rotation": true,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "axis_offset_mm": 0.0,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    },
+    {
+      "part": "16_Handle_knob",
+      "mate_index": 1,
+      "type": "coincident",
+      "q_part": "14_Crossbar",
+      "intent": "knob end-to-end on the crossbar",
+      "p_face": [
+        "plane",
+        0.0,
+        1.0,
+        0.0,
+        201.1,
+        0.0,
+        5.0,
+        0.0
+      ],
+      "q_face": [
+        "plane",
+        0.0,
+        -1.0,
+        0.0,
+        50.3,
+        0.0,
+        -35.0,
+        0.0
+      ],
+      "align_enum": 1,
+      "lock_rotation": false,
+      "api_error": 1,
+      "api_added": true,
+      "readback": {
+        "signed_offset_mm": 0.0,
+        "expected_mm": 0.0,
+        "relation": "anti_aligned",
+        "expected_relation": "anti_aligned",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      }
+    }
+  ],
+  "steps": [
+    {
+      "part": "01_Base",
+      "name": "01_Base-1",
+      "fixed": true,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": true
+      },
+      "screenshot": "Output\\Screenshots\\step_00_01_Base.png",
+      "seconds": 2.46
+    },
+    {
+      "part": "02_End_support",
+      "name": "02_End_support-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_01_02_End_support.png",
+      "seconds": 9.04
+    },
+    {
+      "part": "03_End_support",
+      "name": "03_End_support-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_02_03_End_support.png",
+      "seconds": 7.35
+    },
+    {
+      "part": "21_Support_fastener",
+      "name": "21_Support_fastener-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_03_21_Support_fastener.png",
+      "seconds": 7.49
+    },
+    {
+      "part": "22_Support_fastener",
+      "name": "22_Support_fastener-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_04_22_Support_fastener.png",
+      "seconds": 7.0
+    },
+    {
+      "part": "23_Support_fastener",
+      "name": "23_Support_fastener-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_05_23_Support_fastener.png",
+      "seconds": 7.66
+    },
+    {
+      "part": "24_Support_fastener",
+      "name": "24_Support_fastener-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_06_24_Support_fastener.png",
+      "seconds": 7.09
+    },
+    {
+      "part": "04_Guide_rod",
+      "name": "04_Guide_rod-1",
+      "mates_ok": true,
+      "pose_error_mm": 1.4325319156034877e-14,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_07_04_Guide_rod.png",
+      "seconds": 7.34
+    },
+    {
+      "part": "05_Guide_rod",
+      "name": "05_Guide_rod-1",
+      "mates_ok": true,
+      "pose_error_mm": 1.4325319156034877e-14,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_08_05_Guide_rod.png",
+      "seconds": 6.82
+    },
+    {
+      "part": "10_Lead_screw_simplified",
+      "name": "10_Lead_screw_simplified-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_09_10_Lead_screw_simplified.png",
+      "seconds": 7.44
+    },
+    {
+      "part": "11_Thrust_collar",
+      "name": "11_Thrust_collar-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_10_11_Thrust_collar.png",
+      "seconds": 7.06
+    },
+    {
+      "part": "12_Thrust_collar",
+      "name": "12_Thrust_collar-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_11_12_Thrust_collar.png",
+      "seconds": 8.24
+    },
+    {
+      "part": "06_Sliding_jaw",
+      "name": "06_Sliding_jaw-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_12_06_Sliding_jaw.png",
+      "seconds": 8.04
+    },
+    {
+      "part": "07_Sliding_jaw",
+      "name": "07_Sliding_jaw-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_13_07_Sliding_jaw.png",
+      "seconds": 8.15
+    },
+    {
+      "part": "08_Jaw_plate",
+      "name": "08_Jaw_plate-1",
+      "mates_ok": true,
+      "pose_error_mm": 7.105427357601002e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_14_08_Jaw_plate.png",
+      "seconds": 7.23
+    },
+    {
+      "part": "09_Jaw_plate",
+      "name": "09_Jaw_plate-1",
+      "mates_ok": true,
+      "pose_error_mm": 7.105427357601002e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_15_09_Jaw_plate.png",
+      "seconds": 7.59
+    },
+    {
+      "part": "17_Jaw_fastener",
+      "name": "17_Jaw_fastener-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_16_17_Jaw_fastener.png",
+      "seconds": 6.81
+    },
+    {
+      "part": "18_Jaw_fastener",
+      "name": "18_Jaw_fastener-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_17_18_Jaw_fastener.png",
+      "seconds": 7.34
+    },
+    {
+      "part": "19_Jaw_fastener",
+      "name": "19_Jaw_fastener-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_18_19_Jaw_fastener.png",
+      "seconds": 7.15
+    },
+    {
+      "part": "20_Jaw_fastener",
+      "name": "20_Jaw_fastener-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_19_20_Jaw_fastener.png",
+      "seconds": 7.47
+    },
+    {
+      "part": "13_Handle_hub",
+      "name": "13_Handle_hub-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800602e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_20_13_Handle_hub.png",
+      "seconds": 7.02
+    },
+    {
+      "part": "14_Crossbar",
+      "name": "14_Crossbar-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_21_14_Crossbar.png",
+      "seconds": 7.41
+    },
+    {
+      "part": "15_Handle_knob",
+      "name": "15_Handle_knob-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_22_15_Handle_knob.png",
+      "seconds": 7.08
+    },
+    {
+      "part": "16_Handle_knob",
+      "name": "16_Handle_knob-1",
+      "mates_ok": true,
+      "pose_error_mm": 3.552713678800501e-15,
+      "pose_error_deg": 0.0,
+      "status": {
+        "constrained_status": 3,
+        "remaining_dofs_raw": null,
+        "fixed": false
+      },
+      "screenshot": "Output\\Screenshots\\step_23_16_Handle_knob.png",
+      "seconds": 7.36
+    }
+  ]
+}

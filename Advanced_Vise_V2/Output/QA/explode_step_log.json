@@ -1,0 +1,980 @@
+{
+  "view": "Automatic_Service_Exploded",
+  "steps": [
+    {
+      "index": 0,
+      "round": 0,
+      "design_axis": "X",
+      "design_sign": -1,
+      "world_axis_index": 0,
+      "reverse": true,
+      "distance_mm": 178.0,
+      "components": [
+        "04_Guide_rod",
+        "05_Guide_rod"
+      ],
+      "auto_space_flag": true,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 0.0,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Chain1",
+      "step_components": 2
+    },
+    {
+      "index": 1,
+      "round": 0,
+      "design_axis": "X",
+      "design_sign": -1,
+      "world_axis_index": 0,
+      "reverse": true,
+      "distance_mm": 216.0,
+      "components": [
+        "12_Thrust_collar"
+      ],
+      "auto_space_flag": false,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 0.0,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Explode Step1",
+      "step_components": 1
+    },
+    {
+      "index": 2,
+      "round": 0,
+      "design_axis": "Y",
+      "design_sign": -1,
+      "world_axis_index": 2,
+      "reverse": false,
+      "distance_mm": 70.0,
+      "components": [
+        "16_Handle_knob"
+      ],
+      "auto_space_flag": false,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 1.4210854715202004e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Explode Step2",
+      "step_components": 1
+    },
+    {
+      "index": 3,
+      "round": 0,
+      "design_axis": "Y",
+      "design_sign": 1,
+      "world_axis_index": 2,
+      "reverse": true,
+      "distance_mm": 10.0,
+      "components": [
+        "15_Handle_knob"
+      ],
+      "auto_space_flag": false,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 1.4210854715202004e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Explode Step3",
+      "step_components": 1
+    },
+    {
+      "index": 4,
+      "round": 0,
+      "design_axis": "Z",
+      "design_sign": 1,
+      "world_axis_index": 1,
+      "reverse": false,
+      "distance_mm": 28.0,
+      "components": [
+        "17_Jaw_fastener",
+        "18_Jaw_fastener",
+        "19_Jaw_fastener",
+        "20_Jaw_fastener"
+      ],
+      "auto_space_flag": true,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 1.4210854715202004e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Chain2",
+      "step_components": 4
+    },
+    {
+      "index": 5,
+      "round": 0,
+      "design_axis": "Z",
+      "design_sign": 1,
+      "world_axis_index": 1,
+      "reverse": false,
+      "distance_mm": 60.0,
+      "components": [
+        "21_Support_fastener",
+        "22_Support_fastener",
+        "23_Support_fastener",
+        "24_Support_fastener"
+      ],
+      "auto_space_flag": true,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 1.4210854715202004e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Chain3",
+      "step_components": 4
+    },
+    {
+      "index": 6,
+      "round": 1,
+      "design_axis": "Y",
+      "design_sign": -1,
+      "world_axis_index": 2,
+      "reverse": false,
+      "distance_mm": 60.0,
+      "components": [
+        "14_Crossbar"
+      ],
+      "auto_space_flag": false,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 1.4210854715202004e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Explode Step4",
+      "step_components": 1
+    },
+    {
+      "index": 7,
+      "round": 1,
+      "design_axis": "Z",
+      "design_sign": 1,
+      "world_axis_index": 1,
+      "reverse": false,
+      "distance_mm": 20.0,
+      "components": [
+        "08_Jaw_plate",
+        "09_Jaw_plate"
+      ],
+      "auto_space_flag": true,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 1.4210854715202004e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Chain4",
+      "step_components": 2
+    },
+    {
+      "index": 8,
+      "round": 2,
+      "design_axis": "X",
+      "design_sign": 1,
+      "world_axis_index": 0,
+      "reverse": false,
+      "distance_mm": 34.0,
+      "components": [
+        "13_Handle_hub"
+      ],
+      "auto_space_flag": false,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 2.842170943040401e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Explode Step5",
+      "step_components": 1
+    },
+    {
+      "index": 9,
+      "round": 3,
+      "design_axis": "X",
+      "design_sign": 1,
+      "world_axis_index": 0,
+      "reverse": false,
+      "distance_mm": 24.0,
+      "components": [
+        "11_Thrust_collar"
+      ],
+      "auto_space_flag": false,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 2.842170943040401e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Explode Step6",
+      "step_components": 1
+    },
+    {
+      "index": 10,
+      "round": 4,
+      "design_axis": "X",
+      "design_sign": -1,
+      "world_axis_index": 0,
+      "reverse": true,
+      "distance_mm": 192.0,
+      "components": [
+        "10_Lead_screw_simplified"
+      ],
+      "auto_space_flag": false,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 2.842170943040401e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Explode Step7",
+      "step_components": 1
+    },
+    {
+      "index": 11,
+      "round": 5,
+      "design_axis": "Z",
+      "design_sign": 1,
+      "world_axis_index": 1,
+      "reverse": false,
+      "distance_mm": 10.0,
+      "components": [
+        "06_Sliding_jaw",
+        "07_Sliding_jaw"
+      ],
+      "auto_space_flag": true,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 2.842170943040401e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Chain5",
+      "step_components": 2
+    },
+    {
+      "index": 12,
+      "round": 6,
+      "design_axis": "Z",
+      "design_sign": 1,
+      "world_axis_index": 1,
+      "reverse": false,
+      "distance_mm": 10.0,
+      "components": [
+        "02_End_support",
+        "03_End_support"
+      ],
+      "auto_space_flag": true,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 2.842170943040401e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Chain6",
+      "step_components": 2
+    }
+  ],
+  "installed": "<bound method ISldWorks.RevisionNumber of <win32com.gen_py.SldWorks 2026 Type Library.ISldWorks instance at 0x1287058826800>>",
+  "create_ok": true,
+  "default_steps_removed": [
+    "Chain1"
+  ],
+  "step_count": 13,
+  "rename_attempts": [
+    {
+      "edit_boxes_before": 52,
+      "edit_boxes_after": 53
+    }
+  ],
+  "names_after_rename": [
+    "Automatic_Service_Exploded"
+  ],
+  "renamed_ok": true,
+  "explode_sketch_opened": true,
+  "explode_lines": 23,
+  "screens": {
+    "exploded_isometric": "Output\\Screenshots\\exploded_isometric.png",
+    "exploded_tree": "Screenshots/exploded_tree.png"
+  },
+  "exploded_positions_mm": {
+    "02_End_support": [
+      76.0,
+      36.00000000000001,
+      0.0
+    ],
+    "01_Base": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "03_End_support": [
+      -76.0,
+      36.00000000000001,
+      0.0
+    ],
+    "21_Support_fastener": [
+      76.0,
+      90.782608695652,
+      -34.00000000000001
+    ],
+    "04_Guide_rod": [
+      -178.0,
+      26.00000000000001,
+      -24.0
+    ],
+    "23_Support_fastener": [
+      -76.00000000000003,
+      90.782608695652,
+      -34.00000000000001
+    ],
+    "07_Sliding_jaw": [
+      -36.0,
+      35.922288767830004,
+      0.0
+    ],
+    "22_Support_fastener": [
+      76.0,
+      90.782608695652,
+      34.00000000000001
+    ],
+    "24_Support_fastener": [
+      -76.00000000000003,
+      90.782608695652,
+      34.00000000000001
+    ],
+    "10_Lead_screw_simplified": [
+      -192.0,
+      26.00000000000001,
+      -3.3392180727057e-15
+    ],
+    "05_Guide_rod": [
+      -178.0,
+      26.00000000000001,
+      24.0
+    ],
+    "11_Thrust_collar": [
+      111.99999999999999,
+      26.00000000000001,
+      -9.200583000109998e-16
+    ],
+    "06_Sliding_jaw": [
+      36.0,
+      35.922288767830004,
+      0.0
+    ],
+    "12_Thrust_collar": [
+      -304.0,
+      26.00000000000001,
+      -9.200583000109998e-16
+    ],
+    "18_Jaw_fastener": [
+      36.00000000000001,
+      79.604651162791,
+      18.000000000000007
+    ],
+    "17_Jaw_fastener": [
+      36.0,
+      79.604651162791,
+      -18.0
+    ],
+    "20_Jaw_fastener": [
+      -35.999999999999986,
+      79.604651162791,
+      18.000000000000007
+    ],
+    "15_Handle_knob": [
+      103.99999999999999,
+      26.00000000000001,
+      -50.0
+    ],
+    "08_Jaw_plate": [
+      36.0,
+      71.00000000000001,
+      0.0
+    ],
+    "09_Jaw_plate": [
+      -35.99999999999999,
+      71.00000000000001,
+      0.0
+    ],
+    "19_Jaw_fastener": [
+      -35.999999999999986,
+      79.604651162791,
+      -18.0
+    ],
+    "14_Crossbar": [
+      103.99999999999999,
+      26.00000000000001,
+      60.0
+    ],
+    "16_Handle_knob": [
+      103.99999999999999,
+      26.00000000000001,
+      110.00000000000001
+    ],
+    "13_Handle_hub": [
+      135.10269515602903,
+      26.000032202974747,
+      6.11319627842533e-06
+    ]
+  },
+  "collapsed_positions_mm": {
+    "02_End_support": [
+      76.0,
+      26.000000000000004,
+      0.0
+    ],
+    "01_Base": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "03_End_support": [
+      -76.0,
+      26.000000000000004,
+      0.0
+    ],
+    "21_Support_fastener": [
+      76.0,
+      30.782608695652005,
+      -34.00000000000001
+    ],
+    "04_Guide_rod": [
+      -1.3877787807814457e-14,
+      26.00000000000001,
+      -24.0
+    ],
+    "23_Support_fastener": [
+      -76.00000000000003,
+      30.782608695652005,
+      -34.00000000000001
+    ],
+    "07_Sliding_jaw": [
+      -36.0,
+      25.922288767830004,
+      0.0
+    ],
+    "22_Support_fastener": [
+      76.0,
+      30.782608695652005,
+      34.00000000000001
+    ],
+    "24_Support_fastener": [
+      -76.00000000000003,
+      30.782608695652005,
+      34.00000000000001
+    ],
+    "10_Lead_screw_simplified": [
+      0.0,
+      26.00000000000001,
+      -3.3392180727057e-15
+    ],
+    "05_Guide_rod": [
+      -1.3877787807814457e-14,
+      26.00000000000001,
+      24.0
+    ],
+    "11_Thrust_collar": [
+      88.0,
+      26.00000000000001,
+      -9.200583000109998e-16
+    ],
+    "06_Sliding_jaw": [
+      36.0,
+      25.922288767830004,
+      0.0
+    ],
+    "12_Thrust_collar": [
+      -88.0,
+      26.00000000000001,
+      -9.200583000109998e-16
+    ],
+    "18_Jaw_fastener": [
+      36.00000000000001,
+      51.604651162791,
+      18.000000000000007
+    ],
+    "17_Jaw_fastener": [
+      36.0,
+      51.604651162791,
+      -18.0
+    ],
+    "20_Jaw_fastener": [
+      -35.999999999999986,
+      51.604651162791,
+      18.000000000000007
+    ],
+    "15_Handle_knob": [
+      103.99999999999999,
+      26.00000000000001,
+      -40.0
+    ],
+    "08_Jaw_plate": [
+      36.0,
+      51.00000000000001,
+      0.0
+    ],
+    "09_Jaw_plate": [
+      -35.99999999999999,
+      51.00000000000001,
+      0.0
+    ],
+    "19_Jaw_fastener": [
+      -35.999999999999986,
+      51.604651162791,
+      -18.0
+    ],
+    "14_Crossbar": [
+      103.99999999999999,
+      26.00000000000001,
+      0.0
+    ],
+    "16_Handle_knob": [
+      103.99999999999999,
+      26.00000000000001,
+      40.0
+    ],
+    "13_Handle_hub": [
+      101.102695156029,
+      26.000032202974747,
+      6.11319627842533e-06
+    ]
+  },
+  "before_rot": {
+    "02_End_support": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "01_Base": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "03_End_support": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "21_Support_fastener": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "04_Guide_rod": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "23_Support_fastener": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "07_Sliding_jaw": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "22_Support_fastener": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "24_Support_fastener": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "10_Lead_screw_simplified": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "05_Guide_rod": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "11_Thrust_collar": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "06_Sliding_jaw": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "12_Thrust_collar": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "18_Jaw_fastener": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "17_Jaw_fastener": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "20_Jaw_fastener": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "15_Handle_knob": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "08_Jaw_plate": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "09_Jaw_plate": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "19_Jaw_fastener": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "14_Crossbar": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "16_Handle_knob": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "13_Handle_hub": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ]
+  },
+  "animation": {
+    "Animate collapse": {
+      "exploded_before": true,
+      "exploded_after": false,
+      "seconds_observed": 12.1
+    },
+    "Animate explode": {
+      "exploded_before": false,
+      "exploded_after": false,
+      "seconds_observed": 12.1
+    }
+  },
+  "collapse_check": {
+    "max_position_diff_mm": 0.0,
+    "max_rotation_matrix_diff": 0.0,
+    "ok": true,
+    "exploded_flag": false
+  },
+  "reopen": {
+    "exploded_view_names": [
+      "Automatic_Service_Exploded"
+    ],
+    "persists": true,
+    "is_exploded_after_open": false,
+    "max_position_diff_mm": 0.0,
+    "steps_after_reopen": 13,
+    "explodes_after_reopen": true,
+    "collapsed_again": true
+  }
+}

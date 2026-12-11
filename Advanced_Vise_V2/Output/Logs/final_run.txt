@@ -1,0 +1,160 @@
+[21:58:49] INFO     [stage] recording_start: OBS (WGC) recording ONE window    
+                    (pid 3952) for Precision_Vise                              
+[   6.56s] recording: OBS recording active=True (SolidWorks window only, pid 3952)
+[   8.07s] insert: 01_Base: inserting component 1 of 24
+[  10.52s] fixed: 01_Base: the only fixed component (IsFixed=True)
+[  10.53s] insert: 02_End_support: inserting component 2 of 24
+[  12.54s] approach: 02_End_support: separated pose visible; approaching the axis
+[  16.34s] mate: 02_End_support: coincident with 01_Base (seat on the base top) -> verified
+[  16.55s] mate: 02_End_support: distance with 01_Base (distance to the base end) -> verified
+[  16.67s] mate: 02_End_support: distance with 01_Base (symmetric lateral position) -> verified
+[  19.56s] step: 02_End_support: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[  19.56s] insert: 03_End_support: inserting component 3 of 24
+[  21.59s] approach: 03_End_support: separated pose visible; approaching the axis
+[  24.23s] mate: 03_End_support: coincident with 01_Base (seat on the base top) -> verified
+[  24.41s] mate: 03_End_support: distance with 01_Base (distance to the base end) -> verified
+[  24.55s] mate: 03_End_support: distance with 01_Base (symmetric lateral position) -> verified
+[  26.91s] step: 03_End_support: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[  26.92s] insert: 21_Support_fastener: inserting component 4 of 24
+[  28.88s] approach: 21_Support_fastener: separated pose visible; approaching the axis
+[  31.32s] mate: 21_Support_fastener: concentric with 02_End_support (rotation locked) -> verified
+[  31.53s] mate: 21_Support_fastener: coincident with 02_End_support (head underside on the support top) -> verified
+[  34.40s] step: 21_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[  34.40s] insert: 22_Support_fastener: inserting component 5 of 24
+[  36.40s] approach: 22_Support_fastener: separated pose visible; approaching the axis
+[  38.86s] mate: 22_Support_fastener: concentric with 02_End_support (rotation locked) -> verified
+[  39.09s] mate: 22_Support_fastener: coincident with 02_End_support (head underside on the support top) -> verified
+[  41.40s] step: 22_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[  41.40s] insert: 23_Support_fastener: inserting component 6 of 24
+[  43.40s] approach: 23_Support_fastener: separated pose visible; approaching the axis
+[  46.02s] mate: 23_Support_fastener: concentric with 03_End_support (rotation locked) -> verified
+[  46.18s] mate: 23_Support_fastener: coincident with 03_End_support (head underside on the support top) -> verified
+[  49.06s] step: 23_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[  49.06s] insert: 24_Support_fastener: inserting component 7 of 24
+[  51.08s] approach: 24_Support_fastener: separated pose visible; approaching the axis
+[  53.61s] mate: 24_Support_fastener: concentric with 03_End_support (rotation locked) -> verified
+[  53.80s] mate: 24_Support_fastener: coincident with 03_End_support (head underside on the support top) -> verified
+[  56.15s] step: 24_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[  56.15s] insert: 04_Guide_rod: inserting component 8 of 24
+[  58.21s] approach: 04_Guide_rod: separated pose visible; approaching the axis
+[  60.48s] mate: 04_Guide_rod: concentric with 02_End_support (rotation locked) -> verified
+[  60.63s] mate: 04_Guide_rod: coincident with 02_End_support (rod end flush with the support outer face) -> verified
+[  63.49s] step: 04_Guide_rod: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[  63.49s] insert: 05_Guide_rod: inserting component 9 of 24
+[  65.49s] approach: 05_Guide_rod: separated pose visible; approaching the axis
+[  67.74s] mate: 05_Guide_rod: concentric with 02_End_support (rotation locked) -> verified
+[  67.96s] mate: 05_Guide_rod: coincident with 02_End_support (rod end flush with the support outer face) -> verified
+[  70.31s] step: 05_Guide_rod: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[  70.31s] insert: 10_Lead_screw_simplified: inserting component 10 of 24
+[  72.31s] approach: 10_Lead_screw_simplified: separated pose visible; approaching the axis
+[  74.53s] mate: 10_Lead_screw_simplified: concentric with 02_End_support (rotation locked) -> verified
+[  74.87s] mate: 10_Lead_screw_simplified: distance with 02_End_support (screw end protrudes symmetrically) -> verified
+[  77.75s] step: 10_Lead_screw_simplified: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[  77.76s] insert: 11_Thrust_collar: inserting component 11 of 24
+[  79.76s] approach: 11_Thrust_collar: separated pose visible; approaching the axis
+[  82.18s] mate: 11_Thrust_collar: concentric with 10_Lead_screw_simplified (rotation locked) -> verified
+[  82.40s] mate: 11_Thrust_collar: coincident with 02_End_support (collar inner face on the support outer face) -> verified
+[  84.82s] step: 11_Thrust_collar: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[  84.82s] insert: 12_Thrust_collar: inserting component 12 of 24
+[  86.98s] approach: 12_Thrust_collar: separated pose visible; approaching the axis
+[  89.88s] mate: 12_Thrust_collar: concentric with 10_Lead_screw_simplified (rotation locked) -> verified
+[  90.13s] mate: 12_Thrust_collar: coincident with 03_End_support (collar inner face on the support outer face) -> verified
+[  93.06s] step: 12_Thrust_collar: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[  93.06s] insert: 06_Sliding_jaw: inserting component 13 of 24
+[  95.16s] approach: 06_Sliding_jaw: separated pose visible; approaching the axis
+[  98.34s] mate: 06_Sliding_jaw: coincident with 01_Base (bottom seated on the base top) -> verified
+[  98.55s] mate: 06_Sliding_jaw: distance with 01_Base (symmetric lateral datum) -> verified
+[  98.74s] mate: 06_Sliding_jaw: distance with 02_End_support (jaw centre 36 mm from the base centre) -> verified
+[ 101.09s] step: 06_Sliding_jaw: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 101.09s] insert: 07_Sliding_jaw: inserting component 14 of 24
+[ 103.13s] approach: 07_Sliding_jaw: separated pose visible; approaching the axis
+[ 105.97s] mate: 07_Sliding_jaw: coincident with 01_Base (bottom seated on the base top) -> verified
+[ 106.19s] mate: 07_Sliding_jaw: distance with 01_Base (symmetric lateral datum) -> verified
+[ 106.32s] mate: 07_Sliding_jaw: distance with 03_End_support (jaw centre 36 mm from the base centre) -> verified
+[ 109.24s] step: 07_Sliding_jaw: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 109.24s] insert: 08_Jaw_plate: inserting component 15 of 24
+[ 111.25s] approach: 08_Jaw_plate: separated pose visible; approaching the axis
+[ 113.94s] mate: 08_Jaw_plate: coincident with 06_Sliding_jaw (plate on the jaw top) -> verified
+[ 114.16s] mate: 08_Jaw_plate: concentric with 06_Sliding_jaw (rotation locked) -> verified
+[ 116.48s] step: 08_Jaw_plate: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 116.48s] insert: 09_Jaw_plate: inserting component 16 of 24
+[ 118.49s] approach: 09_Jaw_plate: separated pose visible; approaching the axis
+[ 121.01s] mate: 09_Jaw_plate: coincident with 07_Sliding_jaw (plate on the jaw top) -> verified
+[ 121.24s] mate: 09_Jaw_plate: concentric with 07_Sliding_jaw (rotation locked) -> verified
+[ 124.07s] step: 09_Jaw_plate: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 124.07s] insert: 17_Jaw_fastener: inserting component 17 of 24
+[ 126.08s] approach: 17_Jaw_fastener: separated pose visible; approaching the axis
+[ 128.36s] mate: 17_Jaw_fastener: concentric with 08_Jaw_plate (rotation locked) -> verified
+[ 128.53s] mate: 17_Jaw_fastener: coincident with 08_Jaw_plate (head underside on the plate top) -> verified
+[ 130.88s] step: 17_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 130.88s] insert: 18_Jaw_fastener: inserting component 18 of 24
+[ 132.90s] approach: 18_Jaw_fastener: separated pose visible; approaching the axis
+[ 135.22s] mate: 18_Jaw_fastener: concentric with 08_Jaw_plate (rotation locked) -> verified
+[ 135.36s] mate: 18_Jaw_fastener: coincident with 08_Jaw_plate (head underside on the plate top) -> verified
+[ 138.22s] step: 18_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 138.22s] insert: 19_Jaw_fastener: inserting component 19 of 24
+[ 140.29s] approach: 19_Jaw_fastener: separated pose visible; approaching the axis
+[ 142.83s] mate: 19_Jaw_fastener: concentric with 09_Jaw_plate (rotation locked) -> verified
+[ 142.99s] mate: 19_Jaw_fastener: coincident with 09_Jaw_plate (head underside on the plate top) -> verified
+[ 145.37s] step: 19_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 145.37s] insert: 20_Jaw_fastener: inserting component 20 of 24
+[ 147.45s] approach: 20_Jaw_fastener: separated pose visible; approaching the axis
+[ 149.83s] mate: 20_Jaw_fastener: concentric with 09_Jaw_plate (rotation locked) -> verified
+[ 149.97s] mate: 20_Jaw_fastener: coincident with 09_Jaw_plate (head underside on the plate top) -> verified
+[ 152.84s] step: 20_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 152.85s] insert: 13_Handle_hub: inserting component 21 of 24
+[ 154.88s] approach: 13_Handle_hub: separated pose visible; approaching the axis
+[ 157.28s] mate: 13_Handle_hub: concentric with 10_Lead_screw_simplified (rotation locked) -> verified
+[ 157.54s] mate: 13_Handle_hub: coincident with 10_Lead_screw_simplified (screw end seated on the blind-bore bottom) -> verified
+[ 159.86s] step: 13_Handle_hub: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 159.86s] insert: 14_Crossbar: inserting component 22 of 24
+[ 161.94s] approach: 14_Crossbar: separated pose visible; approaching the axis
+[ 164.16s] mate: 14_Crossbar: concentric with 13_Handle_hub (rotation locked) -> verified
+[ 164.39s] mate: 14_Crossbar: distance with 01_Base (crossbar centred (symmetric about the base centre line)) -> verified
+[ 167.27s] step: 14_Crossbar: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 167.27s] insert: 15_Handle_knob: inserting component 23 of 24
+[ 169.31s] approach: 15_Handle_knob: separated pose visible; approaching the axis
+[ 171.73s] mate: 15_Handle_knob: concentric with 14_Crossbar (rotation locked) -> verified
+[ 171.98s] mate: 15_Handle_knob: coincident with 14_Crossbar (knob end-to-end on the crossbar) -> verified
+[ 174.35s] step: 15_Handle_knob: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 174.35s] insert: 16_Handle_knob: inserting component 24 of 24
+[ 176.43s] approach: 16_Handle_knob: separated pose visible; approaching the axis
+[ 178.61s] mate: 16_Handle_knob: concentric with 14_Crossbar (rotation locked) -> verified
+[ 178.78s] mate: 16_Handle_knob: coincident with 14_Crossbar (knob end-to-end on the crossbar) -> verified
+[ 181.71s] step: 16_Handle_knob: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)
+[ 183.35s] view: shaded with edges isometric, zoom to fit; holding 5 s
+[ 189.02s] save: saved Precision_Vise.SLDASM (SaveAs3 0) exists=True
+[ 197.19s] verify: after_build: mates 50/50, bad 0, fixed ['01_Base-1'], not fully constrained [] -> PASS
+[ 199.80s] save: saved Precision_Vise.SLDASM (SaveAs3 0) exists=True
+[ 211.89s] verify: after_reopen: mates 50/50, bad 0, fixed ['01_Base-1'], not fully constrained [] -> PASS
+[ 219.59s] explode: creating native exploded view (IAssemblyDoc.CreateExplodedView)
+[ 219.67s] explode: deleting default step Chain1: True
+[ 223.80s] explode: step 0: ['04_Guide_rod', '05_Guide_rod'] X- 178.0 mm -> err 0, max pos err 0.0000 mm
+[ 226.63s] explode: step 1: ['12_Thrust_collar'] X- 216.0 mm -> err 0, max pos err 0.0000 mm
+[ 229.64s] explode: step 2: ['16_Handle_knob'] Y- 70.0 mm -> err 0, max pos err 0.0000 mm
+[ 232.72s] explode: step 3: ['15_Handle_knob'] Y+ 10.0 mm -> err 0, max pos err 0.0000 mm
+[ 235.59s] explode: step 4: ['17_Jaw_fastener', '18_Jaw_fastener', '19_Jaw_fastener', '20_Jaw_fastener'] Z+ 28.0 mm -> err 0, max pos err 0.0000 mm
+[ 238.46s] explode: step 5: ['21_Support_fastener', '22_Support_fastener', '23_Support_fastener', '24_Support_fastener'] Z+ 60.0 mm -> err 0, max pos err 0.0000 mm
+[ 241.52s] explode: step 6: ['14_Crossbar'] Y- 60.0 mm -> err 0, max pos err 0.0000 mm
+[ 244.20s] explode: step 7: ['08_Jaw_plate', '09_Jaw_plate'] Z+ 20.0 mm -> err 0, max pos err 0.0000 mm
+[ 246.80s] explode: step 8: ['13_Handle_hub'] X+ 34.0 mm -> err 0, max pos err 0.0000 mm
+[ 249.85s] explode: step 9: ['11_Thrust_collar'] X+ 24.0 mm -> err 0, max pos err 0.0000 mm
+[ 252.45s] explode: step 10: ['10_Lead_screw_simplified'] X- 192.0 mm -> err 0, max pos err 0.0000 mm
+[ 255.11s] explode: step 11: ['06_Sliding_jaw', '07_Sliding_jaw'] Z+ 10.0 mm -> err 0, max pos err 0.0000 mm
+[ 258.27s] explode: step 12: ['02_End_support', '03_End_support'] Z+ 10.0 mm -> err 0, max pos err 0.0000 mm
+[ 258.75s] explode: renaming 'Exploded View1' -> 'Automatic_Service_Exploded' via the ConfigurationManager
+[ 265.04s] explode: configuration tree row visible: True
+[ 270.89s] explode: native explode-line sketch: 23 lines
+[ 275.55s] explode: final exploded isometric, holding 5 s
+[ 286.57s] animate: clicked 'Animate collapse' (view exploded before: True)
+[ 306.73s] animate: clicked 'Animate explode' (view exploded before: False)
+[ 328.45s] save: saved Precision_Vise.SLDASM (SaveAs3 0) exists=True
+[ 339.00s] verify: after_explode_reopen: mates 50/50, bad 0, fixed ['01_Base-1'], not fully constrained [] -> PASS
+[ 346.79s] view: shaded with edges isometric, zoom to fit; holding 5 s
+[ 360.31s] save: saved Precision_Vise.SLDASM (SaveAs3 0) exists=True
+[22:04:47] INFO     [stage] recording_ready: solidworks_recording.mp4 (10616   
+                    frames)                                                    
+{
+ "blockers": [],
+ "seconds": 364.4
+}

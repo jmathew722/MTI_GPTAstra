@@ -1,0 +1,585 @@
+{
+  "clearance_mm": 10.0,
+  "sweep_step_mm": 1.5,
+  "design_to_world": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "base_stationary": "01_Base",
+  "preferred_axis_from_mates": {
+    "02_End_support": "Z",
+    "03_End_support": "Z",
+    "21_Support_fastener": "Z",
+    "22_Support_fastener": "Z",
+    "23_Support_fastener": "Z",
+    "24_Support_fastener": "Z",
+    "04_Guide_rod": "X",
+    "05_Guide_rod": "X",
+    "10_Lead_screw_simplified": "X",
+    "11_Thrust_collar": "X",
+    "12_Thrust_collar": "X",
+    "06_Sliding_jaw": "Z",
+    "07_Sliding_jaw": "Z",
+    "08_Jaw_plate": "Z",
+    "09_Jaw_plate": "Z",
+    "17_Jaw_fastener": "Z",
+    "18_Jaw_fastener": "Z",
+    "19_Jaw_fastener": "Z",
+    "20_Jaw_fastener": "Z",
+    "13_Handle_hub": "X",
+    "14_Crossbar": "Y",
+    "15_Handle_knob": "Y",
+    "16_Handle_knob": "Y"
+  },
+  "rounds": [
+    [
+      {
+        "part": "21_Support_fastener",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 40.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "22_Support_fastener",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 40.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "23_Support_fastener",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 40.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "24_Support_fastener",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 40.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "04_Guide_rod",
+        "axis": "X",
+        "sign": -1,
+        "free_exit_mm": 168.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "05_Guide_rod",
+        "axis": "X",
+        "sign": -1,
+        "free_exit_mm": 168.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "12_Thrust_collar",
+        "axis": "X",
+        "sign": -1,
+        "free_exit_mm": 14.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "17_Jaw_fastener",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 18.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "18_Jaw_fastener",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 18.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "19_Jaw_fastener",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 18.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "20_Jaw_fastener",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 18.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "15_Handle_knob",
+        "axis": "Y",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "16_Handle_knob",
+        "axis": "Y",
+        "sign": -1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ],
+    [
+      {
+        "part": "08_Jaw_plate",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "09_Jaw_plate",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "14_Crossbar",
+        "axis": "Y",
+        "sign": -1,
+        "free_exit_mm": 50.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ],
+    [
+      {
+        "part": "13_Handle_hub",
+        "axis": "X",
+        "sign": 1,
+        "free_exit_mm": 6.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ],
+    [
+      {
+        "part": "11_Thrust_collar",
+        "axis": "X",
+        "sign": 1,
+        "free_exit_mm": 14.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ],
+    [
+      {
+        "part": "10_Lead_screw_simplified",
+        "axis": "X",
+        "sign": -1,
+        "free_exit_mm": 182.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ],
+    [
+      {
+        "part": "06_Sliding_jaw",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "07_Sliding_jaw",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ],
+    [
+      {
+        "part": "02_End_support",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "03_End_support",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ]
+  ],
+  "depends_on": {
+    "02_End_support": [],
+    "03_End_support": [],
+    "21_Support_fastener": [
+      "02_End_support"
+    ],
+    "22_Support_fastener": [
+      "02_End_support"
+    ],
+    "23_Support_fastener": [
+      "03_End_support"
+    ],
+    "24_Support_fastener": [
+      "03_End_support"
+    ],
+    "04_Guide_rod": [
+      "02_End_support"
+    ],
+    "05_Guide_rod": [
+      "02_End_support"
+    ],
+    "10_Lead_screw_simplified": [
+      "02_End_support"
+    ],
+    "11_Thrust_collar": [
+      "02_End_support",
+      "10_Lead_screw_simplified"
+    ],
+    "12_Thrust_collar": [
+      "03_End_support",
+      "10_Lead_screw_simplified"
+    ],
+    "06_Sliding_jaw": [
+      "02_End_support"
+    ],
+    "07_Sliding_jaw": [
+      "03_End_support"
+    ],
+    "08_Jaw_plate": [
+      "06_Sliding_jaw"
+    ],
+    "09_Jaw_plate": [
+      "07_Sliding_jaw"
+    ],
+    "17_Jaw_fastener": [
+      "08_Jaw_plate"
+    ],
+    "18_Jaw_fastener": [
+      "08_Jaw_plate"
+    ],
+    "19_Jaw_fastener": [
+      "09_Jaw_plate"
+    ],
+    "20_Jaw_fastener": [
+      "09_Jaw_plate"
+    ],
+    "13_Handle_hub": [
+      "10_Lead_screw_simplified"
+    ],
+    "14_Crossbar": [
+      "13_Handle_hub"
+    ],
+    "15_Handle_knob": [
+      "14_Crossbar"
+    ],
+    "16_Handle_knob": [
+      "14_Crossbar"
+    ]
+  },
+  "steps": [
+    {
+      "round": 0,
+      "axis": "X",
+      "axis_index_design": 0,
+      "sign": -1,
+      "distance_mm": 178.0,
+      "components": [
+        "04_Guide_rod",
+        "05_Guide_rod"
+      ]
+    },
+    {
+      "round": 0,
+      "axis": "X",
+      "axis_index_design": 0,
+      "sign": -1,
+      "distance_mm": 216.0,
+      "components": [
+        "12_Thrust_collar"
+      ]
+    },
+    {
+      "round": 0,
+      "axis": "Y",
+      "axis_index_design": 1,
+      "sign": -1,
+      "distance_mm": 70.0,
+      "components": [
+        "16_Handle_knob"
+      ]
+    },
+    {
+      "round": 0,
+      "axis": "Y",
+      "axis_index_design": 1,
+      "sign": 1,
+      "distance_mm": 10.0,
+      "components": [
+        "15_Handle_knob"
+      ]
+    },
+    {
+      "round": 0,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 28.0,
+      "components": [
+        "17_Jaw_fastener",
+        "18_Jaw_fastener",
+        "19_Jaw_fastener",
+        "20_Jaw_fastener"
+      ]
+    },
+    {
+      "round": 0,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 60.0,
+      "components": [
+        "21_Support_fastener",
+        "22_Support_fastener",
+        "23_Support_fastener",
+        "24_Support_fastener"
+      ]
+    },
+    {
+      "round": 1,
+      "axis": "Y",
+      "axis_index_design": 1,
+      "sign": -1,
+      "distance_mm": 60.0,
+      "components": [
+        "14_Crossbar"
+      ]
+    },
+    {
+      "round": 1,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 20.0,
+      "components": [
+        "08_Jaw_plate",
+        "09_Jaw_plate"
+      ]
+    },
+    {
+      "round": 2,
+      "axis": "X",
+      "axis_index_design": 0,
+      "sign": 1,
+      "distance_mm": 34.0,
+      "components": [
+        "13_Handle_hub"
+      ]
+    },
+    {
+      "round": 3,
+      "axis": "X",
+      "axis_index_design": 0,
+      "sign": 1,
+      "distance_mm": 24.0,
+      "components": [
+        "11_Thrust_collar"
+      ]
+    },
+    {
+      "round": 4,
+      "axis": "X",
+      "axis_index_design": 0,
+      "sign": -1,
+      "distance_mm": 192.0,
+      "components": [
+        "10_Lead_screw_simplified"
+      ]
+    },
+    {
+      "round": 5,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 10.0,
+      "components": [
+        "06_Sliding_jaw",
+        "07_Sliding_jaw"
+      ]
+    },
+    {
+      "round": 6,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 10.0,
+      "components": [
+        "02_End_support",
+        "03_End_support"
+      ]
+    }
+  ],
+  "final_offsets_design_mm": {
+    "01_Base": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "02_End_support": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "03_End_support": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "21_Support_fastener": [
+      0.0,
+      0.0,
+      60.0
+    ],
+    "22_Support_fastener": [
+      0.0,
+      0.0,
+      60.0
+    ],
+    "23_Support_fastener": [
+      0.0,
+      0.0,
+      60.0
+    ],
+    "24_Support_fastener": [
+      0.0,
+      0.0,
+      60.0
+    ],
+    "04_Guide_rod": [
+      -178.0,
+      0.0,
+      0.0
+    ],
+    "05_Guide_rod": [
+      -178.0,
+      0.0,
+      0.0
+    ],
+    "10_Lead_screw_simplified": [
+      -192.0,
+      0.0,
+      0.0
+    ],
+    "11_Thrust_collar": [
+      24.0,
+      0.0,
+      0.0
+    ],
+    "12_Thrust_collar": [
+      -216.0,
+      0.0,
+      0.0
+    ],
+    "06_Sliding_jaw": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "07_Sliding_jaw": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "08_Jaw_plate": [
+      0.0,
+      0.0,
+      20.0
+    ],
+    "09_Jaw_plate": [
+      0.0,
+      0.0,
+      20.0
+    ],
+    "17_Jaw_fastener": [
+      0.0,
+      0.0,
+      28.0
+    ],
+    "18_Jaw_fastener": [
+      0.0,
+      0.0,
+      28.0
+    ],
+    "19_Jaw_fastener": [
+      0.0,
+      0.0,
+      28.0
+    ],
+    "20_Jaw_fastener": [
+      0.0,
+      0.0,
+      28.0
+    ],
+    "13_Handle_hub": [
+      34.0,
+      0.0,
+      0.0
+    ],
+    "14_Crossbar": [
+      0.0,
+      -60.0,
+      0.0
+    ],
+    "15_Handle_knob": [
+      0.0,
+      10.0,
+      0.0
+    ],
+    "16_Handle_knob": [
+      0.0,
+      -70.0,
+      0.0
+    ]
+  },
+  "components_exploded": [
+    "02_End_support",
+    "03_End_support",
+    "04_Guide_rod",
+    "05_Guide_rod",
+    "06_Sliding_jaw",
+    "07_Sliding_jaw",
+    "08_Jaw_plate",
+    "09_Jaw_plate",
+    "10_Lead_screw_simplified",
+    "11_Thrust_collar",
+    "12_Thrust_collar",
+    "13_Handle_hub",
+    "14_Crossbar",
+    "15_Handle_knob",
+    "16_Handle_knob",
+    "17_Jaw_fastener",
+    "18_Jaw_fastener",
+    "19_Jaw_fastener",
+    "20_Jaw_fastener",
+    "21_Support_fastener",
+    "22_Support_fastener",
+    "23_Support_fastener",
+    "24_Support_fastener"
+  ],
+  "all_components_covered": true,
+  "swept_path_collisions": [],
+  "endpoint_intersections": []
+}

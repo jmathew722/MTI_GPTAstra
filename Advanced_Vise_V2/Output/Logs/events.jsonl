@@ -1,0 +1,152 @@
+{"t": 6.56, "kind": "recording", "msg": "OBS recording active=True (SolidWorks window only, pid 3952)"}
+{"t": 8.07, "kind": "insert", "msg": "01_Base: inserting component 1 of 24"}
+{"t": 10.52, "kind": "fixed", "msg": "01_Base: the only fixed component (IsFixed=True)"}
+{"t": 10.53, "kind": "insert", "msg": "02_End_support: inserting component 2 of 24"}
+{"t": 12.54, "kind": "approach", "msg": "02_End_support: separated pose visible; approaching the axis"}
+{"t": 16.34, "kind": "mate", "msg": "02_End_support: coincident with 01_Base (seat on the base top) -> verified"}
+{"t": 16.55, "kind": "mate", "msg": "02_End_support: distance with 01_Base (distance to the base end) -> verified"}
+{"t": 16.67, "kind": "mate", "msg": "02_End_support: distance with 01_Base (symmetric lateral position) -> verified"}
+{"t": 19.56, "kind": "step", "msg": "02_End_support: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 19.56, "kind": "insert", "msg": "03_End_support: inserting component 3 of 24"}
+{"t": 21.59, "kind": "approach", "msg": "03_End_support: separated pose visible; approaching the axis"}
+{"t": 24.23, "kind": "mate", "msg": "03_End_support: coincident with 01_Base (seat on the base top) -> verified"}
+{"t": 24.41, "kind": "mate", "msg": "03_End_support: distance with 01_Base (distance to the base end) -> verified"}
+{"t": 24.55, "kind": "mate", "msg": "03_End_support: distance with 01_Base (symmetric lateral position) -> verified"}
+{"t": 26.91, "kind": "step", "msg": "03_End_support: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 26.92, "kind": "insert", "msg": "21_Support_fastener: inserting component 4 of 24"}
+{"t": 28.88, "kind": "approach", "msg": "21_Support_fastener: separated pose visible; approaching the axis"}
+{"t": 31.32, "kind": "mate", "msg": "21_Support_fastener: concentric with 02_End_support (rotation locked) -> verified"}
+{"t": 31.53, "kind": "mate", "msg": "21_Support_fastener: coincident with 02_End_support (head underside on the support top) -> verified"}
+{"t": 34.4, "kind": "step", "msg": "21_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 34.4, "kind": "insert", "msg": "22_Support_fastener: inserting component 5 of 24"}
+{"t": 36.4, "kind": "approach", "msg": "22_Support_fastener: separated pose visible; approaching the axis"}
+{"t": 38.86, "kind": "mate", "msg": "22_Support_fastener: concentric with 02_End_support (rotation locked) -> verified"}
+{"t": 39.09, "kind": "mate", "msg": "22_Support_fastener: coincident with 02_End_support (head underside on the support top) -> verified"}
+{"t": 41.4, "kind": "step", "msg": "22_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 41.4, "kind": "insert", "msg": "23_Support_fastener: inserting component 6 of 24"}
+{"t": 43.4, "kind": "approach", "msg": "23_Support_fastener: separated pose visible; approaching the axis"}
+{"t": 46.02, "kind": "mate", "msg": "23_Support_fastener: concentric with 03_End_support (rotation locked) -> verified"}
+{"t": 46.18, "kind": "mate", "msg": "23_Support_fastener: coincident with 03_End_support (head underside on the support top) -> verified"}
+{"t": 49.06, "kind": "step", "msg": "23_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 49.06, "kind": "insert", "msg": "24_Support_fastener: inserting component 7 of 24"}
+{"t": 51.08, "kind": "approach", "msg": "24_Support_fastener: separated pose visible; approaching the axis"}
+{"t": 53.61, "kind": "mate", "msg": "24_Support_fastener: concentric with 03_End_support (rotation locked) -> verified"}
+{"t": 53.8, "kind": "mate", "msg": "24_Support_fastener: coincident with 03_End_support (head underside on the support top) -> verified"}
+{"t": 56.15, "kind": "step", "msg": "24_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 56.15, "kind": "insert", "msg": "04_Guide_rod: inserting component 8 of 24"}
+{"t": 58.21, "kind": "approach", "msg": "04_Guide_rod: separated pose visible; approaching the axis"}
+{"t": 60.48, "kind": "mate", "msg": "04_Guide_rod: concentric with 02_End_support (rotation locked) -> verified"}
+{"t": 60.63, "kind": "mate", "msg": "04_Guide_rod: coincident with 02_End_support (rod end flush with the support outer face) -> verified"}
+{"t": 63.49, "kind": "step", "msg": "04_Guide_rod: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 63.49, "kind": "insert", "msg": "05_Guide_rod: inserting component 9 of 24"}
+{"t": 65.49, "kind": "approach", "msg": "05_Guide_rod: separated pose visible; approaching the axis"}
+{"t": 67.74, "kind": "mate", "msg": "05_Guide_rod: concentric with 02_End_support (rotation locked) -> verified"}
+{"t": 67.96, "kind": "mate", "msg": "05_Guide_rod: coincident with 02_End_support (rod end flush with the support outer face) -> verified"}
+{"t": 70.31, "kind": "step", "msg": "05_Guide_rod: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 70.31, "kind": "insert", "msg": "10_Lead_screw_simplified: inserting component 10 of 24"}
+{"t": 72.31, "kind": "approach", "msg": "10_Lead_screw_simplified: separated pose visible; approaching the axis"}
+{"t": 74.53, "kind": "mate", "msg": "10_Lead_screw_simplified: concentric with 02_End_support (rotation locked) -> verified"}
+{"t": 74.87, "kind": "mate", "msg": "10_Lead_screw_simplified: distance with 02_End_support (screw end protrudes symmetrically) -> verified"}
+{"t": 77.75, "kind": "step", "msg": "10_Lead_screw_simplified: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 77.76, "kind": "insert", "msg": "11_Thrust_collar: inserting component 11 of 24"}
+{"t": 79.76, "kind": "approach", "msg": "11_Thrust_collar: separated pose visible; approaching the axis"}
+{"t": 82.18, "kind": "mate", "msg": "11_Thrust_collar: concentric with 10_Lead_screw_simplified (rotation locked) -> verified"}
+{"t": 82.4, "kind": "mate", "msg": "11_Thrust_collar: coincident with 02_End_support (collar inner face on the support outer face) -> verified"}
+{"t": 84.82, "kind": "step", "msg": "11_Thrust_collar: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 84.82, "kind": "insert", "msg": "12_Thrust_collar: inserting component 12 of 24"}
+{"t": 86.98, "kind": "approach", "msg": "12_Thrust_collar: separated pose visible; approaching the axis"}
+{"t": 89.88, "kind": "mate", "msg": "12_Thrust_collar: concentric with 10_Lead_screw_simplified (rotation locked) -> verified"}
+{"t": 90.13, "kind": "mate", "msg": "12_Thrust_collar: coincident with 03_End_support (collar inner face on the support outer face) -> verified"}
+{"t": 93.06, "kind": "step", "msg": "12_Thrust_collar: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 93.06, "kind": "insert", "msg": "06_Sliding_jaw: inserting component 13 of 24"}
+{"t": 95.16, "kind": "approach", "msg": "06_Sliding_jaw: separated pose visible; approaching the axis"}
+{"t": 98.34, "kind": "mate", "msg": "06_Sliding_jaw: coincident with 01_Base (bottom seated on the base top) -> verified"}
+{"t": 98.55, "kind": "mate", "msg": "06_Sliding_jaw: distance with 01_Base (symmetric lateral datum) -> verified"}
+{"t": 98.74, "kind": "mate", "msg": "06_Sliding_jaw: distance with 02_End_support (jaw centre 36 mm from the base centre) -> verified"}
+{"t": 101.09, "kind": "step", "msg": "06_Sliding_jaw: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 101.09, "kind": "insert", "msg": "07_Sliding_jaw: inserting component 14 of 24"}
+{"t": 103.13, "kind": "approach", "msg": "07_Sliding_jaw: separated pose visible; approaching the axis"}
+{"t": 105.97, "kind": "mate", "msg": "07_Sliding_jaw: coincident with 01_Base (bottom seated on the base top) -> verified"}
+{"t": 106.19, "kind": "mate", "msg": "07_Sliding_jaw: distance with 01_Base (symmetric lateral datum) -> verified"}
+{"t": 106.32, "kind": "mate", "msg": "07_Sliding_jaw: distance with 03_End_support (jaw centre 36 mm from the base centre) -> verified"}
+{"t": 109.24, "kind": "step", "msg": "07_Sliding_jaw: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 109.24, "kind": "insert", "msg": "08_Jaw_plate: inserting component 15 of 24"}
+{"t": 111.25, "kind": "approach", "msg": "08_Jaw_plate: separated pose visible; approaching the axis"}
+{"t": 113.94, "kind": "mate", "msg": "08_Jaw_plate: coincident with 06_Sliding_jaw (plate on the jaw top) -> verified"}
+{"t": 114.16, "kind": "mate", "msg": "08_Jaw_plate: concentric with 06_Sliding_jaw (rotation locked) -> verified"}
+{"t": 116.48, "kind": "step", "msg": "08_Jaw_plate: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 116.48, "kind": "insert", "msg": "09_Jaw_plate: inserting component 16 of 24"}
+{"t": 118.49, "kind": "approach", "msg": "09_Jaw_plate: separated pose visible; approaching the axis"}
+{"t": 121.01, "kind": "mate", "msg": "09_Jaw_plate: coincident with 07_Sliding_jaw (plate on the jaw top) -> verified"}
+{"t": 121.24, "kind": "mate", "msg": "09_Jaw_plate: concentric with 07_Sliding_jaw (rotation locked) -> verified"}
+{"t": 124.07, "kind": "step", "msg": "09_Jaw_plate: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 124.07, "kind": "insert", "msg": "17_Jaw_fastener: inserting component 17 of 24"}
+{"t": 126.08, "kind": "approach", "msg": "17_Jaw_fastener: separated pose visible; approaching the axis"}
+{"t": 128.36, "kind": "mate", "msg": "17_Jaw_fastener: concentric with 08_Jaw_plate (rotation locked) -> verified"}
+{"t": 128.53, "kind": "mate", "msg": "17_Jaw_fastener: coincident with 08_Jaw_plate (head underside on the plate top) -> verified"}
+{"t": 130.88, "kind": "step", "msg": "17_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 130.88, "kind": "insert", "msg": "18_Jaw_fastener: inserting component 18 of 24"}
+{"t": 132.9, "kind": "approach", "msg": "18_Jaw_fastener: separated pose visible; approaching the axis"}
+{"t": 135.22, "kind": "mate", "msg": "18_Jaw_fastener: concentric with 08_Jaw_plate (rotation locked) -> verified"}
+{"t": 135.36, "kind": "mate", "msg": "18_Jaw_fastener: coincident with 08_Jaw_plate (head underside on the plate top) -> verified"}
+{"t": 138.22, "kind": "step", "msg": "18_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 138.22, "kind": "insert", "msg": "19_Jaw_fastener: inserting component 19 of 24"}
+{"t": 140.29, "kind": "approach", "msg": "19_Jaw_fastener: separated pose visible; approaching the axis"}
+{"t": 142.83, "kind": "mate", "msg": "19_Jaw_fastener: concentric with 09_Jaw_plate (rotation locked) -> verified"}
+{"t": 142.99, "kind": "mate", "msg": "19_Jaw_fastener: coincident with 09_Jaw_plate (head underside on the plate top) -> verified"}
+{"t": 145.37, "kind": "step", "msg": "19_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 145.37, "kind": "insert", "msg": "20_Jaw_fastener: inserting component 20 of 24"}
+{"t": 147.45, "kind": "approach", "msg": "20_Jaw_fastener: separated pose visible; approaching the axis"}
+{"t": 149.83, "kind": "mate", "msg": "20_Jaw_fastener: concentric with 09_Jaw_plate (rotation locked) -> verified"}
+{"t": 149.97, "kind": "mate", "msg": "20_Jaw_fastener: coincident with 09_Jaw_plate (head underside on the plate top) -> verified"}
+{"t": 152.84, "kind": "step", "msg": "20_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 152.85, "kind": "insert", "msg": "13_Handle_hub: inserting component 21 of 24"}
+{"t": 154.88, "kind": "approach", "msg": "13_Handle_hub: separated pose visible; approaching the axis"}
+{"t": 157.28, "kind": "mate", "msg": "13_Handle_hub: concentric with 10_Lead_screw_simplified (rotation locked) -> verified"}
+{"t": 157.54, "kind": "mate", "msg": "13_Handle_hub: coincident with 10_Lead_screw_simplified (screw end seated on the blind-bore bottom) -> verified"}
+{"t": 159.86, "kind": "step", "msg": "13_Handle_hub: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 159.86, "kind": "insert", "msg": "14_Crossbar: inserting component 22 of 24"}
+{"t": 161.94, "kind": "approach", "msg": "14_Crossbar: separated pose visible; approaching the axis"}
+{"t": 164.16, "kind": "mate", "msg": "14_Crossbar: concentric with 13_Handle_hub (rotation locked) -> verified"}
+{"t": 164.39, "kind": "mate", "msg": "14_Crossbar: distance with 01_Base (crossbar centred (symmetric about the base centre line)) -> verified"}
+{"t": 167.27, "kind": "step", "msg": "14_Crossbar: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 167.27, "kind": "insert", "msg": "15_Handle_knob: inserting component 23 of 24"}
+{"t": 169.31, "kind": "approach", "msg": "15_Handle_knob: separated pose visible; approaching the axis"}
+{"t": 171.73, "kind": "mate", "msg": "15_Handle_knob: concentric with 14_Crossbar (rotation locked) -> verified"}
+{"t": 171.98, "kind": "mate", "msg": "15_Handle_knob: coincident with 14_Crossbar (knob end-to-end on the crossbar) -> verified"}
+{"t": 174.35, "kind": "step", "msg": "15_Handle_knob: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 174.35, "kind": "insert", "msg": "16_Handle_knob: inserting component 24 of 24"}
+{"t": 176.43, "kind": "approach", "msg": "16_Handle_knob: separated pose visible; approaching the axis"}
+{"t": 178.61, "kind": "mate", "msg": "16_Handle_knob: concentric with 14_Crossbar (rotation locked) -> verified"}
+{"t": 178.78, "kind": "mate", "msg": "16_Handle_knob: coincident with 14_Crossbar (knob end-to-end on the crossbar) -> verified"}
+{"t": 181.71, "kind": "step", "msg": "16_Handle_knob: pose error 0.00000 mm / 0.0000 deg; constrained status 3 (3 = fully constrained)"}
+{"t": 183.35, "kind": "view", "msg": "shaded with edges isometric, zoom to fit; holding 5 s"}
+{"t": 189.02, "kind": "save", "msg": "saved Precision_Vise.SLDASM (SaveAs3 0) exists=True"}
+{"t": 197.19, "kind": "verify", "msg": "after_build: mates 50/50, bad 0, fixed ['01_Base-1'], not fully constrained [] -> PASS"}
+{"t": 199.8, "kind": "save", "msg": "saved Precision_Vise.SLDASM (SaveAs3 0) exists=True"}
+{"t": 211.89, "kind": "verify", "msg": "after_reopen: mates 50/50, bad 0, fixed ['01_Base-1'], not fully constrained [] -> PASS"}
+{"t": 219.59, "kind": "explode", "msg": "creating native exploded view (IAssemblyDoc.CreateExplodedView)"}
+{"t": 219.67, "kind": "explode", "msg": "deleting default step Chain1: True"}
+{"t": 223.8, "kind": "explode", "msg": "step 0: ['04_Guide_rod', '05_Guide_rod'] X- 178.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 226.63, "kind": "explode", "msg": "step 1: ['12_Thrust_collar'] X- 216.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 229.64, "kind": "explode", "msg": "step 2: ['16_Handle_knob'] Y- 70.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 232.72, "kind": "explode", "msg": "step 3: ['15_Handle_knob'] Y+ 10.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 235.59, "kind": "explode", "msg": "step 4: ['17_Jaw_fastener', '18_Jaw_fastener', '19_Jaw_fastener', '20_Jaw_fastener'] Z+ 28.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 238.46, "kind": "explode", "msg": "step 5: ['21_Support_fastener', '22_Support_fastener', '23_Support_fastener', '24_Support_fastener'] Z+ 60.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 241.52, "kind": "explode", "msg": "step 6: ['14_Crossbar'] Y- 60.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 244.2, "kind": "explode", "msg": "step 7: ['08_Jaw_plate', '09_Jaw_plate'] Z+ 20.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 246.8, "kind": "explode", "msg": "step 8: ['13_Handle_hub'] X+ 34.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 249.85, "kind": "explode", "msg": "step 9: ['11_Thrust_collar'] X+ 24.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 252.45, "kind": "explode", "msg": "step 10: ['10_Lead_screw_simplified'] X- 192.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 255.11, "kind": "explode", "msg": "step 11: ['06_Sliding_jaw', '07_Sliding_jaw'] Z+ 10.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 258.27, "kind": "explode", "msg": "step 12: ['02_End_support', '03_End_support'] Z+ 10.0 mm -> err 0, max pos err 0.0000 mm"}
+{"t": 258.75, "kind": "explode", "msg": "renaming 'Exploded View1' -> 'Automatic_Service_Exploded' via the ConfigurationManager"}
+{"t": 265.04, "kind": "explode", "msg": "configuration tree row visible: True"}
+{"t": 270.89, "kind": "explode", "msg": "native explode-line sketch: 23 lines"}
+{"t": 275.55, "kind": "explode", "msg": "final exploded isometric, holding 5 s"}
+{"t": 286.57, "kind": "animate", "msg": "clicked 'Animate collapse' (view exploded before: True)"}
+{"t": 306.73, "kind": "animate", "msg": "clicked 'Animate explode' (view exploded before: False)"}
+{"t": 328.45, "kind": "save", "msg": "saved Precision_Vise.SLDASM (SaveAs3 0) exists=True"}
+{"t": 339.0, "kind": "verify", "msg": "after_explode_reopen: mates 50/50, bad 0, fixed ['01_Base-1'], not fully constrained [] -> PASS"}
+{"t": 346.79, "kind": "view", "msg": "shaded with edges isometric, zoom to fit; holding 5 s"}
+{"t": 360.31, "kind": "save", "msg": "saved Precision_Vise.SLDASM (SaveAs3 0) exists=True"}

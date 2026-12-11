@@ -1,0 +1,1073 @@
+{
+  "started": "2026-12-10 21:58:43",
+  "blockers": [],
+  "recording_start": {
+    "started": true,
+    "status": "recording",
+    "code": "",
+    "reason": "",
+    "outputActive": true,
+    "window": "SOLIDWORKS Student Edition - Academic Use Only - [Assem24]:Afx#3A0000000140000000#3A8#3A0000000000010003#3A0000000000000000#3A0000000000021907:SLDWORKS.exe"
+  },
+  "assembly": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\Advanced_Vise_V2\\Output\\Precision_Vise.SLDASM",
+  "step_export": {
+    "path": "Precision_Vise.step",
+    "exists": true,
+    "bytes": 626161
+  },
+  "gate_collapsed": {
+    "build": {
+      "label": "after_build",
+      "mate_count": 50,
+      "expected_mates": 50,
+      "mates_with_error_or_suppressed": [],
+      "component_count": 24,
+      "fixed_components": [
+        "01_Base-1"
+      ],
+      "not_fully_constrained": [],
+      "pass": true
+    },
+    "reopen": {
+      "label": "after_reopen",
+      "mate_count": 50,
+      "expected_mates": 50,
+      "mates_with_error_or_suppressed": [],
+      "component_count": 24,
+      "fixed_components": [
+        "01_Base-1"
+      ],
+      "not_fully_constrained": [],
+      "pass": true
+    }
+  },
+  "gate_final": {
+    "label": "after_explode_reopen",
+    "mate_count": 50,
+    "expected_mates": 50,
+    "mates_with_error_or_suppressed": [],
+    "component_count": 24,
+    "fixed_components": [
+      "01_Base-1"
+    ],
+    "not_fully_constrained": [],
+    "pass": true
+  },
+  "explode": {
+    "step_count": 13,
+    "renamed_ok": true,
+    "explode_lines": 23,
+    "explode_sketch_opened": true,
+    "collapse_check": {
+      "max_position_diff_mm": 0.0,
+      "max_rotation_matrix_diff": 0.0,
+      "ok": true,
+      "exploded_flag": false
+    },
+    "reopen": {
+      "exploded_view_names": [
+        "Automatic_Service_Exploded"
+      ],
+      "persists": true,
+      "is_exploded_after_open": false,
+      "max_position_diff_mm": 0.0,
+      "steps_after_reopen": 13,
+      "explodes_after_reopen": true,
+      "collapsed_again": true
+    },
+    "animation": {
+      "Animate collapse": {
+        "exploded_before": true,
+        "exploded_after": false,
+        "seconds_observed": 12.1
+      },
+      "Animate explode": {
+        "exploded_before": false,
+        "exploded_after": false,
+        "seconds_observed": 12.1
+      }
+    }
+  },
+  "recording": {
+    "schema_version": 1,
+    "status": "ready",
+    "run_id": "vise-run",
+    "part": "Precision_Vise",
+    "source_sha256": "",
+    "video": "solidworks_recording.mp4",
+    "poster": "solidworks_recording_poster.jpg",
+    "backend": "obs-wgc",
+    "engine": "obs",
+    "obs_version": "33.0.1",
+    "capture_method": "OBS Studio window capture (Windows Graphics Capture) of ONE validated window; no desktop capture; no window moved, resized or activated",
+    "target": {
+      "pid": 3952,
+      "hwnd": 198764,
+      "exe": "SLDWORKS.exe",
+      "window_class": "Afx:0000000140000000:8:0000000000010003:0000000000000000:0000000000021907",
+      "title_prefix": "SOLIDWORKS",
+      "identity_ok": true,
+      "identity_checks": {
+        "visible": true,
+        "top_level": true,
+        "unowned": true,
+        "solidworks_exe": true,
+        "same_session": true,
+        "main_window_class": true
+      }
+    },
+    "source_size": [
+      1920,
+      1032
+    ],
+    "title_rebinds": 0,
+    "warnings": [],
+    "started_at": "2026-12-10T21:58:49-0500",
+    "ended_at": "2026-12-10T22:04:43-0500",
+    "started_epoch": 1796957929.825,
+    "verified": true,
+    "probe": {
+      "ok": true,
+      "frames": 10616,
+      "fps": 30.0,
+      "width": 1920,
+      "height": 1032,
+      "duration_s": 353.87,
+      "expected_s": 353.79,
+      "samples_read": 9,
+      "black_fraction": 0.0,
+      "distinct_samples": 9,
+      "dropped_frames": 0,
+      "reason": ""
+    },
+    "fps": 30,
+    "width": 1920,
+    "height": 1032,
+    "frames": 10616,
+    "dropped_frames": 0,
+    "duration_s": 353.87,
+    "bytes": 11955135,
+    "sha256": "09d78ae2f62e6828bd7c192d424a4d03e5a835289b65b5c3bb8e3f7d90287c75",
+    "paced": false,
+    "build_outcome": "completed",
+    "build_error": "",
+    "chapters": [
+      {
+        "id": "recording",
+        "label": "OBS recording active=True (SolidWorks window only, pid 3952)",
+        "status": "ok",
+        "t": 0.05
+      },
+      {
+        "id": "insert",
+        "label": "01_Base: inserting component 1 of 24",
+        "status": "ok",
+        "t": 1.55
+      },
+      {
+        "id": "fixed",
+        "label": "01_Base: the only fixed component (IsFixed=True)",
+        "status": "ok",
+        "t": 4.01
+      },
+      {
+        "id": "insert",
+        "label": "02_End_support: inserting component 2 of 24",
+        "status": "ok",
+        "t": 4.01
+      },
+      {
+        "id": "approach",
+        "label": "02_End_support: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 6.02
+      },
+      {
+        "id": "mate",
+        "label": "02_End_support: coincident with 01_Base (seat on the base top) -> veri",
+        "status": "ok",
+        "t": 9.83
+      },
+      {
+        "id": "mate",
+        "label": "02_End_support: distance with 01_Base (distance to the base end) -> ve",
+        "status": "ok",
+        "t": 10.03
+      },
+      {
+        "id": "mate",
+        "label": "02_End_support: distance with 01_Base (symmetric lateral position) -> ",
+        "status": "ok",
+        "t": 10.15
+      },
+      {
+        "id": "step",
+        "label": "02_End_support: pose error 0.00000 mm / 0.0000 deg; constrained status",
+        "status": "ok",
+        "t": 13.04
+      },
+      {
+        "id": "insert",
+        "label": "03_End_support: inserting component 3 of 24",
+        "status": "ok",
+        "t": 13.04
+      },
+      {
+        "id": "approach",
+        "label": "03_End_support: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 15.07
+      },
+      {
+        "id": "mate",
+        "label": "03_End_support: coincident with 01_Base (seat on the base top) -> veri",
+        "status": "ok",
+        "t": 17.71
+      },
+      {
+        "id": "mate",
+        "label": "03_End_support: distance with 01_Base (distance to the base end) -> ve",
+        "status": "ok",
+        "t": 17.9
+      },
+      {
+        "id": "mate",
+        "label": "03_End_support: distance with 01_Base (symmetric lateral position) -> ",
+        "status": "ok",
+        "t": 18.03
+      },
+      {
+        "id": "step",
+        "label": "03_End_support: pose error 0.00000 mm / 0.0000 deg; constrained status",
+        "status": "ok",
+        "t": 20.4
+      },
+      {
+        "id": "insert",
+        "label": "21_Support_fastener: inserting component 4 of 24",
+        "status": "ok",
+        "t": 20.4
+      },
+      {
+        "id": "approach",
+        "label": "21_Support_fastener: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 22.36
+      },
+      {
+        "id": "mate",
+        "label": "21_Support_fastener: concentric with 02_End_support (rotation locked) ",
+        "status": "ok",
+        "t": 24.8
+      },
+      {
+        "id": "mate",
+        "label": "21_Support_fastener: coincident with 02_End_support (head underside on",
+        "status": "ok",
+        "t": 25.01
+      },
+      {
+        "id": "step",
+        "label": "21_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained s",
+        "status": "ok",
+        "t": 27.88
+      },
+      {
+        "id": "insert",
+        "label": "22_Support_fastener: inserting component 5 of 24",
+        "status": "ok",
+        "t": 27.88
+      },
+      {
+        "id": "approach",
+        "label": "22_Support_fastener: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 29.88
+      },
+      {
+        "id": "mate",
+        "label": "22_Support_fastener: concentric with 02_End_support (rotation locked) ",
+        "status": "ok",
+        "t": 32.34
+      },
+      {
+        "id": "mate",
+        "label": "22_Support_fastener: coincident with 02_End_support (head underside on",
+        "status": "ok",
+        "t": 32.57
+      },
+      {
+        "id": "step",
+        "label": "22_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained s",
+        "status": "ok",
+        "t": 34.88
+      },
+      {
+        "id": "insert",
+        "label": "23_Support_fastener: inserting component 6 of 24",
+        "status": "ok",
+        "t": 34.88
+      },
+      {
+        "id": "approach",
+        "label": "23_Support_fastener: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 36.88
+      },
+      {
+        "id": "mate",
+        "label": "23_Support_fastener: concentric with 03_End_support (rotation locked) ",
+        "status": "ok",
+        "t": 39.51
+      },
+      {
+        "id": "mate",
+        "label": "23_Support_fastener: coincident with 03_End_support (head underside on",
+        "status": "ok",
+        "t": 39.66
+      },
+      {
+        "id": "step",
+        "label": "23_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained s",
+        "status": "ok",
+        "t": 42.54
+      },
+      {
+        "id": "insert",
+        "label": "24_Support_fastener: inserting component 7 of 24",
+        "status": "ok",
+        "t": 42.54
+      },
+      {
+        "id": "approach",
+        "label": "24_Support_fastener: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 44.57
+      },
+      {
+        "id": "mate",
+        "label": "24_Support_fastener: concentric with 03_End_support (rotation locked) ",
+        "status": "ok",
+        "t": 47.1
+      },
+      {
+        "id": "mate",
+        "label": "24_Support_fastener: coincident with 03_End_support (head underside on",
+        "status": "ok",
+        "t": 47.28
+      },
+      {
+        "id": "step",
+        "label": "24_Support_fastener: pose error 0.00000 mm / 0.0000 deg; constrained s",
+        "status": "ok",
+        "t": 49.63
+      },
+      {
+        "id": "insert",
+        "label": "04_Guide_rod: inserting component 8 of 24",
+        "status": "ok",
+        "t": 49.63
+      },
+      {
+        "id": "approach",
+        "label": "04_Guide_rod: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 51.69
+      },
+      {
+        "id": "mate",
+        "label": "04_Guide_rod: concentric with 02_End_support (rotation locked) -> veri",
+        "status": "ok",
+        "t": 53.96
+      },
+      {
+        "id": "mate",
+        "label": "04_Guide_rod: coincident with 02_End_support (rod end flush with the s",
+        "status": "ok",
+        "t": 54.11
+      },
+      {
+        "id": "step",
+        "label": "04_Guide_rod: pose error 0.00000 mm / 0.0000 deg; constrained status 3",
+        "status": "ok",
+        "t": 56.97
+      },
+      {
+        "id": "insert",
+        "label": "05_Guide_rod: inserting component 9 of 24",
+        "status": "ok",
+        "t": 56.97
+      },
+      {
+        "id": "approach",
+        "label": "05_Guide_rod: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 58.97
+      },
+      {
+        "id": "mate",
+        "label": "05_Guide_rod: concentric with 02_End_support (rotation locked) -> veri",
+        "status": "ok",
+        "t": 61.23
+      },
+      {
+        "id": "mate",
+        "label": "05_Guide_rod: coincident with 02_End_support (rod end flush with the s",
+        "status": "ok",
+        "t": 61.44
+      },
+      {
+        "id": "step",
+        "label": "05_Guide_rod: pose error 0.00000 mm / 0.0000 deg; constrained status 3",
+        "status": "ok",
+        "t": 63.79
+      },
+      {
+        "id": "insert",
+        "label": "10_Lead_screw_simplified: inserting component 10 of 24",
+        "status": "ok",
+        "t": 63.79
+      },
+      {
+        "id": "approach",
+        "label": "10_Lead_screw_simplified: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 65.79
+      },
+      {
+        "id": "mate",
+        "label": "10_Lead_screw_simplified: concentric with 02_End_support (rotation loc",
+        "status": "ok",
+        "t": 68.01
+      },
+      {
+        "id": "mate",
+        "label": "10_Lead_screw_simplified: distance with 02_End_support (screw end prot",
+        "status": "ok",
+        "t": 68.35
+      },
+      {
+        "id": "step",
+        "label": "10_Lead_screw_simplified: pose error 0.00000 mm / 0.0000 deg; constrai",
+        "status": "ok",
+        "t": 71.24
+      },
+      {
+        "id": "insert",
+        "label": "11_Thrust_collar: inserting component 11 of 24",
+        "status": "ok",
+        "t": 71.24
+      },
+      {
+        "id": "approach",
+        "label": "11_Thrust_collar: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 73.24
+      },
+      {
+        "id": "mate",
+        "label": "11_Thrust_collar: concentric with 10_Lead_screw_simplified (rotation l",
+        "status": "ok",
+        "t": 75.66
+      },
+      {
+        "id": "mate",
+        "label": "11_Thrust_collar: coincident with 02_End_support (collar inner face on",
+        "status": "ok",
+        "t": 75.88
+      },
+      {
+        "id": "step",
+        "label": "11_Thrust_collar: pose error 0.00000 mm / 0.0000 deg; constrained stat",
+        "status": "ok",
+        "t": 78.3
+      },
+      {
+        "id": "insert",
+        "label": "12_Thrust_collar: inserting component 12 of 24",
+        "status": "ok",
+        "t": 78.3
+      },
+      {
+        "id": "approach",
+        "label": "12_Thrust_collar: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 80.47
+      },
+      {
+        "id": "mate",
+        "label": "12_Thrust_collar: concentric with 10_Lead_screw_simplified (rotation l",
+        "status": "ok",
+        "t": 83.36
+      },
+      {
+        "id": "mate",
+        "label": "12_Thrust_collar: coincident with 03_End_support (collar inner face on",
+        "status": "ok",
+        "t": 83.61
+      },
+      {
+        "id": "step",
+        "label": "12_Thrust_collar: pose error 0.00000 mm / 0.0000 deg; constrained stat",
+        "status": "ok",
+        "t": 86.54
+      },
+      {
+        "id": "insert",
+        "label": "06_Sliding_jaw: inserting component 13 of 24",
+        "status": "ok",
+        "t": 86.54
+      },
+      {
+        "id": "approach",
+        "label": "06_Sliding_jaw: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 88.64
+      },
+      {
+        "id": "mate",
+        "label": "06_Sliding_jaw: coincident with 01_Base (bottom seated on the base top",
+        "status": "ok",
+        "t": 91.82
+      },
+      {
+        "id": "mate",
+        "label": "06_Sliding_jaw: distance with 01_Base (symmetric lateral datum) -> ver",
+        "status": "ok",
+        "t": 92.03
+      },
+      {
+        "id": "mate",
+        "label": "06_Sliding_jaw: distance with 02_End_support (jaw centre 36 mm from th",
+        "status": "ok",
+        "t": 92.22
+      },
+      {
+        "id": "step",
+        "label": "06_Sliding_jaw: pose error 0.00000 mm / 0.0000 deg; constrained status",
+        "status": "ok",
+        "t": 94.58
+      },
+      {
+        "id": "insert",
+        "label": "07_Sliding_jaw: inserting component 14 of 24",
+        "status": "ok",
+        "t": 94.58
+      },
+      {
+        "id": "approach",
+        "label": "07_Sliding_jaw: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 96.61
+      },
+      {
+        "id": "mate",
+        "label": "07_Sliding_jaw: coincident with 01_Base (bottom seated on the base top",
+        "status": "ok",
+        "t": 99.45
+      },
+      {
+        "id": "mate",
+        "label": "07_Sliding_jaw: distance with 01_Base (symmetric lateral datum) -> ver",
+        "status": "ok",
+        "t": 99.67
+      },
+      {
+        "id": "mate",
+        "label": "07_Sliding_jaw: distance with 03_End_support (jaw centre 36 mm from th",
+        "status": "ok",
+        "t": 99.8
+      },
+      {
+        "id": "step",
+        "label": "07_Sliding_jaw: pose error 0.00000 mm / 0.0000 deg; constrained status",
+        "status": "ok",
+        "t": 102.72
+      },
+      {
+        "id": "insert",
+        "label": "08_Jaw_plate: inserting component 15 of 24",
+        "status": "ok",
+        "t": 102.72
+      },
+      {
+        "id": "approach",
+        "label": "08_Jaw_plate: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 104.74
+      },
+      {
+        "id": "mate",
+        "label": "08_Jaw_plate: coincident with 06_Sliding_jaw (plate on the jaw top) ->",
+        "status": "ok",
+        "t": 107.42
+      },
+      {
+        "id": "mate",
+        "label": "08_Jaw_plate: concentric with 06_Sliding_jaw (rotation locked) -> veri",
+        "status": "ok",
+        "t": 107.64
+      },
+      {
+        "id": "step",
+        "label": "08_Jaw_plate: pose error 0.00000 mm / 0.0000 deg; constrained status 3",
+        "status": "ok",
+        "t": 109.96
+      },
+      {
+        "id": "insert",
+        "label": "09_Jaw_plate: inserting component 16 of 24",
+        "status": "ok",
+        "t": 109.96
+      },
+      {
+        "id": "approach",
+        "label": "09_Jaw_plate: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 111.97
+      },
+      {
+        "id": "mate",
+        "label": "09_Jaw_plate: coincident with 07_Sliding_jaw (plate on the jaw top) ->",
+        "status": "ok",
+        "t": 114.49
+      },
+      {
+        "id": "mate",
+        "label": "09_Jaw_plate: concentric with 07_Sliding_jaw (rotation locked) -> veri",
+        "status": "ok",
+        "t": 114.72
+      },
+      {
+        "id": "step",
+        "label": "09_Jaw_plate: pose error 0.00000 mm / 0.0000 deg; constrained status 3",
+        "status": "ok",
+        "t": 117.55
+      },
+      {
+        "id": "insert",
+        "label": "17_Jaw_fastener: inserting component 17 of 24",
+        "status": "ok",
+        "t": 117.55
+      },
+      {
+        "id": "approach",
+        "label": "17_Jaw_fastener: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 119.56
+      },
+      {
+        "id": "mate",
+        "label": "17_Jaw_fastener: concentric with 08_Jaw_plate (rotation locked) -> ver",
+        "status": "ok",
+        "t": 121.84
+      },
+      {
+        "id": "mate",
+        "label": "17_Jaw_fastener: coincident with 08_Jaw_plate (head underside on the p",
+        "status": "ok",
+        "t": 122.01
+      },
+      {
+        "id": "step",
+        "label": "17_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained statu",
+        "status": "ok",
+        "t": 124.37
+      },
+      {
+        "id": "insert",
+        "label": "18_Jaw_fastener: inserting component 18 of 24",
+        "status": "ok",
+        "t": 124.37
+      },
+      {
+        "id": "approach",
+        "label": "18_Jaw_fastener: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 126.38
+      },
+      {
+        "id": "mate",
+        "label": "18_Jaw_fastener: concentric with 08_Jaw_plate (rotation locked) -> ver",
+        "status": "ok",
+        "t": 128.7
+      },
+      {
+        "id": "mate",
+        "label": "18_Jaw_fastener: coincident with 08_Jaw_plate (head underside on the p",
+        "status": "ok",
+        "t": 128.84
+      },
+      {
+        "id": "step",
+        "label": "18_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained statu",
+        "status": "ok",
+        "t": 131.7
+      },
+      {
+        "id": "insert",
+        "label": "19_Jaw_fastener: inserting component 19 of 24",
+        "status": "ok",
+        "t": 131.7
+      },
+      {
+        "id": "approach",
+        "label": "19_Jaw_fastener: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 133.77
+      },
+      {
+        "id": "mate",
+        "label": "19_Jaw_fastener: concentric with 09_Jaw_plate (rotation locked) -> ver",
+        "status": "ok",
+        "t": 136.31
+      },
+      {
+        "id": "mate",
+        "label": "19_Jaw_fastener: coincident with 09_Jaw_plate (head underside on the p",
+        "status": "ok",
+        "t": 136.47
+      },
+      {
+        "id": "step",
+        "label": "19_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained statu",
+        "status": "ok",
+        "t": 138.85
+      },
+      {
+        "id": "insert",
+        "label": "20_Jaw_fastener: inserting component 20 of 24",
+        "status": "ok",
+        "t": 138.85
+      },
+      {
+        "id": "approach",
+        "label": "20_Jaw_fastener: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 140.93
+      },
+      {
+        "id": "mate",
+        "label": "20_Jaw_fastener: concentric with 09_Jaw_plate (rotation locked) -> ver",
+        "status": "ok",
+        "t": 143.31
+      },
+      {
+        "id": "mate",
+        "label": "20_Jaw_fastener: coincident with 09_Jaw_plate (head underside on the p",
+        "status": "ok",
+        "t": 143.45
+      },
+      {
+        "id": "step",
+        "label": "20_Jaw_fastener: pose error 0.00000 mm / 0.0000 deg; constrained statu",
+        "status": "ok",
+        "t": 146.33
+      },
+      {
+        "id": "insert",
+        "label": "13_Handle_hub: inserting component 21 of 24",
+        "status": "ok",
+        "t": 146.33
+      },
+      {
+        "id": "approach",
+        "label": "13_Handle_hub: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 148.36
+      },
+      {
+        "id": "mate",
+        "label": "13_Handle_hub: concentric with 10_Lead_screw_simplified (rotation lock",
+        "status": "ok",
+        "t": 150.76
+      },
+      {
+        "id": "mate",
+        "label": "13_Handle_hub: coincident with 10_Lead_screw_simplified (screw end sea",
+        "status": "ok",
+        "t": 151.02
+      },
+      {
+        "id": "step",
+        "label": "13_Handle_hub: pose error 0.00000 mm / 0.0000 deg; constrained status ",
+        "status": "ok",
+        "t": 153.35
+      },
+      {
+        "id": "insert",
+        "label": "14_Crossbar: inserting component 22 of 24",
+        "status": "ok",
+        "t": 153.35
+      },
+      {
+        "id": "approach",
+        "label": "14_Crossbar: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 155.42
+      },
+      {
+        "id": "mate",
+        "label": "14_Crossbar: concentric with 13_Handle_hub (rotation locked) -> verifi",
+        "status": "ok",
+        "t": 157.64
+      },
+      {
+        "id": "mate",
+        "label": "14_Crossbar: distance with 01_Base (crossbar centred (symmetric about ",
+        "status": "ok",
+        "t": 157.87
+      },
+      {
+        "id": "step",
+        "label": "14_Crossbar: pose error 0.00000 mm / 0.0000 deg; constrained status 3 ",
+        "status": "ok",
+        "t": 160.75
+      },
+      {
+        "id": "insert",
+        "label": "15_Handle_knob: inserting component 23 of 24",
+        "status": "ok",
+        "t": 160.75
+      },
+      {
+        "id": "approach",
+        "label": "15_Handle_knob: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 162.8
+      },
+      {
+        "id": "mate",
+        "label": "15_Handle_knob: concentric with 14_Crossbar (rotation locked) -> verif",
+        "status": "ok",
+        "t": 165.21
+      },
+      {
+        "id": "mate",
+        "label": "15_Handle_knob: coincident with 14_Crossbar (knob end-to-end on the cr",
+        "status": "ok",
+        "t": 165.46
+      },
+      {
+        "id": "step",
+        "label": "15_Handle_knob: pose error 0.00000 mm / 0.0000 deg; constrained status",
+        "status": "ok",
+        "t": 167.83
+      },
+      {
+        "id": "insert",
+        "label": "16_Handle_knob: inserting component 24 of 24",
+        "status": "ok",
+        "t": 167.83
+      },
+      {
+        "id": "approach",
+        "label": "16_Handle_knob: separated pose visible; approaching the axis",
+        "status": "ok",
+        "t": 169.91
+      },
+      {
+        "id": "mate",
+        "label": "16_Handle_knob: concentric with 14_Crossbar (rotation locked) -> verif",
+        "status": "ok",
+        "t": 172.1
+      },
+      {
+        "id": "mate",
+        "label": "16_Handle_knob: coincident with 14_Crossbar (knob end-to-end on the cr",
+        "status": "ok",
+        "t": 172.26
+      },
+      {
+        "id": "step",
+        "label": "16_Handle_knob: pose error 0.00000 mm / 0.0000 deg; constrained status",
+        "status": "ok",
+        "t": 175.19
+      },
+      {
+        "id": "view",
+        "label": "shaded with edges isometric, zoom to fit; holding 5 s",
+        "status": "ok",
+        "t": 176.84
+      },
+      {
+        "id": "save",
+        "label": "saved Precision_Vise.SLDASM (SaveAs3 0) exists=True",
+        "status": "ok",
+        "t": 182.5
+      },
+      {
+        "id": "verify",
+        "label": "after_build: mates 50/50, bad 0, fixed ['01_Base-1'], not fully constr",
+        "status": "ok",
+        "t": 190.67
+      },
+      {
+        "id": "save",
+        "label": "saved Precision_Vise.SLDASM (SaveAs3 0) exists=True",
+        "status": "ok",
+        "t": 193.28
+      },
+      {
+        "id": "verify",
+        "label": "after_reopen: mates 50/50, bad 0, fixed ['01_Base-1'], not fully const",
+        "status": "ok",
+        "t": 205.37
+      },
+      {
+        "id": "explode",
+        "label": "creating native exploded view (IAssemblyDoc.CreateExplodedView)",
+        "status": "ok",
+        "t": 213.07
+      },
+      {
+        "id": "explode",
+        "label": "deleting default step Chain1: True",
+        "status": "ok",
+        "t": 213.15
+      },
+      {
+        "id": "explode",
+        "label": "step 0: ['04_Guide_rod', '05_Guide_rod'] X- 178.0 mm -> err 0, max pos",
+        "status": "ok",
+        "t": 217.28
+      },
+      {
+        "id": "explode",
+        "label": "step 1: ['12_Thrust_collar'] X- 216.0 mm -> err 0, max pos err 0.0000 ",
+        "status": "ok",
+        "t": 220.11
+      },
+      {
+        "id": "explode",
+        "label": "step 2: ['16_Handle_knob'] Y- 70.0 mm -> err 0, max pos err 0.0000 mm",
+        "status": "ok",
+        "t": 223.12
+      },
+      {
+        "id": "explode",
+        "label": "step 3: ['15_Handle_knob'] Y+ 10.0 mm -> err 0, max pos err 0.0000 mm",
+        "status": "ok",
+        "t": 226.2
+      },
+      {
+        "id": "explode",
+        "label": "step 4: ['17_Jaw_fastener', '18_Jaw_fastener', '19_Jaw_fastener', '20_",
+        "status": "ok",
+        "t": 229.08
+      },
+      {
+        "id": "explode",
+        "label": "step 5: ['21_Support_fastener', '22_Support_fastener', '23_Support_fas",
+        "status": "ok",
+        "t": 231.94
+      },
+      {
+        "id": "explode",
+        "label": "step 6: ['14_Crossbar'] Y- 60.0 mm -> err 0, max pos err 0.0000 mm",
+        "status": "ok",
+        "t": 235.0
+      },
+      {
+        "id": "explode",
+        "label": "step 7: ['08_Jaw_plate', '09_Jaw_plate'] Z+ 20.0 mm -> err 0, max pos ",
+        "status": "ok",
+        "t": 237.68
+      },
+      {
+        "id": "explode",
+        "label": "step 8: ['13_Handle_hub'] X+ 34.0 mm -> err 0, max pos err 0.0000 mm",
+        "status": "ok",
+        "t": 240.28
+      },
+      {
+        "id": "explode",
+        "label": "step 9: ['11_Thrust_collar'] X+ 24.0 mm -> err 0, max pos err 0.0000 m",
+        "status": "ok",
+        "t": 243.33
+      },
+      {
+        "id": "explode",
+        "label": "step 10: ['10_Lead_screw_simplified'] X- 192.0 mm -> err 0, max pos er",
+        "status": "ok",
+        "t": 245.93
+      },
+      {
+        "id": "explode",
+        "label": "step 11: ['06_Sliding_jaw', '07_Sliding_jaw'] Z+ 10.0 mm -> err 0, max",
+        "status": "ok",
+        "t": 248.59
+      },
+      {
+        "id": "explode",
+        "label": "step 12: ['02_End_support', '03_End_support'] Z+ 10.0 mm -> err 0, max",
+        "status": "ok",
+        "t": 251.75
+      },
+      {
+        "id": "explode",
+        "label": "renaming 'Exploded View1' -> 'Automatic_Service_Exploded' via the Conf",
+        "status": "ok",
+        "t": 252.23
+      },
+      {
+        "id": "explode",
+        "label": "configuration tree row visible: True",
+        "status": "ok",
+        "t": 258.52
+      },
+      {
+        "id": "explode",
+        "label": "native explode-line sketch: 23 lines",
+        "status": "ok",
+        "t": 264.38
+      },
+      {
+        "id": "explode",
+        "label": "final exploded isometric, holding 5 s",
+        "status": "ok",
+        "t": 269.03
+      },
+      {
+        "id": "animate",
+        "label": "clicked 'Animate collapse' (view exploded before: True)",
+        "status": "ok",
+        "t": 280.05
+      },
+      {
+        "id": "animate",
+        "label": "clicked 'Animate explode' (view exploded before: False)",
+        "status": "ok",
+        "t": 300.22
+      },
+      {
+        "id": "save",
+        "label": "saved Precision_Vise.SLDASM (SaveAs3 0) exists=True",
+        "status": "ok",
+        "t": 321.93
+      },
+      {
+        "id": "verify",
+        "label": "after_explode_reopen: mates 50/50, bad 0, fixed ['01_Base-1'], not ful",
+        "status": "ok",
+        "t": 332.49
+      },
+      {
+        "id": "view",
+        "label": "shaded with edges isometric, zoom to fit; holding 5 s",
+        "status": "ok",
+        "t": 340.27
+      },
+      {
+        "id": "save",
+        "label": "saved Precision_Vise.SLDASM (SaveAs3 0) exists=True",
+        "status": "ok",
+        "t": 353.79
+      }
+    ],
+    "code": "",
+    "reason": "",
+    "generation_key": "ad09282f268a"
+  },
+  "seconds": 364.4
+}

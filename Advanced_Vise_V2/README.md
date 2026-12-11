@@ -1,0 +1,5 @@
+# Advanced precision vise benchmark
+Original simplified CAD geometry, dedicated to the public domain under CC0 1.0. 24 separately centered STEP solid files, assembled reference STEP, geometry QA, reproducible CadQuery generator and Claude execution instructions. Run generator with Python and CadQuery if desired. The geometry was reimported and checked; 276 pairwise intersection checks found no positive-volume interference above 1e-5 mm^3. Native SolidWorks mates, full definition and OBS recording are local execution requirements, not completed here. No external source was verified; this is not a production-ready or functional-motion-certified model. Threads and fastener anchoring are simplified. Start with EXECUTE_PROMPT.md.
+
+
+V2 adds EXPLODED_VIEW.md, mandatory native automatic explode/collapse recording and a static exploded STEP illustration with 276 endpoint pair checks (zero volumetric interferences above 1e-5 mm³). It does not establish collision-free swept paths. Native feature execution, OBS and full definition remain local tasks. Original 24 input parts unchanged.
