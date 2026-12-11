@@ -1,0 +1,673 @@
+{
+  "solve": {
+    "converged": true,
+    "residual": 8.140289677884201e-15,
+    "dof_total": 8,
+    "fully_constrained": false,
+    "conflicts": [],
+    "redundant": [],
+    "notes": [],
+    "instances": {
+      "plate": {
+        "instance": "plate",
+        "dof": 0,
+        "translational": 0,
+        "rotational": 0,
+        "status": "fixed",
+        "allowed": null
+      },
+      "cover": {
+        "instance": "cover",
+        "dof": 0,
+        "translational": 0,
+        "rotational": 0,
+        "status": "fully_constrained",
+        "allowed": null
+      },
+      "bolt1": {
+        "instance": "bolt1",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      },
+      "washer1": {
+        "instance": "washer1",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      },
+      "bolt2": {
+        "instance": "bolt2",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      },
+      "washer2": {
+        "instance": "washer2",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      },
+      "bolt3": {
+        "instance": "bolt3",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      },
+      "washer3": {
+        "instance": "washer3",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      },
+      "bolt4": {
+        "instance": "bolt4",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      },
+      "washer4": {
+        "instance": "washer4",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      }
+    },
+    "mates": {
+      "B1a": {
+        "mate_id": "B1a",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 4,
+        "own_rank": 4,
+        "note": ""
+      },
+      "B1b": {
+        "mate_id": "B1b",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 4,
+        "own_rank": 4,
+        "note": ""
+      },
+      "B1c": {
+        "mate_id": "B1c",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      },
+      "B1d": {
+        "mate_id": "B1d",
+        "status": "satisfied",
+        "residual": 1.0851748018000187e-24,
+        "removes_dof": 3,
+        "own_rank": 3,
+        "note": ""
+      },
+      "B2a": {
+        "mate_id": "B2a",
+        "status": "satisfied",
+        "residual": 7.76703128699991e-55,
+        "removes_dof": 4,
+        "own_rank": 4,
+        "note": ""
+      },
+      "B2b": {
+        "mate_id": "B2b",
+        "status": "satisfied",
+        "residual": 2.2715639751701517e-84,
+        "removes_dof": 4,
+        "own_rank": 4,
+        "note": ""
+      },
+      "B2c": {
+        "mate_id": "B2c",
+        "status": "satisfied",
+        "residual": 2.6182114553519866e-115,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      },
+      "B2d": {
+        "mate_id": "B2d",
+        "status": "satisfied",
+        "residual": 6.153480595941594e-15,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      },
+      "B3a": {
+        "mate_id": "B3a",
+        "status": "satisfied",
+        "residual": 6.153480596427405e-15,
+        "removes_dof": 4,
+        "own_rank": 4,
+        "note": ""
+      },
+      "B3b": {
+        "mate_id": "B3b",
+        "status": "satisfied",
+        "residual": 6.15348059642741e-15,
+        "removes_dof": 4,
+        "own_rank": 4,
+        "note": ""
+      },
+      "B3c": {
+        "mate_id": "B3c",
+        "status": "satisfied",
+        "residual": 6.153480596427402e-15,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      },
+      "B3d": {
+        "mate_id": "B3d",
+        "status": "satisfied",
+        "residual": 3.552713678800501e-15,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      },
+      "B4a": {
+        "mate_id": "B4a",
+        "status": "satisfied",
+        "residual": 6.471604577548016e-44,
+        "removes_dof": 4,
+        "own_rank": 4,
+        "note": ""
+      },
+      "B4b": {
+        "mate_id": "B4b",
+        "status": "satisfied",
+        "residual": 1.8102241844326765e-71,
+        "removes_dof": 4,
+        "own_rank": 4,
+        "note": ""
+      },
+      "B4c": {
+        "mate_id": "B4c",
+        "status": "satisfied",
+        "residual": 2.749051951617821e-25,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      },
+      "B4d": {
+        "mate_id": "B4d",
+        "status": "satisfied",
+        "residual": 6.153480595290632e-15,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      },
+      "C1": {
+        "mate_id": "C1",
+        "status": "satisfied",
+        "residual": 3.076740298213702e-15,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      },
+      "C2": {
+        "mate_id": "C2",
+        "status": "satisfied",
+        "residual": 4.632171911967427e-14,
+        "removes_dof": 2,
+        "own_rank": 4,
+        "note": "shares 2 of its 4 constraints with earlier mates (consistent, not an error)"
+      },
+      "C3": {
+        "mate_id": "C3",
+        "status": "satisfied",
+        "residual": 8.140289677884201e-15,
+        "removes_dof": 1,
+        "own_rank": 4,
+        "note": "shares 3 of its 4 constraints with earlier mates (consistent, not an error)"
+      }
+    },
+    "poses": {
+      "plate": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "cover": {
+        "position": [
+          -1.1102230246251565e-15,
+          4.6629367034256575e-15,
+          8.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            1.0239385840849987e-17,
+            -5.518061251467373e-22
+          ],
+          [
+            -1.0239385840849987e-17,
+            1.0,
+            3.518258570621337e-22
+          ],
+          [
+            5.518061251467373e-22,
+            -3.518258570621337e-22,
+            1.0
+          ]
+        ]
+      },
+      "bolt1": {
+        "position": [
+          -30.0,
+          -15.0,
+          15.600000000000001
+        ],
+        "rotation": [
+          [
+            1.0,
+            -3.4694475044841824e-19,
+            6.564927513099186e-21
+          ],
+          [
+            -3.4694475044841824e-19,
+            -1.0,
+            5.756167076863509e-23
+          ],
+          [
+            6.564927513099186e-21,
+            -5.756167076863509e-23,
+            -1.0
+          ]
+        ]
+      },
+      "washer1": {
+        "position": [
+          -30.0,
+          -15.0,
+          14.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            -3.4674058925766556e-20,
+            -4.571490225969326e-21
+          ],
+          [
+            3.4674058925766556e-20,
+            1.0,
+            -4.3576503379602045e-23
+          ],
+          [
+            4.571490225969326e-21,
+            4.3576503379602045e-23,
+            1.0
+          ]
+        ]
+      },
+      "bolt2": {
+        "position": [
+          30.0,
+          -15.0,
+          15.600000000000001
+        ],
+        "rotation": [
+          [
+            1.0,
+            3.811169804023291e-30,
+            1.061239257239914e-21
+          ],
+          [
+            3.811169804023291e-30,
+            -1.0,
+            -7.039221751876813e-24
+          ],
+          [
+            1.061239257239914e-21,
+            7.039221751876813e-24,
+            -1.0
+          ]
+        ]
+      },
+      "washer2": {
+        "position": [
+          30.0,
+          -15.0,
+          14.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            -9.083917616478166e-31,
+            -2.1238212427015826e-21
+          ],
+          [
+            9.083917616478166e-31,
+            1.0,
+            1.351232770073125e-23
+          ],
+          [
+            2.1238212427015826e-21,
+            -1.351232770073125e-23,
+            1.0
+          ]
+        ]
+      },
+      "bolt3": {
+        "position": [
+          -30.0,
+          15.0,
+          15.600000000000001
+        ],
+        "rotation": [
+          [
+            1.0,
+            3.796768662715275e-31,
+            1.0460237718848388e-22
+          ],
+          [
+            3.796768662715275e-31,
+            -1.0,
+            -9.814032418489118e-24
+          ],
+          [
+            1.0460237718848388e-22,
+            9.814032418489118e-24,
+            -1.0
+          ]
+        ]
+      },
+      "washer3": {
+        "position": [
+          -30.0,
+          15.0,
+          14.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            -1.749744142747007e-30,
+            -2.1108774244883985e-22
+          ],
+          [
+            1.749744142747007e-30,
+            1.0,
+            1.9897098935909586e-23
+          ],
+          [
+            2.1108774244883985e-22,
+            -1.9897098935909586e-23,
+            1.0
+          ]
+        ]
+      },
+      "bolt4": {
+        "position": [
+          30.0,
+          15.0,
+          15.6
+        ],
+        "rotation": [
+          [
+            1.0,
+            8.66748775578409e-38,
+            1.0604688654659414e-22
+          ],
+          [
+            8.66748775578409e-38,
+            -1.0,
+            -9.519501222391146e-24
+          ],
+          [
+            1.0604688654659414e-22,
+            9.519501222391146e-24,
+            -1.0
+          ]
+        ]
+      },
+      "washer4": {
+        "position": [
+          30.0,
+          15.0,
+          14.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            -2.1123686209125924e-22
+          ],
+          [
+            0.0,
+            1.0,
+            2.009610127470336e-23
+          ],
+          [
+            2.1123686209125924e-22,
+            -2.009610127470336e-23,
+            1.0
+          ]
+        ]
+      }
+    }
+  },
+  "bom": [
+    {
+      "component": "PLATE",
+      "name": "Plate 4 x dia 8.5",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 1,
+      "total_mass_kg": null
+    },
+    {
+      "component": "COVER",
+      "name": "Cover",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 2,
+      "total_mass_kg": null
+    },
+    {
+      "component": "BOLT_M8",
+      "name": "Bolt M8 x 22",
+      "config": "Default",
+      "quantity": 4,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 3,
+      "total_mass_kg": null
+    },
+    {
+      "component": "WASHER_8",
+      "name": "Washer 8 (square stand-in)",
+      "config": "Default",
+      "quantity": 4,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 4,
+      "total_mass_kg": null
+    }
+  ],
+  "interference_reference": [
+    {
+      "a": "bolt1",
+      "b": "cover",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "bolt1",
+      "b": "plate",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "bolt1",
+      "b": "washer1",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "bolt2",
+      "b": "cover",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "bolt2",
+      "b": "plate",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "bolt2",
+      "b": "washer2",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "bolt3",
+      "b": "cover",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "bolt3",
+      "b": "plate",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "bolt3",
+      "b": "washer3",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "bolt4",
+      "b": "cover",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "bolt4",
+      "b": "plate",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "bolt4",
+      "b": "washer4",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "cover",
+      "b": "plate",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "cover",
+      "b": "washer1",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "cover",
+      "b": "washer2",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "cover",
+      "b": "washer3",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "cover",
+      "b": "washer4",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    }
+  ],
+  "interference_unintended": []
+}

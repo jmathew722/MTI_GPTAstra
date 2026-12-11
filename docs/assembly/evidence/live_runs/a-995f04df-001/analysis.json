@@ -1,0 +1,141 @@
+{
+  "solve": {
+    "converged": true,
+    "residual": 0.0,
+    "dof_total": 3,
+    "fully_constrained": false,
+    "conflicts": [
+      "K2"
+    ],
+    "redundant": [],
+    "notes": [],
+    "instances": {
+      "a": {
+        "instance": "a",
+        "dof": 0,
+        "translational": 0,
+        "rotational": 0,
+        "status": "fixed",
+        "allowed": null
+      },
+      "b": {
+        "instance": "b",
+        "dof": 3,
+        "translational": 2,
+        "rotational": 1,
+        "status": "under_constrained",
+        "allowed": null
+      }
+    },
+    "mates": {
+      "K1": {
+        "mate_id": "K1",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 3,
+        "own_rank": 3,
+        "note": ""
+      },
+      "K2": {
+        "mate_id": "K2",
+        "status": "conflicting",
+        "residual": 3.5355339059327378,
+        "removes_dof": 0,
+        "own_rank": 3,
+        "note": "cannot be satisfied together with ['K1'] (residual 3.54)"
+      }
+    },
+    "poses": {
+      "a": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "b": {
+        "position": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    }
+  },
+  "bom": [
+    {
+      "component": "A",
+      "name": "A",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 1,
+      "total_mass_kg": null
+    },
+    {
+      "component": "B",
+      "name": "B",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 2,
+      "total_mass_kg": null
+    }
+  ],
+  "interference_reference": [
+    {
+      "a": "a",
+      "b": "b",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    }
+  ],
+  "interference_unintended": []
+}

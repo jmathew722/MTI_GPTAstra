@@ -1,0 +1,137 @@
+{
+  "manifest_version": 1,
+  "run_type": "assembly",
+  "run_id": "a-47ce6b45-001",
+  "revision": 1,
+  "base_revision": null,
+  "created_at": "2026-12-10T22:56:28.369+00:00",
+  "updated_at": "2026-12-10T22:56:28.801+00:00",
+  "source_name": "assembly_ir.json",
+  "source_sha256": "47ce6b453bf5dba40d5bb12e0045737ac99f9fca9196843bcc564962dbe1af9a",
+  "pages": 0,
+  "state": "needs_input",
+  "worker": {
+    "kind": "solidworks"
+  },
+  "options": {
+    "export_stl": true,
+    "interference": true
+  },
+  "stages": [
+    {
+      "id": "import",
+      "label": "Import",
+      "weight": 5,
+      "status": "passed"
+    },
+    {
+      "id": "ir",
+      "label": "Assembly plan",
+      "weight": 10,
+      "status": "passed"
+    },
+    {
+      "id": "validate",
+      "label": "Validate",
+      "weight": 10,
+      "status": "blocked"
+    },
+    {
+      "id": "analyze",
+      "label": "Solve mates and analyze",
+      "weight": 15,
+      "status": "pending"
+    },
+    {
+      "id": "components",
+      "label": "Prepare components",
+      "weight": 15,
+      "status": "pending"
+    },
+    {
+      "id": "build",
+      "label": "Build native assembly",
+      "weight": 25,
+      "status": "pending"
+    },
+    {
+      "id": "verify",
+      "label": "Verify",
+      "weight": 15,
+      "status": "pending"
+    },
+    {
+      "id": "publish",
+      "label": "Publish",
+      "weight": 5,
+      "status": "pending"
+    }
+  ],
+  "progress": 0.15,
+  "started_at": "2026-12-10T22:56:28.464+00:00",
+  "finished_at": null,
+  "elapsed_s": 0.25,
+  "cost": {
+    "actual_usd": null,
+    "estimated_usd": null,
+    "rate_date": null
+  },
+  "artifacts": [
+    {
+      "id": "source",
+      "kind": "source",
+      "name": "assembly_ir.json",
+      "path": "input/assembly_ir.json",
+      "size": 5881,
+      "sha256": "47ce6b453bf5dba40d5bb12e0045737ac99f9fca9196843bcc564962dbe1af9a",
+      "final": false,
+      "preview": false,
+      "producer": "import",
+      "created_at": "2026-12-10T22:56:28.385+00:00",
+      "meta": {}
+    },
+    {
+      "id": "ir",
+      "kind": "ir",
+      "name": "assembly_ir.json",
+      "path": "ir/assembly_ir.json",
+      "size": 6202,
+      "sha256": "adf70c8809a0e6daeb39cd1bc346a8563d4343a0d6b9cb790eb5ada7e729590d",
+      "final": false,
+      "preview": false,
+      "producer": "supplied",
+      "created_at": "2026-12-10T22:56:28.406+00:00",
+      "meta": {}
+    },
+    {
+      "id": "findings",
+      "kind": "validation_findings",
+      "name": "findings.json",
+      "path": "validation/findings.json",
+      "size": 194,
+      "sha256": "f3504a56a03887515fa23f8861351c087802fd00638c3d02bec2216fea32316a",
+      "final": false,
+      "preview": false,
+      "producer": "validate",
+      "created_at": "2026-12-10T22:56:28.687+00:00",
+      "meta": {}
+    }
+  ],
+  "native": null,
+  "validation": null,
+  "needs_input": [
+    {
+      "field_path": "a",
+      "question": "MISSING_CONFIG: instance a: configuration 'Huge' is not offered by component A (['Default', 'Long'])",
+      "evidence": {}
+    }
+  ],
+  "warnings": [],
+  "error": null,
+  "sequence": 6,
+  "units": "mm",
+  "member_count": 1,
+  "score": null,
+  "invalidated": [],
+  "reused_from": null
+}

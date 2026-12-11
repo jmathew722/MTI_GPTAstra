@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var McA = (window.McA = window.McA || {});
-  var PAGES = ['home', 'workspace', 'reverse', 'projects', 'results', 'weldments', 'weldresults', 'scoring', 'recent', 'help', 'settings'];
-  var TITLES = { home: 'Home', workspace: 'Workspace', reverse: '3D → 2D', projects: 'Projects', results: 'Pipeline Results', weldments: 'Weldments', weldresults: 'Weldment Pipeline Results', scoring: 'Scoring', recent: 'Recent Files', help: 'Help', settings: 'Settings' };
+  var PAGES = ['home', 'workspace', 'reverse', 'projects', 'results', 'assembly', 'weldresults', 'scoring', 'recent', 'help', 'settings'];
+  var TITLES = { home: 'Home', workspace: 'Workspace', reverse: '3D → 2D', projects: 'Projects', results: 'Pipeline Results', assembly: 'Assembly', weldresults: 'Weldment Pipeline Results', scoring: 'Scoring', recent: 'Recent Files', help: 'Help', settings: 'Settings' };
   var first = true;
   var current = null;
 
@@ -26,15 +26,20 @@
     if (location.hash === target) render(); else location.hash = target;
   }
   function render() {
+    var legacy = McA.asmview && McA.asmview.legacyRedirect ? McA.asmview.legacyRedirect(location.hash) : null;      // #/weldments moved into #/assembly?mode=weldments
+    if (legacy) { location.replace(legacy); return; }
     var r = parse(location.hash);
     if (!r.valid) { location.replace(href('home')); return; }
     var prev = current;
     if (prev && prev !== r.page && McA.pages && McA.pages[prev] && McA.pages[prev].leave) McA.pages[prev].leave();
     current = r.page;
     document.querySelectorAll('.page').forEach(function (p) { p.hidden = p.getAttribute('data-page') !== r.page; });
+    var mode = McA.asmview ? McA.asmview.normalizeMode(r.params.mode) : 'design';
     document.querySelectorAll('.sb-item').forEach(function (a) {
-      if (a.getAttribute('data-page') === r.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      var on = a.getAttribute('data-page') === r.page && (!a.hasAttribute('data-mode') || a.getAttribute('data-mode') === mode);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    if (McA.sidebar && McA.sidebar.syncRoute) McA.sidebar.syncRoute(r.page);
     document.title = TITLES[r.page] + ' · Solid Flow';
     if (McA.store) McA.store.dispatch('route/set', { page: r.page, params: r.params });
     if (McA.pages && McA.pages[r.page] && McA.pages[r.page].enter) McA.pages[r.page].enter(r.params);

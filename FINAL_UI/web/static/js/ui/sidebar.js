@@ -26,8 +26,44 @@
   }
   function closeTransient() { if (overlayOpen || menuOpen) { overlayOpen = false; menuOpen = false; apply(); return true; } return false; }
 
+  /* Assembly group: an accessible disclosure (button + aria-expanded + aria-controls). Open state is a persisted sidebar preference
+     (mca.ui.sb.assembly); opening the Assembly route also opens it. Works in the icon rail: the two mode icons show with tooltips. */
+  var GROUP_KEY = 'mca.ui.sb.assembly', gBtn, gList;
+  function groupOpen() { return gBtn.getAttribute('aria-expanded') === 'true'; }
+  function setGroup(open, remember) {
+    gBtn.setAttribute('aria-expanded', String(open)); gList.hidden = !open;
+    gBtn.closest('.sb-group').classList.toggle('is-open', open);
+    if (remember) McA.persist.set(GROUP_KEY, open);
+  }
+  function initGroup() {
+    gBtn = document.getElementById('sb-asm-btn'); gList = document.getElementById('sb-asm-list');
+    if (!gBtn || !gList) return;
+    setGroup(McA.persist.get(GROUP_KEY, false) === true, false);
+    gBtn.addEventListener('click', function () { setGroup(!groupOpen(), true); });
+    gBtn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' && groupOpen()) { e.preventDefault(); gList.querySelector('a').focus(); }
+      else if (e.key === 'ArrowDown' && !groupOpen()) { e.preventDefault(); setGroup(true, true); gList.querySelector('a').focus(); }
+    });
+    gList.addEventListener('keydown', function (e) {
+      var links = Array.prototype.slice.call(gList.querySelectorAll('a')), i = links.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setGroup(false, true); gBtn.focus(); return; }
+      if (i < 0) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); links[Math.min(i + 1, links.length - 1)].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (i === 0) gBtn.focus(); else links[i - 1].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); links[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); links[links.length - 1].focus(); }
+    });
+  }
+
   McA.sidebar = {
+    syncRoute: function (page) {
+      if (!gBtn) return;
+      var on = page === 'assembly';
+      gBtn.classList.toggle('has-current', on);
+      if (on && !groupOpen()) setGroup(true, false);             // showing the route opens its group without overwriting the saved preference
+    },
     init: function () {
+      initGroup();
       sb = document.getElementById('sidebar'); toggle = document.getElementById('sb-toggle');
       menuBtn = document.getElementById('sb-menu'); scrim = document.getElementById('sb-scrim');
       mqWide = window.matchMedia('(min-width: 1440px)'); mqMobile = window.matchMedia('(max-width: 799.98px)');

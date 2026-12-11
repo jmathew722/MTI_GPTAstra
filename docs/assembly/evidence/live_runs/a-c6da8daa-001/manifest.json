@@ -1,0 +1,425 @@
+{
+  "manifest_version": 1,
+  "run_type": "assembly",
+  "run_id": "a-c6da8daa-001",
+  "revision": 1,
+  "base_revision": null,
+  "created_at": "2026-12-10T22:56:44.512+00:00",
+  "updated_at": "2026-12-10T22:57:00.504+00:00",
+  "source_name": "assembly_ir.json",
+  "source_sha256": "c6da8daaf28ddba493e7277c1350c11a3479ac10ff03467ee565aed5f95dac42",
+  "pages": 0,
+  "state": "completed",
+  "worker": {
+    "kind": "solidworks"
+  },
+  "options": {
+    "export_stl": true,
+    "interference": true
+  },
+  "stages": [
+    {
+      "id": "import",
+      "label": "Import",
+      "weight": 5,
+      "status": "passed"
+    },
+    {
+      "id": "ir",
+      "label": "Assembly plan",
+      "weight": 10,
+      "status": "passed"
+    },
+    {
+      "id": "validate",
+      "label": "Validate",
+      "weight": 10,
+      "status": "passed"
+    },
+    {
+      "id": "analyze",
+      "label": "Solve mates and analyze",
+      "weight": 15,
+      "status": "passed"
+    },
+    {
+      "id": "components",
+      "label": "Prepare components",
+      "weight": 15,
+      "status": "passed"
+    },
+    {
+      "id": "build",
+      "label": "Build native assembly",
+      "weight": 25,
+      "status": "passed"
+    },
+    {
+      "id": "verify",
+      "label": "Verify",
+      "weight": 15,
+      "status": "passed"
+    },
+    {
+      "id": "publish",
+      "label": "Publish",
+      "weight": 5,
+      "status": "passed"
+    }
+  ],
+  "progress": 1.0,
+  "started_at": "2026-12-10T22:56:44.625+00:00",
+  "finished_at": "2026-12-10T22:57:00.477+00:00",
+  "elapsed_s": 15.8,
+  "cost": {
+    "actual_usd": null,
+    "estimated_usd": null,
+    "rate_date": null
+  },
+  "artifacts": [
+    {
+      "id": "source",
+      "kind": "source",
+      "name": "assembly_ir.json",
+      "path": "input/assembly_ir.json",
+      "size": 11339,
+      "sha256": "c6da8daaf28ddba493e7277c1350c11a3479ac10ff03467ee565aed5f95dac42",
+      "final": false,
+      "preview": false,
+      "producer": "import",
+      "created_at": "2026-12-10T22:56:44.543+00:00",
+      "meta": {}
+    },
+    {
+      "id": "ir",
+      "kind": "ir",
+      "name": "assembly_ir.json",
+      "path": "ir/assembly_ir.json",
+      "size": 11958,
+      "sha256": "91067a95a0d7f9a1eee65ba19d04da9a1c579101a47e3489532245af084faa21",
+      "final": false,
+      "preview": false,
+      "producer": "supplied",
+      "created_at": "2026-12-10T22:56:44.578+00:00",
+      "meta": {}
+    },
+    {
+      "id": "findings",
+      "kind": "validation_findings",
+      "name": "findings.json",
+      "path": "validation/findings.json",
+      "size": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "final": false,
+      "preview": false,
+      "producer": "validate",
+      "created_at": "2026-12-10T22:56:44.850+00:00",
+      "meta": {}
+    },
+    {
+      "id": "analysis",
+      "kind": "analysis",
+      "name": "analysis.json",
+      "path": "validation/analysis.json",
+      "size": 2307,
+      "sha256": "a47ca0660e60ada51ac0b1e82cfeaf5b1134fc7e596b2ff8d6504ee575e2ccbf",
+      "final": false,
+      "preview": false,
+      "producer": "analyze",
+      "created_at": "2026-12-10T22:56:45.060+00:00",
+      "meta": {}
+    },
+    {
+      "id": "bom_json",
+      "kind": "bom_json",
+      "name": "bom.json",
+      "path": "bom/bom.json",
+      "size": 609,
+      "sha256": "d4419acdb60c185ef02b66d0d4f5d27406e423024a056508dae4094a570658e4",
+      "final": false,
+      "preview": false,
+      "producer": "analyze",
+      "created_at": "2026-12-10T22:56:45.085+00:00",
+      "meta": {}
+    },
+    {
+      "id": "bom_csv",
+      "kind": "bom_csv",
+      "name": "bom.csv",
+      "path": "bom/bom.csv",
+      "size": 188,
+      "sha256": "5e6d4b585056af8b78dd5e6a3da9d62c6ef0e3ae7a350e7c86d2ca4cbd4582b5",
+      "final": false,
+      "preview": false,
+      "producer": "analyze",
+      "created_at": "2026-12-10T22:56:45.112+00:00",
+      "meta": {}
+    },
+    {
+      "id": "validation_report",
+      "kind": "validation_report",
+      "name": "validation_report.json",
+      "path": "validation/validation_report.json",
+      "size": 4420,
+      "sha256": "7189e3d6c97424e10f8940644873c2d786cefcf4e64195ad65739236f3636d6c",
+      "final": false,
+      "preview": false,
+      "producer": "verify",
+      "created_at": "2026-12-10T22:57:00.030+00:00",
+      "meta": {}
+    },
+    {
+      "id": "items",
+      "kind": "log",
+      "name": "items.json",
+      "path": "logs/items.json",
+      "size": 147,
+      "sha256": "90a6eaf90a4a73c206bf8ea0b05b108ea0463be67f2abd7fec36f512abc9d90f",
+      "final": false,
+      "preview": false,
+      "producer": "build",
+      "created_at": "2026-12-10T22:57:00.223+00:00",
+      "meta": {}
+    },
+    {
+      "id": "worker_result",
+      "kind": "log",
+      "name": "worker_result.json",
+      "path": "logs/worker_result.json",
+      "size": 6318,
+      "sha256": "7f52943b15974f0c84bdd1d892a424cf24967f3ceb23dc01dd1dca91e6b9ab5e",
+      "final": false,
+      "preview": false,
+      "producer": "build",
+      "created_at": "2026-12-10T22:57:00.264+00:00",
+      "meta": {}
+    },
+    {
+      "id": "native",
+      "kind": "native",
+      "name": "CONTACT.SLDASM",
+      "path": "native/CONTACT.SLDASM",
+      "size": 47890,
+      "sha256": "e96b6e88b76c01631b96b634a59b2adec814c02cf069111eb7ae9bc34f47c9eb",
+      "final": true,
+      "preview": false,
+      "producer": "build",
+      "created_at": "2026-12-10T22:57:00.278+00:00",
+      "meta": {
+        "type": "SLDASM",
+        "sha256": "e96b6e88b76c01631b96b634a59b2adec814c02cf069111eb7ae9bc34f47c9eb",
+        "components": 2,
+        "mates": 0,
+        "reopened": true
+      }
+    },
+    {
+      "id": "native_package",
+      "kind": "native_package",
+      "name": "CONTACT_package.zip",
+      "path": "native/CONTACT_package.zip",
+      "size": 137974,
+      "sha256": "b7b3cc3854c8a69a678b0fd384d5366defc4842817a127b662772ce9b015ccfe",
+      "final": true,
+      "preview": false,
+      "producer": "build",
+      "created_at": "2026-12-10T22:57:00.360+00:00",
+      "meta": {
+        "note": "SLDASM + component files + BOM + report"
+      }
+    },
+    {
+      "id": "stl",
+      "kind": "stl",
+      "name": "model.STL",
+      "path": "mesh/model.stl",
+      "size": 1284,
+      "sha256": "73d592d1e6767a275ef91bf4f13b7b08855e47b82162cb5168ac8c9157c9ba0d",
+      "final": true,
+      "preview": false,
+      "producer": "build",
+      "created_at": "2026-12-10T22:57:00.386+00:00",
+      "meta": {
+        "native_sha256": "e96b6e88b76c01631b96b634a59b2adec814c02cf069111eb7ae9bc34f47c9eb"
+      }
+    }
+  ],
+  "native": {
+    "type": "SLDASM",
+    "reopened": true,
+    "components": 2,
+    "mates": 0,
+    "sha256": "e96b6e88b76c01631b96b634a59b2adec814c02cf069111eb7ae9bc34f47c9eb",
+    "path": "native\\CONTACT.SLDASM"
+  },
+  "validation": {
+    "summary": {
+      "rubric_version": "assembly-rubric/1",
+      "score": 100.0,
+      "evaluated_score": 100.0,
+      "provisional": false,
+      "coverage": {
+        "evaluated": 13,
+        "total": 13
+      },
+      "critical_failed": [],
+      "failed": [],
+      "unknown": []
+    },
+    "checks": [
+      {
+        "id": "solver.converged",
+        "entity": "CONTACT",
+        "expected": true,
+        "observed": true,
+        "units": "",
+        "tol": null,
+        "status": "pass",
+        "severity": "critical",
+        "evidence": "the independent solver satisfies every applicable mate"
+      },
+      {
+        "id": "component.A.resolved",
+        "entity": "A",
+        "expected": "file present",
+        "observed": "present",
+        "units": "",
+        "tol": null,
+        "status": "pass",
+        "severity": "critical",
+        "evidence": "fixture primitive built natively; frame and volume verified"
+      },
+      {
+        "id": "component.B.resolved",
+        "entity": "B",
+        "expected": "file present",
+        "observed": "present",
+        "units": "",
+        "tol": null,
+        "status": "pass",
+        "severity": "critical",
+        "evidence": "fixture primitive built natively; frame and volume verified"
+      },
+      {
+        "id": "native.reopened",
+        "entity": "CONTACT",
+        "expected": true,
+        "observed": true,
+        "units": "",
+        "tol": null,
+        "status": "pass",
+        "severity": "critical",
+        "evidence": ""
+      },
+      {
+        "id": "native.components",
+        "entity": "CONTACT",
+        "expected": 2,
+        "observed": 2,
+        "units": "",
+        "tol": null,
+        "status": "pass",
+        "severity": "critical",
+        "evidence": "top-level components in the reopened SLDASM"
+      },
+      {
+        "id": "native.mates",
+        "entity": "CONTACT",
+        "expected": 0,
+        "observed": 0,
+        "units": "",
+        "tol": null,
+        "status": "pass",
+        "severity": "major",
+        "evidence": "mate features in the reopened SLDASM"
+      },
+      {
+        "id": "bom.A",
+        "entity": "A",
+        "expected": 1,
+        "observed": 1,
+        "units": "pcs",
+        "tol": null,
+        "status": "pass",
+        "severity": "critical",
+        "evidence": "top-level quantity in the reopened assembly"
+      },
+      {
+        "id": "bom.B",
+        "entity": "B",
+        "expected": 1,
+        "observed": 1,
+        "units": "pcs",
+        "tol": null,
+        "status": "pass",
+        "severity": "critical",
+        "evidence": "top-level quantity in the reopened assembly"
+      },
+      {
+        "id": "placement.a",
+        "entity": "a",
+        "expected": "0 mm / 0 rad",
+        "observed": "0 mm / 0 rad",
+        "units": "mm",
+        "tol": 0.05,
+        "status": "pass",
+        "severity": "critical",
+        "evidence": "native pose minus the independent solver's pose"
+      },
+      {
+        "id": "constraint.a",
+        "entity": "a",
+        "expected": "fixed (fixed_or_full)",
+        "observed": "fully_constrained (fixed_or_full)",
+        "units": "",
+        "tol": null,
+        "status": "pass",
+        "severity": "major",
+        "evidence": "independent degrees-of-freedom analysis vs IComponent2.GetConstrainedStatus"
+      },
+      {
+        "id": "placement.b",
+        "entity": "b",
+        "expected": "0 mm / 0 rad",
+        "observed": "1.776e-15 mm / 0 rad",
+        "units": "mm",
+        "tol": 0.05,
+        "status": "pass",
+        "severity": "critical",
+        "evidence": "native pose minus the independent solver's pose"
+      },
+      {
+        "id": "constraint.b",
+        "entity": "b",
+        "expected": "fixed (fixed_or_full)",
+        "observed": "fully_constrained (fixed_or_full)",
+        "units": "",
+        "tol": null,
+        "status": "pass",
+        "severity": "major",
+        "evidence": "independent degrees-of-freedom analysis vs IComponent2.GetConstrainedStatus"
+      },
+      {
+        "id": "interference",
+        "entity": "CONTACT",
+        "expected": "none",
+        "observed": "none",
+        "units": "",
+        "tol": null,
+        "status": "pass",
+        "severity": "major",
+        "evidence": "unintended overlaps: reference solids vs SolidWorks' interference manager (documented contact / press fit allowances applied to both)"
+      }
+    ]
+  },
+  "needs_input": [],
+  "warnings": [],
+  "error": null,
+  "sequence": 24,
+  "units": "mm",
+  "member_count": 2,
+  "score": 100.0,
+  "invalidated": [],
+  "reused_from": null,
+  "sealed": true
+}

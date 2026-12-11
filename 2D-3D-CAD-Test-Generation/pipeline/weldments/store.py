@@ -82,12 +82,13 @@ def atomic_write_json(path: Path, data: Any) -> None:
     os.replace(tmp, path)
 
 
-def new_manifest(run_id: str, revision: int, source_name: str, source_sha: str, worker: str, options: dict) -> dict:
+def new_manifest(run_id: str, revision: int, source_name: str, source_sha: str, worker: str, options: dict,
+                 run_type: str = "weldment", stages: tuple = STAGES) -> dict:
     return {
-        "manifest_version": 1, "run_type": "weldment", "run_id": run_id, "revision": revision,
+        "manifest_version": 1, "run_type": run_type, "run_id": run_id, "revision": revision,
         "base_revision": None, "created_at": now(), "updated_at": now(), "source_name": source_name,
         "source_sha256": source_sha, "pages": 0, "state": "queued", "worker": {"kind": worker},
-        "options": options, "stages": [{"id": i, "label": l, "weight": w, "status": "pending"} for i, l, w in STAGES],
+        "options": options, "stages": [{"id": i, "label": l, "weight": w, "status": "pending"} for i, l, w in stages],
         "progress": 0.0, "started_at": None, "finished_at": None, "elapsed_s": 0.0,
         "cost": {"actual_usd": None, "estimated_usd": None, "rate_date": None},
         "artifacts": [], "native": None, "validation": None, "needs_input": [], "warnings": [],
@@ -97,14 +98,22 @@ def new_manifest(run_id: str, revision: int, source_name: str, source_sha: str, 
 
 
 class RunStore:
+    # A run type is its own store (repo rule): a subclass changes these and nothing else.
+    DIR_NAME = "weldments"
+    PREFIX = "w"
+    RUN_ID_RE = RUN_ID
+    SUBDIRS_ = SUBDIRS
+    STAGES_ = STAGES
+    RUN_TYPE = "weldment"
+
     def __init__(self, root: Path | str):
         self.root = Path(root).resolve()
-        self.base = self.root / "weldments"
+        self.base = self.root / self.DIR_NAME
         self.base.mkdir(parents=True, exist_ok=True)
 
     # ---------------------------------------------------------------- run ids
     def run_dir(self, run_id: str) -> Path:
-        if not RUN_ID.match(run_id or ""):
+        if not self.RUN_ID_RE.match(run_id or ""):
             raise StoreError(f"bad run id {run_id!r}")
         return self.base / run_id
 
@@ -113,10 +122,10 @@ class RunStore:
 
     def new_run_id(self, source_sha: str) -> str:
         with _lock:
-            n = 1 + sum(1 for p in self.base.glob(f"w-{source_sha[:8]}-*") if p.is_dir())
-            while (self.base / f"w-{source_sha[:8]}-{n:03d}").exists():
+            n = 1 + sum(1 for p in self.base.glob(f"{self.PREFIX}-{source_sha[:8]}-*") if p.is_dir())
+            while (self.base / f"{self.PREFIX}-{source_sha[:8]}-{n:03d}").exists():
                 n += 1
-            return f"w-{source_sha[:8]}-{n:03d}"
+            return f"{self.PREFIX}-{source_sha[:8]}-{n:03d}"
 
     def revisions(self, run_id: str) -> list[int]:
         d = self.run_dir(run_id)
@@ -125,7 +134,7 @@ class RunStore:
         return sorted(int(m.group(1)) for p in d.iterdir() if p.is_dir() and (m := REV.match(p.name)))
 
     def runs(self) -> list[str]:
-        return sorted((p.name for p in self.base.iterdir() if p.is_dir() and RUN_ID.match(p.name)), reverse=True)
+        return sorted((p.name for p in self.base.iterdir() if p.is_dir() and self.RUN_ID_RE.match(p.name)), reverse=True)
 
     # ---------------------------------------------------------------- create
     def create_run(self, source_path: Path | None, source_name: str, worker: str, options: dict,
@@ -138,7 +147,7 @@ class RunStore:
             self._make_dirs(rd)
             name = re.sub(r"[^A-Za-z0-9._ -]", "_", source_name or "drawing")[:120] or "drawing"
             (rd / "input" / name).write_bytes(data)
-            man = new_manifest(run_id, 1, name, sha, worker, options)
+            man = new_manifest(run_id, 1, name, sha, worker, options, self.RUN_TYPE, self.STAGES_)
             self.write_manifest(run_id, 1, man)
             self.register(run_id, 1, "source", f"input/{name}", producer="import", id="source")
             return run_id, 1
@@ -155,7 +164,7 @@ class RunStore:
             self._make_dirs(dst)
             base = self.manifest(run_id, base_revision)
             man = new_manifest(run_id, n, base["source_name"], base["source_sha256"], base["worker"]["kind"],
-                               dict(base.get("options") or {}))
+                               dict(base.get("options") or {}), self.RUN_TYPE, self.STAGES_)
             man["base_revision"] = base_revision
             man["pages"] = base.get("pages", 0)
             man["units"] = base.get("units")
@@ -178,7 +187,7 @@ class RunStore:
             return n
 
     def _make_dirs(self, rd: Path) -> None:
-        for s in SUBDIRS:
+        for s in self.SUBDIRS_:
             (rd / s).mkdir(parents=True, exist_ok=True)
 
     # -------------------------------------------------------------- manifest

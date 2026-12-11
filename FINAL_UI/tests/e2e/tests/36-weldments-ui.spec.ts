@@ -32,12 +32,12 @@ async function setPhase(page: Page, m: WeldMock, phase: WeldMock['phase'], expec
 }
 
 test.describe('Weldments: navigation and isolation', () => {
-  test('36a sidebar has the two new items after Pipeline Results; existing items are unchanged; Run demo stays on Home', async ({ page }) => {
+  test('36a sidebar has the Assembly group (Assembly Design, Weldments) and Weldment Pipeline Results after Pipeline Results; existing items are unchanged; Run demo stays on Home', async ({ page }) => {
     const bad = watchConsole(page);
     await installWeldMock(page);
     await boot(page, '#/home');
     const labels = await page.locator('#sidebar .sb-nav .sb-item .sb-label').allTextContents();
-    expect(labels).toEqual(['Home', 'Workspace', '3D → 2D', 'Projects', 'Pipeline Results', 'Weldments', 'Weldment Pipeline Results', 'Scoring', 'Recent Files', 'Help', 'Settings']);
+    expect(labels).toEqual(['Home', 'Workspace', '3D → 2D', 'Projects', 'Pipeline Results', 'Assembly', 'Assembly Design', 'Weldments', 'Weldment Pipeline Results', 'Scoring', 'Recent Files', 'Help', 'Settings']);
     await expect(page.locator('#home-demo')).toBeVisible();
     for (const hash of ['#/weldments', '#/weldresults', '#/workspace', '#/results']) {
       await page.goto('/' + hash);
@@ -45,9 +45,10 @@ test.describe('Weldments: navigation and isolation', () => {
       await expect(page.locator('#home-demo')).toBeHidden();
       await expect(page.locator('main button:visible', { hasText: /run demo/i })).toHaveCount(0);
     }
-    await page.click('#sidebar a[data-page="weldments"]');
-    await expect(page).toHaveURL(/#\/weldments/);
-    await expect(page.locator('#sidebar a[data-page="weldments"]')).toHaveAttribute('aria-current', 'page');
+    if ((await page.locator('#sb-asm-btn').getAttribute('aria-expanded')) !== 'true') await page.click('#sb-asm-btn');   // Weldments now lives in the Assembly group
+    await page.click('#sidebar a[data-page="assembly"][data-mode="weldments"]');
+    await expect(page).toHaveURL(/#\/assembly\?mode=weldments/);
+    await expect(page.locator('#sidebar a[data-page="assembly"][data-mode="weldments"]')).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('#wf-h1')).toHaveText('Weldments');
     await page.click('#sidebar a[data-page="weldresults"]');
     await expect(page).toHaveURL(/#\/weldresults/);
@@ -66,14 +67,14 @@ test.describe('Weldments: navigation and isolation', () => {
     await expect(page.locator('#wf-p-model .empty-t')).toHaveText('No model yet');
     await expect(page.locator('#wf-model-badge')).toHaveText('No model');
     await expect(page.locator('#wf-swap')).toBeDisabled();
-    await expect(page.locator('.wf-tracker .trk-stage')).toHaveText('Not started');
-    await expect(page.locator('.wf-tracker')).toContainText('API cost');
-    await expect(page.locator('.wf-tracker')).toContainText('actual unavailable');
+    await expect(page.locator('#page-weldments .wf-tracker .trk-stage')).toHaveText('Not started');
+    await expect(page.locator('#page-weldments .wf-tracker')).toContainText('API cost');
+    await expect(page.locator('#page-weldments .wf-tracker')).toContainText('actual unavailable');
     await expect(page.locator('#wf-status')).toContainText('SolidWorks not available');
     await expect(page.locator('#wf-status')).toContainText('mock worker available');
     await expect(page.locator('#wf-chip-out')).toContainText('weldments');
     // bottom tabs exist in order and none shows invented data
-    expect(await page.locator('.wf-bottom [role="tab"]').allTextContents()).toEqual(['Members', 'Weld Joints', 'Cut List', 'Validation', 'Logs']);
+    expect(await page.locator('#page-weldments .wf-bottom [role="tab"]').allTextContents()).toEqual(['Members', 'Weld Joints', 'Cut List', 'Validation', 'Logs']);
     await expect(page.locator('#wf-panel')).toContainText('No members yet');
     await shot(page, 'weldments-empty');
     expect(bad).toEqual([]);
@@ -121,14 +122,14 @@ test.describe('Weldments: run flow', () => {
     await expect(page.locator('#page-weldments .wf-notice')).toContainText('Mock worker');
 
     await setPhase(page, m, 'running', /Running/);
-    await expect(page.locator('.wf-tracker .trk-step[data-state="running"]')).toHaveCount(1);
-    await expect(page.locator('.wf-tracker .trk-step[data-wstage="import"]')).toHaveAttribute('data-state', 'succeeded');
-    await expect(page.locator('.wf-tracker [role="progressbar"]')).toHaveAttribute('aria-valuenow', '45');
-    await expect(page.locator('.wf-tracker')).toContainText('45%');
-    await expect(page.locator('.wf-tracker')).toContainText('ETA unknown');
-    await expect(page.locator('.wf-tracker')).toContainText('actual unavailable');
-    await expect(page.locator('.wf-tracker')).toContainText('$0.12 estimate');
-    await expect(page.locator('.wf-tracker')).toContainText('(estimated)');
+    await expect(page.locator('#page-weldments .wf-tracker .trk-step[data-state="running"]')).toHaveCount(1);
+    await expect(page.locator('#page-weldments .wf-tracker .trk-step[data-wstage="import"]')).toHaveAttribute('data-state', 'succeeded');
+    await expect(page.locator('#page-weldments .wf-tracker [role="progressbar"]')).toHaveAttribute('aria-valuenow', '45');
+    await expect(page.locator('#page-weldments .wf-tracker')).toContainText('45%');
+    await expect(page.locator('#page-weldments .wf-tracker')).toContainText('ETA unknown');
+    await expect(page.locator('#page-weldments .wf-tracker')).toContainText('actual unavailable');
+    await expect(page.locator('#page-weldments .wf-tracker')).toContainText('$0.12 estimate');
+    await expect(page.locator('#page-weldments .wf-tracker')).toContainText('(estimated)');
     await expect(page.locator('#wf-model-badge')).toHaveText('Preview: not final', { timeout: 12_000 });
     await expect(page.locator('#wf-swap')).toBeDisabled();
     await expect(page.locator('#wf-panel tr[data-member]')).toHaveCount(4);
@@ -137,19 +138,19 @@ test.describe('Weldments: run flow', () => {
 
     await setPhase(page, m, 'done', /Completed/);
     await expect(page.locator('#wf-model-badge')).toHaveText('Final STL (verified)', { timeout: 12_000 });
-    await expect(page.locator('.wf-tracker [role="progressbar"]')).toHaveAttribute('aria-valuenow', '100');
-    await expect(page.locator('.wf-tracker')).toContainText('$0.0731 actual');
-    await expect(page.locator('.wf-tracker')).toContainText('rates as of 2026-11-30');
+    await expect(page.locator('#page-weldments .wf-tracker [role="progressbar"]')).toHaveAttribute('aria-valuenow', '100');
+    await expect(page.locator('#page-weldments .wf-tracker')).toContainText('$0.0731 actual');
+    await expect(page.locator('#page-weldments .wf-tracker')).toContainText('rates as of 2026-11-30');
     await expect(page.locator('#wf-run .run-lbl')).toHaveText('Run Pipeline');
     await expect(page.locator('#wf-swap')).toBeEnabled();
     // default: drawing LEFT, model RIGHT; the final model never moves on its own
     const L0 = await page.locator('#wf-p-draw').boundingBox(); const R0 = await page.locator('#wf-p-model').boundingBox();
     expect(L0!.x).toBeLessThan(R0!.x);
-    await expect(page.locator('.wf-split')).toHaveAttribute('data-swap', 'false');
-    await expect(page.locator('#wf-model-note, .wf-modelnote')).toContainText('one mesh');
+    await expect(page.locator('#page-weldments .wf-split')).toHaveAttribute('data-swap', 'false');
+    await expect(page.locator('#page-weldments .wf-modelnote')).toContainText('one mesh');
     // Swap Viewers: final STL on the left
     await page.click('#wf-swap');
-    await expect(page.locator('.wf-split')).toHaveAttribute('data-swap', 'true');
+    await expect(page.locator('#page-weldments .wf-split')).toHaveAttribute('data-swap', 'true');
     const L1 = await page.locator('#wf-p-model').boundingBox(); const R1 = await page.locator('#wf-p-draw').boundingBox();
     expect(L1!.x).toBeLessThan(R1!.x);
     await expect(page.locator('#wf-swap')).toHaveAttribute('aria-pressed', 'true');
@@ -159,12 +160,12 @@ test.describe('Weldments: run flow', () => {
     await expect(page.locator('#page-weldments')).toBeVisible();
     await expect(page.locator('#wf-chip-run .chip-v')).toContainText('Completed');
     await expect(page.locator('#wf-model-badge')).toHaveText('Final STL (verified)', { timeout: 12_000 });
-    await expect(page.locator('.wf-split')).toHaveAttribute('data-swap', 'true');
+    await expect(page.locator('#page-weldments .wf-split')).toHaveAttribute('data-swap', 'true');
     // swap back, then full-width model
     await page.click('#wf-swap');
-    await expect(page.locator('.wf-split')).toHaveAttribute('data-swap', 'false');
+    await expect(page.locator('#page-weldments .wf-split')).toHaveAttribute('data-swap', 'false');
     await page.click('#wf-full');
-    await expect(page.locator('.wf-split')).toHaveAttribute('data-full', 'model');
+    await expect(page.locator('#page-weldments .wf-split')).toHaveAttribute('data-full', 'model');
     await expect(page.locator('#wf-p-draw')).toBeHidden();
     await page.click('#wf-full');
     await expect(page.locator('#wf-p-draw')).toBeVisible();
@@ -180,14 +181,14 @@ test.describe('Weldments: run flow', () => {
     await page.addInitScript(() => localStorage.setItem('mca.ui.weld.layout', JSON.stringify({ bottomOpen: true, tab: 'members', swap: true, full: false })));
     await goWeld(page, '#/weldments?run=wrun00000001&rev=1');
     await expect(page.locator('#wf-model-badge')).toHaveText('Final STL (verified)', { timeout: 12_000 });
-    await expect(page.locator('.wf-split')).toHaveAttribute('data-swap', 'true');
+    await expect(page.locator('#page-weldments .wf-split')).toHaveAttribute('data-swap', 'true');
     // a retry creates revision 2: the old mesh is cleared and the badge does not claim a final model while the new one runs
     m.phase = 'done';
     await page.evaluate(() => (window as any).McA.weld.retry());
     m.phase = 'running';
     await expect(page.locator('#wf-chip-run .chip-v')).toContainText('rev 2', { timeout: 12_000 });
     await expect(page.locator('#wf-model-badge')).not.toHaveText('Final STL (verified)');
-    await expect(page.locator('.wf-split')).toHaveAttribute('data-swap', 'false');
+    await expect(page.locator('#page-weldments .wf-split')).toHaveAttribute('data-swap', 'false');
   });
 
   test('36f cancel, failed with sanitized message + retry, needs_input form with new revision', async ({ page }) => {

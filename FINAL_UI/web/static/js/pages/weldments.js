@@ -1,4 +1,4 @@
-/* Weldments page (#/weldments): import a drawing, run the independent weldment pipeline, watch members arrive, inspect the
+/* Weldments page (shown as the Weldments mode of #/assembly?mode=weldments; #/weldments redirects there): import a drawing, run the independent weldment pipeline, watch members arrive, inspect the
    verified result. Everything shown comes from GET /api/weldments/* through McA.weld (own run state, never part-run state);
    presentation rules live in logic/weldview.js. No placeholder data: a viewer shows a file only when the server serves it. */
 (function () {
@@ -469,7 +469,7 @@
     root.classList.add('page-wf');
     R.sub = h('span', { class: 'ws-sub', text: 'PDF drawing to structural members, joints, native model and cut list' });
     root.append(h('header', { class: 'ws-head wf-head' },
-      h('div', { class: 'ws-title' }, h('div', { class: 'ws-line' }, h('h1', { id: 'wf-h1', tabindex: '-1', text: 'Weldments' }), h('span', { class: 'ws-dot', 'aria-hidden': 'true', text: '·' }), h('span', { class: 'ws-crumb', text: 'Workspace' })), R.sub),
+      h('div', { class: 'ws-title' }, h('div', { class: 'ws-line' }, h('h2', { id: 'wf-h1', class: 'asm-h2', tabindex: '-1', text: 'Weldments' }), h('span', { class: 'ws-dot', 'aria-hidden': 'true', text: '·' }), h('span', { class: 'ws-crumb', text: 'Workspace' })), R.sub),
       h('div', { class: 'ws-chips' }, chip('wf-chip-worker', 'settings', 'Worker'), chip('wf-chip-out', 'folder', 'Output location'), chip('wf-chip-run', 'layers', 'Run'))));
     /* bar */
     R.file = h('input', { id: 'wf-file', class: 'dz-input', type: 'file', accept: '.pdf,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff', 'aria-label': 'Import a weldment drawing', onchange: function () {
@@ -502,6 +502,7 @@
     root.append(h('section', { class: 'wf-bar', 'aria-label': 'Run setup' },
       h('div', { class: 'wf-bar-row' }, R.importLbl, R.file, h('div', { class: 'fld inline' }, h('label', { for: 'wf-source', text: 'Source' }), R.srcSel), R.srcNote,
         h('div', { class: 'fld inline' }, h('label', { for: 'wf-run-sel', text: 'Run' }), R.runSel), R.revSel, R.swapBtn, R.resLink, R.runBtn, R.runReason), R.adv));
+    if (McA.weldprofiles) root.append(McA.weldprofiles.build());          // read-only Profiles and layout panel (catalog, trims, cut-list preview)
     R.notice = h('div', { class: 'wf-notice' }); root.append(R.notice);
     /* tracker */
     R.steps = h('ol', { class: 'trk-steps', role: 'list' });

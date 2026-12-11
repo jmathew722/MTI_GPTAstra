@@ -1,0 +1,150 @@
+/* Assembly (Assembly Design + Weldments modes) and the sidebar Assembly group. Tokens only (design-tokens.css); the look follows weldments.css.
+   Gold stays on the one Run action and the current stage. Breakpoints: >=1440 full, 1100-1439 narrower columns, <1100 one panel at a time. */
+
+/* sidebar group */
+.sb-group { display: flex; flex-direction: column; gap: 6px; }
+.sb-group-btn { width: 100%; cursor: pointer; background: transparent; font: inherit; text-align: left; }
+.sb-group-btn.has-current:not([aria-expanded="true"]) { background: var(--accent-dim); color: var(--ink); }
+.sb-group-btn .sb-caret { margin-left: auto; display: grid; place-items: center; transition: transform .15s; }
+.sb-group.is-open .sb-caret { transform: rotate(180deg); }
+.sb-sublist { list-style: none; margin: 0; padding: 0 0 0 14px; display: flex; flex-direction: column; gap: 6px; }
+.sb-sublist[hidden] { display: none; }
+.sb-subitem { height: 40px; font-size: 14px; }
+.sidebar.is-collapsed .sb-sublist { padding-left: 0; }
+.sidebar.is-collapsed .sb-caret { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sidebar.is-collapsed .sb-group-btn { justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .sb-group-btn .sb-caret { transition: none; } }
+
+/* page frame */
+.page-asm { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.page-asm > * { min-width: 0; }
+.asm-head { margin-bottom: 0; }
+.asm-modes { display: inline-flex; gap: 6px; padding: 4px; background: var(--well); border: 1px solid var(--line); border-radius: var(--r-md); }
+.asm-mode { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent; color: var(--ink-2); font-size: var(--fs-control); text-decoration: none; }
+.asm-mode:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+.asm-mode[aria-current="page"] { background: var(--accent-dim); color: var(--ink); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.asm-mode-panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.asm-mode-panel[hidden] { display: none; }
+.asm-h2 { font-size: 22px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+.asm-design, .asm-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.asm-design > *, .asm-main > * { min-width: 0; }
+.asm-sec-h { font-size: 15px; margin: 0; }
+
+/* routes off */
+.asm-off { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--warn) 55%, transparent); border-radius: var(--r-md); background: var(--surface); color: var(--warn); }
+.asm-off[hidden], .asm-main[hidden] { display: none; }
+.asm-off p { margin: 4px 0 0; }
+
+/* run bar */
+.btn.asm-gold { background: var(--gold); color: var(--on-gold); border-color: transparent; }
+.btn.asm-gold:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--gold-bright); }
+.btn.asm-gold[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.asm-bar .asm-run { margin-left: auto; min-width: 160px; }
+.asm-bar #asm-run-reason { flex: 1 0 100%; text-align: right; min-height: 0; }
+.asm-bar #asm-run-reason:empty { display: none; }
+.asm-bar .fld.inline .input-c { width: auto; min-width: 140px; max-width: 260px; }
+
+/* panes: narrow screens show one at a time */
+.asm-panes { display: none; align-self: flex-start; }
+.asm-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.asm-setup, .asm-work { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.asm-work-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.asm-panel { height: clamp(300px, 42vh, 480px); }
+.asm-panel .vp-body { position: relative; flex: 1 1 auto; min-height: 0; }
+
+/* DOF badge */
+.asm-dof { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.asm-dof-b { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 200px; }
+.asm-dof-b strong { font-size: 16px; }
+.asm-dof[data-tone="ok"] { border-color: color-mix(in srgb, var(--ok) 55%, transparent); }
+.asm-dof[data-tone="ok"] svg, .asm-dof[data-tone="ok"] strong { color: var(--ok-text); }
+.asm-dof[data-tone="warn"] { border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
+.asm-dof[data-tone="warn"] svg, .asm-dof[data-tone="warn"] strong { color: var(--warn); }
+.asm-dof[data-tone="err"] { border-color: var(--err-line); }
+.asm-dof[data-tone="err"] svg, .asm-dof[data-tone="err"] strong { color: var(--err-text); }
+.asm-dof[data-tone="steel"] svg { color: var(--band-blue); }
+
+/* editor */
+.asm-editor { display: flex; flex-direction: column; gap: 12px; }
+.asm-card { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.asm-card-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.asm-card-h h3 { margin: 0; font-size: 15px; }
+.asm-plan > summary { cursor: pointer; font-size: var(--fs-small); color: var(--ink-2); }
+.asm-edit { font-size: var(--fs-small); }
+.asm-edit th, .asm-edit td { padding: 6px 8px; vertical-align: top; }
+.asm-edit .input-c { min-height: 32px; height: 32px; padding: 0 8px; }
+.asm-num { width: 74px; font-family: var(--mono); }
+.asm-sel { min-width: 96px; max-width: 190px; }
+.asm-center { text-align: center; }
+.asm-vals { min-width: 130px; }
+.asm-val { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--ink-3); }
+.asm-edit input[aria-invalid="true"] { border-color: var(--err); }
+.asm-msg { min-width: 160px; max-width: 280px; }
+.asm-msgs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.asm-msgs li { overflow-wrap: anywhere; color: var(--ink-2); }
+.asm-msgs li.is-err { color: var(--err-text); }
+.asm-msgs li.is-warn { color: var(--warn); }
+.asm-lib { display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--well); border: 1px solid var(--line-soft); border-radius: var(--r-md); }
+.asm-lib[hidden] { display: none; }
+.asm-lib-list { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+.asm-lib-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 6px; border-radius: 6px; }
+.asm-lib-row:hover { background: var(--surface-2); }
+.asm-lib-n { min-width: 0; overflow-wrap: anywhere; }
+
+/* tree and panels */
+.asm-tree { list-style: none; margin: 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid var(--line); }
+.asm-node { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.asm-node-ic { color: var(--ink-3); display: grid; }
+.asm-root { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.asm-conflicts { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.asm-conflicts li { padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow-wrap: anywhere; }
+.asm-intf { display: flex; flex-direction: column; gap: 8px; }
+.asm-sub { color: var(--ink-2); }
+.wf-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.wf-sub { margin: 10px 0 4px; font-size: 14px; }
+.wf-sum { margin: 0 0 8px; font-weight: 600; }
+.asm-corr-form { display: grid; gap: 10px; max-width: 760px; }
+.asm-corr-form .fld { display: flex; flex-direction: column; gap: 4px; }
+.asm-corr-form .fld label { font-size: var(--fs-small); color: var(--ink-2); }
+.asm-corr-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.asm-corr-form .acts { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.asm-corr { display: flex; flex-direction: column; gap: 8px; }
+.asm-results .wf-panelbody { max-height: min(50vh, 520px); }
+
+/* weldments: Profiles and layout panel */
+.wf-prof { padding: 0; }
+.wf-prof-sum { cursor: pointer; padding: 10px 14px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.wf-prof-t { font-weight: 600; color: var(--ink); }
+.wf-prof-body { display: flex; flex-direction: column; gap: 10px; padding: 0 14px 14px; }
+.wf-prof-scroll { max-height: 280px; overflow: auto; border-radius: var(--r-md); }
+.wf-prof-plan { display: flex; flex-direction: column; gap: 8px; }
+.wf-plan { font-family: var(--mono); font-size: 12px; min-height: 120px; resize: vertical; width: 100%; height: auto; padding: 8px; }
+.wf-density { width: 150px; }
+.wf-pnote { display: block; }
+.wf-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 6px 0; }
+.wf-dl dt { color: var(--ink-3); }
+.wf-dl dd { margin: 0; overflow-wrap: anywhere; }
+.wf-endc { min-width: 180px; }
+.wf-conv { margin: 6px 0; overflow-wrap: anywhere; }
+#wf-prof-result { display: flex; flex-direction: column; gap: 6px; }
+
+@media (max-width: 1439px) {
+  .asm-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+@media (max-width: 1099px) {
+  .asm-panes { display: inline-flex; }
+  .asm-grid { grid-template-columns: minmax(0, 1fr); }
+  .asm-design[data-pane="setup"] .asm-work, .asm-design[data-pane="setup"] .asm-results,
+  .asm-design[data-pane="work"] .asm-setup, .asm-design[data-pane="work"] .asm-results,
+  .asm-design[data-pane="results"] .asm-setup, .asm-design[data-pane="results"] .asm-work, .asm-design[data-pane="results"] .asm-grid { display: none; }
+  .asm-design[data-pane="setup"] .asm-grid, .asm-design[data-pane="work"] .asm-grid { display: grid; }
+  .asm-bar .asm-run { margin-left: 0; }
+  .asm-bar #asm-run-reason { text-align: left; }
+}
+@media (max-width: 640px) {
+  .asm-bar .fld.inline { flex: 1 1 100%; }
+  .asm-bar .fld.inline .input-c { max-width: none; flex: 1; }
+  .asm-modes { width: 100%; }
+  .asm-mode { flex: 1; justify-content: center; }
+  .asm-h2 { font-size: 20px; }
+}

@@ -1,0 +1,485 @@
+[
+  {
+    "fixture": "concentric_pin",
+    "run_id": "a-5db4b409-001",
+    "revision": 1,
+    "state": "completed",
+    "worker": "solidworks",
+    "seconds": 21.7,
+    "score": 100.0,
+    "summary": {
+      "rubric_version": "assembly-rubric/1",
+      "score": 100.0,
+      "evaluated_score": 100.0,
+      "provisional": false,
+      "coverage": {
+        "evaluated": 15,
+        "total": 15
+      },
+      "critical_failed": [],
+      "failed": [],
+      "unknown": []
+    },
+    "failed": [],
+    "unknown": [],
+    "passed": 15,
+    "needs_input": [],
+    "native": {
+      "type": "SLDASM",
+      "reopened": true,
+      "components": 2,
+      "mates": 2,
+      "sha256": "20b0bd452932235c6cc4bd3ccf107ae85a38891b14f53171e29b2c8553d0699f",
+      "path": "native\\PIN-IN-BLOCK.SLDASM"
+    },
+    "error": null,
+    "expect": {
+      "fully_constrained": false,
+      "dof_total": 1,
+      "pin_dof": 1,
+      "conflicts": [],
+      "redundant": [],
+      "pin_pose": {
+        "position": [
+          0,
+          0,
+          5.0
+        ]
+      },
+      "bom": {
+        "BLOCK": 1,
+        "PIN": 1
+      },
+      "interference": [],
+      "note": "offset -5 along the block-bottom normal (-z) puts the pin seat at z = +5 (5 mm above the block bottom, inside the block)"
+    }
+  },
+  {
+    "fixture": "offset_bracket",
+    "run_id": "a-336087c3-001",
+    "revision": 1,
+    "state": "completed",
+    "worker": "solidworks",
+    "seconds": 23.0,
+    "score": 100.0,
+    "summary": {
+      "rubric_version": "assembly-rubric/1",
+      "score": 100.0,
+      "evaluated_score": 100.0,
+      "provisional": false,
+      "coverage": {
+        "evaluated": 16,
+        "total": 16
+      },
+      "critical_failed": [],
+      "failed": [],
+      "unknown": []
+    },
+    "failed": [],
+    "unknown": [],
+    "passed": 16,
+    "needs_input": [],
+    "native": {
+      "type": "SLDASM",
+      "reopened": true,
+      "components": 2,
+      "mates": 3,
+      "sha256": "655d1e5a3b519b35a4eeffdcae16daa7ff233da9afc1d12d62ccd8e8b0fc0f6a",
+      "path": "native\\OFFSET-BRACKET.SLDASM"
+    },
+    "error": null,
+    "expect": {
+      "fully_constrained": true,
+      "dof_total": 0,
+      "conflicts": [],
+      "redundant": [],
+      "brk_pose": {
+        "position": [
+          0.0,
+          0.0,
+          10.0
+        ]
+      },
+      "bom": {
+        "BASE": 1,
+        "BRACKET": 1
+      },
+      "interference": []
+    }
+  },
+  {
+    "fixture": "bolted_plate",
+    "run_id": "a-e03de519-001",
+    "revision": 1,
+    "state": "completed",
+    "worker": "solidworks",
+    "seconds": 57.6,
+    "score": 100.0,
+    "summary": {
+      "rubric_version": "assembly-rubric/1",
+      "score": 100.0,
+      "evaluated_score": 100.0,
+      "provisional": false,
+      "coverage": {
+        "evaluated": 52,
+        "total": 52
+      },
+      "critical_failed": [],
+      "failed": [],
+      "unknown": []
+    },
+    "failed": [],
+    "unknown": [],
+    "passed": 52,
+    "needs_input": [],
+    "native": {
+      "type": "SLDASM",
+      "reopened": true,
+      "components": 10,
+      "mates": 19,
+      "sha256": "b9bfca5331dffd2dc798d615309ac49627634bbdd104a08fd3ce171727256c64",
+      "path": "native\\BOLTED-PLATE.SLDASM"
+    },
+    "error": null,
+    "expect": {
+      "bom": {
+        "PLATE": 1,
+        "COVER": 1,
+        "BOLT_M8": 4,
+        "WASHER_8": 4
+      },
+      "conflicts": [],
+      "interference": null,
+      "note": "bolts spin about their axes; the cover is placed by two concentric hole mates and the face mate"
+    }
+  },
+  {
+    "fixture": "nested_assembly",
+    "run_id": "a-82ead090-001",
+    "revision": 1,
+    "state": "completed",
+    "worker": "solidworks",
+    "seconds": 31.2,
+    "score": 100.0,
+    "summary": {
+      "rubric_version": "assembly-rubric/1",
+      "score": 100.0,
+      "evaluated_score": 100.0,
+      "provisional": false,
+      "coverage": {
+        "evaluated": 19,
+        "total": 19
+      },
+      "critical_failed": [],
+      "failed": [],
+      "unknown": []
+    },
+    "failed": [],
+    "unknown": [],
+    "passed": 19,
+    "needs_input": [],
+    "native": {
+      "type": "SLDASM",
+      "reopened": true,
+      "components": 3,
+      "mates": 4,
+      "sha256": "a19dd83e88c58e76a7b2fde6c7682d4092a163355e055879ae65876fa4cf2e6b",
+      "path": "native\\TWO-UNITS.SLDASM"
+    },
+    "error": null,
+    "expect": {
+      "bom_expand": {
+        "BASE": 1,
+        "BLOCK": 2,
+        "PIN": 2
+      },
+      "bom_rolled": {
+        "BASE": 1,
+        "UNIT": 2
+      },
+      "cycle": false
+    }
+  },
+  {
+    "fixture": "movable_hinge",
+    "run_id": "a-b46e0c46-001",
+    "revision": 1,
+    "state": "completed",
+    "worker": "solidworks",
+    "seconds": 29.8,
+    "score": 100.0,
+    "summary": {
+      "rubric_version": "assembly-rubric/1",
+      "score": 100.0,
+      "evaluated_score": 100.0,
+      "provisional": false,
+      "coverage": {
+        "evaluated": 21,
+        "total": 21
+      },
+      "critical_failed": [],
+      "failed": [],
+      "unknown": []
+    },
+    "failed": [],
+    "unknown": [],
+    "passed": 21,
+    "needs_input": [],
+    "native": {
+      "type": "SLDASM",
+      "reopened": true,
+      "components": 3,
+      "mates": 4,
+      "sha256": "e125f85cf0fb2b92c395174dfc57f496749584842c74c3a7c68563e07dbc2dd7",
+      "path": "native\\HINGE.SLDASM"
+    },
+    "error": null,
+    "expect": {
+      "fully_constrained": false,
+      "b_dof": 1,
+      "b_status": "intended_motion",
+      "conflicts": [],
+      "dof_total": 2
+    }
+  },
+  {
+    "fixture": "conflicting_mates",
+    "run_id": "a-995f04df-001",
+    "revision": 1,
+    "state": "completed",
+    "worker": "solidworks",
+    "seconds": 16.6,
+    "score": 100.0,
+    "summary": {
+      "rubric_version": "assembly-rubric/1",
+      "score": 100.0,
+      "evaluated_score": 100.0,
+      "provisional": false,
+      "coverage": {
+        "evaluated": 14,
+        "total": 14
+      },
+      "critical_failed": [],
+      "failed": [],
+      "unknown": []
+    },
+    "failed": [],
+    "unknown": [],
+    "passed": 16,
+    "needs_input": [],
+    "native": {
+      "type": "SLDASM",
+      "reopened": true,
+      "components": 2,
+      "mates": 1,
+      "sha256": "7b2c8f5232a0e33f3b52f38b4ee739ac8d670918a792055005cf4adb60adcbbd",
+      "path": "native\\CONFLICT.SLDASM"
+    },
+    "error": null,
+    "expect": {
+      "conflicts": [
+        "K2"
+      ],
+      "converged_without_conflicting": true
+    }
+  },
+  {
+    "fixture": "redundant_mates",
+    "run_id": "a-7d6dfb50-001",
+    "revision": 1,
+    "state": "completed",
+    "worker": "solidworks",
+    "seconds": 17.9,
+    "score": 100.0,
+    "summary": {
+      "rubric_version": "assembly-rubric/1",
+      "score": 100.0,
+      "evaluated_score": 100.0,
+      "provisional": false,
+      "coverage": {
+        "evaluated": 15,
+        "total": 15
+      },
+      "critical_failed": [],
+      "failed": [],
+      "unknown": []
+    },
+    "failed": [],
+    "unknown": [],
+    "passed": 16,
+    "needs_input": [],
+    "native": {
+      "type": "SLDASM",
+      "reopened": true,
+      "components": 2,
+      "mates": 2,
+      "sha256": "37f0ddf64aa1bdc3f12a2b5a8812dab9f8b024fb9853dbda15fdd292d169b23e",
+      "path": "native\\REDUNDANT.SLDASM"
+    },
+    "error": null,
+    "expect": {
+      "redundant": [
+        "R2"
+      ],
+      "conflicts": []
+    }
+  },
+  {
+    "fixture": "missing_config",
+    "run_id": "a-47ce6b45-001",
+    "revision": 1,
+    "state": "needs_input",
+    "worker": "solidworks",
+    "seconds": 0.5,
+    "score": null,
+    "summary": null,
+    "failed": [],
+    "unknown": [],
+    "passed": 0,
+    "needs_input": [
+      {
+        "field_path": "a",
+        "question": "MISSING_CONFIG: instance a: configuration 'Huge' is not offered by component A (['Default', 'Long'])",
+        "evidence": {}
+      }
+    ],
+    "native": null,
+    "error": null,
+    "expect": {
+      "codes": [
+        "MISSING_CONFIG"
+      ]
+    }
+  },
+  {
+    "fixture": "interference",
+    "run_id": "a-deaf89c9-001",
+    "revision": 1,
+    "state": "completed",
+    "worker": "solidworks",
+    "seconds": 15.7,
+    "score": 100.0,
+    "summary": {
+      "rubric_version": "assembly-rubric/1",
+      "score": 100.0,
+      "evaluated_score": 100.0,
+      "provisional": false,
+      "coverage": {
+        "evaluated": 13,
+        "total": 13
+      },
+      "critical_failed": [],
+      "failed": [],
+      "unknown": []
+    },
+    "failed": [],
+    "unknown": [],
+    "passed": 13,
+    "needs_input": [],
+    "native": {
+      "type": "SLDASM",
+      "reopened": true,
+      "components": 2,
+      "mates": 0,
+      "sha256": "58b8657c958aeccae83cc952215f73ec4c00d0a131be8d0b08f9e28736a7a1d2",
+      "path": "native\\INTERFERENCE.SLDASM"
+    },
+    "error": null,
+    "expect": {
+      "interference": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "overlap_mm3": 6000
+    }
+  },
+  {
+    "fixture": "intended_contact",
+    "run_id": "a-c6da8daa-001",
+    "revision": 1,
+    "state": "completed",
+    "worker": "solidworks",
+    "seconds": 16.0,
+    "score": 100.0,
+    "summary": {
+      "rubric_version": "assembly-rubric/1",
+      "score": 100.0,
+      "evaluated_score": 100.0,
+      "provisional": false,
+      "coverage": {
+        "evaluated": 13,
+        "total": 13
+      },
+      "critical_failed": [],
+      "failed": [],
+      "unknown": []
+    },
+    "failed": [],
+    "unknown": [],
+    "passed": 13,
+    "needs_input": [],
+    "native": {
+      "type": "SLDASM",
+      "reopened": true,
+      "components": 2,
+      "mates": 0,
+      "sha256": "e96b6e88b76c01631b96b634a59b2adec814c02cf069111eb7ae9bc34f47c9eb",
+      "path": "native\\CONTACT.SLDASM"
+    },
+    "error": null,
+    "expect": {
+      "interference": [],
+      "contact": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "press_fit",
+    "run_id": "a-69d224dc-001",
+    "revision": 1,
+    "state": "completed",
+    "worker": "solidworks",
+    "seconds": 16.6,
+    "score": 100.0,
+    "summary": {
+      "rubric_version": "assembly-rubric/1",
+      "score": 100.0,
+      "evaluated_score": 100.0,
+      "provisional": false,
+      "coverage": {
+        "evaluated": 13,
+        "total": 13
+      },
+      "critical_failed": [],
+      "failed": [],
+      "unknown": []
+    },
+    "failed": [],
+    "unknown": [],
+    "passed": 13,
+    "needs_input": [],
+    "native": {
+      "type": "SLDASM",
+      "reopened": true,
+      "components": 2,
+      "mates": 0,
+      "sha256": "cd9afe7a9a06c456c14a990072dcb272df215a3ea130e67d41fb8a2973a9bc21",
+      "path": "native\\PRESS-FIT.SLDASM"
+    },
+    "error": null,
+    "expect": {
+      "press_fit": [
+        [
+          "block",
+          "pin"
+        ]
+      ]
+    }
+  }
+]

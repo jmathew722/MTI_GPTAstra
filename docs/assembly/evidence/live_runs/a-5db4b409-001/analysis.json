@@ -1,0 +1,139 @@
+{
+  "solve": {
+    "converged": true,
+    "residual": 0.0,
+    "dof_total": 1,
+    "fully_constrained": false,
+    "conflicts": [],
+    "redundant": [],
+    "notes": [],
+    "instances": {
+      "block": {
+        "instance": "block",
+        "dof": 0,
+        "translational": 0,
+        "rotational": 0,
+        "status": "fixed",
+        "allowed": null
+      },
+      "pin": {
+        "instance": "pin",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      }
+    },
+    "mates": {
+      "M1": {
+        "mate_id": "M1",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 4,
+        "own_rank": 4,
+        "note": ""
+      },
+      "M2": {
+        "mate_id": "M2",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      }
+    },
+    "poses": {
+      "block": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "pin": {
+        "position": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    }
+  },
+  "bom": [
+    {
+      "component": "BLOCK",
+      "name": "Block with a 10 mm hole",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 1,
+      "total_mass_kg": null
+    },
+    {
+      "component": "PIN",
+      "name": "Pin dia 10 x 30",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 2,
+      "total_mass_kg": null
+    }
+  ],
+  "interference_reference": [
+    {
+      "a": "block",
+      "b": "pin",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    }
+  ],
+  "interference_unintended": []
+}

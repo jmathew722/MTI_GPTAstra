@@ -1,0 +1,114 @@
+{
+  "convention": "centerline-to-centerline layout; joint.a is trimmed to joint.b's surface (butt, t, corner, cope); miter ends on the bisector plane; lap and unspecified are not trimmed; finished_length is measured along the centerline between the end planes, overall_length is the longest edge",
+  "paths": {
+    "findings": [],
+    "joints": [
+      {
+        "id": "J01",
+        "kind": "t",
+        "a": "Stem",
+        "b": "Through",
+        "point": [
+          18.0,
+          0.0,
+          0.0
+        ],
+        "angle_deg": 90.0,
+        "a_end": "start",
+        "b_end": null,
+        "param_b": 0.5,
+        "collinear": false
+      }
+    ],
+    "groups": [
+      [
+        "Stem",
+        "Through"
+      ]
+    ],
+    "free_ends": [
+      [
+        "Through",
+        "start"
+      ],
+      [
+        "Through",
+        "end"
+      ],
+      [
+        "Stem",
+        "end"
+      ]
+    ],
+    "tolerance": 0.0019685039370078744,
+    "units": "inch"
+  },
+  "members": {
+    "Through": {
+      "instance_id": "Through",
+      "member_id": "THRU",
+      "centerline_length": 36.0,
+      "ends": [
+        {
+          "end": "start",
+          "joint": null,
+          "treatment": "square",
+          "trim": 0.0,
+          "angle_deg": 0.0,
+          "against": null,
+          "note": ""
+        },
+        {
+          "end": "end",
+          "joint": null,
+          "treatment": "square",
+          "trim": 0.0,
+          "angle_deg": 0.0,
+          "against": null,
+          "note": ""
+        }
+      ],
+      "finished_length": 36.0,
+      "overall_length": 36.0,
+      "section": [
+        3.0,
+        3.0
+      ],
+      "notes": []
+    },
+    "Stem": {
+      "instance_id": "Stem",
+      "member_id": "STEM",
+      "centerline_length": 12.0,
+      "ends": [
+        {
+          "end": "start",
+          "joint": "J1",
+          "treatment": "butt",
+          "trim": 1.5,
+          "angle_deg": 0.0,
+          "against": "Through",
+          "note": "trimmed to the surface of Through: support 1.5 / sin(90.0 deg)"
+        },
+        {
+          "end": "end",
+          "joint": null,
+          "treatment": "square",
+          "trim": 0.0,
+          "angle_deg": 0.0,
+          "against": null,
+          "note": ""
+        }
+      ],
+      "finished_length": 10.5,
+      "overall_length": 10.5,
+      "section": [
+        3.0,
+        3.0
+      ],
+      "notes": []
+    }
+  },
+  "native_unsupported": [],
+  "built_layout_differs": true
+}

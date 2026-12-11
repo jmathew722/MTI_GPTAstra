@@ -1,5 +1,13 @@
 # Changelog
 
+## v15 (2026-12-10, branch `Improvementsv13`): Assembly and Weldments
+- **Added:** an **Assembly** area (sidebar group, route `#/assembly?mode=design|weldments`) with Assembly Design and Weldments. `pipeline/assembly/` (AssemblyIR v1, independent mate solver with DOF / redundant / conflicting detection, BOM, reference interference, mock + SolidWorks workers, own run store), `FINAL_UI/server/assembly_api.py` (flag `MCAGENT_ASSEMBLY`, default OFF), weldment `profiles.py` / `paths.py` / `trim.py` (profile registry, joint analysis, trim / corner plan, independent cut list), `tools/assembly_live.py`. Docs `docs/assembly/`.
+- **Changed:** the Weldments page moved under Assembly (`#/weldments` redirects); weldment runs now build members at their finished extents and publish `cut_list/trim_plan.json` + `cut_list_independent.csv`; `RunStore` takes class attributes / `new_manifest(run_type, stages)`.
+- **Measured (live, SolidWorks 2025 SP5):** 11/11 assembly fixtures reach the expected outcome; native T-junction weldment cut list equals the independent finished lengths.
+- **Limits:** native miter / corner treatments are built square and reported; assembly drawing export (Subproject 01) not wired. See `docs/assembly/FINAL_REPORT.md`.
+- **Fixed:** the Assembly page built its editor before the draft IR existed, which broke app boot (found by the first browser run).
+- **Tests:** `test_assembly_core.py` (25), `test_weldments_v15.py` (23), `tests/server/test_assembly_api.py` (8), `asmview` / `weldlayout` unit (30), e2e `42-assembly-ui` (4); `36-weldments-ui` adapted to the new layout.
+
 ## v14.1 (2026-12-10, branch `Improvementsv13`): DQ02 / DQ03 / DQ04 closure
 - **Added:** `reverse/lane_solver.py` (ring search + iteration budget), `reverse/callout_depth.py` (blind-depth evidence from the printed Hole Wizard callout), `planner.estimate_lanes`, `dimension.boss_kind/_boss_dims/_bolt_circle_radius/link_rounds`, `ViewCtx.real_axes`, `drawing_quality.raster_health`, `SOLIDFLOW_SW_PID`.
 - **Fixed:** DQ01 passed corrupt (black/empty) isometric rasters; the connector attached to a hidden SOLIDWORKS instance; section cut lines used the wrong axis on the turned right view; the repair loop retried rejected moves; the section free-space fallback needed a 60 mm band.

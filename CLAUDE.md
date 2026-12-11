@@ -352,3 +352,22 @@ section placement in `reverse/section_views.py::_slide_along_alignment`. Rules:
 - A section view stays on its parent's alignment line; its label band (`SECTION_LABEL_BAND`) must be clear and on the sheet.
 - **Instance and raster hygiene (v14.1):** shaded views only rasterise on a VISIBLE SOLIDWORKS instance; the connector makes a hidden attached instance visible and `SOLIDFLOW_SW_PID=<pid>` picks one explicitly (never kill an automation instance from code). DQ01 reads the isometric raster pixels (`drawing_quality.raster_health`): a black or empty shaded image blocks production. The repair loop exports raster-free (isometric on hidden-lines) and the final PDF goes through `engine._export_final_pdf`.
 - **Use `ViewCtx.real_axes()`, never `planner.VIEWS`, to decide a view's horizontal/vertical axes** (the view projected beside a *Top base is the *Right view turned).
+
+## v15 additions (2026-12-10): Assembly and Weldments
+
+Docs `docs/assembly/` (README, ARCHITECTURE, API, FINAL_REPORT, evidence/); plan `02_Assembly_and_Weldments/`. Code `pipeline/assembly/`, `pipeline/weldments/{profiles,paths,trim}.py`, `FINAL_UI/server/assembly_api.py`.
+
+```bash
+MCAGENT_ASSEMBLY=1 ./run.sh --repo <repo>                                        # Assembly routes are OFF without the flag
+python tools/assembly_live.py --out ../outputs/assembly_live --all               # real SolidWorks, every fixture, no API cost
+python -m pytest tests/test_assembly_core.py tests/test_weldments_v15.py -q      # no SolidWorks
+```
+
+- **An assembly run type is its own store** (`<data>/assemblies/a-*/rev-NNN/`); never read or write a part or weldment run folder from it. Terminal revisions are never rewritten; corrections create the next revision.
+- **DOF, redundancy and conflicts come from the independent solver** (`pipeline/assembly/solver.py`), never from `GetRemainingDOFs` (unreliable). A conflicting mate is withheld from the native build and reported; intended motion is reported, never silently constrained.
+- **Mirrors are never applied** (proper rotations only). A missing configuration, reference or pose is a blocking finding that pauses the run (`needs_input`); nothing is guessed.
+- **Native placement is proven by read-back**, not return values: write the transform with `Transform2` after `AddComponent5` (it centres the bounding box), match faces in the component's local frame, use typed COM calls for `AddMate5`, check a distance mate's sign against the solver (`IMate2.Flipped`).
+- **The mock worker is a reference preview**: native checks are `unknown`, never final, no definitive score; its model is served only with `?preview=1`.
+- **Weldments build members at their finished extents** (`trim.effective_ir`) because SolidWorks merges overlapping members; the IR stays the centerline record. The independent cut list is the check on the native one. A joint treatment that is not stated is never trimmed. Native miter / corner treatments are not built: reported as a failing check.
+- **A profile with no reference cross-section is listed but unbuildable**; never substitute the nearest size. Mass only with an explicit density.
+- **UI selectors**: the Assembly page reuses `wf-*` classes; scope specs to `#page-assembly` / `#page-weldments`.

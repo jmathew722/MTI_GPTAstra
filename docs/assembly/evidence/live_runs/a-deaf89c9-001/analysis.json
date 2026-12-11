@@ -1,0 +1,130 @@
+{
+  "solve": {
+    "converged": true,
+    "residual": 0.0,
+    "dof_total": 0,
+    "fully_constrained": true,
+    "conflicts": [],
+    "redundant": [],
+    "notes": [],
+    "instances": {
+      "a": {
+        "instance": "a",
+        "dof": 0,
+        "translational": 0,
+        "rotational": 0,
+        "status": "fixed",
+        "allowed": null
+      },
+      "b": {
+        "instance": "b",
+        "dof": 0,
+        "translational": 0,
+        "rotational": 0,
+        "status": "fixed",
+        "allowed": null
+      }
+    },
+    "mates": {},
+    "poses": {
+      "a": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "b": {
+        "position": [
+          10.0,
+          0.0,
+          5.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    }
+  },
+  "bom": [
+    {
+      "component": "A",
+      "name": "A",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 1,
+      "total_mass_kg": null
+    },
+    {
+      "component": "B",
+      "name": "B",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 2,
+      "total_mass_kg": null
+    }
+  ],
+  "interference_reference": [
+    {
+      "a": "a",
+      "b": "b",
+      "volume_mm3": 6000.0,
+      "status": "interference",
+      "note": "unintended overlap"
+    }
+  ],
+  "interference_unintended": [
+    {
+      "a": "a",
+      "b": "b",
+      "volume_mm3": 6000.0,
+      "status": "interference",
+      "note": "unintended overlap"
+    }
+  ]
+}

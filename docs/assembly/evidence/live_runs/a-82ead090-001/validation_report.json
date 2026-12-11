@@ -1,0 +1,231 @@
+{
+  "rubric_version": "assembly-rubric/1",
+  "summary": {
+    "rubric_version": "assembly-rubric/1",
+    "score": 100.0,
+    "evaluated_score": 100.0,
+    "provisional": false,
+    "coverage": {
+      "evaluated": 19,
+      "total": 19
+    },
+    "critical_failed": [],
+    "failed": [],
+    "unknown": []
+  },
+  "checks": [
+    {
+      "id": "solver.converged",
+      "entity": "TWO-UNITS",
+      "expected": true,
+      "observed": true,
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "the independent solver satisfies every applicable mate"
+    },
+    {
+      "id": "component.BASE.resolved",
+      "entity": "BASE",
+      "expected": "file present",
+      "observed": "present",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "fixture primitive built natively; frame and volume verified"
+    },
+    {
+      "id": "component.UNIT.resolved",
+      "entity": "UNIT",
+      "expected": "file present",
+      "observed": "present",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "built as a subassembly file"
+    },
+    {
+      "id": "native.reopened",
+      "entity": "TWO-UNITS",
+      "expected": true,
+      "observed": true,
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": ""
+    },
+    {
+      "id": "native.components",
+      "entity": "TWO-UNITS",
+      "expected": 3,
+      "observed": 3,
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "top-level components in the reopened SLDASM"
+    },
+    {
+      "id": "native.mates",
+      "entity": "TWO-UNITS",
+      "expected": 4,
+      "observed": 4,
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "major",
+      "evidence": "mate features in the reopened SLDASM"
+    },
+    {
+      "id": "bom.BASE",
+      "entity": "BASE",
+      "expected": 1,
+      "observed": 1,
+      "units": "pcs",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "top-level quantity in the reopened assembly"
+    },
+    {
+      "id": "bom.UNIT",
+      "entity": "UNIT",
+      "expected": 2,
+      "observed": 2,
+      "units": "pcs",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "top-level quantity in the reopened assembly"
+    },
+    {
+      "id": "placement.base",
+      "entity": "base",
+      "expected": "0 mm / 0 rad",
+      "observed": "0 mm / 0 rad",
+      "units": "mm",
+      "tol": 0.05,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "native pose minus the independent solver's pose"
+    },
+    {
+      "id": "constraint.base",
+      "entity": "base",
+      "expected": "fixed (fixed_or_full)",
+      "observed": "fully_constrained (fixed_or_full)",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "major",
+      "evidence": "independent degrees-of-freedom analysis vs IComponent2.GetConstrainedStatus"
+    },
+    {
+      "id": "placement.unitA",
+      "entity": "unitA",
+      "expected": "0 mm / 0 rad",
+      "observed": "0 mm / 0 rad",
+      "units": "mm",
+      "tol": 0.05,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "native pose minus the independent solver's pose"
+    },
+    {
+      "id": "constraint.unitA",
+      "entity": "unitA",
+      "expected": "intended_motion (free)",
+      "observed": "under_constrained (free)",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "major",
+      "evidence": "independent degrees-of-freedom analysis vs IComponent2.GetConstrainedStatus"
+    },
+    {
+      "id": "placement.unitB",
+      "entity": "unitB",
+      "expected": "0 mm / 0 rad",
+      "observed": "0 mm / 0 rad",
+      "units": "mm",
+      "tol": 0.05,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "native pose minus the independent solver's pose"
+    },
+    {
+      "id": "constraint.unitB",
+      "entity": "unitB",
+      "expected": "intended_motion (free)",
+      "observed": "under_constrained (free)",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "major",
+      "evidence": "independent degrees-of-freedom analysis vs IComponent2.GetConstrainedStatus"
+    },
+    {
+      "id": "mate.N1.native",
+      "entity": "N1",
+      "expected": "added, residual 0",
+      "observed": "added, residual 0.0",
+      "units": "mm",
+      "tol": 0.001,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": ""
+    },
+    {
+      "id": "mate.N2.native",
+      "entity": "N2",
+      "expected": "added, residual 0",
+      "observed": "added, residual 0.0",
+      "units": "mm",
+      "tol": 0.001,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": ""
+    },
+    {
+      "id": "mate.N3.native",
+      "entity": "N3",
+      "expected": "added, residual 0",
+      "observed": "added, residual 0.0",
+      "units": "mm",
+      "tol": 0.001,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": ""
+    },
+    {
+      "id": "mate.N4.native",
+      "entity": "N4",
+      "expected": "added, residual 0",
+      "observed": "added, residual 0.0",
+      "units": "mm",
+      "tol": 0.001,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": ""
+    },
+    {
+      "id": "interference",
+      "entity": "TWO-UNITS",
+      "expected": "none",
+      "observed": "none",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "major",
+      "evidence": "unintended overlaps: reference solids vs SolidWorks' interference manager (documented contact / press fit allowances applied to both)"
+    }
+  ],
+  "state": "completed",
+  "reasons": [],
+  "worker": "solidworks",
+  "created_at": "2026-12-10T22:55:23.450+00:00"
+}

@@ -63,3 +63,76 @@ def wrong_count_ir() -> WeldmentIR:
     ir = frame_ir()
     ir.expected.member_count = 9
     return ir
+
+
+# ------------------------------------------------------------------------------------------------ v15 fixtures (spec 06: trim, corners, groups, units)
+def _tube_members(size: str = "3 x 3 x 0.25", material: str = "A500 steel", ids=("M",)) -> list[MemberDef]:
+    w, h = (float(x) for x in size.replace(" ", "").split("x")[:2])
+    shape = "square tube" if w == h else "rectangular tube"
+    prof = ProfileRef(standard="ansi inch", shape=shape, size=size)
+    return [MemberDef(id=i, profile=prof, material=material, evidence=FX) for i in ids]
+
+
+def straight_tube_ir(length: float = 24.0, size: str = "3 x 3 x 0.25") -> WeldmentIR:
+    """One tube, 24 in long along x (square ends, no joints)."""
+    return WeldmentIR(assembly_id="STRAIGHT-TUBE", units="inch", members=_tube_members(size, ids=("TUBE",)),
+                      instances=[Instance(instance_id="Tube-1", member_id="TUBE", start=(0.0, 0.0, 0.0), end=(length, 0.0, 0.0), evidence=FX)],
+                      expected=Expected(member_count=1, overall_box=sorted([float(size.split("x")[0]), float(size.split("x")[1]), length]), overall_tol=0.01, overall_evidence=FX))
+
+
+def miter_frame_ir(length: float = 24.0, width: float = 16.0, size: str = "2 x 2 x 0.25") -> WeldmentIR:
+    """A rectangle of four members on the CENTERLINE path with 45-degree miters at every corner (expected: each end is cut 45 degrees from square)."""
+    L, W = length / 2, width / 2
+    pts = [(-L, -W), (L, -W), (L, W), (-L, W)]
+    names = ["Bottom", "Right", "Top", "Left"]
+    inst = [Instance(instance_id=names[k], member_id="SIDE", start=(*pts[k], 0.0), end=(*pts[(k + 1) % 4], 0.0), evidence=FX) for k in range(4)]
+    joints = [Joint(id=f"J{k + 1}", a=names[k], b=names[(k + 1) % 4], type="miter", evidence=FX) for k in range(4)]
+    return WeldmentIR(assembly_id="MITER-FRAME", units="inch", members=_tube_members(size, ids=("SIDE",)), instances=inst, joints=joints,
+                      expected=Expected(member_count=4, overall_box=sorted([float(size.split("x")[1]), width + float(size.split("x")[0]), length + float(size.split("x")[0])]), overall_tol=0.05, overall_evidence=FX))
+
+
+def t_junction_ir(through: float = 36.0, stem: float = 12.0, size: str = "3 x 3 x 0.25") -> WeldmentIR:
+    """A through member along x and a stem rising from its middle (a T): the stem is trimmed to the through member's surface (butt)."""
+    t = float(size.split("x")[0])
+    return WeldmentIR(assembly_id="T-JUNCTION", units="inch", members=_tube_members(size, ids=("THRU", "STEM")),
+                      instances=[Instance(instance_id="Through", member_id="THRU", start=(0.0, 0.0, 0.0), end=(through, 0.0, 0.0), evidence=FX),
+                                 Instance(instance_id="Stem", member_id="STEM", start=(through / 2, 0.0, 0.0), end=(through / 2, stem, 0.0), evidence=FX)],
+                      joints=[Joint(id="J1", a="Stem", b="Through", type="butt", evidence=FX)],
+                      expected=Expected(member_count=2, overall_box=sorted([t, through, stem + t / 2]), overall_tol=0.05, overall_evidence=FX))
+
+
+def multi_group_ir() -> WeldmentIR:
+    """Two separate welded groups in one plan (a 4-member frame and a 3-member U bracket 40 in away): the layout reports two groups, not one frame."""
+    base = frame_ir(length=24, width=18, cross_bars=1, welds=False)
+    bracket = [Instance(instance_id="U-Left", member_id="BAR", start=(60.0, 0.0, 0.0), end=(60.0, 12.0, 0.0), evidence=FX),
+               Instance(instance_id="U-Base", member_id="BAR", start=(60.0, 0.0, 0.0), end=(72.0, 0.0, 0.0), evidence=FX),
+               Instance(instance_id="U-Right", member_id="BAR", start=(72.0, 0.0, 0.0), end=(72.0, 12.0, 0.0), evidence=FX)]
+    ir = base.model_copy(deep=True)
+    ir.assembly_id = "MULTI-GROUP"
+    ir.members = [m.model_copy(update={"qty": None}) for m in ir.members]
+    ir.instances = ir.instances + bracket
+    ir.joints = ir.joints + [Joint(id="U1", a="U-Left", b="U-Base", type="butt", evidence=FX), Joint(id="U2", a="U-Right", b="U-Base", type="butt", evidence=FX)]
+    ir.expected = Expected(member_count=len(ir.instances), overall_box=None, overall_evidence=FX)
+    return ir
+
+
+def missing_profile_ir() -> WeldmentIR:
+    """A member with no profile: the specification gate pauses the run (nothing is guessed)."""
+    return WeldmentIR(assembly_id="MISSING-PROFILE", units="inch", members=[MemberDef(id="A", material="A500 steel", evidence=FX)],
+                      instances=[Instance(instance_id="A-1", member_id="A", start=(0.0, 0.0, 0.0), end=(10.0, 0.0, 0.0), evidence=FX)])
+
+
+def mixed_units_ir() -> WeldmentIR:
+    """The T-junction written in MILLIMETRES with an ANSI INCH profile (the section is converted at the boundary): its trims must equal the inch T's in mm."""
+    inch = t_junction_ir()
+    k = 25.4
+    ir = inch.model_copy(deep=True)
+    ir.assembly_id = "T-JUNCTION-MM"
+    ir.units = "mm"
+    ir.instances = [i.model_copy(update={"start": tuple(c * k for c in i.start), "end": tuple(c * k for c in i.end)}) for i in inch.instances]
+    ir.expected = Expected(member_count=2, overall_box=None, overall_evidence=FX)
+    return ir
+
+
+V15 = {"straight_tube": straight_tube_ir, "miter_frame": miter_frame_ir, "t_junction": t_junction_ir, "multi_group": multi_group_ir, "missing_profile": missing_profile_ir,
+       "mixed_units": mixed_units_ir}

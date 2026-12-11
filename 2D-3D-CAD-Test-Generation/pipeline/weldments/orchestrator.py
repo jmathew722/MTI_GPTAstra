@@ -163,7 +163,25 @@ class Orchestrator:
                         message=f"{len(gate)} required specification(s) missing; the run is paused, nothing was guessed")
                 return "needs_input"
             st.update(run_id, rev, needs_input=[], units=ir.units, member_count=len(ir.instances))
-            stage("ir", "passed", f"{len(ir.members)} member(s), {len(ir.instances)} instance(s), {len(ir.joints)} joint(s)")
+            # ---- trim plan: members are built at their FINISHED extents (butt / t / cope ends trimmed back to the through member); the IR stays the centerline record
+            from pipeline.weldments import paths as _paths, profiles as _profiles, trim as _trim
+            _secs = _trim._sections(ir)
+            path_rep = _paths.analyze_paths(ir, supports=_trim._supports(ir, _secs))
+            plans = _trim.plan_trims(ir, path_rep)
+            built_ir = _trim.effective_ir(ir, plans)
+            unsupported_native = _trim.native_unsupported(plans)
+            density = (man.get("options") or {}).get("density_kg_m3")
+            indep = _trim.cut_list(ir, plans, float(density) if density else None, "run option" if density else "")
+            (rd / "cut_list").mkdir(parents=True, exist_ok=True)
+            (rd / "cut_list" / "trim_plan.json").write_text(json.dumps({"convention": _trim.CONVENTION, "paths": path_rep.as_dict(), "members": {k: v.as_dict() for k, v in plans.items()},
+                                                                         "native_unsupported": unsupported_native, "built_layout_differs": built_ir.model_dump_json() != ir.model_dump_json()},
+                                                                        indent=2, default=str), encoding="utf-8")
+            (rd / "cut_list" / "cut_list_independent.csv").write_text(_trim.cut_list_csv(indep), encoding="utf-8")
+            st.register(run_id, rev, "trim_plan", "cut_list/trim_plan.json", producer="ir", id="trim_plan")
+            st.register(run_id, rev, "cut_list_csv", "cut_list/cut_list_independent.csv", producer="ir", id="cut_list_independent")
+            ir_record = ir
+            ir = built_ir
+            stage("ir", "passed", f"{len(ir.members)} member(s), {len(ir.instances)} instance(s), {len(ir.joints)} joint(s); {sum(1 for p in plans.values() for e in p.ends if e.trim)} trimmed end(s)")
             # ---- worker: members / assemble / native_save
             check_cancel()
             kind = man["worker"]["kind"]
@@ -208,6 +226,12 @@ class Orchestrator:
             cur = "verify"
             stage("verify", "running", "checking members, placement, joints, cut list, native model and STL")
             checks, summary, state, reasons = self._verify(ir, res, rd)
+            if unsupported_native:
+                from pipeline.weldments.scoring import Check
+                checks.append(Check("TRIM-native-miter", "trim", "mitered ends", "mitered ends built", "; ".join(unsupported_native[:6]), ir.units or "", None, "", "fail", "major",
+                                    "the plan asks for mitered ends; this release builds them square natively (the independent cut list still states the miter)"))
+                summary = scoring.evaluate(checks, force_provisional=(res.kind == "mock"))
+                state, reasons = scoring.final_state(summary, checks)
             val = {"rubric_version": summary["rubric_version"], "summary": summary, "checks": [c.to_dict() for c in checks],
                    "state": state, "reasons": reasons, "worker": kind, "created_at": now()}
             (rd / "validation" / "validation_report.json").write_text(json.dumps(val, indent=2, default=str), encoding="utf-8")

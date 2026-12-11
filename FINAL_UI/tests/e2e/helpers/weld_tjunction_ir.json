@@ -1,0 +1,141 @@
+{
+ "schema_version": 1,
+ "assembly_id": "T-JUNCTION",
+ "source": {
+  "name": "",
+  "sha256": "",
+  "pages": 0
+ },
+ "units": "inch",
+ "frame": {
+  "origin": "layout (as given)",
+  "handedness": "right",
+  "axes": "x right, y up, z toward viewer"
+ },
+ "native_mode": "auto",
+ "members": [
+  {
+   "id": "THRU",
+   "profile": {
+    "standard": "ansi inch",
+    "shape": "square tube",
+    "size": "3 x 3 x 0.25"
+   },
+   "material": "A500 steel",
+   "description": "",
+   "qty": null,
+   "raw_length": null,
+   "finished_length": null,
+   "end_treatment": "",
+   "evidence": {
+    "source": "fixture",
+    "page": null,
+    "bbox": null,
+    "raw_text": "hand-authored fixture",
+    "confidence": null
+   }
+  },
+  {
+   "id": "STEM",
+   "profile": {
+    "standard": "ansi inch",
+    "shape": "square tube",
+    "size": "3 x 3 x 0.25"
+   },
+   "material": "A500 steel",
+   "description": "",
+   "qty": null,
+   "raw_length": null,
+   "finished_length": null,
+   "end_treatment": "",
+   "evidence": {
+    "source": "fixture",
+    "page": null,
+    "bbox": null,
+    "raw_text": "hand-authored fixture",
+    "confidence": null
+   }
+  }
+ ],
+ "instances": [
+  {
+   "instance_id": "Through",
+   "member_id": "THRU",
+   "start": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    36.0,
+    0.0,
+    0.0
+   ],
+   "roll_deg": 0.0,
+   "evidence": {
+    "source": "fixture",
+    "page": null,
+    "bbox": null,
+    "raw_text": "hand-authored fixture",
+    "confidence": null
+   }
+  },
+  {
+   "instance_id": "Stem",
+   "member_id": "STEM",
+   "start": [
+    18.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    18.0,
+    12.0,
+    0.0
+   ],
+   "roll_deg": 0.0,
+   "evidence": {
+    "source": "fixture",
+    "page": null,
+    "bbox": null,
+    "raw_text": "hand-authored fixture",
+    "confidence": null
+   }
+  }
+ ],
+ "joints": [
+  {
+   "id": "J1",
+   "a": "Stem",
+   "b": "Through",
+   "type": "butt",
+   "weld": null,
+   "evidence": {
+    "source": "fixture",
+    "page": null,
+    "bbox": null,
+    "raw_text": "hand-authored fixture",
+    "confidence": null
+   }
+  }
+ ],
+ "expected": {
+  "member_count": 2,
+  "overall_box": [
+   3.0,
+   13.5,
+   36.0
+  ],
+  "overall_tol": 0.05,
+  "overall_evidence": {
+   "source": "fixture",
+   "page": null,
+   "bbox": null,
+   "raw_text": "hand-authored fixture",
+   "confidence": null
+  }
+ },
+ "unknowns": [],
+ "warnings": [],
+ "overrides": []
+}

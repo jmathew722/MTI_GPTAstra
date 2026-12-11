@@ -1,0 +1,209 @@
+{
+  "solve": {
+    "converged": true,
+    "residual": 0.0,
+    "dof_total": 2,
+    "fully_constrained": false,
+    "conflicts": [],
+    "redundant": [],
+    "notes": [],
+    "instances": {
+      "base": {
+        "instance": "base",
+        "dof": 0,
+        "translational": 0,
+        "rotational": 0,
+        "status": "fixed",
+        "allowed": null
+      },
+      "unitA": {
+        "instance": "unitA",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      },
+      "unitB": {
+        "instance": "unitB",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      }
+    },
+    "mates": {
+      "N1": {
+        "mate_id": "N1",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 3,
+        "own_rank": 3,
+        "note": ""
+      },
+      "N2": {
+        "mate_id": "N2",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 3,
+        "own_rank": 3,
+        "note": ""
+      },
+      "N3": {
+        "mate_id": "N3",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 2,
+        "own_rank": 4,
+        "note": "shares 2 of its 4 constraints with earlier mates (consistent, not an error)"
+      },
+      "N4": {
+        "mate_id": "N4",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 2,
+        "own_rank": 4,
+        "note": "shares 2 of its 4 constraints with earlier mates (consistent, not an error)"
+      }
+    },
+    "poses": {
+      "base": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "unitA": {
+        "position": [
+          -30.0,
+          0.0,
+          10.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "unitB": {
+        "position": [
+          30.0,
+          0.0,
+          10.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    }
+  },
+  "bom": [
+    {
+      "component": "BASE",
+      "name": "Base",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 1,
+      "total_mass_kg": null
+    },
+    {
+      "component": "UNIT",
+      "name": "Pin unit (subassembly)",
+      "config": "",
+      "quantity": 2,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "PIN-UNIT",
+      "mass_kg": null,
+      "kind": "subassembly",
+      "level": 0,
+      "item": 2,
+      "total_mass_kg": null
+    },
+    {
+      "component": "BLOCK",
+      "name": "Block",
+      "config": "Default",
+      "quantity": 2,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 1,
+      "item": 3,
+      "total_mass_kg": null
+    },
+    {
+      "component": "PIN",
+      "name": "Pin",
+      "config": "Default",
+      "quantity": 2,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 1,
+      "item": 4,
+      "total_mass_kg": null
+    }
+  ],
+  "interference_reference": [],
+  "interference_unintended": []
+}

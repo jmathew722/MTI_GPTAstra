@@ -1,0 +1,147 @@
+{
+  "solve": {
+    "converged": true,
+    "residual": 8.788161940599811e-27,
+    "dof_total": 0,
+    "fully_constrained": true,
+    "conflicts": [],
+    "redundant": [],
+    "notes": [],
+    "instances": {
+      "base": {
+        "instance": "base",
+        "dof": 0,
+        "translational": 0,
+        "rotational": 0,
+        "status": "fixed",
+        "allowed": null
+      },
+      "brk": {
+        "instance": "brk",
+        "dof": 0,
+        "translational": 0,
+        "rotational": 0,
+        "status": "fully_constrained",
+        "allowed": null
+      }
+    },
+    "mates": {
+      "M1": {
+        "mate_id": "M1",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 3,
+        "own_rank": 3,
+        "note": ""
+      },
+      "M2": {
+        "mate_id": "M2",
+        "status": "satisfied",
+        "residual": 3.5094301224137287e-26,
+        "removes_dof": 2,
+        "own_rank": 3,
+        "note": "shares 1 of its 3 constraints with earlier mates (consistent, not an error)"
+      },
+      "M3": {
+        "mate_id": "M3",
+        "status": "satisfied",
+        "residual": 8.788161940599811e-27,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      }
+    },
+    "poses": {
+      "base": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "brk": {
+        "position": [
+          1.7763568394002505e-15,
+          -4.440892098500626e-16,
+          10.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            3.5788730317787853e-28
+          ],
+          [
+            0.0,
+            1.0,
+            -6.2038545941477045e-27
+          ],
+          [
+            -3.5788730317787853e-28,
+            6.2038545941477045e-27,
+            1.0
+          ]
+        ]
+      }
+    }
+  },
+  "bom": [
+    {
+      "component": "BASE",
+      "name": "Base plate",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 1,
+      "total_mass_kg": null
+    },
+    {
+      "component": "BRACKET",
+      "name": "Bracket",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 2,
+      "total_mass_kg": null
+    }
+  ],
+  "interference_reference": [
+    {
+      "a": "base",
+      "b": "brk",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    }
+  ],
+  "interference_unintended": []
+}

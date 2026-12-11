@@ -1,0 +1,216 @@
+{
+  "solve": {
+    "converged": true,
+    "residual": 0.0,
+    "dof_total": 2,
+    "fully_constrained": false,
+    "conflicts": [],
+    "redundant": [],
+    "notes": [],
+    "instances": {
+      "a": {
+        "instance": "a",
+        "dof": 0,
+        "translational": 0,
+        "rotational": 0,
+        "status": "fixed",
+        "allowed": null
+      },
+      "b": {
+        "instance": "b",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      },
+      "pin": {
+        "instance": "pin",
+        "dof": 1,
+        "translational": 0,
+        "rotational": 1,
+        "status": "intended_motion",
+        "allowed": 1
+      }
+    },
+    "mates": {
+      "H1": {
+        "mate_id": "H1",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 4,
+        "own_rank": 4,
+        "note": ""
+      },
+      "H2": {
+        "mate_id": "H2",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      },
+      "H3": {
+        "mate_id": "H3",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 4,
+        "own_rank": 4,
+        "note": ""
+      },
+      "H4": {
+        "mate_id": "H4",
+        "status": "satisfied",
+        "residual": 0.0,
+        "removes_dof": 1,
+        "own_rank": 3,
+        "note": "shares 2 of its 3 constraints with earlier mates (consistent, not an error)"
+      }
+    },
+    "poses": {
+      "a": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "b": {
+        "position": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "pin": {
+        "position": [
+          0.0,
+          0.0,
+          -3.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    }
+  },
+  "bom": [
+    {
+      "component": "LEAF_A",
+      "name": "Hinge leaf A",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 1,
+      "total_mass_kg": null
+    },
+    {
+      "component": "LEAF_B",
+      "name": "Hinge leaf B",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 2,
+      "total_mass_kg": null
+    },
+    {
+      "component": "HPIN",
+      "name": "Hinge pin",
+      "config": "Default",
+      "quantity": 1,
+      "part_number": "",
+      "material": "",
+      "description": "",
+      "source": "generated",
+      "mass_kg": null,
+      "kind": "generated",
+      "level": 0,
+      "item": 3,
+      "total_mass_kg": null
+    }
+  ],
+  "interference_reference": [
+    {
+      "a": "a",
+      "b": "b",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "a",
+      "b": "pin",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    },
+    {
+      "a": "b",
+      "b": "pin",
+      "volume_mm3": 0.0,
+      "status": "contact",
+      "note": "touching only"
+    }
+  ],
+  "interference_unintended": []
+}

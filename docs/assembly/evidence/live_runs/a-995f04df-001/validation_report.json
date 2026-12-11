@@ -1,0 +1,198 @@
+{
+  "rubric_version": "assembly-rubric/1",
+  "summary": {
+    "rubric_version": "assembly-rubric/1",
+    "score": 100.0,
+    "evaluated_score": 100.0,
+    "provisional": false,
+    "coverage": {
+      "evaluated": 14,
+      "total": 14
+    },
+    "critical_failed": [],
+    "failed": [],
+    "unknown": []
+  },
+  "checks": [
+    {
+      "id": "solver.converged",
+      "entity": "CONFLICT",
+      "expected": true,
+      "observed": true,
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "the independent solver satisfies every applicable mate"
+    },
+    {
+      "id": "mate.K2.conflict",
+      "entity": "K2",
+      "expected": "flagged",
+      "observed": "flagged",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "info",
+      "evidence": "cannot be satisfied together with ['K1'] (residual 3.54)"
+    },
+    {
+      "id": "component.A.resolved",
+      "entity": "A",
+      "expected": "file present",
+      "observed": "present",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "fixture primitive built natively; frame and volume verified"
+    },
+    {
+      "id": "component.B.resolved",
+      "entity": "B",
+      "expected": "file present",
+      "observed": "present",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "fixture primitive built natively; frame and volume verified"
+    },
+    {
+      "id": "native.reopened",
+      "entity": "CONFLICT",
+      "expected": true,
+      "observed": true,
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": ""
+    },
+    {
+      "id": "native.components",
+      "entity": "CONFLICT",
+      "expected": 2,
+      "observed": 2,
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "top-level components in the reopened SLDASM"
+    },
+    {
+      "id": "native.mates",
+      "entity": "CONFLICT",
+      "expected": 1,
+      "observed": 1,
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "major",
+      "evidence": "mate features in the reopened SLDASM"
+    },
+    {
+      "id": "bom.A",
+      "entity": "A",
+      "expected": 1,
+      "observed": 1,
+      "units": "pcs",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "top-level quantity in the reopened assembly"
+    },
+    {
+      "id": "bom.B",
+      "entity": "B",
+      "expected": 1,
+      "observed": 1,
+      "units": "pcs",
+      "tol": null,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "top-level quantity in the reopened assembly"
+    },
+    {
+      "id": "placement.a",
+      "entity": "a",
+      "expected": "0 mm / 0 rad",
+      "observed": "0 mm / 0 rad",
+      "units": "mm",
+      "tol": 0.05,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "native pose minus the independent solver's pose"
+    },
+    {
+      "id": "constraint.a",
+      "entity": "a",
+      "expected": "fixed (fixed_or_full)",
+      "observed": "fully_constrained (fixed_or_full)",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "major",
+      "evidence": "independent degrees-of-freedom analysis vs IComponent2.GetConstrainedStatus"
+    },
+    {
+      "id": "placement.b",
+      "entity": "b",
+      "expected": "0 mm / 0 rad",
+      "observed": "0 mm / 0 rad",
+      "units": "mm",
+      "tol": 0.05,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "native pose minus the independent solver's pose"
+    },
+    {
+      "id": "constraint.b",
+      "entity": "b",
+      "expected": "under_constrained (free)",
+      "observed": "under_constrained (free)",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "major",
+      "evidence": "independent degrees-of-freedom analysis vs IComponent2.GetConstrainedStatus"
+    },
+    {
+      "id": "mate.K1.native",
+      "entity": "K1",
+      "expected": "added, residual 0",
+      "observed": "added, residual 0.0",
+      "units": "mm",
+      "tol": 0.001,
+      "status": "pass",
+      "severity": "critical",
+      "evidence": ""
+    },
+    {
+      "id": "mate.K2.native",
+      "entity": "K2",
+      "expected": "withheld",
+      "observed": "withheld",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "info",
+      "evidence": "not added natively: the independent solver proved it conflicts with earlier mates"
+    },
+    {
+      "id": "interference",
+      "entity": "CONFLICT",
+      "expected": "none",
+      "observed": "none",
+      "units": "",
+      "tol": null,
+      "status": "pass",
+      "severity": "major",
+      "evidence": "unintended overlaps: reference solids vs SolidWorks' interference manager (documented contact / press fit allowances applied to both)"
+    }
+  ],
+  "state": "completed",
+  "reasons": [],
+  "worker": "solidworks",
+  "created_at": "2026-12-10T22:56:10.026+00:00"
+}
