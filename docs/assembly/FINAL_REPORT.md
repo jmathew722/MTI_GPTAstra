@@ -1,4 +1,4 @@
-# Final report: Assembly and Weldments (v15)
+﻿# Final report: Assembly and Weldments (v15)
 
 Date 2026-12-10, branch `Improvementsv13`, SolidWorks 2025 SP5 (Student Edition) on Windows 11. Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Contract: [API.md](API.md).
 
@@ -12,7 +12,7 @@ Date 2026-12-10, branch `Improvementsv13`, SolidWorks 2025 SP5 (Student Edition)
 | Native SolidWorks assembly build, 11 fixtures through the real orchestrator | **All 11 reached their expected outcome** | [evidence/summary.md](evidence/summary.md); per-run manifests, validation reports, BOMs in [evidence/live_runs/](evidence/live_runs/) |
 | Native weldment T-junction (members built at finished extents; native cut list = independent finished lengths 36.0 / 10.5 in) | Passed | [evidence/weldment_t_junction/](evidence/weldment_t_junction/), [screenshots/solidworks-weldment-t-junction.png](screenshots/solidworks-weldment-t-junction.png) |
 | UI: Assembly group, Assembly Design workspace, Weldments migration, results panels | Implemented; exercised in a real browser against the real server | `tests/e2e/tests/42-assembly-ui.spec.ts` 4 pass; `36-weldments-ui.spec.ts` adapted to the new layout, 18 pass; 30 JS unit tests |
-| Screenshots | UI 1440x900 and 390x844; real SolidWorks windows with the feature tree | [screenshots/](screenshots/) |
+| Screenshots | UI 1440x900, 1920x1080 and 390x844; real SolidWorks windows with the feature tree | [screenshots/](screenshots/) |
 
 Live fixtures (every one run on the real SolidWorks, then verified by read-back): `concentric_pin` (2 comp / 2 mates), `offset_bracket` (2 / 3), `bolted_plate` (10 comp / 19 mates, placement delta 0), `nested_assembly` (subassembly, 3 / 4, delta 0), `movable_hinge` (intended rotation kept free), `conflicting_mates` (conflict detected by the solver, the conflicting mate withheld: 1 native mate), `redundant_mates`, `missing_config` (pauses with `needs_input`, builds nothing), `interference` (unintended overlap measured 6000 mm3), `intended_contact`, `press_fit` (allowances documented).
 
@@ -38,7 +38,7 @@ The UI had been written and unit-tested but never loaded in a browser. The first
 | Assembly drawing export (Subproject 01 integration) | **Deferred** | The brief allows it only as an optional add-on; assemblies do not depend on it. No hand-off was wired, so none is claimed. |
 | Native weldment corner / trim features (miter, cope, extend) | Deferred | See limitations; needs `InsertWeldmentTrimFeature2` probing and a model of its selection requirements. |
 | Recording a SolidWorks capture of an assembly run through the UI (`--record-solidworks` path) | Not run for assembly | Not exercised in this release. |
-| 1920x1080 UI screenshots | Not captured | 1440x900 and 390x844 only. |
+| Playwright `33-v6-workspace-collapsibles` tests 102/104/107 | Pre-existing failures | Fail identically on the pre-change baseline (commit 8668948, same data); unrelated to this release. |
 | Larger holdout of real assemblies from the MTI audit folder | Not run | Needs MTI assembly files; the only `.SLDASM` in the audit folder is A09126, not paired with a drawing. |
 
 ## 5. Regression
@@ -53,3 +53,4 @@ See [RELEASE_GATE](../../02_Assembly_and_Weldments/RELEASE_GATE.md) for the gate
 4. Results: Component tree, Mates and conflicts, Interference, BOM (CSV), Validation, Artifacts (`.SLDASM`, STL, reports).
 5. Several SolidWorks instances: set `SOLIDFLOW_SW_PID`. A stuck instance must be closed by the user; the tool never kills an automation instance.
 6. Rollback: unset `MCAGENT_ASSEMBLY`. No outputs are deleted.
+

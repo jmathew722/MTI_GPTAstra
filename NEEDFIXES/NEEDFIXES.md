@@ -1,4 +1,4 @@
-# NEEDFIXES: open items after the V3 drawing-quality work
+﻿# NEEDFIXES: open items after the V3 drawing-quality work
 
 Written 2026-12-10 on branch `Improvementsv13` (last commit `8668948`). Everything here is still open. Evidence for each item is in
 `docs/solidflow-upgrades/iso-3d-to-2d/v3-evidence/after_closure_2026-12-10_final/` (per part: `drawing.pdf`, `sheet.png`, `drawing_quality.json`,
@@ -136,10 +136,11 @@ Details: `docs/assembly/FINAL_REPORT.md`.
 
 ## A-4 Wider evidence
 - Fixtures are generated primitives. Run real MTI assemblies (the audit folder holds only A09126, no drawing) and a held-out set before claiming generality.
-- 1920x1080 UI screenshots and a recorded (OBS) assembly run were not produced.
+- A recorded (OBS) assembly run was not produced (1920x1080 screenshots were).
 - Point references are unsupported natively; subassembly mates need `child` hints where two nested parts share a face or axis.
 
 ## A-5 Housekeeping
 - Running the full Playwright suite rewrites tracked screenshots under `docs/test-reports/*evidence*`; restore them (`git checkout -- docs/test-reports`) before committing.
 - The Assembly page reuses `wf-*` CSS classes; selectors in specs must be scoped to `#page-weldments` / `#page-assembly`. Consider distinct class names.
-- Playwright `33-v6-workspace-collapsibles` tests 102 / 104 / 107 fail against the temp-data test server (material summary reads "No material specified"). Not confirmed against a clean baseline: check with a stash of the v15 UI changes before assuming it is unrelated.
+- Playwright `33-v6-workspace-collapsibles` tests 102 / 104 / 107 fail against the temp-data test server (material summary reads "No material specified"). Confirmed pre-existing: they fail identically on baseline commit 8668948 (materials data in the test data dir).
+
