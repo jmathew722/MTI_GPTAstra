@@ -115,6 +115,14 @@ class Pose:
             raise TransformError("position must be three finite numbers")
         self.R = np.eye(3) if R is None else check_rotation(R)
 
+    @classmethod
+    def unchecked(cls, position: np.ndarray, R: np.ndarray) -> "Pose":
+        """For the solver's inner loop only: ``R`` is a product of rotations the solver itself built (exp map x a validated rotation), so the proper-rotation check
+        is skipped. Never use it for input data: a mirror from a plan is rejected by the normal constructor."""
+        o = cls.__new__(cls)
+        o.position, o.R = position, R
+        return o
+
     def apply_point(self, p: Sequence[float]) -> np.ndarray:
         return self.R @ np.asarray(p, dtype=float) + self.position
 

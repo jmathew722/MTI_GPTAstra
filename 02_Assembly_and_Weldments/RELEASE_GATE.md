@@ -16,3 +16,6 @@ Release only behind the disabled-by-default flag `MCAGENT_ASSEMBLY`. Rollback di
 
 Blocked / deferred: native weldment miter, assembly drawing export, performance report, held-out real assemblies (see `NEEDFIXES/NEEDFIXES.md` A-1 to A-5).
 
+
+## v15.2 addendum (2026-12-10)
+- Native miter, recording, performance and drawing export gates: met (evidence under `docs/assembly/evidence/`). Held-out real assemblies: **not met, blocked** (no local MTI assembly).

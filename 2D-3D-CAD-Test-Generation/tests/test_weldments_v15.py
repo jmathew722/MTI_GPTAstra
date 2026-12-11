@@ -223,3 +223,33 @@ def test_existing_frame_fixture_is_unchanged_by_the_trim_stage():
     ir = FX.frame_ir()
     eff = TR.effective_ir(ir)
     assert [i.model_dump() for i in eff.instances] == [i.model_dump() for i in ir.instances]          # an already-trimmed layout is built exactly as before
+
+
+# ------------------------------------------------------------------ native corner treatment (pure parts; the SolidWorks build is proven live: tools/weld_live.py)
+def test_miter_groups_connect_the_frame_into_one_group_and_leave_others_alone():
+    from pipeline.weldments import native_corners as NC
+    g = NC.miter_groups(FX.miter_frame_ir())
+    assert len(g) == 1 and sorted(g[0]) == ["Bottom", "Left", "Right", "Top"]
+    g = NC.miter_groups(FX.t_junction_ir())
+    assert sorted(map(sorted, g)) == [["Stem"], ["Through"]]                       # a butt joint is not a miter group
+
+
+def test_native_corners_are_wanted_only_when_a_miter_is_planned():
+    from pipeline.weldments import native_corners as NC
+    assert NC.wants_native_corners(FX.miter_frame_ir(), TR.plan_trims(FX.miter_frame_ir()))
+    assert not NC.wants_native_corners(FX.t_junction_ir(), TR.plan_trims(FX.t_junction_ir()))
+    assert not NC.wants_native_corners(FX.miter_frame_ir(), None)
+
+
+def test_cut_length_check_expects_the_overall_length_of_a_natively_mitered_member():
+    from pipeline.weldments.base import WorkerResult
+    from pipeline.weldments import scoring
+    ir = FX.miter_frame_ir()
+    plans = TR.plan_trims(ir)
+    res = WorkerResult(kind="solidworks")
+    for i in ir.instances:
+        res.members[i.instance_id] = {"built": True, "extent": plans[i.instance_id].overall_length, "volume": None,
+                                      "expected_length": plans[i.instance_id].overall_length, "corner_native": True}
+    res.cut_list = [{"quantity": 2, "length": 26.0}, {"quantity": 2, "length": 18.0}]
+    checks = {c.id: c for c in scoring.build_checks(ir, res, {})}
+    assert checks["CUT-lengths"].status == "pass" and checks["MEM-Bottom-length"].status == "pass"

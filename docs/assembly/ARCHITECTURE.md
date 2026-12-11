@@ -42,7 +42,15 @@ Numbers are never invented: a missing configuration, reference or pose is a bloc
 - **Trim plan**: for a butt / T / cope joint the first member is trimmed back to the other's surface (support distance / sin(angle)); miter ends cut at the bisector and are *longer* on the outside edge (overall vs finished length). An end with no stated treatment is never trimmed. Formulas are cross-checked against **independent reference solids** (CadQuery).
 - **Independent cut list**: grouped by profile / material / lengths / end treatments, centerline, finished and overall length separated; mass only with an explicit density; the native cut list is compared to it.
 - **Build at finished extents** (`effective_ir`): SolidWorks merges overlapping structural members, so members are built abutting; the IR remains the centerline record.
-- **Limits**: native miter / corner treatments are not built (built square, reported as `TRIM-native-miter` fail, the independent cut list still states the miter); `InsertWeldmentTrimFeature2` was not exercised.
+- **Native corners** (`native_corners.py`, v15.2): when every member of a connected group has a `miter` joint, the group's layout lines go into ONE sketch on the Top plane and ONE structural-member group with `ApplyCornerTreatment = True`, `CornerTreatmentType = 1` (end miter) before `InsertStructuralWeldment5`. Bodies are matched back to members by box centre vs line midpoint; the expected length of a mitered member is the plan's *overall* length, its volume is section area x centerline; the interference check uses trimmed reference solids. Live: `miter_frame` gives 4 bodies, ANGLE1/ANGLE2 = 45 deg, lengths 26 / 18 in.
+- **Limits**: planar (z = 0) layouts, one profile per miter group, no material in the corner path; anything else (cope, extend, other layouts) falls back to the square build and `TRIM-native-miter` fails honestly. `InsertWeldmentTrimFeature2` is not used.
+
+## 5b. Optional run outputs (v15.2)
+
+- **Recording** (`options.record` or `SOLIDFLOW_ASM_RECORD=1`): `pipeline/obs_recorder.ObsRecorder` records the one SolidWorks window around the build, one mark per mate; registered as artifacts `recording`, `recording_poster`, `recording_manifest`.
+- **Drawing** (`options.export_drawing`): `drawing_export.py` creates an ANSI B drawing of the saved assembly (isometric view scaled to fit + BOM table, `InsertBomTable4`), saves `.SLDDRW`, reopens it, reads back the view count and BOM rows (a subassembly is listed under its own document name), exports a PDF. Checks `drawing.*` compare the rows with the independent BOM. Overview only, never a released drawing.
+- **Solver partitions**: independent connected groups of non-grounded instances are solved separately and merged (same answer, near-linear scaling); see [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md).
+- A stale same-named document left open by an earlier run's native folder is closed before the reopen check (SolidWorks cannot hold two documents of one name).
 
 ## 6. UI
 

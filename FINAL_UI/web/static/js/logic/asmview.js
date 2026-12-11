@@ -420,6 +420,9 @@
     ['bom_json', 'BOM (JSON)', 'Published when the run completes.'],
     ['validation_report', 'Validation report', 'Published when verification ran.'],
     ['analysis', 'Analysis (JSON)', 'Published after the analyze stage.'],
+    ['recording', 'SolidWorks recording (MP4)', 'Recorded only when "Record SolidWorks window" was on for a SolidWorks run.'],
+    ['drawing_pdf', 'Assembly drawing (PDF)', 'Published when an assembly drawing was exported (optional).'],
+    ['drawing', 'Assembly drawing (SLDDRW)', 'Published when an assembly drawing was exported (optional).'],
     ['ir', 'Assembly plan (JSON)', 'Published at import.'],
     ['log', 'Run log', 'Published when the run ends.']
   ];

@@ -1,0 +1,224 @@
+{
+  "convention": "centerline-to-centerline layout; joint.a is trimmed to joint.b's surface (butt, t, corner, cope); miter ends on the bisector plane; lap and unspecified are not trimmed; finished_length is measured along the centerline between the end planes, overall_length is the longest edge",
+  "paths": {
+    "findings": [],
+    "joints": [
+      {
+        "id": "J01",
+        "kind": "end_end",
+        "a": "Bottom",
+        "b": "Right",
+        "point": [
+          12.0,
+          -8.0,
+          0.0
+        ],
+        "angle_deg": 90.0,
+        "a_end": "end",
+        "b_end": "start",
+        "param_b": null,
+        "collinear": false
+      },
+      {
+        "id": "J02",
+        "kind": "end_end",
+        "a": "Bottom",
+        "b": "Left",
+        "point": [
+          -12.0,
+          -8.0,
+          0.0
+        ],
+        "angle_deg": 90.0,
+        "a_end": "start",
+        "b_end": "end",
+        "param_b": null,
+        "collinear": false
+      },
+      {
+        "id": "J03",
+        "kind": "end_end",
+        "a": "Right",
+        "b": "Top",
+        "point": [
+          12.0,
+          8.0,
+          0.0
+        ],
+        "angle_deg": 90.0,
+        "a_end": "end",
+        "b_end": "start",
+        "param_b": null,
+        "collinear": false
+      },
+      {
+        "id": "J04",
+        "kind": "end_end",
+        "a": "Top",
+        "b": "Left",
+        "point": [
+          -12.0,
+          8.0,
+          0.0
+        ],
+        "angle_deg": 90.0,
+        "a_end": "end",
+        "b_end": "start",
+        "param_b": null,
+        "collinear": false
+      }
+    ],
+    "groups": [
+      [
+        "Bottom",
+        "Left",
+        "Right",
+        "Top"
+      ]
+    ],
+    "free_ends": [],
+    "tolerance": 0.0019685039370078744,
+    "units": "inch"
+  },
+  "members": {
+    "Bottom": {
+      "instance_id": "Bottom",
+      "member_id": "SIDE",
+      "centerline_length": 24.0,
+      "ends": [
+        {
+          "end": "start",
+          "joint": "J4",
+          "treatment": "miter",
+          "trim": 0.0,
+          "angle_deg": 45.0,
+          "against": "Left",
+          "note": "ends on the bisector plane (joint angle 90.00 deg)"
+        },
+        {
+          "end": "end",
+          "joint": "J1",
+          "treatment": "miter",
+          "trim": 0.0,
+          "angle_deg": 45.0,
+          "against": "Right",
+          "note": "ends on the bisector plane (joint angle 90.00 deg)"
+        }
+      ],
+      "finished_length": 24.0,
+      "overall_length": 26.0,
+      "section": [
+        2.0,
+        2.0
+      ],
+      "notes": []
+    },
+    "Right": {
+      "instance_id": "Right",
+      "member_id": "SIDE",
+      "centerline_length": 16.0,
+      "ends": [
+        {
+          "end": "start",
+          "joint": "J1",
+          "treatment": "miter",
+          "trim": 0.0,
+          "angle_deg": 45.0,
+          "against": "Bottom",
+          "note": "ends on the bisector plane (joint angle 90.00 deg)"
+        },
+        {
+          "end": "end",
+          "joint": "J2",
+          "treatment": "miter",
+          "trim": 0.0,
+          "angle_deg": 45.0,
+          "against": "Top",
+          "note": "ends on the bisector plane (joint angle 90.00 deg)"
+        }
+      ],
+      "finished_length": 16.0,
+      "overall_length": 18.0,
+      "section": [
+        2.0,
+        2.0
+      ],
+      "notes": []
+    },
+    "Top": {
+      "instance_id": "Top",
+      "member_id": "SIDE",
+      "centerline_length": 24.0,
+      "ends": [
+        {
+          "end": "start",
+          "joint": "J2",
+          "treatment": "miter",
+          "trim": 0.0,
+          "angle_deg": 45.0,
+          "against": "Right",
+          "note": "ends on the bisector plane (joint angle 90.00 deg)"
+        },
+        {
+          "end": "end",
+          "joint": "J3",
+          "treatment": "miter",
+          "trim": 0.0,
+          "angle_deg": 45.0,
+          "against": "Left",
+          "note": "ends on the bisector plane (joint angle 90.00 deg)"
+        }
+      ],
+      "finished_length": 24.0,
+      "overall_length": 26.0,
+      "section": [
+        2.0,
+        2.0
+      ],
+      "notes": []
+    },
+    "Left": {
+      "instance_id": "Left",
+      "member_id": "SIDE",
+      "centerline_length": 16.0,
+      "ends": [
+        {
+          "end": "start",
+          "joint": "J3",
+          "treatment": "miter",
+          "trim": 0.0,
+          "angle_deg": 45.0,
+          "against": "Top",
+          "note": "ends on the bisector plane (joint angle 90.00 deg)"
+        },
+        {
+          "end": "end",
+          "joint": "J4",
+          "treatment": "miter",
+          "trim": 0.0,
+          "angle_deg": 45.0,
+          "against": "Bottom",
+          "note": "ends on the bisector plane (joint angle 90.00 deg)"
+        }
+      ],
+      "finished_length": 16.0,
+      "overall_length": 18.0,
+      "section": [
+        2.0,
+        2.0
+      ],
+      "notes": []
+    }
+  },
+  "native_unsupported": [
+    "Bottom.start: miter 45.0 deg (built square)",
+    "Bottom.end: miter 45.0 deg (built square)",
+    "Right.start: miter 45.0 deg (built square)",
+    "Right.end: miter 45.0 deg (built square)",
+    "Top.start: miter 45.0 deg (built square)",
+    "Top.end: miter 45.0 deg (built square)",
+    "Left.start: miter 45.0 deg (built square)",
+    "Left.end: miter 45.0 deg (built square)"
+  ],
+  "built_layout_differs": false
+}

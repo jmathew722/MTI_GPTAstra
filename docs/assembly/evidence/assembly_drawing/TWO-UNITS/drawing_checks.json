@@ -1,0 +1,60 @@
+{
+ "state": "completed",
+ "checks": [
+  {
+   "id": "drawing.reopened",
+   "entity": "TWO-UNITS",
+   "expected": true,
+   "observed": true,
+   "units": "",
+   "tol": null,
+   "status": "pass",
+   "severity": "major",
+   "evidence": "the saved .SLDDRW reopened from disk"
+  },
+  {
+   "id": "drawing.views",
+   "entity": "TWO-UNITS",
+   "expected": ">= 1 model view",
+   "observed": 1,
+   "units": "",
+   "tol": null,
+   "status": "pass",
+   "severity": "major",
+   "evidence": "views read back from the reopened drawing"
+  },
+  {
+   "id": "drawing.pdf",
+   "entity": "TWO-UNITS",
+   "expected": "PDF exported",
+   "observed": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\outputs\\assembly_live3\\assemblies\\a-82ead090-001\\rev-001\\drawing\\TWO-UNITS.pdf",
+   "units": "",
+   "tol": null,
+   "status": "pass",
+   "severity": "minor",
+   "evidence": "exported from the reopened drawing"
+  },
+  {
+   "id": "drawing.bom.BASE",
+   "entity": "BASE",
+   "expected": 1,
+   "observed": 1,
+   "units": "pcs",
+   "tol": null,
+   "status": "pass",
+   "severity": "major",
+   "evidence": "BOM table row read back from the reopened drawing"
+  },
+  {
+   "id": "drawing.bom.PIN-UNIT",
+   "entity": "PIN-UNIT",
+   "expected": 2,
+   "observed": 2,
+   "units": "pcs",
+   "tol": null,
+   "status": "pass",
+   "severity": "major",
+   "evidence": "BOM table row read back from the reopened drawing"
+  }
+ ]
+}

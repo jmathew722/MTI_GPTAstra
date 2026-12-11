@@ -288,7 +288,7 @@ def cut_list_csv(rows: list[dict]) -> str:
 
 
 # ----------------------------------------------------------------------- independent geometric check
-def reference_lengths(ir: WeldmentIR, plans: Optional[dict[str, MemberPlan]] = None) -> dict[str, dict]:
+def reference_lengths(ir: WeldmentIR, plans: Optional[dict[str, MemberPlan]] = None, keep: Optional[dict] = None) -> dict[str, dict]:
     """Measure the trimmed members as CadQuery solids, independent of the formulas: the member is swept from the centerline, butt ends are cut by the through member's solid,
     and the length along the axis between the end faces is read from the solid. Returns {instance: {"measured_finished": ..., "volume": ...}} (IR units). Needs cadquery."""
     import cadquery as cq
@@ -333,6 +333,8 @@ def reference_lengths(ir: WeldmentIR, plans: Optional[dict[str, MemberPlan]] = N
                 n = _unit(da - db)                                    # bisector plane normal, pointing to this member's side
                 half = cq.Workplane(cq.Plane(origin=tuple(p), xDir=tuple(_unit(np.cross(n, np.array([0.0, 0.0, 1.0])) if abs(n[2]) < 0.9 else np.cross(n, np.array([1.0, 0.0, 0.0])))), normal=tuple(-n))).rect(1e4, 1e4).extrude(1e4).val()
                 s = s.cut(half)
+        if keep is not None:
+            keep[iid] = s                                          # the trimmed (mitered / butted) reference solid, for the pairwise interference check
         # the finished length along the CENTERLINE: intersect the trimmed solid with the centerline segment; the overall length from all the solid's vertices
         a, b, axis = frames[iid]
         line = cq.Edge.makeLine(cq.Vector(*a), cq.Vector(*b))

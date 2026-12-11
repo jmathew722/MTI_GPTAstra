@@ -173,8 +173,26 @@ class SolidWorksWorker:
         app, pmap, template = connect_sw()
         template = self.template or template
         material = self._resolve_material(ctx, ir, res)
-        rep = compile_solidworks(app, plan, dims, b.cq.feature_map, native_dir, template, pmap, progress=progress, keep_open=False,
-                                 material=material)
+        rep = None
+        from pipeline.weldments import native_corners as nc
+        if nc.wants_native_corners(ir, ctx.plans):
+            try:
+                built = nc.build(app, template, ir, ctx.plans, native_dir, plan.part, progress=lambda iid, st_, note: ctx.on_member(iid, st_, note))
+                from types import SimpleNamespace
+                for iid, m in built["members"].items():
+                    res.members.setdefault(iid, {}).update(m)
+                rep = SimpleNamespace(sldprt=str(built["path"]), conventions=built["notes"], rebuild_issues=[], ok=True, members_ok=True, bbox_ok=True,
+                                      volume_ok=True, origin_ok=True, material=None)
+                if material is not None:
+                    res.warnings.append("a material was requested but the native corner path does not assign materials yet; the part has none")
+                ctx.log("native corner treatment: " + "; ".join(built["notes"]))
+            except (nc.CornerUnsupported, RuntimeError) as e:
+                res.warnings.append(f"native corner treatment not used ({e}); built square")
+                ctx.log(f"native corner treatment fell back: {e}")
+                rep = None
+        if rep is None:
+            rep = compile_solidworks(app, plan, dims, b.cq.feature_map, native_dir, template, pmap, progress=progress, keep_open=False,
+                                     material=material)
         ctx.check_cancel()
         res.notes += list(rep.conventions)
         stray = native_dir / f"{plan.part}_ir.stl"           # the compiler's own pre-reopen export is not the final STL
@@ -354,7 +372,8 @@ class SolidWorksWorker:
         for ins in ir.instances:
             m = res.members.setdefault(ins.instance_id, {})
             m.setdefault("length", ins.length)
-        if per:
+        pre = all(res.members.get(i.instance_id, {}).get("corner_native") for i in ir.instances)     # the native corner path already matched bodies by position
+        if per and not pre:
             from pipeline.ir.compile_solidworks import body_box
             used = set()
             for ins in ir.instances:                      # match each body to the instance whose box it fills

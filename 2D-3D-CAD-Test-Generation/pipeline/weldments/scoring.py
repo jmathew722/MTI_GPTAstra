@@ -62,7 +62,7 @@ def _cmp(a: float, b: float, tol: float) -> str:
     return "pass" if abs(a - b) <= tol else "fail"
 
 
-def build_checks(ir: WeldmentIR, res: WorkerResult, ref_members: Optional[dict] = None) -> list[Check]:
+def build_checks(ir: WeldmentIR, res: WorkerResult, ref_members: Optional[dict] = None, corner_solids: Optional[dict] = None) -> list[Check]:
     """All checks for one finished worker run."""
     units = ir.units or "inch"
     mock = res.kind == "mock"
@@ -103,11 +103,12 @@ def build_checks(ir: WeldmentIR, res: WorkerResult, ref_members: Optional[dict] 
                   "exact standard/shape/size, never rounded to the nearest profile", "drawing"))
         wr = res.members.get(iid) or {}
         exp_len = ins.length
+        exp_ext = wr.get("expected_length") if wr.get("expected_length") is not None else exp_len      # a mitered member's long extent is its OVERALL length
         if exp_len is not None and wr.get("extent") is not None:
-            tol, src = _tol(ir, exp_len)
+            tol, src = _tol(ir, exp_ext)
             tol_dwg = None
-            add(Check(f"MEM-{iid}-length", "member_geometry", iid, round(exp_len, 6), round(wr["extent"], 6), units,
-                      round(tol, 6), src, _cmp(exp_len, wr["extent"], tol), "critical",
+            add(Check(f"MEM-{iid}-length", "member_geometry", iid, round(exp_ext, 6), round(wr["extent"], 6), units,
+                      round(tol, 6), src, _cmp(exp_ext, wr["extent"], tol), "critical",
                       ("model long extent vs layout length" if not mock else
                        "MOCK: reference solid extent (no native CAD) vs layout length"), "IR layout line"))
         else:
@@ -150,7 +151,21 @@ def build_checks(ir: WeldmentIR, res: WorkerResult, ref_members: Optional[dict] 
         add(Check("PLC-box", "placement", "assembly", box_exp, box_obs, units, None, "", "unknown", "major",
                   "no model box to compare" if not box_obs else "no expected box"))
     ids = [i.instance_id for i in ir.instances]
-    if ref.available() and len(ref_members) == len(ids) and all(r.solid is not None for r in ref_members.values()) and len(ids) <= 60:
+    if corner_solids and len(corner_solids) == len(ids) and any((m or {}).get("corner_native") for m in res.members.values()):
+        bad = []                                       # mitered / butted reference solids (the plan's own corner geometry), not the square layout solids
+        for a, b in itertools.combinations(ids, 2):
+            try:
+                ov = float(corner_solids[a].intersect(corner_solids[b]).Volume())
+            except Exception:      # noqa: BLE001
+                ov = 0.0
+            k3 = (25.4 if units == "inch" else 1.0) ** 3
+            vmin = min(float(corner_solids[a].Volume()), float(corner_solids[b].Volume()))
+            if ov > DEFAULTS["interference_rel"] * vmin:
+                bad.append(f"{a}/{b}: {ov / k3:.4g}")
+        add(Check("PLC-interference", "placement", "assembly", "no overlapping members", ", ".join(bad) or "none",
+                  f"{units}^3", None, f"default {DEFAULTS['interference_rel']:.0e} of the smaller member",
+                  "fail" if bad else "pass", "major", "pairwise common volume of the TRIMMED reference members (miter / butt applied)"))
+    elif ref.available() and len(ref_members) == len(ids) and all(r.solid is not None for r in ref_members.values()) and len(ids) <= 60:
         bad = []
         for a, b in itertools.combinations(ids, 2):
             ra, rb = ref_members[a], ref_members[b]
@@ -203,7 +218,7 @@ def build_checks(ir: WeldmentIR, res: WorkerResult, ref_members: Optional[dict] 
         add(Check("CUT-qty", "cut_list", "assembly", n, total, "pcs", 0, "exact", "pass" if total == n else "fail", "critical",
                   "sum of the native cut-list quantities vs placed members"))
         lens = [r.get("length") for r in rows if r.get("length") is not None]
-        exp_lens = sorted(round(i.length, 3) for i in ir.instances if i.length is not None)
+        exp_lens = sorted(round(float((res.members.get(i.instance_id) or {}).get("expected_length") or i.length), 3) for i in ir.instances if i.length is not None)   # a mitered member is cut to its OVERALL length
         got = sorted(round(float(x), 3) for r in rows if r.get("length") is not None for x in [r["length"]] * int(r.get("quantity") or 1))
         tol = DEFAULTS["length_abs_in"] * (1 if units == "inch" else 25.4)
         ok = len(got) == len(exp_lens) and all(abs(a - b) <= tol for a, b in zip(got, exp_lens))

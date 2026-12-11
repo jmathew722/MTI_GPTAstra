@@ -18,7 +18,7 @@
   var RTABS = [['validation', 'Validation'], ['artifacts', 'Artifacts'], ['needs', 'Needs input'], ['corrections', 'Corrections'], ['warnings', 'Warnings'], ['log', 'Log']];
   var S = {
     inited: false, visible: false, mode: 'design', ir: null, baseJson: '', fixtureId: '', expect: null, fixtures: [], fixturesErr: '', analysis: null, anErr: '', anBusy: false, skipped: 0,
-    view: 'draft', wtab: 'tree', rtab: 'validation', worker: 'auto', logState: { sev: 'all' }, corr: { kind: '', id: '', vals: {}, why: '', err: null }, pane: 'setup',
+    view: 'draft', record: false, drawing: false, wtab: 'tree', rtab: 'validation', worker: 'auto', logState: { sev: 'all' }, corr: { kind: '', id: '', vals: {}, why: '', err: null }, pane: 'setup',
     runJson: '', viewKey: '', viewerFailed: '', modelErr: '', loadedUrl: '', tick: null, anTimer: null, anSeq: 0, runErr: ''
   };
   var R = {}, editor = null, viewer = null;
@@ -354,7 +354,7 @@
     var why = runReason(); if (why) { toast(why, 'warn'); return; }
     var plan = V().analyzablePlan(S.ir);
     S.runErr = ''; S.runJson = JSON.stringify(S.ir);
-    McA.asm.createRun({ ir: plan.ir, worker: S.worker }).then(function () { S.view = 'run'; S.rtab = 'validation'; S.wtab = 'tree'; announce('Assembly run started'); renderAll(); },
+    McA.asm.createRun({ ir: plan.ir, worker: S.worker, options: (S.worker !== 'mock') ? Object.assign(S.record ? { record: true } : {}, S.drawing ? { export_drawing: true } : {}) : {} }).then(function () { S.view = 'run'; S.rtab = 'validation'; S.wtab = 'tree'; announce('Assembly run started'); renderAll(); },
       function (e) { S.runErr = e && e.status === 409 ? 'SolidWorks is not available: ' + McA.asm.errText(e) : e && e.status === 422 ? 'The plan was rejected: ' + McA.asm.errText(e) : McA.asm.errText(e); renderAll(); });
   }
   function loadRunPlan() {
@@ -382,6 +382,10 @@
     R.revSel = h('select', { class: 'input-c', id: 'asm-rev-sel', 'aria-label': 'Revision', hidden: true, onchange: function () { McA.asm.select(A().sel.id, parseInt(R.revSel.value, 10)); } });
     R.revLbl = h('span', { class: 'sr-only', text: 'Revision' });
     R.workerSel = h('select', { class: 'input-c', id: 'asm-worker', 'aria-label': 'Worker', 'aria-describedby': 'asm-run-reason', onchange: function () { S.worker = R.workerSel.value; renderRunButton(); } });
+    R.recChk = h('input', { type: 'checkbox', id: 'asm-record', onchange: function () { S.record = R.recChk.checked; } });
+    R.drwChk = h('input', { type: 'checkbox', id: 'asm-drawing', onchange: function () { S.drawing = R.drwChk.checked; } });
+    R.drwWrap = h('label', { class: 'fld inline asm-rec', for: 'asm-drawing', title: 'Also export an overview drawing (isometric + bill of materials) and a PDF of the built assembly (SolidWorks worker only)' }, R.drwChk, h('span', { text: 'Export drawing + BOM (PDF)' }));
+    R.recWrap = h('label', { class: 'fld inline asm-rec', for: 'asm-record', title: 'Record the SolidWorks window with OBS while the assembly is built (SolidWorks worker only; needs OBS Studio)' }, R.recChk, h('span', { text: 'Record SolidWorks window' }));
     R.runLbl = h('span', { class: 'run-lbl', text: 'Run assembly' });
     R.runBtn = h('button', { id: 'asm-run', class: 'btn asm-gold asm-run', type: 'button', 'aria-describedby': 'asm-run-reason', onclick: function () { if (R.runBtn.getAttribute('aria-disabled') === 'true') { var r = runReason(); if (r) toast(r, 'warn'); return; } doRun(); } }, icon('play', 16), R.runLbl);
     R.cancelBtn = h('button', { id: 'asm-cancel', class: 'btn secondary', type: 'button', hidden: true, onclick: function () { McA.asm.cancel().then(function () { toast('Cancel requested. The run stops after the current stage.', 'info'); announce('Cancel requested'); }, function (e) { toast(McA.asm.errText(e), 'err'); }); } }, icon('cancel', 16), 'Cancel run');
@@ -391,7 +395,7 @@
     R.main.append(h('section', { class: 'wf-bar asm-bar', 'aria-label': 'Run setup' }, h('div', { class: 'wf-bar-row' },
       h('div', { class: 'fld inline' }, h('label', { for: 'asm-fixture', text: 'Example' }), R.fixSel), R.emptyBtn,
       h('div', { class: 'fld inline' }, h('label', { for: 'asm-run-sel', text: 'Run' }), R.runSel), R.revLbl, R.revSel,
-      h('div', { class: 'fld inline' }, h('label', { for: 'asm-worker', text: 'Worker' }), R.workerSel), R.loadPlanBtn, R.retryBtn, R.cancelBtn, R.runBtn, R.runWhy)));
+      h('div', { class: 'fld inline' }, h('label', { for: 'asm-worker', text: 'Worker' }), R.workerSel), R.recWrap, R.drwWrap, R.loadPlanBtn, R.retryBtn, R.cancelBtn, R.runBtn, R.runWhy)));
     R.notice = h('div', { class: 'wf-notice', id: 'asm-notice' }); R.main.append(R.notice);
     /* tracker */
     R.steps = h('ol', { class: 'trk-steps', role: 'list' }); R.stageTxt = h('span', { class: 'trk-stage', role: 'status' }); R.stageCount = h('span', { class: 'trk-caption' });

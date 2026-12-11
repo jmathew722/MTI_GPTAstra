@@ -1,0 +1,82 @@
+{
+ "state": "completed",
+ "checks": [
+  {
+   "id": "drawing.reopened",
+   "entity": "BOLTED-PLATE",
+   "expected": true,
+   "observed": true,
+   "units": "",
+   "tol": null,
+   "status": "pass",
+   "severity": "major",
+   "evidence": "the saved .SLDDRW reopened from disk"
+  },
+  {
+   "id": "drawing.views",
+   "entity": "BOLTED-PLATE",
+   "expected": ">= 1 model view",
+   "observed": 1,
+   "units": "",
+   "tol": null,
+   "status": "pass",
+   "severity": "major",
+   "evidence": "views read back from the reopened drawing"
+  },
+  {
+   "id": "drawing.pdf",
+   "entity": "BOLTED-PLATE",
+   "expected": "PDF exported",
+   "observed": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\outputs\\assembly_live3\\assemblies\\a-e03de519-001\\rev-001\\drawing\\BOLTED-PLATE.pdf",
+   "units": "",
+   "tol": null,
+   "status": "pass",
+   "severity": "minor",
+   "evidence": "exported from the reopened drawing"
+  },
+  {
+   "id": "drawing.bom.BOLT_M8",
+   "entity": "BOLT_M8",
+   "expected": 4,
+   "observed": 4,
+   "units": "pcs",
+   "tol": null,
+   "status": "pass",
+   "severity": "major",
+   "evidence": "BOM table row read back from the reopened drawing"
+  },
+  {
+   "id": "drawing.bom.COVER",
+   "entity": "COVER",
+   "expected": 1,
+   "observed": 1,
+   "units": "pcs",
+   "tol": null,
+   "status": "pass",
+   "severity": "major",
+   "evidence": "BOM table row read back from the reopened drawing"
+  },
+  {
+   "id": "drawing.bom.PLATE",
+   "entity": "PLATE",
+   "expected": 1,
+   "observed": 1,
+   "units": "pcs",
+   "tol": null,
+   "status": "pass",
+   "severity": "major",
+   "evidence": "BOM table row read back from the reopened drawing"
+  },
+  {
+   "id": "drawing.bom.WASHER_8",
+   "entity": "WASHER_8",
+   "expected": 4,
+   "observed": 4,
+   "units": "pcs",
+   "tol": null,
+   "status": "pass",
+   "severity": "major",
+   "evidence": "BOM table row read back from the reopened drawing"
+  }
+ ]
+}

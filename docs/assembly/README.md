@@ -8,6 +8,8 @@ Subproject 02. A new **Assembly** area in Solid Flow with two workspaces: **Asse
 | [API.md](API.md) | HTTP contract (`/api/assemblies/*`, `/api/weldments/profiles`, `/api/weldments/analyze`) |
 | [FINAL_REPORT.md](FINAL_REPORT.md) | What was built, evidence, limitations, blocked and deferred work |
 | [evidence/](evidence/) | Live SolidWorks run summaries, manifests, validation reports, BOMs, the T-junction cut list |
+| [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md) | Measured solver, API and UI timings |
+| [V15_2_COMPLETION_PLAN.md](V15_2_COMPLETION_PLAN.md) | Plan and status of the deferred work |
 | [screenshots/](screenshots/) | UI at 1440x900 and 390x844; real SolidWorks windows (feature trees) |
 
 ## Run it
@@ -30,6 +32,8 @@ cd 2D-3D-CAD-Test-Generation && PYTHONUTF8=1 python tools/assembly_live.py --out
 | Flag | Default | Effect |
 |---|---|---|
 | `MCAGENT_ASSEMBLY` | off | Registers `/api/assemblies/*`. Off: the UI shows a clear "unavailable" state, nothing is inert. |
+| `SOLIDFLOW_ASM_RECORD` | off | `1` records the SolidWorks window during the native build (same as run option `record`). |
+| run option `export_drawing` | off | Also exports an assembly drawing (isometric + BOM) and PDF. |
 | (always on) | | `/api/weldments/profiles`, `/api/weldments/analyze` (read-only, no CAD) |
 
 **Rollback** = unset `MCAGENT_ASSEMBLY` and restart. Nothing is deleted: run folders under `<MCAGENT_DATA>/assemblies/` stay and are read again when the flag returns. Weldment run folders are untouched by this release (the trim stage only adds `cut_list/trim_plan.json` and `cut_list/cut_list_independent.csv` to new revisions). The legacy route `#/weldments` redirects to `#/assembly?mode=weldments`.

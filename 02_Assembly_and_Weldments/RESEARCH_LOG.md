@@ -14,7 +14,9 @@ Installed CAD: SOLIDWORKS 2025 SP5 (revision 33.5.0, Student Edition), type libr
 | Single-file STL of an assembly | Live probe | Verified | Export with default options | One file per component | Toggle `swSTLComponentsIntoOneFile` / `DontTranslate` for the export and restore |
 | Through cut from a boundary face | Live probe | Verified | `FeatureCut4` ThroughAllBoth | Returned `None` on one fixture | Fallback: reselect + ThroughAll flipped; always verify by volume |
 | Weldment: members that overlap | Live run of the T-junction | Verified | Build both members at centerline extents | SolidWorks merges overlapping structural members; native length mismatched | Build at finished extents (`trim.effective_ir`), keep the IR as record |
-| Mitered corner natively | Not exercised | **Not verified** | none | unknown | Built square and reported; deferred |
-| `InsertWeldmentTrimFeature2` | Not exercised | **Not verified** | none | unknown | Deferred |
+| Mitered corner natively | Live, v15.2: `ApplyCornerTreatment = True`, `CornerTreatmentType = 1` on a connected group, then `InsertStructuralWeldment5` | **Verified** (planar) | `miter_frame` | 4 bodies, ANGLE1/ANGLE2 45 deg, overall lengths 26 / 18 in | `weldments/native_corners.py` |
+| `InsertWeldmentTrimFeature2` | Not exercised | **Not verified** | none | unknown | Not used; cope / extend stay square |
+| Assembly drawing | Live, v15.2: `NewDocument`, `CreateDrawViewFromModelView3`, `IView.InsertBomTable4`, `SaveAs3` PDF | **Verified** | `bolted_plate`, `nested_assembly` | BOM rows read from `ITableAnnotation` after reopen (4 rows 1/1/4/4) | `assembly/drawing_export.py` |
+| OBS recording | Existing `ObsRecorder` around the build | **Verified** | `bolted_plate` | 1920x1020 mp4, 53 s | `worker_solidworks._start_recording` |
 | Solver design | Own derivation, checked against live read-back | Verified | Fixtures with 0 / 1 DOF, redundant, conflicting mates | Min-norm Gauss-Newton, DOF from the Jacobian nullspace, redundant = adds no rank | Implemented in `solver.py` |
 | Applicable standards | n/a | Not used | none | none | No standard is claimed; MTI Std 202.02.0003 stays confidential and out of the repo |

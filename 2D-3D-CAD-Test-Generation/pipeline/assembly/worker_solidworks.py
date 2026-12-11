@@ -90,7 +90,46 @@ class SolidWorksAssemblyWorker:
         self.lease_root.mkdir(parents=True, exist_ok=True)
         ctx.on_stage("build", "running", "waiting for SolidWorks")
         with sw_lease(self.lease_root, ctx.check_cancel, on_wait=lambda: ctx.log("waiting for another SolidWorks run to finish")):
-            return _Build(ctx).run()
+            b = _Build(ctx)
+            rec = self._start_recording(ctx, b) if (ctx.options.get("record") or __import__("os").environ.get("SOLIDFLOW_ASM_RECORD") == "1") else None
+            outcome, err = "completed", ""
+            try:
+                res = b.run()
+            except BaseException as e:      # noqa: BLE001 - re-raised after the recording is closed
+                outcome, err = "failed", f"{type(e).__name__}: {e}"
+                if rec is not None:
+                    rec.stop(outcome=outcome, error=err)
+                raise
+            if ctx.options.get("export_drawing") and res.native and res.native.get("reopened"):
+                try:
+                    from pipeline.assembly import drawing_export as DX
+                    ctx.on_stage("build", "running", "exporting the assembly drawing (optional)")
+                    res.drawing = DX.export_assembly_drawing(b.app, Path(ctx.rev_dir) / res.native["path"], Path(ctx.rev_dir) / "drawing")
+                except Exception as e:      # noqa: BLE001 - the optional drawing never fails the assembly
+                    res.drawing = {"error": f"{type(e).__name__}: {e}"}
+                    ctx.log("assembly drawing export failed: " + res.drawing["error"])
+            if rec is not None:
+                res.recording = rec.finish_build()
+                ctx.on_stage("build", "running", f"recording {res.recording.get('status')}")
+            return res
+
+    @staticmethod
+    def _start_recording(ctx: WorkerContext, b: "_Build"):
+        """OBS records the ONE SolidWorks window during the build (the existing recorder: window identity validated, first-frame check, read-back verified).
+        A recorder that cannot start is reported in the result, never a fake video, and never fails the build."""
+        try:
+            from pipeline.obs_recorder import ObsRecorder
+            rec = ObsRecorder(Path(ctx.rev_dir) / "recording", part=ctx.ir.assembly_id, run_id=Path(ctx.rev_dir).parent.name, sw_app=b.app,
+                              total_features=len([m for m in ctx.ir.mates if m.type != "fixed"]))
+            ok = rec.start()
+            if not ok:
+                ctx.log("recording did not start: " + str(rec.read_manifest().get("reason") or rec.read_manifest().get("code")))
+            inner = ctx.on_item
+            ctx.on_item = lambda i, st, msg="": (inner(i, st, msg), rec.mark(i, (msg or "")[:60], "ok" if st == "passed" else st))[0]
+            return rec
+        except Exception as e:      # noqa: BLE001
+            ctx.log(f"recording unavailable: {type(e).__name__}: {e}")
+            return None
 
 
 # ====================================================================================================== the build
@@ -492,11 +531,29 @@ class _Build:
             self.res.warnings.append(f"native interference check failed: {type(e).__name__}: {e}")
             return {"count": None, "pairs": [], "method": "native check failed", "error": f"{type(e).__name__}: {e}"}
 
+    def _close_stale_twins(self, asm_path: Path) -> bool:
+        """Close open documents with this assembly's name that came from ANOTHER run's native folder (this tool's own leftovers; a user's document is never touched)."""
+        closed = False
+        try:
+            for d in list(self.sw.GetDocuments() or ()):
+                td = self.typed(d, "IModelDoc2")
+                title, path = str(td.GetTitle()), str(td.GetPathName())
+                if path and Path(path) != asm_path and "native" in Path(path).parts and "assemblies" in Path(path).parts \
+                        and Path(path).stem.upper() == asm_path.stem.upper():
+                    self.app.CloseDoc(title)
+                    closed = True
+        except Exception as e:      # noqa: BLE001
+            self.res.warnings.append(f"could not close stale twin documents: {type(e).__name__}: {e}")
+        return closed
+
     # ---------------------------------------------------------------- reopen + verify
     def _verify_reopened(self, asm_path: Path, ir: AssemblyIR) -> None:
         ctx = self.ctx
         r = self.sw.OpenDoc6(str(asm_path), 2, 1, "", 0, 0)
         doc = r[0] if isinstance(r, tuple) else r
+        if doc is None and self._close_stale_twins(asm_path):      # SolidWorks refuses a second document of the same name
+            r = self.sw.OpenDoc6(str(asm_path), 2, 1, "", 0, 0)
+            doc = r[0] if isinstance(r, tuple) else r
         info = {"path": str(asm_path.relative_to(ctx.rev_dir)) if ctx.rev_dir in asm_path.parents else str(asm_path), "type": "SLDASM", "reopened": doc is not None,
                 "sha256": sha256_file(asm_path), "size": asm_path.stat().st_size}
         if doc is None:

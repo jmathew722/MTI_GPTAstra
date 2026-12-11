@@ -5,7 +5,7 @@
 **Contributors to date:** Joe Mathew (original pipeline), Brad Sandberg (repo setup), ggould / MalteseWarrior (research direction)
 
 > **2026-12-10: Assembly and Weldments (branch `Improvementsv13`, flag `MCAGENT_ASSEMBLY`, default off)**
-> - Subproject 02 plan: `02_Assembly_and_Weldments/`. New Assembly area (Assembly Design + Weldments), AssemblyIR, mate solver, native `.SLDASM` build, BOM, interference, weldment profiles / trim plan / independent cut list. Docs, evidence and screenshots: `docs/assembly/` (start at `FINAL_REPORT.md`).
+> - Subproject 02 plan: `02_Assembly_and_Weldments/`. New Assembly area (Assembly Design + Weldments), AssemblyIR, mate solver, native `.SLDASM` build, BOM, interference, weldment profiles / trim plan / independent cut list. Docs, evidence and screenshots: `docs/assembly/` (start at `FINAL_REPORT.md`). **v15.2 (same day):** native miter (planar), OBS recording, optional drawing export and the performance report are done; real MTI assemblies remain blocked (no local source).
 > - Live: 11 of 11 assembly fixtures on SolidWorks 2025 SP5, native T-junction weldment verified. Limits: native miter built square (reported), assembly drawings not wired.
 
 > **2026-12-10: ISO-aware 3D -> 2D review layer (branch `Improvementsv13`, feature flag, not released)**

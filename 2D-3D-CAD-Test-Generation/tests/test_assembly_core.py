@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -242,3 +243,61 @@ def test_schema_rejects_extra_fields_and_newer_versions():
         load_ir({"assembly_id": "A", "surprise": 1})
     with pytest.raises(ValueError):
         load_ir({"assembly_id": "A", "schema_version": 99})
+
+
+# ------------------------------------------------------------------ solver decomposition (performance; must not change any answer)
+def _tiled(k):
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import assembly_perf as ap
+    from pipeline.assembly import fixtures as FXA
+    from pipeline.assembly.schema import AssemblyIR
+    b = FXA.get("bolted_plate")["ir"]
+    return ap.tile(AssemblyIR.model_validate(b) if isinstance(b, dict) else b, k)
+
+
+def test_independent_groups_are_solved_separately_with_the_same_answer():
+    from pipeline.assembly import solver
+    ir = _tiled(3)
+    assert len(solver._partitions(ir)) == 3
+    whole = solver._solve_one(ir)
+    split = solver.solve(ir)
+    assert split.dof_total == whole.dof_total == 3 * solver.solve(_tiled(1)).dof_total
+    assert split.converged and split.fully_constrained == whole.fully_constrained
+    assert set(split.instances) == set(whole.instances) and set(split.mates) == set(whole.mates)
+    for iid, p in whole.poses.items():
+        assert abs(p.position - split.poses[iid].position).max() < 1e-6, iid
+
+
+def test_a_connected_assembly_is_not_split():
+    from pipeline.assembly import solver
+    assert len(solver._partitions(_tiled(1))) == 1
+
+
+# ---------------------------------------------------------------- drawing export checks (offline)
+def _drawing_checks(fixture, drawing):
+    from types import SimpleNamespace
+    from pipeline.assembly import fixtures as FX
+    from pipeline.assembly.drawing_export import drawing_checks
+    ir = AssemblyIR.model_validate(FX.get(fixture)["ir"])
+    return {c.id: c for c in drawing_checks(ir, SimpleNamespace(drawing=drawing))}
+
+
+def test_drawing_checks_compare_bom_rows_with_instance_counts():
+    rows = [{"part_number": "PLATE", "quantity": 1}, {"part_number": "COVER", "quantity": 1},
+            {"part_number": "BOLT_M8", "quantity": 4}, {"part_number": "WASHER_8", "quantity": 3}]
+    got = _drawing_checks("bolted_plate", {"reopened": True, "model_views": 1, "pdf": "x.pdf", "bom_rows": rows})
+    assert got["drawing.bom.BOLT_M8"].status == "pass"
+    assert got["drawing.bom.WASHER_8"].status == "fail"       # 4 instances, 3 listed
+    assert got["drawing.pdf"].status == "pass"
+
+
+def test_drawing_checks_roll_a_subassembly_up_under_its_document_name():
+    got = _drawing_checks("nested_assembly", {"reopened": True, "model_views": 1, "pdf": "x.pdf",
+                                              "bom_rows": [{"part_number": "BASE", "quantity": 1}, {"part_number": "PIN-UNIT", "quantity": 2}]})
+    assert not [c for c in got.values() if c.status == "fail"]
+
+
+def test_drawing_checks_report_an_export_error_and_skip_when_not_requested():
+    assert _drawing_checks("bolted_plate", {"error": "boom"})["drawing.created"].status == "fail"
+    assert _drawing_checks("bolted_plate", None) == {}

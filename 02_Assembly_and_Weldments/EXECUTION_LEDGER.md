@@ -29,3 +29,6 @@ Branch `Improvementsv13`, HEAD `8668948` at the start of the work. Windows 11, P
 - Weldment T-junction native run: all checks pass; native cut list 36.0 / 10.5 in = independent finished lengths.
 - UI: real server `MCAGENT_ASSEMBLY=1`, mock worker, Playwright chromium.
 - Defect found by the browser run and fixed: editor built before the draft IR existed, which broke app boot (FINAL_REPORT section 2).
+
+## v15.2 (2026-12-10)
+- WP1 native miter, WP2 recording, WP3 performance, WP4 drawing export done with live evidence; WP5 real MTI assemblies blocked. See `docs/assembly/V15_2_COMPLETION_PLAN.md`.

@@ -1,0 +1,160 @@
+{
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpus": 16
+  },
+  "solver_scaling": [
+    {
+      "instances": 10,
+      "mates": 19,
+      "converged": true,
+      "dof_total": 8,
+      "n": 5,
+      "min_ms": 243.76,
+      "p50_ms": 246.22,
+      "p95_ms": 257.04,
+      "max_ms": 257.04
+    },
+    {
+      "instances": 20,
+      "mates": 38,
+      "converged": true,
+      "dof_total": 16,
+      "n": 5,
+      "min_ms": 489.59,
+      "p50_ms": 491.47,
+      "p95_ms": 493.34,
+      "max_ms": 493.34
+    },
+    {
+      "instances": 50,
+      "mates": 95,
+      "converged": true,
+      "dof_total": 40,
+      "n": 5,
+      "min_ms": 1214.01,
+      "p50_ms": 1224.67,
+      "p95_ms": 1273.04,
+      "max_ms": 1273.04
+    },
+    {
+      "instances": 100,
+      "mates": 190,
+      "converged": true,
+      "dof_total": 80,
+      "n": 3,
+      "min_ms": 2448.64,
+      "p50_ms": 2461.42,
+      "p95_ms": 2473.38,
+      "max_ms": 2473.38
+    },
+    {
+      "instances": 200,
+      "mates": 380,
+      "converged": true,
+      "dof_total": 160,
+      "n": 3,
+      "min_ms": 4916.89,
+      "p50_ms": 4940.97,
+      "p95_ms": 4969.93,
+      "max_ms": 4969.93
+    }
+  ],
+  "api_latency": {
+    "GET /api/assemblies/capability": {
+      "n": 30,
+      "min_ms": 2.5,
+      "p50_ms": 2.7,
+      "p95_ms": 3.75,
+      "max_ms": 1579.88
+    },
+    "GET /api/assemblies/fixtures": {
+      "n": 30,
+      "min_ms": 4.25,
+      "p50_ms": 4.63,
+      "p95_ms": 4.93,
+      "max_ms": 5.17
+    },
+    "POST analyze (bolted_plate, 10 inst)": {
+      "n": 20,
+      "min_ms": 422.14,
+      "p50_ms": 431.16,
+      "p95_ms": 453.16,
+      "max_ms": 454.18
+    },
+    "POST weldments/analyze (T-junction)": {
+      "n": 20,
+      "min_ms": 3.4,
+      "p50_ms": 3.6,
+      "p95_ms": 13.04,
+      "max_ms": 17.39
+    },
+    "POST weldments/analyze + reference": {
+      "n": 10,
+      "min_ms": 16.25,
+      "p50_ms": 17.22,
+      "p95_ms": 19.03,
+      "max_ms": 19.03
+    },
+    "GET weldments/profiles": {
+      "n": 30,
+      "min_ms": 2.47,
+      "p50_ms": 2.63,
+      "p95_ms": 3.25,
+      "max_ms": 3.36
+    },
+    "mock run end-to-end (bolted_plate)": {
+      "n": 8,
+      "min_ms": 2594.54,
+      "p50_ms": 2676.93,
+      "p95_ms": 2771.33,
+      "max_ms": 2771.33
+    }
+  },
+  "weldment_analysis": {
+    "t_junction (2 members): paths + trim + cut list": {
+      "n": 20,
+      "min_ms": 0.87,
+      "p50_ms": 0.98,
+      "p95_ms": 1.95,
+      "max_ms": 2.98
+    },
+    "t_junction: independent reference solids": {
+      "n": 3,
+      "min_ms": 14.5,
+      "p50_ms": 14.83,
+      "p95_ms": 14.91,
+      "max_ms": 14.91
+    },
+    "miter_frame (4 members): paths + trim + cut list": {
+      "n": 20,
+      "min_ms": 1.98,
+      "p50_ms": 2.15,
+      "p95_ms": 2.38,
+      "max_ms": 2.56
+    },
+    "miter_frame: independent reference solids": {
+      "n": 3,
+      "min_ms": 75.02,
+      "p50_ms": 75.7,
+      "p95_ms": 82.55,
+      "max_ms": 82.55
+    },
+    "frame (5 members): paths + trim + cut list": {
+      "n": 20,
+      "min_ms": 2.6,
+      "p50_ms": 2.69,
+      "p95_ms": 3.01,
+      "max_ms": 3.35
+    },
+    "frame: independent reference solids": {
+      "n": 3,
+      "min_ms": 22.6,
+      "p50_ms": 22.81,
+      "p95_ms": 23.11,
+      "max_ms": 23.11
+    }
+  }
+}

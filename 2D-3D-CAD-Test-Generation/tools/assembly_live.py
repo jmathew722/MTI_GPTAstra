@@ -25,6 +25,8 @@ def main(argv=None) -> int:
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--out", type=Path, default=Path("output/assembly_live"))
     ap.add_argument("--worker", default="solidworks", choices=["solidworks", "mock"])
+    ap.add_argument("--drawing", action="store_true", help="also export the optional assembly drawing (isometric + BOM table), verified by read-back")
+    ap.add_argument("--record", action="store_true", help="record the SolidWorks window with OBS during each build (option `record`)")
     a = ap.parse_args(argv)
 
     from pipeline.assembly import fixtures
@@ -38,7 +40,7 @@ def main(argv=None) -> int:
     for name in names:
         t0 = time.time()
         fx = fixtures.get(name)
-        run_id, rev = orch.create(ir=fx["ir"], worker=a.worker)
+        run_id, rev = orch.create(ir=fx["ir"], worker=a.worker, options={k: True for k, on in (("record", a.record), ("export_drawing", a.drawing)) if on} or None)
         state = orch.execute(run_id, rev)
         man = store.manifest(run_id, rev)
         rd = store.rev_dir(run_id, rev)

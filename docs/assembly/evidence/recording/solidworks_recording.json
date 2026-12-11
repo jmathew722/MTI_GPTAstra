@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "run_id": "a-e03de519-001",
+  "part": "BOLTED-PLATE",
+  "source_sha256": "",
+  "video": "solidworks_recording.mp4",
+  "poster": "solidworks_recording_poster.jpg",
+  "backend": "obs-wgc",
+  "engine": "obs",
+  "obs_version": "33.0.1",
+  "capture_method": "OBS Studio window capture (Windows Graphics Capture) of ONE validated window; no desktop capture; no window moved, resized or activated",
+  "target": {
+    "pid": 25128,
+    "hwnd": 68472,
+    "exe": "SLDWORKS.exe",
+    "window_class": "Afx:0000000140000000:8:0000000000010003:0000000000000000:0000000000180801",
+    "title_prefix": "SOLIDWORKS",
+    "identity_ok": true,
+    "identity_checks": {
+      "visible": true,
+      "top_level": true,
+      "unowned": true,
+      "solidworks_exe": true,
+      "same_session": true,
+      "main_window_class": true
+    }
+  },
+  "source_size": [
+    1920,
+    1020
+  ],
+  "title_rebinds": 0,
+  "warnings": [],
+  "started_at": "2026-12-10T19:30:24-0500",
+  "ended_at": "2026-12-10T19:31:17-0500",
+  "started_epoch": 1796949024.089,
+  "verified": true,
+  "probe": {
+    "ok": true,
+    "frames": 1593,
+    "fps": 30.0,
+    "width": 1920,
+    "height": 1020,
+    "duration_s": 53.1,
+    "expected_s": 53.13,
+    "samples_read": 9,
+    "black_fraction": 0.0,
+    "distinct_samples": 9,
+    "dropped_frames": 0,
+    "reason": ""
+  },
+  "fps": 30,
+  "width": 1920,
+  "height": 1020,
+  "frames": 1593,
+  "dropped_frames": 0,
+  "duration_s": 53.1,
+  "bytes": 2192173,
+  "sha256": "74f69bd88b1e496a5fb6c28c8c58490ae0764c0f85755f48c14b3426f6f73e77",
+  "paced": false,
+  "build_outcome": "completed",
+  "build_error": "",
+  "chapters": [
+    {
+      "id": "plate",
+      "label": "inserted as PLATE-1",
+      "status": "ok",
+      "t": 23.01
+    },
+    {
+      "id": "cover",
+      "label": "inserted as COVER-1",
+      "status": "ok",
+      "t": 23.1
+    },
+    {
+      "id": "bolt1",
+      "label": "inserted as BOLT_M8-1",
+      "status": "ok",
+      "t": 23.18
+    },
+    {
+      "id": "washer1",
+      "label": "inserted as WASHER_8-1",
+      "status": "ok",
+      "t": 23.26
+    },
+    {
+      "id": "bolt2",
+      "label": "inserted as BOLT_M8-2",
+      "status": "ok",
+      "t": 23.35
+    },
+    {
+      "id": "washer2",
+      "label": "inserted as WASHER_8-2",
+      "status": "ok",
+      "t": 23.43
+    },
+    {
+      "id": "bolt3",
+      "label": "inserted as BOLT_M8-3",
+      "status": "ok",
+      "t": 23.52
+    },
+    {
+      "id": "washer3",
+      "label": "inserted as WASHER_8-3",
+      "status": "ok",
+      "t": 23.59
+    },
+    {
+      "id": "bolt4",
+      "label": "inserted as BOLT_M8-4",
+      "status": "ok",
+      "t": 23.7
+    },
+    {
+      "id": "washer4",
+      "label": "inserted as WASHER_8-4",
+      "status": "ok",
+      "t": 23.79
+    },
+    {
+      "id": "B1a",
+      "label": "concentric mate added",
+      "status": "ok",
+      "t": 25.04
+    },
+    {
+      "id": "B1b",
+      "label": "concentric mate added",
+      "status": "ok",
+      "t": 26.24
+    },
+    {
+      "id": "B1c",
+      "label": "coincident mate added",
+      "status": "ok",
+      "t": 27.18
+    },
+    {
+      "id": "B1d",
+      "label": "coincident mate added",
+      "status": "ok",
+      "t": 28.34
+    },
+    {
+      "id": "B2a",
+      "label": "concentric mate added",
+      "status": "ok",
+      "t": 29.4
+    },
+    {
+      "id": "B2b",
+      "label": "concentric mate added",
+      "status": "ok",
+      "t": 30.41
+    },
+    {
+      "id": "B2c",
+      "label": "coincident mate added",
+      "status": "ok",
+      "t": 31.34
+    },
+    {
+      "id": "B2d",
+      "label": "coincident mate added",
+      "status": "ok",
+      "t": 32.46
+    },
+    {
+      "id": "B3a",
+      "label": "concentric mate added",
+      "status": "ok",
+      "t": 33.52
+    },
+    {
+      "id": "B3b",
+      "label": "concentric mate added",
+      "status": "ok",
+      "t": 34.43
+    },
+    {
+      "id": "B3c",
+      "label": "coincident mate added",
+      "status": "ok",
+      "t": 35.29
+    },
+    {
+      "id": "B3d",
+      "label": "coincident mate added",
+      "status": "ok",
+      "t": 36.56
+    },
+    {
+      "id": "B4a",
+      "label": "concentric mate added",
+      "status": "ok",
+      "t": 37.61
+    },
+    {
+      "id": "B4b",
+      "label": "concentric mate added",
+      "status": "ok",
+      "t": 38.83
+    },
+    {
+      "id": "B4c",
+      "label": "coincident mate added",
+      "status": "ok",
+      "t": 39.69
+    },
+    {
+      "id": "B4d",
+      "label": "coincident mate added",
+      "status": "ok",
+      "t": 40.82
+    },
+    {
+      "id": "C1",
+      "label": "coincident mate added",
+      "status": "ok",
+      "t": 42.11
+    },
+    {
+      "id": "C2",
+      "label": "concentric mate added",
+      "status": "ok",
+      "t": 43.53
+    },
+    {
+      "id": "C3",
+      "label": "concentric mate added",
+      "status": "ok",
+      "t": 44.86
+    }
+  ],
+  "code": "",
+  "reason": "",
+  "generation_key": "91e2fff38164"
+}

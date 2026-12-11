@@ -124,19 +124,19 @@ Priority: P1 = blocks production on common parts, P2 = blocks specific parts, P3
 
 Details: `docs/assembly/FINAL_REPORT.md`.
 
-## A-1 Native weldment corner treatments
-- Mitered ends are built square (`TRIM-native-miter` fails honestly). Probe `InsertWeldmentTrimFeature2` (selection of faces / bodies, miter vs coped corners, extend / trim) on the installed SolidWorks and build the plan's trim natively; keep the independent cut list as the check.
-- Untested: end caps, gussets, multi-body groups with several profiles in one native weldment.
+## A-1 Native weldment corners: remaining limits
+- Done in v15.2: native miter for planar (z = 0) layouts, one profile per miter group (corner-treated structural-member group).
+- Still open: cope / extend / trim-to-member natively (`InsertWeldmentTrimFeature2` not probed), non-planar layouts, mixed profiles in one miter group, material assignment in the corner path, end caps, gussets.
 
-## A-2 Assembly drawings (Subproject 01 hand-off)
-- Not wired (optional in the brief). A hand-off would call the reverse pipeline per component plus an assembly view with a BOM balloon table; assemblies must keep working without it.
+## A-2 Assembly drawings: remaining limits
+- Done in v15.2: optional overview drawing (isometric + BOM, PDF) with read-back checks. Still open: dimensions, balloons, per-component part drawings (call `reverse.cli` per component), assembly drawing in the UI results view beyond the artifact rows.
 
 ## A-3 Native DOF
 - `GetRemainingDOFs` is unreliable; DOF comes from the independent solver. Find a trustworthy native read (mate-level `GetConstrainedStatus` per component) before showing a native DOF number.
 
 ## A-4 Wider evidence
 - Fixtures are generated primitives. Run real MTI assemblies (the audit folder holds only A09126, no drawing) and a held-out set before claiming generality.
-- A recorded (OBS) assembly run was not produced (1920x1080 screenshots were).
+- A single connected solver group above 10 instances is unmeasured (about O(mates^2)); independent groups scale linearly.
 - Point references are unsupported natively; subassembly mates need `child` hints where two nested parts share a face or axis.
 
 ## A-5 Housekeeping

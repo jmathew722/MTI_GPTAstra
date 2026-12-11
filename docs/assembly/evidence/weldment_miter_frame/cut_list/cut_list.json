@@ -1,0 +1,93 @@
+{
+  "units": "inch",
+  "groups": [
+    {
+      "id": "C1",
+      "members": [
+        "Bottom",
+        "Top"
+      ],
+      "member_ids": [
+        "SIDE"
+      ],
+      "description": "square tube 2 x 2 x 0.25",
+      "profile": "ansi inch / square tube",
+      "size": "2 x 2 x 0.25",
+      "material": "A500 steel",
+      "quantity": 2,
+      "raw_length": null,
+      "finished_length": 24.0,
+      "units": "inch",
+      "angles": null,
+      "status": "verified",
+      "reason": {
+        "raw_length": "not stated on the drawing"
+      }
+    },
+    {
+      "id": "C2",
+      "members": [
+        "Right",
+        "Left"
+      ],
+      "member_ids": [
+        "SIDE"
+      ],
+      "description": "square tube 2 x 2 x 0.25",
+      "profile": "ansi inch / square tube",
+      "size": "2 x 2 x 0.25",
+      "material": "A500 steel",
+      "quantity": 2,
+      "raw_length": null,
+      "finished_length": 16.0,
+      "units": "inch",
+      "angles": null,
+      "status": "verified",
+      "reason": {
+        "raw_length": "not stated on the drawing"
+      }
+    }
+  ],
+  "native_rows": [
+    {
+      "folder": "TUBE, SQUARE 2.00 X 2.00 X 0.25<1>",
+      "bodies": 2,
+      "properties": {
+        "LENGTH": "26",
+        "ANGLE1": "45\u00b0",
+        "ANGLE2": "45\u00b0",
+        "Angle Direction": "Opposite",
+        "Angle Rotation": "-",
+        "DESCRIPTION": "TUBE, SQUARE 2.00 X 2.00 X 0.25",
+        "UNIT_OF_MEASURE": "LENGTH",
+        "MATERIAL": "Material <not specified>",
+        "QUANTITY": "2",
+        "TOTAL LENGTH": "88"
+      },
+      "quantity": 2,
+      "length": 26.0,
+      "description": "TUBE, SQUARE 2.00 X 2.00 X 0.25",
+      "material": "Material <not specified>"
+    },
+    {
+      "folder": "TUBE, SQUARE 2.00 X 2.00 X 0.25<2>",
+      "bodies": 2,
+      "properties": {
+        "LENGTH": "18",
+        "ANGLE1": "45\u00b0",
+        "ANGLE2": "45\u00b0",
+        "Angle Direction": "Opposite",
+        "Angle Rotation": "-",
+        "DESCRIPTION": "TUBE, SQUARE 2.00 X 2.00 X 0.25",
+        "UNIT_OF_MEASURE": "LENGTH",
+        "MATERIAL": "Material <not specified>",
+        "QUANTITY": "2",
+        "TOTAL LENGTH": "88"
+      },
+      "quantity": 2,
+      "length": 18.0,
+      "description": "TUBE, SQUARE 2.00 X 2.00 X 0.25",
+      "material": "Material <not specified>"
+    }
+  ]
+}

@@ -147,6 +147,9 @@ def build_checks(ir: AssemblyIR, sol: S.SolveResult, ref_interference: Optional[
         nat_bad = sorted(nat_bad)
         checks.append(_chk("interference", ir.assembly_id, ref_bad or "none", nat_bad or "none", "pass" if ref_bad == nat_bad else "fail", "major",
                            evidence="unintended overlaps: reference solids vs SolidWorks' interference manager (documented contact / press fit allowances applied to both)"))
+    if getattr(res, "drawing", None):
+        from pipeline.assembly.drawing_export import drawing_checks
+        checks += drawing_checks(ir, res)
     return checks
 
 

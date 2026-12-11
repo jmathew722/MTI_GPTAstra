@@ -1,6 +1,7 @@
 """Worker contract shared by the mock and the SolidWorks worker."""
 from __future__ import annotations
 
+from typing import Optional
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Optional, Protocol
@@ -27,6 +28,7 @@ class WorkerContext:
     on_stage: Callable[[str, str, str], None]       # (stage, status, message)
     on_member: Callable[[str, str, str], None]      # (instance_id, status, message)
     log: Callable[[str], None]
+    plans: Optional[dict] = None                    # instance_id -> trim.MemberPlan (end treatments, overall length); lets a worker build corner treatments natively
 
 
 @dataclass

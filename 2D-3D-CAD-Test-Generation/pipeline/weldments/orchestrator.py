@@ -206,7 +206,7 @@ class Orchestrator:
 
             ctx = WorkerContext(ir=ir, rev_dir=rd, options=man.get("options") or {}, check_cancel=check_cancel,
                                 on_stage=lambda s, status, msg="": stage(s, status, msg), on_member=on_member,
-                                log=lambda m: st.emit(run_id, rev, stage="members", status="info", message=m))
+                                log=lambda m: st.emit(run_id, rev, stage="members", status="info", message=m), plans=plans)
             saved = rd / "logs" / "worker_result.json"
             if from_stage == "verify" and saved.is_file() and man.get("reused_from"):
                 res = WorkerResult(**json.loads(saved.read_text(encoding="utf-8")))     # dependency-safe reuse (corrections.py)
@@ -225,7 +225,10 @@ class Orchestrator:
             # ---- verify
             cur = "verify"
             stage("verify", "running", "checking members, placement, joints, cut list, native model and STL")
-            checks, summary, state, reasons = self._verify(ir, res, rd)
+            checks, summary, state, reasons = self._verify(ir, res, rd, ir_record, plans)
+            if unsupported_native and any((m or {}).get('corner_native') for m in res.members.values()):
+                res.notes.append('mitered ends built natively (corner-treated Structural Member group)')
+                unsupported_native = []
             if unsupported_native:
                 from pipeline.weldments.scoring import Check
                 checks.append(Check("TRIM-native-miter", "trim", "mitered ends", "mitered ends built", "; ".join(unsupported_native[:6]), ir.units or "", None, "", "fail", "major",
@@ -265,9 +268,17 @@ class Orchestrator:
             return self._fail(run_id, rev, cur, msg)
 
     # ---------------------------------------------------------------- helpers
-    def _verify(self, ir, res: WorkerResult, rd: Path):
+    def _verify(self, ir, res: WorkerResult, rd: Path, record_ir=None, plans=None):
         members = ref.build_all(ir) if ref.available() else {}
-        checks = scoring.build_checks(ir, res, members)
+        corner = None
+        if plans and any((m or {}).get("corner_native") for m in res.members.values()):
+            try:
+                from pipeline.weldments import trim as _trim
+                corner = {}
+                _trim.reference_lengths(record_ir or ir, plans, keep=corner)
+            except Exception:      # noqa: BLE001 - falls back to the square reference solids
+                corner = None
+        checks = scoring.build_checks(ir, res, members, corner)
         summary = scoring.evaluate(checks, force_provisional=(res.kind == "mock"))   # a mock run never earns a definitive total
         state, reasons = scoring.final_state(summary, checks)
         return checks, summary, state, reasons

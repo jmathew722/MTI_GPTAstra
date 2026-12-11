@@ -1,10 +1,17 @@
 # Changelog
 
+## v15.2 (2026-12-10, branch `Improvementsv13`): Assembly and Weldments, deferred work completed
+- **Added:** native weldment **miter** for planar layouts (`pipeline/weldments/native_corners.py`: corner-treated structural-member group, `ApplyCornerTreatment` + `CornerTreatmentType = 1`); OBS **recording** of an assembly run (run option `record`, `SOLIDFLOW_ASM_RECORD=1`, UI checkbox); optional assembly **drawing export** (`pipeline/assembly/drawing_export.py`: isometric + BOM + PDF, read back after reopen; option `export_drawing`); `tools/assembly_perf.py`, `tools/weld_live.py`, `docs/assembly/PERFORMANCE_REPORT.md`; plan `docs/assembly/V15_2_COMPLETION_PLAN.md`.
+- **Changed:** the mate solver solves independent connected groups separately (20 instances 12.6 s to 0.49 s; same answers); miter members are verified against overall length and trimmed reference solids; a stale same-named document from another run is closed before the reopen check.
+- **Measured (live, SolidWorks 2025 SP5):** `miter_frame` 30 pass / 0 fail (4 bodies, 45 deg, 26 / 18 in); `t_junction` 21 / 0; recorded `bolted_plate` 52 / 0 (1920x1020 mp4); drawing export `bolted_plate` 59 / 0 and `nested_assembly` 24 / 0.
+- **Limits:** native miter is planar-only, one profile per group; cope / extend not native; real MTI assemblies unavailable (Drive not synced), so generality is not claimed. No paid API call was made.
+- **Tests:** `test_assembly_core.py` 30, `test_weldments_v15.py` 26.
+
 ## v15 (2026-12-10, branch `Improvementsv13`): Assembly and Weldments
 - **Added:** an **Assembly** area (sidebar group, route `#/assembly?mode=design|weldments`) with Assembly Design and Weldments. `pipeline/assembly/` (AssemblyIR v1, independent mate solver with DOF / redundant / conflicting detection, BOM, reference interference, mock + SolidWorks workers, own run store), `FINAL_UI/server/assembly_api.py` (flag `MCAGENT_ASSEMBLY`, default OFF), weldment `profiles.py` / `paths.py` / `trim.py` (profile registry, joint analysis, trim / corner plan, independent cut list), `tools/assembly_live.py`. Docs `docs/assembly/`.
 - **Changed:** the Weldments page moved under Assembly (`#/weldments` redirects); weldment runs now build members at their finished extents and publish `cut_list/trim_plan.json` + `cut_list_independent.csv`; `RunStore` takes class attributes / `new_manifest(run_type, stages)`.
 - **Measured (live, SolidWorks 2025 SP5):** 11/11 assembly fixtures reach the expected outcome; native T-junction weldment cut list equals the independent finished lengths.
-- **Limits:** native miter / corner treatments are built square and reported; assembly drawing export (Subproject 01) not wired. See `docs/assembly/FINAL_REPORT.md`.
+- **Limits (v15; see v15.2 for what was closed):** native miter / corner treatments were built square and reported; assembly drawing export was not wired. See `docs/assembly/FINAL_REPORT.md`.
 - **Fixed:** the Assembly page built its editor before the draft IR existed, which broke app boot (found by the first browser run).
 - **Tests:** `test_assembly_core.py` (25), `test_weldments_v15.py` (23), `tests/server/test_assembly_api.py` (8), `asmview` / `weldlayout` unit (30), e2e `42-assembly-ui` (4); `36-weldments-ui` adapted to the new layout.
 

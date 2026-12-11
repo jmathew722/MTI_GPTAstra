@@ -44,6 +44,8 @@ class WorkerResult:
     components: dict = field(default_factory=dict)  # component id -> {path, sha256, built, note}
     notes: list = field(default_factory=list)
     warnings: list = field(default_factory=list)
+    drawing: Optional[dict] = None                  # optional assembly drawing (option `export_drawing`): {slddrw, pdf, model_views, bom_rows} read back from the reopened drawing, or {error}
+    recording: Optional[dict] = None                # OBS recording manifest of the SolidWorks window during the build (option `record`); never a fabricated video
 
 
 class Worker(Protocol):

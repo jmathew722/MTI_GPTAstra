@@ -88,13 +88,15 @@ class _Problem:
         self.signs: dict[str, float] = {}
 
     # -- poses from a variable vector
+    def pose_of(self, x: np.ndarray, iid: str) -> T.Pose:
+        k = self.index[iid]
+        p0 = self.pose0[iid]
+        return T.Pose.unchecked(p0.position + x[6 * k: 6 * k + 3], T.exp_rotvec(x[6 * k + 3: 6 * k + 6] / self.L) @ p0.R)
+
     def poses(self, x: np.ndarray) -> dict[str, T.Pose]:
         out = dict(self.pose0)
-        for iid, k in self.index.items():
-            p0 = self.pose0[iid]
-            dx = x[6 * k: 6 * k + 3]
-            w = x[6 * k + 3: 6 * k + 6] / self.L
-            out[iid] = T.Pose(p0.position + dx, T.exp_rotvec(w) @ p0.R)
+        for iid in self.index:
+            out[iid] = self.pose_of(x, iid)
         return out
 
     def ref_world(self, poses: dict[str, T.Pose], iid: str, rid: str) -> tuple[RefGeom, np.ndarray, np.ndarray]:
@@ -116,7 +118,7 @@ class _Problem:
         out: list[float] = []
         t = m.type
         if t in ("coincident", "distance") and ka == "plane" and kb == "plane":
-            out += list(np.cross(da, db)) + [float(da @ db) - s, float((pb - pa) @ da) - off]
+            out += list(_cross(da, db)) + [float(da @ db) - s, float((pb - pa) @ da) - off]
         elif t in ("coincident", "distance") and ka == "point" and kb == "point":
             if t == "coincident" and off == 0.0:
                 out += list(pb - pa)
@@ -128,17 +130,17 @@ class _Problem:
             out += [float((pb - pa) @ da) - off]
         elif (t in ("coincident", "concentric")) and ka == "axis" and kb == "axis":
             d = pb - pa
-            out += list(np.cross(da, db)) + [float(da @ db) - s] + list(d - (d @ da) * da)
+            out += list(_cross(da, db)) + [float(da @ db) - s] + list(d - (d @ da) * da)
         elif t == "parallel":
             if ka == "axis" and kb == "plane":
                 out += [float(da @ db)]
             elif ka == "plane" and kb == "axis":
                 out += [float(da @ db)]
             else:
-                out += list(np.cross(da, db))
+                out += list(_cross(da, db))
         elif t == "perpendicular":
             if {ka, kb} == {"axis", "plane"}:
-                out += list(np.cross(da, db))
+                out += list(_cross(da, db))
             else:
                 out += [float(da @ db)]
         elif t == "angle":
@@ -154,7 +156,8 @@ class _Problem:
 
     def jacobian(self, x: np.ndarray, mates: list[Mate]) -> np.ndarray:
         """Central finite differences. A variable of instance i only changes the mates that touch i, so only those rows are re-evaluated."""
-        sizes = [len(self.mate_residual(m, self.poses(x))) for m in mates]
+        base = self.poses(x)
+        sizes = [len(self.mate_residual(m, base)) for m in mates]
         offs = np.concatenate([[0], np.cumsum(sizes)]).astype(int)
         J = np.zeros((int(offs[-1]), self.n))
         touch: dict[str, list[int]] = {}
@@ -170,7 +173,8 @@ class _Problem:
                 col = 6 * k + c
                 e = np.zeros(self.n)
                 e[col] = FD_STEP
-                pp, pm = self.poses(x + e), self.poses(x - e)
+                pp, pm = dict(base), dict(base)          # only instance iid moves: rebuild just its pose (the others are unchanged)
+                pp[iid], pm[iid] = self.pose_of(x + e, iid), self.pose_of(x - e, iid)
                 for mi in rows:
                     if sizes[mi]:
                         J[offs[mi]: offs[mi + 1], col] = (self.mate_residual(mates[mi], pp) - self.mate_residual(mates[mi], pm)) / (2 * FD_STEP)
@@ -190,6 +194,11 @@ class _Problem:
                 _, _, da = self.ref_world(poses, m.a.instance, m.a.ref)
                 _, _, db = self.ref_world(poses, m.b.instance, m.b.ref)
                 self.signs[m.id] = -1.0 if float(da @ db) < 0 else 1.0
+
+
+def _cross(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """3-vector cross product without np.cross's axis bookkeeping (the solver's hottest call)."""
+    return np.array((a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]))
 
 
 def _rank(J: np.ndarray, tol: float = RANK_TOL) -> tuple[int, np.ndarray, np.ndarray]:
@@ -237,8 +246,8 @@ def _solve(prob: _Problem, mates: list[Mate], x0: np.ndarray) -> tuple[np.ndarra
     return x, nr
 
 
-def solve(ir: AssemblyIR) -> SolveResult:
-    """Solve the placement from the mates and analyse the freedom that is left."""
+def _solve_one(ir: AssemblyIR) -> SolveResult:
+    """Solve ONE connected set of instances (see ``solve``)."""
     prob = _Problem(ir, _characteristic_length(ir))
     mates = sorted([m for m in ir.mates if m.type != "fixed" and m.b is not None], key=lambda m: (m.priority, m.id))
     prob.init_signs(mates)
@@ -324,3 +333,67 @@ def mate_residual_norm(ir: AssemblyIR, mate: Mate, poses: dict[str, T.Pose], off
         m = mate.model_copy(update={"offset_mm": offset_mm})
     prob.init_signs([m])
     return float(np.linalg.norm(prob.mate_residual(m, poses)))
+
+
+def _partitions(ir: AssemblyIR) -> list[AssemblyIR]:
+    """Split the assembly into independent sub-problems: instances connected through mates between non-grounded instances share unknowns; a grounded instance (fixed, or
+    held by a ``fixed`` mate) adds none, so it does not connect them. Each part is solved on its own, which makes the cost grow with the largest connected group, not
+    with the whole assembly (measured: tools/assembly_perf.py). A single connected assembly is returned as is."""
+    fixed = {i.id for i in ir.instances if i.fixed} | {m.a.instance for m in ir.mates if m.type == "fixed"}
+    parent = {i.id: i.id for i in ir.instances if i.id not in fixed}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    live = [m for m in ir.mates if m.type != "fixed" and m.b is not None]
+    for m in live:
+        a, b = m.a.instance, m.b.instance
+        if a in parent and b in parent:
+            parent[find(a)] = find(b)
+    groups: dict[str, list[str]] = {}
+    for iid in parent:
+        groups.setdefault(find(iid), []).append(iid)
+    if len(groups) <= 1:
+        return [ir]
+    out = []
+    used_mates: set[str] = set()
+    for root, members in groups.items():
+        ms = set(members)
+        mates = [m for m in ir.mates if (m.a.instance in ms) or (m.b is not None and m.b.instance in ms)]
+        used_mates |= {m.id for m in mates}
+        need = set(ms) | {e.instance for m in mates for e in (m.a, m.b) if e is not None}
+        out.append(ir.model_copy(update={"instances": [i for i in ir.instances if i.id in need], "mates": mates, "dof_policy": [d for d in ir.dof_policy if d.instance in need]}))
+    rest_m = [m for m in ir.mates if m.id not in used_mates]
+    rest_i = {i.id for i in ir.instances if i.id in fixed} | {e.instance for m in rest_m for e in (m.a, m.b) if e is not None}
+    if rest_m or rest_i - {i for g in out for i in (x.id for x in g.instances)}:
+        out.append(ir.model_copy(update={"instances": [i for i in ir.instances if i.id in rest_i], "mates": rest_m, "dof_policy": [d for d in ir.dof_policy if d.instance in rest_i]}))
+    return out
+
+
+def solve(ir: AssemblyIR) -> SolveResult:
+    """Solve the placement from the mates and analyse the freedom that is left. Independent groups of instances are solved separately and merged."""
+    parts = _partitions(ir)
+    if len(parts) == 1:
+        return _solve_one(ir)
+    rs = [_solve_one(p) for p in parts]
+    poses: dict = {}
+    inst: dict = {}
+    mates: dict = {}
+    for r in rs:
+        poses.update(r.poses)
+        inst.update(r.instances)
+        mates.update(r.mates)
+    order = {i.id: n for n, i in enumerate(ir.instances)}
+    morder = {m.id: n for n, m in enumerate(ir.mates)}
+    inst = {k: inst[k] for k in sorted(inst, key=lambda k: order.get(k, 0))}
+    mates = {k: mates[k] for k in sorted(mates, key=lambda k: morder.get(k, 0))}
+    conflicts = [c for r in rs for c in r.conflicts]
+    converged = all(r.converged for r in rs)
+    free_ok = all(v.status in ("fixed", "fully_constrained") for v in inst.values())
+    dof_total = sum(r.dof_total for r in rs)
+    fully = bool(converged and not conflicts and dof_total == 0 and free_ok and ir.instances)
+    return SolveResult({i.id: poses[i.id] for i in ir.instances if i.id in poses}, converged, max(r.residual for r in rs), int(dof_total), inst, mates, fully, conflicts,
+                       [c for r in rs for c in r.redundant], [n for r in rs for n in r.notes])

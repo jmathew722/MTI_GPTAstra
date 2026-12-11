@@ -1,0 +1,160 @@
+{
+  "viewport": "1440x900",
+  "base": "http://127.0.0.1:8210",
+  "loads": [
+    {
+      "ready_ms": 529,
+      "dcl": 472,
+      "load": 476,
+      "paint": [
+        [
+          "first-paint",
+          264
+        ],
+        [
+          "first-contentful-paint",
+          264
+        ]
+      ],
+      "js": 5,
+      "transfer": 2419
+    },
+    {
+      "ready_ms": 349,
+      "dcl": 299,
+      "load": 302,
+      "paint": [
+        [
+          "first-paint",
+          76
+        ],
+        [
+          "first-contentful-paint",
+          76
+        ]
+      ],
+      "js": 5,
+      "transfer": 2420
+    },
+    {
+      "ready_ms": 363,
+      "dcl": 309,
+      "load": 313,
+      "paint": [
+        [
+          "first-paint",
+          80
+        ],
+        [
+          "first-contentful-paint",
+          80
+        ]
+      ],
+      "js": 5,
+      "transfer": 2420
+    },
+    {
+      "ready_ms": 352,
+      "dcl": 302,
+      "load": 306,
+      "paint": [
+        [
+          "first-paint",
+          80
+        ],
+        [
+          "first-contentful-paint",
+          80
+        ]
+      ],
+      "js": 5,
+      "transfer": 2419
+    },
+    {
+      "ready_ms": 343,
+      "dcl": 297,
+      "load": 300,
+      "paint": [
+        [
+          "first-paint",
+          92
+        ],
+        [
+          "first-contentful-paint",
+          92
+        ]
+      ],
+      "js": 5,
+      "transfer": 2419
+    },
+    {
+      "ready_ms": 390,
+      "dcl": 343,
+      "load": 346,
+      "paint": [
+        [
+          "first-paint",
+          92
+        ],
+        [
+          "first-contentful-paint",
+          92
+        ]
+      ],
+      "js": 5,
+      "transfer": 2420
+    },
+    {
+      "ready_ms": 395,
+      "dcl": 345,
+      "load": 349,
+      "paint": [
+        [
+          "first-paint",
+          96
+        ],
+        [
+          "first-contentful-paint",
+          96
+        ]
+      ],
+      "js": 5,
+      "transfer": 2420
+    },
+    {
+      "ready_ms": 386,
+      "dcl": 337,
+      "load": 341,
+      "paint": [
+        [
+          "first-paint",
+          124
+        ],
+        [
+          "first-contentful-paint",
+          124
+        ]
+      ],
+      "js": 5,
+      "transfer": 2420
+    }
+  ],
+  "run": [
+    2584,
+    2536,
+    2630,
+    2617,
+    2575
+  ],
+  "typing": [],
+  "summary": {
+    "ready_p50_ms": 386,
+    "ready_p95_ms": 529,
+    "dcl_p50_ms": 337,
+    "fcp_p50_ms": 92,
+    "js_files": 5,
+    "transfer_kb": 2419,
+    "mock_run_click_to_completed_p50_ms": 2584,
+    "mock_run_n": 5
+  }
+}

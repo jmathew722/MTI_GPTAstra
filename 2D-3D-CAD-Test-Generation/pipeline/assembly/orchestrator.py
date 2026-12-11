@@ -242,6 +242,19 @@ class AssemblyOrchestrator:
             st.register(run_id, rev, "log", "logs/items.json", producer="build", id="items")
         if (rd / "logs" / "worker_result.json").is_file():
             st.register(run_id, rev, "log", "logs/worker_result.json", producer="build", id="worker_result")
+        ddir = rd / "drawing"
+        for f in sorted(ddir.glob("*.SLDDRW")) if ddir.is_dir() else []:
+            st.register(run_id, rev, "drawing", f"drawing/{f.name}", producer="build", id="drawing", meta={"note": "optional overview drawing, PRELIMINARY / FOR REVIEW"})
+        for f in sorted(ddir.glob("*.pdf")) if ddir.is_dir() else []:
+            st.register(run_id, rev, "drawing_pdf", f"drawing/{f.name}", producer="build", id="drawing_pdf", meta={"note": "exported from the reopened drawing"})
+        rdir = rd / "recording"
+        if (rdir / "solidworks_recording.mp4").is_file():
+            st.register(run_id, rev, "recording", "recording/solidworks_recording.mp4", producer="build", id="recording",
+                        meta={"status": (res.recording or {}).get("status"), "note": "OBS capture of the SolidWorks window during the build"})
+            if (rdir / "solidworks_recording_poster.jpg").is_file():
+                st.register(run_id, rev, "image", "recording/solidworks_recording_poster.jpg", producer="build", id="recording_poster")
+        if (rdir / "solidworks_recording.json").is_file():
+            st.register(run_id, rev, "log", "recording/solidworks_recording.json", producer="build", id="recording_manifest")
         if res.native and state != "failed":
             n = res.native
             st.register(run_id, rev, "native", n["path"], producer="build", final=bool(n.get("reopened")), id="native",

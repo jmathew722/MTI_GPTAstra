@@ -13,7 +13,7 @@ files are referenced by path and must lie under an allowlisted root (`MCAGENT_AS
 | `GET  /api/assemblies/fixtures/{id}` | `{ir, expect}`: an AssemblyIR to load into the editor |
 | `GET  /api/assemblies/library?root_index=0&sub=` | `{root, folder, files:[{name, path, kind:"part"\|"assembly", size}], truncated}` SLDPRT/SLDASM under an allowlisted root |
 | `POST /api/assemblies/analyze` | body `{ir, interference?:true}` -> `{findings:[{code,severity,message,entity}], blocking, solve?, bom?, interference_reference?, interference_unintended?}`. Instant, no CAD, no cost. `solve` = `{converged, residual, dof_total, fully_constrained, conflicts, redundant, notes, instances:{id:{dof,translational,rotational,status,allowed}}, mates:{id:{status,removes_dof,residual,note}}, poses:{id:{position,rotation}}}` |
-| `POST /api/assemblies/runs` | body `{ir?` or `fixture?, worker?:"auto"\|"mock"\|"solidworks", options?}` -> `{run_id, revision, state}` (422 invalid plan, 409 SolidWorks unavailable) |
+| `POST /api/assemblies/runs` | body `{ir?` or `fixture?, worker?:"auto"\|"mock"\|"solidworks", options?}` (options: `record`, `export_drawing`) -> `{run_id, revision, state}` (422 invalid plan, 409 SolidWorks unavailable) |
 | `GET  /api/assemblies/runs` | `[{run_id, revision, source_name, state, created_at, member_count, score, cost_usd, worker}]` newest first |
 | `GET  /api/assemblies/runs/{run_id}?revision=N` | full snapshot (below) |
 | `GET  /api/assemblies/runs/{run_id}/events?since=N` | SSE (same framing as weldments): `id: <seq>` + `data: <event>`; heartbeat comment every 15 s |
