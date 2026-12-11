@@ -98,7 +98,6 @@
         ]
       ],
       "notes": [
-        "contact P004 -> P001 satisfied",
         "contact standoff -> P001 satisfied",
         "contact standoff -> P001 satisfied",
         "contact standoff -> base satisfied",
@@ -167,7 +166,6 @@
         ]
       ],
       "notes": [
-        "contact P007 -> P001 satisfied",
         "contact standoff -> P001 satisfied",
         "contact standoff -> P001 satisfied",
         "contact standoff -> base satisfied",
@@ -236,7 +234,6 @@
         ]
       ],
       "notes": [
-        "contact P010 -> P001 satisfied",
         "contact standoff -> P001 satisfied",
         "contact standoff -> P001 satisfied",
         "contact standoff -> base satisfied",
@@ -305,7 +302,6 @@
         ]
       ],
       "notes": [
-        "contact P013 -> P001 satisfied",
         "contact standoff -> P001 satisfied",
         "contact standoff -> P001 satisfied",
         "contact standoff -> base satisfied",
@@ -497,7 +493,6 @@
         ]
       ],
       "notes": [
-        "contact P003 -> P002 satisfied",
         "distance P003-P001 = 47.999 mm (drawing 48)",
         "distance P003-P001 = 47.999 mm (drawing 48.0)",
         "contact P003 -> P002 satisfied",
@@ -1497,7 +1492,7 @@
       "residual": 0.0012
     },
     {
-      "record": "E014",
+      "record": "E006",
       "occ": "P001",
       "axis": "X",
       "face": "center",
@@ -1506,7 +1501,7 @@
       "residual": 0.0
     },
     {
-      "record": "E015",
+      "record": "E007",
       "occ": "P001",
       "axis": "Y",
       "face": "center",
@@ -1515,7 +1510,7 @@
       "residual": 0.0
     },
     {
-      "record": "E016",
+      "record": "E008",
       "occ": "P002",
       "axis": "X",
       "face": "center",
@@ -1524,7 +1519,7 @@
       "residual": 0.001
     },
     {
-      "record": "E017",
+      "record": "E009",
       "occ": "P002",
       "axis": "Y",
       "face": "center",
@@ -1533,7 +1528,7 @@
       "residual": 0.0009
     },
     {
-      "record": "E019",
+      "record": "E011",
       "occ": "P003",
       "axis": "X",
       "face": "center",
@@ -1542,7 +1537,7 @@
       "residual": 0.0012
     },
     {
-      "record": "E020",
+      "record": "E012",
       "occ": "P003",
       "axis": "Y",
       "face": "center",
@@ -1551,7 +1546,7 @@
       "residual": 0.0011
     },
     {
-      "record": "E021",
+      "record": "E013",
       "occ": "P003",
       "axis": "Z",
       "face": "bottom",
@@ -1560,7 +1555,7 @@
       "residual": -0.0006
     },
     {
-      "record": "E023",
+      "record": "E014",
       "occ": "P003",
       "axis": "Z",
       "face": "top",
@@ -1569,7 +1564,7 @@
       "residual": -0.0002
     },
     {
-      "record": "E043",
+      "record": "E034",
       "occ": "P001",
       "axis": "Z",
       "face": "bottom",
@@ -1578,7 +1573,7 @@
       "residual": 0.0
     },
     {
-      "record": "E044",
+      "record": "E035",
       "occ": "P001",
       "axis": "Z",
       "face": "top",
@@ -1587,7 +1582,7 @@
       "residual": 0.0
     },
     {
-      "record": "E045",
+      "record": "E036",
       "occ": "P002",
       "axis": "Z",
       "face": "bottom",
@@ -1596,7 +1591,7 @@
       "residual": -0.0012
     },
     {
-      "record": "E046",
+      "record": "E037",
       "occ": "P002",
       "axis": "Z",
       "face": "top",
@@ -1605,7 +1600,7 @@
       "residual": 0.0012
     },
     {
-      "record": "E048",
+      "record": "E039",
       "occ": "P003",
       "axis": "X",
       "face": "center",
@@ -1614,7 +1609,7 @@
       "residual": 0.0012
     },
     {
-      "record": "E049",
+      "record": "E040",
       "occ": "P003",
       "axis": "Y",
       "face": "center",
@@ -1623,7 +1618,7 @@
       "residual": 0.0011
     },
     {
-      "record": "E050",
+      "record": "E041",
       "occ": "P003",
       "axis": "Z",
       "face": "bottom",
@@ -1632,7 +1627,7 @@
       "residual": -0.0006
     },
     {
-      "record": "E051",
+      "record": "E042",
       "occ": "P003",
       "axis": "Z",
       "face": "top",
@@ -1644,13 +1639,7 @@
   "direction_checks": [
     {
       "kind": "seat direction",
-      "text": "Tie nut 2 seats below its mating part",
-      "ok": true,
-      "weight": 1
-    },
-    {
-      "kind": "seat direction",
-      "text": "Tie nut 1 seats below its mating part",
+      "text": "Tie nut 3 seats below its mating part",
       "ok": true,
       "weight": 1
     },
@@ -1662,13 +1651,13 @@
     },
     {
       "kind": "seat direction",
-      "text": "Tie nut 3 seats below its mating part",
+      "text": "Tie nut 1 seats below its mating part",
       "ok": true,
       "weight": 1
     },
     {
       "kind": "seat direction",
-      "text": "Block nut 1 seats below its mating part",
+      "text": "Tie nut 2 seats below its mating part",
       "ok": true,
       "weight": 1
     },
@@ -1677,8 +1666,14 @@
       "text": "Block nut 2 seats below its mating part",
       "ok": true,
       "weight": 1
+    },
+    {
+      "kind": "seat direction",
+      "text": "Block nut 1 seats below its mating part",
+      "ok": true,
+      "weight": 1
     }
   ],
   "interference_in_plan": [],
-  "seconds": 60.9
+  "seconds": 64.2
 }

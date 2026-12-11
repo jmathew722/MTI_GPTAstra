@@ -1,4 +1,17 @@
 {
+  "animation_evidence": {
+    "Animate collapse": {
+      "max_component_travel_mm": 57.0,
+      "moved": true
+    },
+    "Animate explode": {
+      "max_component_travel_mm": 0.0,
+      "moved": false
+    }
+  },
+  "limitations": [
+    "Animate explode: components did not travel (>1 mm) in the observed window; the native exploded/collapsed toggle is verified, the animation motion is not"
+  ],
   "native": true,
   "verified": true,
   "name": "Automatic_Service_Exploded",
@@ -22,9 +35,9 @@
     "Animate collapse": {
       "exploded_before": true,
       "exploded_after": false,
-      "seconds_observed": 12.5,
+      "seconds_observed": 12.7,
       "max_component_travel_mm": 57.00000000000001,
-      "viewport_changed_fraction": 0.11685880871927383,
+      "viewport_changed_fraction": 0.11686605545617174,
       "state_changed": true
     },
     "Animate explode": {
@@ -32,7 +45,7 @@
       "exploded_after": false,
       "seconds_observed": 12.5,
       "max_component_travel_mm": 0.0,
-      "viewport_changed_fraction": 0.11543948353541376,
+      "viewport_changed_fraction": 0.11545190651295302,
       "state_changed": true
     }
   }

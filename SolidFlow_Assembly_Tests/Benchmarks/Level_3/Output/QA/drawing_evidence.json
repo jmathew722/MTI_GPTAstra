@@ -18,8 +18,8 @@
   "model": {
     "used": true,
     "model": "gpt-6.2-astra",
-    "latency_ms": 12997,
-    "cost_usd": 0.06890399999999999,
+    "latency_ms": 13599,
+    "cost_usd": 0.068584,
     "records": 20
   },
   "records": [
@@ -189,7 +189,7 @@
       "id": "E011"
     },
     {
-      "kind": "contact",
+      "kind": "direction",
       "subject": "P006",
       "target": "P001",
       "page": 1,
@@ -204,7 +204,7 @@
       "id": "E012"
     },
     {
-      "kind": "contact",
+      "kind": "direction",
       "subject": "P008",
       "target": "P001",
       "page": 1,
@@ -219,7 +219,7 @@
       "id": "E013"
     },
     {
-      "kind": "contact",
+      "kind": "direction",
       "subject": "P010",
       "target": "P001",
       "page": 1,
@@ -234,7 +234,7 @@
       "id": "E014"
     },
     {
-      "kind": "contact",
+      "kind": "direction",
       "subject": "P012",
       "target": "P001",
       "page": 1,
@@ -249,7 +249,7 @@
       "id": "E015"
     },
     {
-      "kind": "direction",
+      "kind": "contact",
       "subject": "P006",
       "target": "P001",
       "page": 1,
@@ -264,7 +264,7 @@
       "id": "E016"
     },
     {
-      "kind": "direction",
+      "kind": "contact",
       "subject": "P008",
       "target": "P001",
       "page": 1,
@@ -279,7 +279,7 @@
       "id": "E017"
     },
     {
-      "kind": "direction",
+      "kind": "contact",
       "subject": "P010",
       "target": "P001",
       "page": 1,
@@ -294,7 +294,7 @@
       "id": "E018"
     },
     {
-      "kind": "direction",
+      "kind": "contact",
       "subject": "P012",
       "target": "P001",
       "page": 1,
@@ -434,7 +434,7 @@
       "subject": "P006",
       "target": "P001",
       "value": null,
-      "evidence": "E012",
+      "evidence": "E016",
       "rid": "R012"
     },
     {
@@ -442,7 +442,7 @@
       "subject": "P008",
       "target": "P001",
       "value": null,
-      "evidence": "E013",
+      "evidence": "E017",
       "rid": "R013"
     },
     {
@@ -450,7 +450,7 @@
       "subject": "P010",
       "target": "P001",
       "value": null,
-      "evidence": "E014",
+      "evidence": "E018",
       "rid": "R014"
     },
     {
@@ -458,7 +458,7 @@
       "subject": "P012",
       "target": "P001",
       "value": null,
-      "evidence": "E015",
+      "evidence": "E019",
       "rid": "R015"
     },
     {

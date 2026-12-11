@@ -86,7 +86,53 @@
   },
   "mate_errors": [],
   "interference_count": 0,
-  "dimension_checks": [],
+  "dimension_checks": [
+    {
+      "id": "E003",
+      "text": "Lower flanged hub touches Upper flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E016",
+      "text": "Nut 1 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0003,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E017",
+      "text": "Nut 2 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.001,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E018",
+      "text": "Nut 3 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E019",
+      "text": "Nut 4 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    }
+  ],
   "corrections": [],
   "assumptions": [],
   "warnings": [],
@@ -104,12 +150,12 @@
     "reason": "",
     "probe": {
       "ok": true,
-      "frames": 8508,
+      "frames": 8538,
       "fps": 30.0,
       "width": 1920,
       "height": 1032,
-      "duration_s": 283.6,
-      "expected_s": 283.55,
+      "duration_s": 284.6,
+      "expected_s": 284.56,
       "samples_read": 9,
       "black_fraction": 0.0,
       "distinct_samples": 9,
@@ -127,11 +173,11 @@
     "mp4": "Recordings/assembly.mp4",
     "ffprobe": {
       "ok": true,
-      "frames": 8508,
+      "frames": 8538,
       "fps": 30.0,
       "width": 1920,
       "height": 1032,
-      "duration_s": 283.6,
+      "duration_s": 284.6,
       "expected_s": 0.0,
       "samples_read": 9,
       "black_fraction": 0.0,
@@ -185,15 +231,15 @@
       "collapsed_fully_defined_after_reopen": true,
       "screenshots": true
     },
-    "seconds": 129.7,
+    "seconds": 131.2,
     "steps": 5,
     "animation": {
       "Animate collapse": {
         "exploded_before": true,
         "exploded_after": false,
-        "seconds_observed": 12.5,
+        "seconds_observed": 12.7,
         "max_component_travel_mm": 57.00000000000001,
-        "viewport_changed_fraction": 0.11685880871927383,
+        "viewport_changed_fraction": 0.11686605545617174,
         "state_changed": true
       },
       "Animate explode": {
@@ -201,7 +247,7 @@
         "exploded_after": false,
         "seconds_observed": 12.5,
         "max_component_travel_mm": 0.0,
-        "viewport_changed_fraction": 0.11543948353541376,
+        "viewport_changed_fraction": 0.11545190651295302,
         "state_changed": true
       }
     },
@@ -363,7 +409,7 @@
       "type": "step",
       "label": "Assembled STEP (solids, not a native assembly)",
       "path": "Exports/Assembly.step",
-      "sha256": "1d4ce6069c581960630cdb04a73391c1d220e3ff3009df4af073ecc6c02743e5",
+      "sha256": "34475bd39aa0e3058460af1a280938ef0bddc562c407d2e203daa0f2db4229f9",
       "size": 255160,
       "verified": true,
       "source_configuration": ""
@@ -383,8 +429,8 @@
       "type": "native_part",
       "label": "P001",
       "path": "Native_Parts/P001.SLDPRT",
-      "sha256": "8c289434cbe672ed95769531b818493230689c02a5ee8940312dc89ca0edbf9c",
-      "size": 82275,
+      "sha256": "e4f9492b02a1f44807092231c29975b1e66dc638544a0b5e5a62f0950e5f2949",
+      "size": 81400,
       "verified": true,
       "source_configuration": ""
     },
@@ -393,8 +439,8 @@
       "type": "native_part",
       "label": "P002",
       "path": "Native_Parts/P002.SLDPRT",
-      "sha256": "5286af5089d3a24805100bb9605602333d1440dca984be5b9343f7a56f08c635",
-      "size": 84499,
+      "sha256": "1cd467a6b8eb986c24da80f510766a4973faf7f9e61408af3281b9761da03df9",
+      "size": 84323,
       "verified": true,
       "source_configuration": ""
     },
@@ -403,8 +449,8 @@
       "type": "native_part",
       "label": "P003",
       "path": "Native_Parts/P003.SLDPRT",
-      "sha256": "3f2507eb27df1009fdca8e1acd3cd4f0cd0a122ad7397709bb964c7dac9ba09f",
-      "size": 57376,
+      "sha256": "f557553d45cf7f183cb5da79cd9a735091a87320c979ac72ea7d61b477c2ac5e",
+      "size": 57156,
       "verified": true,
       "source_configuration": ""
     },
@@ -413,8 +459,8 @@
       "type": "native_part",
       "label": "P004",
       "path": "Native_Parts/P004.SLDPRT",
-      "sha256": "032e231c795fd162c9564a24754485423dad23cab4f105163b4855bb3dbb36a2",
-      "size": 55397,
+      "sha256": "08476e58557a4c9cdd53dd1a775a655c3cb93a903d1890a667e07bf4e112c990",
+      "size": 55883,
       "verified": true,
       "source_configuration": ""
     },
@@ -423,8 +469,8 @@
       "type": "native_part",
       "label": "P005",
       "path": "Native_Parts/P005.SLDPRT",
-      "sha256": "ca84e68ba18f2514f179091102463c17f8289a1bcf2ac02d12ad992cce204c59",
-      "size": 61964,
+      "sha256": "1e165264a3670648802e9327ab2ab1d71c551e249609cdfbd4a90bc1449eba6c",
+      "size": 62089,
       "verified": true,
       "source_configuration": ""
     },
@@ -433,8 +479,8 @@
       "type": "native_part",
       "label": "P006",
       "path": "Native_Parts/P006.SLDPRT",
-      "sha256": "955530e09148b83bba9a39195718b88fdb3f138a4d6534301d1576c869e42530",
-      "size": 68618,
+      "sha256": "4062337c5893adb7beb2de2b5c65d07c359f8d0a0fe63f7f84cdcf152109e901",
+      "size": 69011,
       "verified": true,
       "source_configuration": ""
     },
@@ -443,8 +489,8 @@
       "type": "native_part",
       "label": "P007",
       "path": "Native_Parts/P007.SLDPRT",
-      "sha256": "23c8b37305a212c29c12c2b99f17d3bf40987accb0b742c80967f3f9727ce19b",
-      "size": 56302,
+      "sha256": "e806d602df92260fa8b9534c3de22b6e4be7e791cdd35e6f6833f1a701530056",
+      "size": 56803,
       "verified": true,
       "source_configuration": ""
     },
@@ -453,8 +499,8 @@
       "type": "native_part",
       "label": "P008",
       "path": "Native_Parts/P008.SLDPRT",
-      "sha256": "18cff42cc4269d806205ceb92a1786d2d12e91b10fb97a2a05816cc8dd5c3945",
-      "size": 60800,
+      "sha256": "fdac772326ee729f09112c55c4de219510cb2dce8a7dde8059cd6784f6a11f96",
+      "size": 61740,
       "verified": true,
       "source_configuration": ""
     },
@@ -463,8 +509,8 @@
       "type": "native_part",
       "label": "P009",
       "path": "Native_Parts/P009.SLDPRT",
-      "sha256": "4fb64216f1eebe6665bfe87178d15a81e19b8b6f95360304cf1af23afa967156",
-      "size": 74142,
+      "sha256": "a2b2ba2a3de39443b9411c38bf18a131a54f806390a262f933eee38a4e673422",
+      "size": 74287,
       "verified": true,
       "source_configuration": ""
     },
@@ -473,8 +519,8 @@
       "type": "native_part",
       "label": "P010",
       "path": "Native_Parts/P010.SLDPRT",
-      "sha256": "70982626f666d9ceac7d9655393967563482bfb664c6e1e60caa8f6180316eac",
-      "size": 65686,
+      "sha256": "6ad87d913958540d24a5d46fd956857525a66cf48bfe060c20e7ec2625eeee47",
+      "size": 66436,
       "verified": true,
       "source_configuration": ""
     },
@@ -483,8 +529,8 @@
       "type": "native_part",
       "label": "P011",
       "path": "Native_Parts/P011.SLDPRT",
-      "sha256": "f938d2fc8e76fbaf88ea75a145a3496f831d2f9bc78c78c37e28da1d2a5c3603",
-      "size": 57341,
+      "sha256": "b384065b740d4e20c90848b1ecf7508986768bee09a3ba39289e7118cd097058",
+      "size": 56656,
       "verified": true,
       "source_configuration": ""
     },
@@ -493,8 +539,8 @@
       "type": "native_part",
       "label": "P012",
       "path": "Native_Parts/P012.SLDPRT",
-      "sha256": "30af5f5aed30d3eb51813f77b820dcbf48b33fd8478f0160d6357bd7b2c538fa",
-      "size": 64842,
+      "sha256": "89106672ea043fbc42dc815610464180a8493ef8bf880c29df57232b1ec04f27",
+      "size": 65289,
       "verified": true,
       "source_configuration": ""
     },
@@ -503,8 +549,8 @@
       "type": "native_assembly",
       "label": "Parts_to_Assembly.SLDASM",
       "path": "Assembly/Parts_to_Assembly.SLDASM",
-      "sha256": "69bab96b71a84be7382817e25026735b05ad17cde4a1112cd67256c8f55b09a0",
-      "size": 152209,
+      "sha256": "7396761c2e4bbbf50303c5ed30eff0f91ed08a1ebe2f25517b14d05c8c5fd2d8",
+      "size": 151913,
       "verified": true,
       "source_configuration": ""
     },
@@ -513,8 +559,8 @@
       "type": "pack_and_go",
       "label": "PackAndGo.zip",
       "path": "PackAndGo.zip",
-      "sha256": "1950456af3efa0c56cafc0c84aeb6d8d3277e822fbd856e56239f29335b76efd",
-      "size": 880189,
+      "sha256": "396ca8d0a5bb449e26b66f8915140e8a17fca6e6553e0b5c39f9cb48574f3d66",
+      "size": 881230,
       "verified": true,
       "source_configuration": ""
     },
@@ -523,8 +569,8 @@
       "type": "recording_mkv",
       "label": "assembly.mkv",
       "path": "Recordings/assembly.mkv",
-      "sha256": "bbfa87f5d8a33bcb0c33952651843ef03633c1d847ae01f622b78fd15a07ac2a",
-      "size": 6228747,
+      "sha256": "70a76c55e0d2bfd899850236e7dd79cab0a5401d3df3f67ddde6edd6d1aab999",
+      "size": 6426845,
       "verified": true,
       "source_configuration": ""
     },
@@ -533,8 +579,8 @@
       "type": "recording_mp4",
       "label": "assembly.mp4",
       "path": "Recordings/assembly.mp4",
-      "sha256": "246c310f52219c9ac916e87e9fbd705cc222c095ba1b668f70b1eba4855a95a5",
-      "size": 6161094,
+      "sha256": "29cae8c43bd00a227d71aa82377c47ef5cd88e73ccadbd8911b81170d0b4b370",
+      "size": 6358897,
       "verified": true,
       "source_configuration": ""
     },
@@ -543,7 +589,7 @@
       "type": "qa_report",
       "label": "native_verification.json",
       "path": "QA/native_verification.json",
-      "sha256": "b8823930358e1591f9e18d97ff05160cd1aab6d20373f333826da1646efba245",
+      "sha256": "0e5a1c339714ca860373dd342e09b62e24230b5b088168e26ab9cbea23090ae9",
       "size": 14039,
       "verified": true,
       "source_configuration": ""
@@ -553,15 +599,15 @@
       "type": "qa_report",
       "label": "mate_log.json",
       "path": "QA/mate_log.json",
-      "sha256": "3c345f49f21bde09b11cf328749ecd4a0d711d1667f7a844a06405ff99e11d15",
+      "sha256": "30fd7486aa7657349d2cbe6c02839ed5cda6ca071a007e8464a41575f1dff7c6",
       "size": 23002,
       "verified": true,
       "source_configuration": ""
     }
   ],
   "run_cost": {
-    "usd": 0.068904
+    "usd": 0.068584
   },
-  "elapsed_ms": 422306,
+  "elapsed_ms": 425744,
   "scores": null
 }

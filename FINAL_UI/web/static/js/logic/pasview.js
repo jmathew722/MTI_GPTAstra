@@ -122,6 +122,13 @@
     return { ok: true, error: '' };
   }
   /* -> {ok, errors:[...], occurrences:[valid ones]} ; every problem is listed, nothing is repaired. */
+  /** A mesh path in transforms.json is relative to the folder that holds transforms.json (the live engine publishes Exports/transforms.json + Exports/meshes/*.stl;
+   *  the preview worker publishes transforms.json + meshes/*.stl). Returns the artifact id to request. */
+  function resolveMesh(transformsId, mesh) {
+    var i = String(transformsId || '').lastIndexOf('/');
+    return (i >= 0 ? String(transformsId).slice(0, i + 1) : '') + mesh;
+  }
+
   function validateTransforms(doc) {
     var errors = [];
     if (!doc || typeof doc !== 'object') return { ok: false, errors: ['transforms.json is missing or not an object'], occurrences: [] };
@@ -228,6 +235,6 @@
 
   return { MIN_OCC: MIN_OCC, MAX_OCC: MAX_OCC, PREF_OCC: PREF_OCC, BOM_COLUMNS: BOM_COLUMNS, PART_EXT: PART_EXT, parseCsv: parseCsv, parseBom: parseBom, occurrenceRule: occurrenceRule,
     validateBom: validateBom, classifyFiles: classifyFiles, dedupe: dedupe, fmtBytes: fmtBytes, baseName: baseName, extOf: extOf, validateMatrix: validateMatrix,
-    validateTransforms: validateTransforms, interpolate: interpolate, chipFor: chipFor, isActive: isActive, isTerminal: isTerminal, stageTone: stageTone, fmtElapsed: fmtElapsed,
+    resolveMesh: resolveMesh, validateTransforms: validateTransforms, interpolate: interpolate, chipFor: chipFor, isActive: isActive, isTerminal: isTerminal, stageTone: stageTone, fmtElapsed: fmtElapsed,
     fmtCost: fmtCost, estimate: estimate, exportSlots: exportSlots, EXPORT_SLOTS: EXPORT_SLOTS };
 });

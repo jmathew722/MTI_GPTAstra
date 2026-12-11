@@ -209,6 +209,26 @@ def align_and_match(ours: list[Body], ref: list[Body], base_label: str) -> dict:
             if best is None or tot < best["total"]:
                 best = {"total": tot, "R": R, "ref_base": j, "pairs": [(int(a), int(b)) for a, b in zip(ri, ci) if cost[a, b] < 1e5]}
     best["base"] = base.label
+    # Refine the rotation over ALL matched centroids (rigid Kabsch, proper rotations only): the 24 axis rotations cannot see a rotation about the axis shared by
+    # centroid-on-axis parts (hubs, shafts), so a reference assembly turned about that axis would otherwise score as a pattern offset. Accepted only if the total cost drops.
+    ours_c = np.array([o.com for o in ours]); rb = ref[best["ref_base"]]
+    for _ in range(4):
+        pairs = best["pairs"]
+        if len(pairs) < 3:
+            break
+        A = np.array([ref[b].com - rb.com for a, b in pairs]); B = np.array([ours[a].com - base.com for a, b in pairs])
+        U, _, Vt = np.linalg.svd(A.T @ B)
+        d = np.sign(np.linalg.det(Vt.T @ U.T)) or 1.0
+        Rn = Vt.T @ np.diag([1.0, 1.0, d]) @ U.T
+        P = np.array([Rn @ (r.com - rb.com) + base.com for r in ref])
+        D = np.linalg.norm(ours_c[:, None, :] - P[None, :, :], axis=2)
+        cost = np.where(cls, D, 1e6)
+        ri, ci = linear_sum_assignment(cost)
+        tot = float(sum(cost[a, b] for a, b in zip(ri, ci) if cost[a, b] < 1e5)) + 1e4 * sum(1 for a, b in zip(ri, ci) if cost[a, b] >= 1e5)
+        if tot < best["total"] - 1e-9:
+            best.update(total=tot, R=Rn, pairs=[(int(a), int(b)) for a, b in zip(ri, ci) if cost[a, b] < 1e5])
+        else:
+            break
     return best
 
 

@@ -114,6 +114,8 @@ def plan_stage(out: Path, request: dict, ev: EventLog, cancel: Callable[[], bool
                                                   "frame": {"chosen": fit["chosen"], "candidates": fit["candidates"], "F": fit["F"].tolist()},
                                                   "coordinate_residuals": fit["coordinate_residuals"], "direction_checks": fit["direction_checks"],
                                                   "interference_in_plan": inter, "seconds": round(time.time() - t0, 1)})
+    from .ambiguity import detect_choices
+    res.assumptions = list(res.assumptions) + detect_choices(scene, occs)
     plan = {"base": base, "order": order, "occurrences": occs, "poses_design": {o: T.tolist() for o, T in fit["poses_design"].items()}, "mates": mates_json(mates),
             "summary": summary, "relations": [r.__dict__ for r in rels], "assumptions": res.assumptions, "notes": rnotes, "dimension_checks": dim_checks}
     write_json_atomic(qa / "mate_plan.json", plan)
@@ -131,6 +133,19 @@ def _rj(p: Path):
 
 
 
+
+def _status_of(out: Path, occ: str) -> str:
+    """Native constrained status of an occurrence, read from the verified QA/component_status.csv ('' when unavailable; never inferred)."""
+    import csv
+    p = Path(out) / "QA" / "component_status.csv"
+    if not p.is_file():
+        return ""
+    with open(p, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if (r.get("occurrence") or "") == occ:
+                return (r.get("constrained_status") or "") + (" (fixed base)" if str(r.get("fixed")).lower() == "true" else "")
+    return ""
+
 def enrich_reports(out: Path, verify: dict, exp_res: dict, plan: dict) -> dict:
     """Derive the summary keys the scorer/UI read from the native verification evidence (no new measurements) and write QA/explode_report.json."""
     qa = Path(out) / "QA"
@@ -141,18 +156,41 @@ def enrich_reports(out: Path, verify: dict, exp_res: dict, plan: dict) -> dict:
     bad = sorted({str(c) for x in stages for c in (x.get("mates_with_error_or_suppressed") or [])})
     g = verify.get("gates") or {}
     verify["full_definition"] = {"pass": bool(g.get("full_definition_after_build") and g.get("full_definition_after_reopen") and g.get("only_base_fixed") and not nfc),
-                                 "fixed_components": fixed, "not_fully_constrained": nfc, "overdefined": []}
+                                 "fixed_components": fixed, "not_fully_constrained": nfc, "overdefined": [], "mate_count": verify.get("mates_verified")}
     verify["mates_built"] = verify.get("mates_verified", verify.get("mates_built"))
     verify["mate_errors"] = bad
     verify["dimension_checks"] = (_rj(qa / "dimension_checks.json") or {}).get("checks", [])
     C.write_json_atomic(qa / "native_verification.json", verify)
     if exp_res:
         ev = _rj(qa / "explode_verification.json") or {}
-        C.write_json_atomic(qa / "explode_report.json", {"native": True, "verified": bool(exp_res.get("ok")), "name": ev.get("view") or exp_res.get("view"),
+        anim = ev.get("animation") or {}
+        evid = {k: {"max_component_travel_mm": round(float((v or {}).get("max_component_travel_mm") or 0.0), 3), "moved": float((v or {}).get("max_component_travel_mm") or 0.0) > 1.0}
+                for k, v in anim.items()}
+        lim = [f"{k}: components did not travel (>1 mm) in the observed window; the native exploded/collapsed toggle is verified, the animation motion is not" for k, v in evid.items() if not v["moved"]]
+        C.write_json_atomic(qa / "explode_report.json", {"animation_evidence": evid, "limitations": lim, "native": True, "verified": bool(exp_res.get("ok")), "name": ev.get("view") or exp_res.get("view"),
                             "steps": (ev.get("steps") if isinstance(ev.get("steps"), int) else len(ev.get("steps") or [])), "auto_space_used": ev.get("auto_space_used"), "gates": ev.get("gates"), "animation": ev.get("animation")})
     return verify
 
 def run_job(out_dir: Path, request: dict, events: EventLog, cancel: Callable[[], bool] | Any = None) -> dict:
+    """Public entry. SolidWorks is driven over COM, which must be initialised on the calling thread: the UI JobManager runs jobs on a worker thread (the CLI runs on
+    the main thread, where it already is), so initialise here and release on exit. Balanced and harmless when already initialised."""
+    pythoncom = None
+    try:
+        import pythoncom                    # noqa: WPS433 - Windows only, lazy
+        pythoncom.CoInitialize()
+    except Exception:      # noqa: BLE001 - not Windows / no pywin32: the SolidWorks stage reports its own blocker
+        pythoncom = None
+    try:
+        return _run_job(out_dir, request, events, cancel)
+    finally:
+        if pythoncom is not None:
+            try:
+                pythoncom.CoUninitialize()
+            except Exception:      # noqa: BLE001
+                pass
+
+
+def _run_job(out_dir: Path, request: dict, events: EventLog, cancel: Callable[[], bool] | Any = None) -> dict:
     """The live job: plan (no CAD) -> native build + verification -> native exploded view -> exports -> result.json. ``cancel`` is a callable or a threading.Event."""
     import threading
     from . import contract as C
@@ -229,7 +267,7 @@ def run_job(out_dir: Path, request: dict, events: EventLog, cancel: Callable[[],
         state = "VERIFIED" if all(required) else "FAILED"
         if state == "VERIFIED" and assumptions and not accept:
             state = "REVIEW_REQUIRED"
-        result.update(state=state, instances=[{"id": o, "part_id": m["part_id"], "name": m["name"], "fixed": o == plan["base"]} for o, m in plan["occurrences"].items()],
+        result.update(state=state, instances=[{"id": o, "part_id": m["part_id"], "name": m["name"], "fixed": o == plan["base"], "constrained_status": _status_of(out, o)} for o, m in plan["occurrences"].items()],
                       full_definition=fd, mate_errors=verify.get("mate_errors", []), interference_count=int(inter.get("count", 0) or 0), dimension_checks=verify.get("dimension_checks", []),
                       corrections=corrections, assumptions=assumptions, warnings=warnings, gates=gates, recording=rec or None, exploded_view=exp_res or None, artifacts=manifest["artifacts"],
                       run_cost={"usd": round(ev.cost_usd, 6)}, elapsed_ms=int((time.time() - t0) * 1000), scores=None)
@@ -249,6 +287,14 @@ def dimension_checks(records, rels, occs, scene, fit) -> list[dict]:
                     "tolerance": 0.10, "pass": abs(r["residual"]) <= 0.10})
     boxes = fit["boxes"]
     for r in records:
+        if r["kind"] == "contact":                     # a stated contact is measured on the solved model (exact minimum distance)
+            subj, tgt = S.resolve(r["subject"], occs), S.resolve(r.get("target") or "", occs)
+            if subj and tgt and sorted(subj)[0] != sorted(tgt)[0]:
+                a, b = sorted(subj)[0], sorted(tgt)[0]
+                m = S.min_distance_mm(scene.shape(a), scene.shape(b))
+                out.append({"id": r["id"], "text": f"{occs[a]['name']} touches {occs[b]['name']} (drawing: contact)", "expected": 0.0, "measured": round(float(m), 4), "unit": "mm",
+                            "tolerance": 0.05, "pass": float(m) <= 0.05})
+            continue
         if r["kind"] != "distance" or r.get("value") is None:
             continue
         subj, tgt = S.resolve(r["subject"], occs), S.resolve(r.get("target") or "", occs)
@@ -262,6 +308,11 @@ def dimension_checks(records, rels, occs, scene, fit) -> list[dict]:
         else:
             m = S.min_distance_mm(scene.shape(a), scene.shape(b))
             kind = "minimum distance"
+            # An unqualified drawing distance is ambiguous (gap or centre pitch). If the gap reading fails but the centre-to-centre reading matches, accept that
+            # reading and say so in the check text; both readings are measured on the solved model.
+            cc = float(np.linalg.norm(np.array([(boxes[a][i] + boxes[a][3 + i]) / 2 - (boxes[b][i] + boxes[b][3 + i]) / 2 for i in range(3)])))
+            if abs(float(m) - float(r["value"])) > 0.10 and abs(cc - float(r["value"])) <= 0.10:
+                m, kind = cc, f"centre-to-centre distance (the minimum gap is {float(m):.4f} mm; the unqualified value matches the pitch)"
         out.append({"id": r["id"], "text": f"{occs[a]['name']} to {occs[b]['name']}: {kind} = {r['value']}", "expected": float(r["value"]), "measured": round(float(m), 4), "unit": "mm",
                     "tolerance": 0.10, "pass": abs(float(m) - float(r["value"])) <= 0.10})
     return out

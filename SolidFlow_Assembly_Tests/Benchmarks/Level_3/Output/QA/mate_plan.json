@@ -897,7 +897,7 @@
       "subject": "P006",
       "target": "P001",
       "value": null,
-      "evidence": "E012",
+      "evidence": "E016",
       "rid": "R012"
     },
     {
@@ -905,7 +905,7 @@
       "subject": "P008",
       "target": "P001",
       "value": null,
-      "evidence": "E013",
+      "evidence": "E017",
       "rid": "R013"
     },
     {
@@ -913,7 +913,7 @@
       "subject": "P010",
       "target": "P001",
       "value": null,
-      "evidence": "E014",
+      "evidence": "E018",
       "rid": "R014"
     },
     {
@@ -921,7 +921,7 @@
       "subject": "P012",
       "target": "P001",
       "value": null,
-      "evidence": "E015",
+      "evidence": "E019",
       "rid": "R015"
     },
     {
@@ -965,5 +965,51 @@
       "text": "'Upper shaft' is expected inside 'Upper flanged hub': both descriptions carry the qualifier 'upper' and the first has a boss that fits a bore of the second"
     }
   ],
-  "dimension_checks": []
+  "dimension_checks": [
+    {
+      "id": "E003",
+      "text": "Lower flanged hub touches Upper flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E016",
+      "text": "Nut 1 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0003,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E017",
+      "text": "Nut 2 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.001,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E018",
+      "text": "Nut 3 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E019",
+      "text": "Nut 4 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    }
+  ]
 }

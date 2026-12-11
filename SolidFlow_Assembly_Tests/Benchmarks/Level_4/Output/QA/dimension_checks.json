@@ -37,7 +37,7 @@
       "pass": true
     },
     {
-      "id": "E014",
+      "id": "E006",
       "text": "Base plate center X = 0",
       "expected": 0,
       "measured": 0.0,
@@ -46,7 +46,7 @@
       "pass": true
     },
     {
-      "id": "E015",
+      "id": "E007",
       "text": "Base plate center Y = 0",
       "expected": 0,
       "measured": 0.0,
@@ -55,7 +55,7 @@
       "pass": true
     },
     {
-      "id": "E016",
+      "id": "E008",
       "text": "Bridge plate center X = 0",
       "expected": 0,
       "measured": 0.001,
@@ -64,7 +64,7 @@
       "pass": true
     },
     {
-      "id": "E017",
+      "id": "E009",
       "text": "Bridge plate center Y = 0",
       "expected": 0,
       "measured": 0.0009,
@@ -73,7 +73,7 @@
       "pass": true
     },
     {
-      "id": "E019",
+      "id": "E011",
       "text": "Sensor mounting block center X = 20",
       "expected": 20,
       "measured": 20.0012,
@@ -82,7 +82,7 @@
       "pass": true
     },
     {
-      "id": "E020",
+      "id": "E012",
       "text": "Sensor mounting block center Y = 0",
       "expected": 0,
       "measured": 0.0011,
@@ -91,7 +91,7 @@
       "pass": true
     },
     {
-      "id": "E021",
+      "id": "E013",
       "text": "Sensor mounting block bottom Z = 58",
       "expected": 58,
       "measured": 57.9994,
@@ -100,7 +100,7 @@
       "pass": true
     },
     {
-      "id": "E023",
+      "id": "E014",
       "text": "Sensor mounting block top Z = 72",
       "expected": 72,
       "measured": 71.9998,
@@ -109,7 +109,7 @@
       "pass": true
     },
     {
-      "id": "E043",
+      "id": "E034",
       "text": "Base plate bottom Z = 0.0",
       "expected": 0.0,
       "measured": 0.0,
@@ -118,7 +118,7 @@
       "pass": true
     },
     {
-      "id": "E044",
+      "id": "E035",
       "text": "Base plate top Z = 10.0",
       "expected": 10.0,
       "measured": 10.0,
@@ -127,7 +127,7 @@
       "pass": true
     },
     {
-      "id": "E045",
+      "id": "E036",
       "text": "Bridge plate bottom Z = 50.0",
       "expected": 50.0,
       "measured": 49.9988,
@@ -136,7 +136,7 @@
       "pass": true
     },
     {
-      "id": "E046",
+      "id": "E037",
       "text": "Bridge plate top Z = 58.0",
       "expected": 58.0,
       "measured": 58.0012,
@@ -145,7 +145,7 @@
       "pass": true
     },
     {
-      "id": "E048",
+      "id": "E039",
       "text": "Sensor mounting block center X = 20.0",
       "expected": 20.0,
       "measured": 20.0012,
@@ -154,7 +154,7 @@
       "pass": true
     },
     {
-      "id": "E049",
+      "id": "E040",
       "text": "Sensor mounting block center Y = 0.0",
       "expected": 0.0,
       "measured": 0.0011,
@@ -163,7 +163,7 @@
       "pass": true
     },
     {
-      "id": "E050",
+      "id": "E041",
       "text": "Sensor mounting block bottom Z = 58.0",
       "expected": 58.0,
       "measured": 57.9994,
@@ -172,7 +172,7 @@
       "pass": true
     },
     {
-      "id": "E051",
+      "id": "E042",
       "text": "Sensor mounting block top Z = 72.0",
       "expected": 72.0,
       "measured": 71.9998,
@@ -190,12 +190,156 @@
       "pass": true
     },
     {
-      "id": "E024",
+      "id": "E015",
       "text": "Block bolt 1 to Block bolt 2: centre distance along X = 20",
       "expected": 20.0,
       "measured": 20.0003,
       "unit": "mm",
       "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E016",
+      "text": "Tie bolt 1 touches Bridge plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E017",
+      "text": "Tie bolt 2 touches Bridge plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0015,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E018",
+      "text": "Tie bolt 3 touches Bridge plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E019",
+      "text": "Tie bolt 4 touches Bridge plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0013,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E020",
+      "text": "Tie nut 1 touches Base plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0003,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E021",
+      "text": "Tie nut 2 touches Base plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E022",
+      "text": "Tie nut 3 touches Base plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0013,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E023",
+      "text": "Tie nut 4 touches Base plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E028",
+      "text": "Block bolt 1 touches Sensor mounting block (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E029",
+      "text": "Block bolt 2 touches Sensor mounting block (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E030",
+      "text": "Block nut 1 touches Bridge plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E031",
+      "text": "Block nut 2 touches Bridge plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0007,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E043",
+      "text": "Tie bolt 1 touches Bridge plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E044",
+      "text": "Tie nut 1 touches Base plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0003,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E045",
+      "text": "Block bolt 1 touches Sensor mounting block (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E046",
+      "text": "Block nut 1 touches Bridge plate (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
       "pass": true
     }
   ]

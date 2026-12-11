@@ -253,6 +253,10 @@
 
 ---
 
+## v16 / v16.1 update (2026-12-11): Parts to Assembly
+- Universal parts + drawing PDF + BOM -> native fully defined SolidWorks assembly (`pipeline/parts_to_assembly/`, UI tab Parts to Assembly). Live OBS-recorded benchmarks: Level 3 and Level 4 VERIFIED, only base fixed, all other components `swFullyConstrained` after build / reopen / Pack-and-Go reopen, 0 interference, native `Automatic_Service_Exploded` verified. Evaluator scores and limits: `docs/test-reports/2026-12-11-parts-to-assembly-test-report.md`; next-phase plan and what it closed: `docs/parts-to-assembly/NEXT_PHASE_PLAN.md`.
+- Open: Pack and Go API fails on this install (fallback verified); native Animate Explode motion not observed (limitation recorded in `QA/explode_report.json`); generality beyond the synthetic CC0 set is untested.
+
 ## TL;DR
 
 **2026-12-10 closure pass.** Live A/B on 6 parts: all-8-gates 1 -> 2 (115C, 157-C); DQ04 1 -> 4, DQ03 4 -> 5, DQ02 1 -> 2. Four parts stay blocked (dimension-line lane order, one dense plate, one non-prismatic body). `SOLIDFLOW_SW_PID` selects a SOLIDWORKS instance; a hidden instance corrupts the isometric raster (now gated). See `V3_FINAL_REPORT.md` addendum.

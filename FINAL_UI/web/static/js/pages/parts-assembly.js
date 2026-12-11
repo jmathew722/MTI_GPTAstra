@@ -239,6 +239,11 @@
       R.history.replaceChildren.apply(R.history, [h('option', { value: '', text: S.jobs.length ? 'Select a previous job...' : 'No previous jobs' })].concat(S.jobs.slice(0, 30).map(function (x) {
         return h('option', { value: x.job_id, text: x.job_id + '  (' + (x.state || '?') + ', level ' + (x.level || '?') + ')' }); })));
       if (S.job) R.history.value = S.job.job_id;
+      else if (!S.autoTried) {            // a fresh browser has no stored job id: reattach to a job that is still running on the server (never starts one)
+        S.autoTried = true;
+        var act = S.jobs.filter(function (x) { return P().isActive(x.state); })[0];
+        if (act) selectJob(act.job_id);
+      }
     }, function () { /* history is optional */ });
   }
 
@@ -266,7 +271,7 @@
       renderViewerState(); renderList();
       var vw = ensureViewer(); if (!vw.ok) return;
       vw.setMode(S.mode, false);
-      vw.load(v.occurrences, function (mesh) { return artUrl(jid, mesh); }).then(function (res) {
+      vw.load(v.occurrences, function (mesh) { return artUrl(jid, P().resolveMesh(aid, mesh)); }).then(function (res) {
         if (!res || seq !== S.pollSeq) return;
         S.meshNote = res.failed.length ? res.failed.length + ' of ' + res.total + ' meshes could not be shown: ' + res.failed.slice(0, 4).map(function (f) { return f.id; }).join(', ') : '';
         if (!res.loaded) S.meshNote = 'No meshes could be loaded for this job.';

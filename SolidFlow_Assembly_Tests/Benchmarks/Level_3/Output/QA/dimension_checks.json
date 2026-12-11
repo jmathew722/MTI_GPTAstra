@@ -1,3 +1,49 @@
 {
-  "checks": []
+  "checks": [
+    {
+      "id": "E003",
+      "text": "Lower flanged hub touches Upper flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E016",
+      "text": "Nut 1 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0003,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E017",
+      "text": "Nut 2 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.001,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E018",
+      "text": "Nut 3 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    },
+    {
+      "id": "E019",
+      "text": "Nut 4 touches Lower flanged hub (drawing: contact)",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.05,
+      "pass": true
+    }
+  ]
 }

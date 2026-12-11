@@ -132,3 +132,8 @@ test('exportSlots: disabled with a reason when absent, unverified flagged, mock 
   assert.ok(!by('native_assembly').enabled && by('native_assembly').why);
   assert.equal(V.exportSlots(arts, true).find((x) => x.type === 'step').verified, false);
 });
+
+test('resolveMesh: relative to the folder of transforms.json (live Exports/ layout and preview root layout)', () => {
+  assert.equal(V.resolveMesh('Exports/transforms.json', 'meshes/P001.stl'), 'Exports/meshes/P001.stl');
+  assert.equal(V.resolveMesh('transforms.json', 'meshes/P001.stl'), 'meshes/P001.stl');
+});

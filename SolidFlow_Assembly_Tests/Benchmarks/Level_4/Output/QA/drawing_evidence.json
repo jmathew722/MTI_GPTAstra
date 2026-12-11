@@ -18,9 +18,9 @@
   "model": {
     "used": true,
     "model": "gpt-6.2-astra",
-    "latency_ms": 22636,
-    "cost_usd": 0.098328,
-    "records": 43
+    "latency_ms": 19005,
+    "cost_usd": 0.08652800000000001,
+    "records": 34
   },
   "records": [
     {
@@ -114,196 +114,76 @@
       "id": "E005"
     },
     {
-      "kind": "contact",
-      "subject": "P004",
-      "target": "P001",
+      "kind": "coordinate",
+      "subject": "P001",
+      "face": "center",
+      "axis": "X",
+      "value": 0,
+      "unit": "mm",
       "page": 1,
-      "text": "Four standoffs span 40 between plate faces.",
+      "text": "Both plates centered on common X/Y datums.",
       "source": "openai",
       "bbox": [
         615.0,
-        536.0,
-        851.1,
-        552.5
+        557.0,
+        859.8,
+        573.5
       ],
       "id": "E006"
     },
     {
-      "kind": "contact",
-      "subject": "P004",
-      "target": "P002",
+      "kind": "coordinate",
+      "subject": "P001",
+      "face": "center",
+      "axis": "Y",
+      "value": 0,
+      "unit": "mm",
       "page": 1,
-      "text": "Four standoffs span 40 between plate faces.",
+      "text": "Both plates centered on common X/Y datums.",
       "source": "openai",
       "bbox": [
         615.0,
-        536.0,
-        851.1,
-        552.5
+        557.0,
+        859.8,
+        573.5
       ],
       "id": "E007"
     },
     {
-      "kind": "contact",
-      "subject": "P007",
-      "target": "P001",
+      "kind": "coordinate",
+      "subject": "P002",
+      "face": "center",
+      "axis": "X",
+      "value": 0,
+      "unit": "mm",
       "page": 1,
-      "text": "Four standoffs span 40 between plate faces.",
+      "text": "Both plates centered on common X/Y datums.",
       "source": "openai",
       "bbox": [
         615.0,
-        536.0,
-        851.1,
-        552.5
+        557.0,
+        859.8,
+        573.5
       ],
       "id": "E008"
     },
     {
-      "kind": "contact",
-      "subject": "P007",
-      "target": "P002",
+      "kind": "coordinate",
+      "subject": "P002",
+      "face": "center",
+      "axis": "Y",
+      "value": 0,
+      "unit": "mm",
       "page": 1,
-      "text": "Four standoffs span 40 between plate faces.",
+      "text": "Both plates centered on common X/Y datums.",
       "source": "openai",
       "bbox": [
         615.0,
-        536.0,
-        851.1,
-        552.5
+        557.0,
+        859.8,
+        573.5
       ],
       "id": "E009"
-    },
-    {
-      "kind": "contact",
-      "subject": "P010",
-      "target": "P001",
-      "page": 1,
-      "text": "Four standoffs span 40 between plate faces.",
-      "source": "openai",
-      "bbox": [
-        615.0,
-        536.0,
-        851.1,
-        552.5
-      ],
-      "id": "E010"
-    },
-    {
-      "kind": "contact",
-      "subject": "P010",
-      "target": "P002",
-      "page": 1,
-      "text": "Four standoffs span 40 between plate faces.",
-      "source": "openai",
-      "bbox": [
-        615.0,
-        536.0,
-        851.1,
-        552.5
-      ],
-      "id": "E011"
-    },
-    {
-      "kind": "contact",
-      "subject": "P013",
-      "target": "P001",
-      "page": 1,
-      "text": "Four standoffs span 40 between plate faces.",
-      "source": "openai",
-      "bbox": [
-        615.0,
-        536.0,
-        851.1,
-        552.5
-      ],
-      "id": "E012"
-    },
-    {
-      "kind": "contact",
-      "subject": "P013",
-      "target": "P002",
-      "page": 1,
-      "text": "Four standoffs span 40 between plate faces.",
-      "source": "openai",
-      "bbox": [
-        615.0,
-        536.0,
-        851.1,
-        552.5
-      ],
-      "id": "E013"
-    },
-    {
-      "kind": "coordinate",
-      "subject": "P001",
-      "face": "center",
-      "axis": "X",
-      "value": 0,
-      "unit": "mm",
-      "page": 1,
-      "text": "Both plates centered on common X/Y datums.",
-      "source": "openai",
-      "bbox": [
-        615.0,
-        557.0,
-        859.8,
-        573.5
-      ],
-      "id": "E014"
-    },
-    {
-      "kind": "coordinate",
-      "subject": "P001",
-      "face": "center",
-      "axis": "Y",
-      "value": 0,
-      "unit": "mm",
-      "page": 1,
-      "text": "Both plates centered on common X/Y datums.",
-      "source": "openai",
-      "bbox": [
-        615.0,
-        557.0,
-        859.8,
-        573.5
-      ],
-      "id": "E015"
-    },
-    {
-      "kind": "coordinate",
-      "subject": "P002",
-      "face": "center",
-      "axis": "X",
-      "value": 0,
-      "unit": "mm",
-      "page": 1,
-      "text": "Both plates centered on common X/Y datums.",
-      "source": "openai",
-      "bbox": [
-        615.0,
-        557.0,
-        859.8,
-        573.5
-      ],
-      "id": "E016"
-    },
-    {
-      "kind": "coordinate",
-      "subject": "P002",
-      "face": "center",
-      "axis": "Y",
-      "value": 0,
-      "unit": "mm",
-      "page": 1,
-      "text": "Both plates centered on common X/Y datums.",
-      "source": "openai",
-      "bbox": [
-        615.0,
-        557.0,
-        859.8,
-        573.5
-      ],
-      "id": "E017"
     },
     {
       "kind": "note",
@@ -316,7 +196,7 @@
         845.1,
         594.5
       ],
-      "id": "E018"
+      "id": "E010"
     },
     {
       "kind": "coordinate",
@@ -334,7 +214,7 @@
         861.8,
         615.5
       ],
-      "id": "E019"
+      "id": "E011"
     },
     {
       "kind": "coordinate",
@@ -352,7 +232,7 @@
         861.8,
         615.5
       ],
-      "id": "E020"
+      "id": "E012"
     },
     {
       "kind": "coordinate",
@@ -370,22 +250,7 @@
         861.8,
         615.5
       ],
-      "id": "E021"
-    },
-    {
-      "kind": "contact",
-      "subject": "P003",
-      "target": "P002",
-      "page": 1,
-      "text": "Block center X = +20, Y = 0; underside Z = 58.",
-      "source": "openai",
-      "bbox": [
-        615.0,
-        599.0,
-        861.8,
-        615.5
-      ],
-      "id": "E022"
+      "id": "E013"
     },
     {
       "kind": "coordinate",
@@ -403,7 +268,7 @@
         871.8,
         636.5
       ],
-      "id": "E023"
+      "id": "E014"
     },
     {
       "kind": "distance",
@@ -422,7 +287,7 @@
         871.8,
         636.5
       ],
-      "id": "E024"
+      "id": "E015"
     },
     {
       "kind": "contact",
@@ -437,7 +302,7 @@
         883.1,
         657.5
       ],
-      "id": "E025"
+      "id": "E016"
     },
     {
       "kind": "contact",
@@ -452,7 +317,7 @@
         883.1,
         657.5
       ],
-      "id": "E026"
+      "id": "E017"
     },
     {
       "kind": "contact",
@@ -467,7 +332,7 @@
         883.1,
         657.5
       ],
-      "id": "E027"
+      "id": "E018"
     },
     {
       "kind": "contact",
@@ -482,7 +347,7 @@
         883.1,
         657.5
       ],
-      "id": "E028"
+      "id": "E019"
     },
     {
       "kind": "contact",
@@ -497,7 +362,7 @@
         883.1,
         657.5
       ],
-      "id": "E029"
+      "id": "E020"
     },
     {
       "kind": "contact",
@@ -512,7 +377,7 @@
         883.1,
         657.5
       ],
-      "id": "E030"
+      "id": "E021"
     },
     {
       "kind": "contact",
@@ -527,7 +392,7 @@
         883.1,
         657.5
       ],
-      "id": "E031"
+      "id": "E022"
     },
     {
       "kind": "contact",
@@ -542,7 +407,7 @@
         883.1,
         657.5
       ],
-      "id": "E032"
+      "id": "E023"
     },
     {
       "kind": "direction",
@@ -558,7 +423,7 @@
         883.1,
         657.5
       ],
-      "id": "E033"
+      "id": "E024"
     },
     {
       "kind": "direction",
@@ -574,7 +439,7 @@
         883.1,
         657.5
       ],
-      "id": "E034"
+      "id": "E025"
     },
     {
       "kind": "direction",
@@ -590,7 +455,7 @@
         883.1,
         657.5
       ],
-      "id": "E035"
+      "id": "E026"
     },
     {
       "kind": "direction",
@@ -606,7 +471,7 @@
         883.1,
         657.5
       ],
-      "id": "E036"
+      "id": "E027"
     },
     {
       "kind": "contact",
@@ -621,7 +486,7 @@
         881.8,
         678.5
       ],
-      "id": "E037"
+      "id": "E028"
     },
     {
       "kind": "contact",
@@ -636,7 +501,7 @@
         881.8,
         678.5
       ],
-      "id": "E038"
+      "id": "E029"
     },
     {
       "kind": "contact",
@@ -651,7 +516,7 @@
         881.8,
         678.5
       ],
-      "id": "E039"
+      "id": "E030"
     },
     {
       "kind": "contact",
@@ -666,7 +531,7 @@
         881.8,
         678.5
       ],
-      "id": "E040"
+      "id": "E031"
     },
     {
       "kind": "direction",
@@ -682,7 +547,7 @@
         881.8,
         678.5
       ],
-      "id": "E041"
+      "id": "E032"
     },
     {
       "kind": "direction",
@@ -698,7 +563,7 @@
         881.8,
         678.5
       ],
-      "id": "E042"
+      "id": "E033"
     },
     {
       "page": 1,
@@ -711,7 +576,7 @@
       "text": "Base bottom datum Z = 0",
       "confidence": 0.9,
       "source": "text-parser",
-      "id": "E043",
+      "id": "E034",
       "bbox": [
         615.0,
         494.0,
@@ -730,7 +595,7 @@
       "text": "base top Z = 10",
       "confidence": 0.9,
       "source": "text-parser",
-      "id": "E044",
+      "id": "E035",
       "bbox": [
         756.7,
         494.0,
@@ -749,7 +614,7 @@
       "text": "Bridge underside Z = 50",
       "confidence": 0.9,
       "source": "text-parser",
-      "id": "E045",
+      "id": "E036",
       "bbox": [
         615.0,
         515.0,
@@ -768,7 +633,7 @@
       "text": "bridge top Z = 58",
       "confidence": 0.9,
       "source": "text-parser",
-      "id": "E046",
+      "id": "E037",
       "bbox": [
         750.1,
         515.0,
@@ -785,7 +650,7 @@
       "text": "Four standoffs span 40 between plate faces",
       "confidence": 0.85,
       "source": "text-parser",
-      "id": "E047",
+      "id": "E038",
       "bbox": [
         615.0,
         536.0,
@@ -804,7 +669,7 @@
       "text": "Block center X = +20, Y = 0",
       "confidence": 0.9,
       "source": "text-parser",
-      "id": "E048",
+      "id": "E039",
       "bbox": [
         615.0,
         599.0,
@@ -823,7 +688,7 @@
       "text": "Block center X = +20, Y = 0",
       "confidence": 0.9,
       "source": "text-parser",
-      "id": "E049",
+      "id": "E040",
       "bbox": [
         615.0,
         599.0,
@@ -842,7 +707,7 @@
       "text": "underside Z = 58",
       "confidence": 0.9,
       "source": "text-parser",
-      "id": "E050",
+      "id": "E041",
       "bbox": [
         768.1,
         599.0,
@@ -861,7 +726,7 @@
       "text": "Block top Z = 72",
       "confidence": 0.9,
       "source": "text-parser",
-      "id": "E051",
+      "id": "E042",
       "bbox": [
         615.0,
         620.0,
@@ -878,7 +743,7 @@
       "text": "Tie-bolt heads seat on bridge",
       "confidence": 0.8,
       "source": "text-parser",
-      "id": "E052",
+      "id": "E043",
       "bbox": [
         615.0,
         641.0,
@@ -895,7 +760,7 @@
       "text": "nuts seat below base",
       "confidence": 0.8,
       "source": "text-parser",
-      "id": "E053",
+      "id": "E044",
       "bbox": [
         777.1,
         641.0,
@@ -912,7 +777,7 @@
       "text": "Block-bolt heads seat on block",
       "confidence": 0.8,
       "source": "text-parser",
-      "id": "E054",
+      "id": "E045",
       "bbox": [
         615.0,
         662.0,
@@ -929,7 +794,7 @@
       "text": "nuts seat below bridge",
       "confidence": 0.8,
       "source": "text-parser",
-      "id": "E055",
+      "id": "E046",
       "bbox": [
         784.4,
         662.0,
@@ -950,203 +815,131 @@
     },
     {
       "kind": "contact",
-      "subject": "P004",
-      "target": "P001",
-      "value": null,
-      "evidence": "E006",
-      "rid": "R002"
-    },
-    {
-      "kind": "contact",
-      "subject": "P004",
-      "target": "P002",
-      "value": null,
-      "evidence": "E007",
-      "rid": "R003"
-    },
-    {
-      "kind": "contact",
-      "subject": "P007",
-      "target": "P001",
-      "value": null,
-      "evidence": "E008",
-      "rid": "R004"
-    },
-    {
-      "kind": "contact",
-      "subject": "P007",
-      "target": "P002",
-      "value": null,
-      "evidence": "E009",
-      "rid": "R005"
-    },
-    {
-      "kind": "contact",
-      "subject": "P010",
-      "target": "P001",
-      "value": null,
-      "evidence": "E010",
-      "rid": "R006"
-    },
-    {
-      "kind": "contact",
-      "subject": "P010",
-      "target": "P002",
-      "value": null,
-      "evidence": "E011",
-      "rid": "R007"
-    },
-    {
-      "kind": "contact",
-      "subject": "P013",
-      "target": "P001",
-      "value": null,
-      "evidence": "E012",
-      "rid": "R008"
-    },
-    {
-      "kind": "contact",
-      "subject": "P013",
-      "target": "P002",
-      "value": null,
-      "evidence": "E013",
-      "rid": "R009"
-    },
-    {
-      "kind": "contact",
-      "subject": "P003",
-      "target": "P002",
-      "value": null,
-      "evidence": "E022",
-      "rid": "R010"
-    },
-    {
-      "kind": "contact",
       "subject": "P005",
       "target": "P002",
       "value": null,
-      "evidence": "E025",
-      "rid": "R011"
+      "evidence": "E016",
+      "rid": "R002"
     },
     {
       "kind": "contact",
       "subject": "P008",
       "target": "P002",
       "value": null,
-      "evidence": "E026",
-      "rid": "R012"
+      "evidence": "E017",
+      "rid": "R003"
     },
     {
       "kind": "contact",
       "subject": "P011",
       "target": "P002",
       "value": null,
-      "evidence": "E027",
-      "rid": "R013"
+      "evidence": "E018",
+      "rid": "R004"
     },
     {
       "kind": "contact",
       "subject": "P014",
       "target": "P002",
       "value": null,
-      "evidence": "E028",
-      "rid": "R014"
+      "evidence": "E019",
+      "rid": "R005"
     },
     {
       "kind": "contact",
       "subject": "P006",
       "target": "P001",
       "value": null,
-      "evidence": "E029",
-      "rid": "R015"
+      "evidence": "E020",
+      "rid": "R006"
     },
     {
       "kind": "contact",
       "subject": "P009",
       "target": "P001",
       "value": null,
-      "evidence": "E030",
-      "rid": "R016"
+      "evidence": "E021",
+      "rid": "R007"
     },
     {
       "kind": "contact",
       "subject": "P012",
       "target": "P001",
       "value": null,
-      "evidence": "E031",
-      "rid": "R017"
+      "evidence": "E022",
+      "rid": "R008"
     },
     {
       "kind": "contact",
       "subject": "P015",
       "target": "P001",
       "value": null,
-      "evidence": "E032",
-      "rid": "R018"
+      "evidence": "E023",
+      "rid": "R009"
     },
     {
       "kind": "contact",
       "subject": "P016",
       "target": "P003",
       "value": null,
-      "evidence": "E037",
-      "rid": "R019"
+      "evidence": "E028",
+      "rid": "R010"
     },
     {
       "kind": "contact",
       "subject": "P018",
       "target": "P003",
       "value": null,
-      "evidence": "E038",
-      "rid": "R020"
+      "evidence": "E029",
+      "rid": "R011"
     },
     {
       "kind": "contact",
       "subject": "P017",
       "target": "P002",
       "value": null,
-      "evidence": "E039",
-      "rid": "R021"
+      "evidence": "E030",
+      "rid": "R012"
     },
     {
       "kind": "contact",
       "subject": "P019",
       "target": "P002",
       "value": null,
-      "evidence": "E040",
-      "rid": "R022"
+      "evidence": "E031",
+      "rid": "R013"
     },
     {
       "kind": "contact",
       "subject": "Tie bolt",
       "target": "bridge",
       "value": null,
-      "evidence": "E052",
-      "rid": "R023"
+      "evidence": "E043",
+      "rid": "R014"
     },
     {
       "kind": "contact",
       "subject": "Tie nut",
       "target": "base",
       "value": null,
-      "evidence": "E053",
-      "rid": "R024"
+      "evidence": "E044",
+      "rid": "R015"
     },
     {
       "kind": "contact",
       "subject": "Block bolt",
       "target": "block",
       "value": null,
-      "evidence": "E054",
-      "rid": "R025"
+      "evidence": "E045",
+      "rid": "R016"
     },
     {
       "kind": "contact",
       "subject": "Block nut",
       "target": "bridge",
       "value": null,
-      "evidence": "E055",
-      "rid": "R026"
+      "evidence": "E046",
+      "rid": "R017"
     },
     {
       "kind": "distance",
@@ -1154,166 +947,166 @@
       "target": "P002",
       "value": 40,
       "evidence": "E002+E003",
-      "rid": "R027"
+      "rid": "R018"
     },
     {
       "kind": "contact",
       "subject": "standoff",
       "target": "P001",
       "value": null,
-      "evidence": "E047 (spans the gap)",
-      "rid": "R028"
+      "evidence": "E038 (spans the gap)",
+      "rid": "R019"
     },
     {
       "kind": "contact",
       "subject": "standoff",
       "target": "P002",
       "value": null,
-      "evidence": "E047 (spans the gap)",
-      "rid": "R029"
+      "evidence": "E038 (spans the gap)",
+      "rid": "R020"
     },
     {
       "kind": "distance",
       "subject": "P001",
       "target": "P003",
       "value": 48,
-      "evidence": "E002+E021",
-      "rid": "R030"
+      "evidence": "E002+E013",
+      "rid": "R021"
     },
     {
       "kind": "distance",
       "subject": "P001",
       "target": "Bridge",
       "value": 40.0,
-      "evidence": "E002+E045",
-      "rid": "R031"
+      "evidence": "E002+E036",
+      "rid": "R022"
     },
     {
       "kind": "contact",
       "subject": "standoff",
       "target": "P001",
       "value": null,
-      "evidence": "E047 (spans the gap)",
-      "rid": "R032"
+      "evidence": "E038 (spans the gap)",
+      "rid": "R023"
     },
     {
       "kind": "contact",
       "subject": "standoff",
       "target": "Bridge",
       "value": null,
-      "evidence": "E047 (spans the gap)",
-      "rid": "R033"
+      "evidence": "E038 (spans the gap)",
+      "rid": "R024"
     },
     {
       "kind": "distance",
       "subject": "P001",
       "target": "Block",
       "value": 48.0,
-      "evidence": "E002+E050",
-      "rid": "R034"
+      "evidence": "E002+E041",
+      "rid": "R025"
     },
     {
       "kind": "contact",
       "subject": "P003",
       "target": "P002",
       "value": null,
-      "evidence": "E004+E021 (equal faces)",
-      "rid": "R035"
+      "evidence": "E004+E013 (equal faces)",
+      "rid": "R026"
     },
     {
       "kind": "contact",
       "subject": "Block",
       "target": "P002",
       "value": null,
-      "evidence": "E004+E050 (equal faces)",
-      "rid": "R036"
+      "evidence": "E004+E041 (equal faces)",
+      "rid": "R027"
     },
     {
       "kind": "distance",
       "subject": "base",
       "target": "P002",
       "value": 40.0,
-      "evidence": "E044+E003",
-      "rid": "R037"
+      "evidence": "E035+E003",
+      "rid": "R028"
     },
     {
       "kind": "contact",
       "subject": "standoff",
       "target": "base",
       "value": null,
-      "evidence": "E047 (spans the gap)",
-      "rid": "R038"
+      "evidence": "E038 (spans the gap)",
+      "rid": "R029"
     },
     {
       "kind": "contact",
       "subject": "standoff",
       "target": "P002",
       "value": null,
-      "evidence": "E047 (spans the gap)",
-      "rid": "R039"
+      "evidence": "E038 (spans the gap)",
+      "rid": "R030"
     },
     {
       "kind": "distance",
       "subject": "base",
       "target": "P003",
       "value": 48.0,
-      "evidence": "E044+E021",
-      "rid": "R040"
+      "evidence": "E035+E013",
+      "rid": "R031"
     },
     {
       "kind": "distance",
       "subject": "base",
       "target": "Bridge",
       "value": 40.0,
-      "evidence": "E044+E045",
-      "rid": "R041"
+      "evidence": "E035+E036",
+      "rid": "R032"
     },
     {
       "kind": "contact",
       "subject": "standoff",
       "target": "base",
       "value": null,
-      "evidence": "E047 (spans the gap)",
-      "rid": "R042"
+      "evidence": "E038 (spans the gap)",
+      "rid": "R033"
     },
     {
       "kind": "contact",
       "subject": "standoff",
       "target": "Bridge",
       "value": null,
-      "evidence": "E047 (spans the gap)",
-      "rid": "R043"
+      "evidence": "E038 (spans the gap)",
+      "rid": "R034"
     },
     {
       "kind": "distance",
       "subject": "base",
       "target": "Block",
       "value": 48.0,
-      "evidence": "E044+E050",
-      "rid": "R044"
+      "evidence": "E035+E041",
+      "rid": "R035"
     },
     {
       "kind": "contact",
       "subject": "P003",
       "target": "bridge",
       "value": null,
-      "evidence": "E046+E021 (equal faces)",
-      "rid": "R045"
+      "evidence": "E037+E013 (equal faces)",
+      "rid": "R036"
     },
     {
       "kind": "contact",
       "subject": "Block",
       "target": "bridge",
       "value": null,
-      "evidence": "E046+E050 (equal faces)",
-      "rid": "R046"
+      "evidence": "E037+E041 (equal faces)",
+      "rid": "R037"
     }
   ],
   "notes": [
     {
       "type": "dimension",
       "text": "'Block top Z = 72; block fastener pitch = 20 along X.': centre/pitch distance 20 mm is checked after solving, not used as a minimum-gap constraint",
-      "record": "E024"
+      "record": "E015"
     }
   ]
 }
