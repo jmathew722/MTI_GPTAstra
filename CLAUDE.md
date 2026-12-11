@@ -373,3 +373,18 @@ python -m pytest tests/test_assembly_core.py tests/test_weldments_v15.py -q     
 - **UI selectors**: the Assembly page reuses `wf-*` classes; scope specs to `#page-assembly` / `#page-weldments`.
 - **Optional run outputs (v15.2)**: run option `record` / `SOLIDFLOW_ASM_RECORD=1` records the SolidWorks window; `export_drawing` adds an overview drawing + PDF proven by read-back after reopen. Neither is required for a run. Never run two live SolidWorks batches at once (the RPC link dies); a stale same-named document from another run blocks the reopen check, so the worker closes this tool's own twins.
 - **Solver**: independent groups are solved separately and merged; a connected group stays ~O(mates^2).
+
+## v16 additions (2026-12-11): Parts to Assembly
+
+Docs `docs/parts-to-assembly/` (README, UI); code `2D-3D-CAD-Test-Generation/pipeline/parts_to_assembly/`, `FINAL_UI/server/parts_assembly_api.py`.
+
+```bash
+python -m pipeline.parts_to_assembly.run_benchmark --level 3|4     # live: SolidWorks + OBS; reads ONLY Input_Parts / Assembly_Drawing / BOM; old Output moved to Output/_previous_runs/
+python -m pipeline.parts_to_assembly.score --output <Output> --evaluator <Evaluator_Only/Level_N> --level N   # separate final stage; needs QA/outputs_frozen.json
+python -m pytest tests/test_parts_assembly_core.py tests/test_parts_assembly_sw_mock.py -q   # no SolidWorks
+```
+
+- **No benchmark-specific knowledge.** Relationships come from drawing/BOM evidence + B-rep geometry + the numerical solver; never read `Evaluator_Only` or reference CAD while building. Ambiguity (e.g. which holes of a pattern) is an assumption to report, never tuned to the reference.
+- **Full definition is proven by `IComponent2.GetConstrainedStatus == 3` (swFullyConstrained) after rebuild, reopen and Pack-and-Go reopen**, not by the independent DOF model alone. Only the base is fixed.
+- **Auto-space in a native exploded step is kept only if read-back matches the swept-path-checked plan**; otherwise the step is removed and redone plain (logged).
+- Recordings land in `<Output>/Recordings/` (MKV + MP4). Stop only OBS recordings this tool started.

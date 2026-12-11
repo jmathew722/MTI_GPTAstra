@@ -1,0 +1,3 @@
+# Drawing Extraction
+
+Extract PDF text and render each page with PyMuPDF, preserve page number and bounding boxes. Detect callouts, leaders, BOM, dimensions, tolerances, section/orthographic views, units and datum references; use model vision when needed. Cross-check OCR with vector text. Do not measure exploded gaps as assembly dimensions. Level 3 extracts adjacency, ordering, orientation and seating evidence; Level 4 additionally records exact nominal values, direction, datum, tolerance and source location. Mark uncertain or conflicting evidence, never invent dimensions. Output drawing_evidence.json with typed records (id, page, bbox, value, unit, tolerance, relation, confidence, evidence_text).

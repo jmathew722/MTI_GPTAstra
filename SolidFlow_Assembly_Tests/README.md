@@ -1,0 +1,7 @@
+# SolidFlow Assembly Tests 3 & 4
+
+Start with CLAUDE.md and EXECUTE_PROMPT.md. The ZIP includes a complete architecture specification (19 MD files), two individual test prompts, a preflight utility and two original synthetic fallback datasets: Level 3 bolted flange coupling (12 solid instances), Level 4 offset sensor bridge fixture (19 solid instances). Both have individual randomized/centered STEP solids, generated PDF drawing, BOM and private geometric reference. They are not independent third-party open-source datasets. You may replace them with your own verified open-source sets. Upstream research cannot be verified in this chat; see Architecture/18_DATASET_ACQUISITION.md.
+
+Run `python Scripts/preflight.py Benchmarks/Level_3` and similarly Level_4. Preflight checks structure/count, not native CAD validity. Use Windows SolidWorks with templates, Python environment, configured API credentials, OBS with WebSocket v5 and ffmpeg. Actual native assembly creation, fully defined mates, exploded view, OBS and UI changes are pending local execution. No API key included.
+
+Move Evaluator_Only out of the agent workspace before each run; keep it in an evaluator-controlled location. The reference STEP is only geometric truth, not a native mated model. L3 lacks specified axial shaft placement; document assumption, do not treat arbitrary pose as known. Hardware and threads simplified. Original fallback CAD and drawings released CC0; no third-party files included.

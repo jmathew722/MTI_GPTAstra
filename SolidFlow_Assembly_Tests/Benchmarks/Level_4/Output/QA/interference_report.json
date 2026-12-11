@@ -1,0 +1,18 @@
+{
+  "method": "SolidWorks InterferenceDetectionManager, TreatCoincidenceAsInterference=False, volumes in mm3",
+  "checks": {
+    "interference_after_build": {
+      "label": "after_build",
+      "count_reported": 0,
+      "interferences": [],
+      "treat_coincidence_as_interference": false
+    },
+    "interference_after_reopen": {
+      "label": "after_reopen",
+      "count_reported": 0,
+      "interferences": [],
+      "treat_coincidence_as_interference": false
+    }
+  },
+  "no_unintended_interference": true
+}

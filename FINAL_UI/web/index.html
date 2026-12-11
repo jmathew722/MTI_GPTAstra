@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/static/css/reverse.css">
 <link rel="stylesheet" href="/static/css/weldments.css">
 <link rel="stylesheet" href="/static/css/assembly.css">
+<link rel="stylesheet" href="/static/css/parts-assembly.css">
 </head>
 <body class="app" data-sb="expanded">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -38,6 +39,7 @@
         <li><a class="sb-item sb-subitem" href="#/assembly?mode=weldments" data-page="assembly" data-mode="weldments" data-tip="Weldments"><span data-icon="layers"></span><span class="sb-label">Weldments</span></a></li>
       </ul>
     </li>
+    <li><a class="sb-item" href="#/parts-assembly" data-page="parts-assembly" data-tip="Parts → Assembly"><span data-icon="files"></span><span class="sb-label">Parts &rarr; Assembly</span><span class="sb-run" hidden aria-hidden="true"></span></a></li>
     <li><a class="sb-item" href="#/weldresults" data-page="weldresults" data-tip="Weldment Pipeline Results"><span data-icon="files"></span><span class="sb-label">Weldment Pipeline Results</span></a></li>
     <li><a class="sb-item" href="#/scoring" data-page="scoring" data-tip="Scoring"><span data-icon="scoring"></span><span class="sb-label">Scoring</span></a></li>
     <li><a class="sb-item" href="#/recent" data-page="recent" data-tip="Recent Files"><span data-icon="recent"></span><span class="sb-label">Recent Files</span></a></li>
@@ -359,6 +361,7 @@
     <div id="asm-mode-design" class="asm-mode-panel" hidden></div>
     <div id="asm-mode-weldments" class="asm-mode-panel" hidden><div id="page-weldments" class="page-wf"></div></div>
   </section>
+  <section id="page-parts-assembly" class="page page-pa" data-page="parts-assembly" hidden></section>
   <section id="page-weldresults" class="page page-wfr" data-page="weldresults" hidden></section>
 
   <section id="page-projects" class="page page-list" data-page="projects" hidden>
@@ -483,6 +486,8 @@
 <script defer src="/static/js/features/wfviewer.js"></script>
 <script defer src="/static/js/features/weldrun.js"></script>
 <script defer src="/static/js/features/asmrun.js"></script>
+<script defer src="/static/js/logic/pasview.js"></script>
+<script defer src="/static/js/features/pasviewer.js"></script>
 <script defer src="/static/js/ui/toast.js"></script>
 <script defer src="/static/js/ui/dialog.js"></script>
 <script defer src="/static/js/ui/sidebar.js"></script>
@@ -505,6 +510,7 @@
 <script defer src="/static/js/pages/weldments.js"></script>
 <script defer src="/static/js/pages/weldresults.js"></script>
 <script defer src="/static/js/pages/assembly.js"></script>
+<script defer src="/static/js/pages/parts-assembly.js"></script>
 <script defer src="/static/js/pages/projects.js"></script>
 <script defer src="/static/js/pages/scoring.js"></script>
 <script defer src="/static/js/pages/resultsPage.js"></script>

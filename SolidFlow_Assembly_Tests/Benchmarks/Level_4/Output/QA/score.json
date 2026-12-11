@@ -1,0 +1,790 @@
+{
+  "level": 4,
+  "evaluated": "2026-12-11T02:52:38-0500",
+  "output_frozen": {
+    "tree_sha256": "d879c14b35d95524193b4fcf5d08fc1ae5a133d8277788551b28062977595e0d",
+    "files": 142,
+    "marker_tree_sha256": "d879c14b35d95524193b4fcf5d08fc1ae5a133d8277788551b28062977595e0d",
+    "marker_mtime": 1796975491.9531085
+  },
+  "weights": {
+    "completeness": 10,
+    "mates": 20,
+    "pose": 20,
+    "full_definition": 15,
+    "interference": 10,
+    "drawing_compliance": 10,
+    "exploded": 5,
+    "exports": 5,
+    "recording": 5
+  },
+  "hard_fails": [],
+  "review": [],
+  "unmeasured": [],
+  "categories": {
+    "completeness": {
+      "fraction": 1.0,
+      "reference_solids": 19,
+      "our_instances": 19,
+      "matched_by_class": 19,
+      "native_components_present_fraction": 1.0,
+      "points": 10.0,
+      "max": 10
+    },
+    "pose": {
+      "fraction": 1.0,
+      "tolerance": {
+        "mm": 0.1,
+        "deg": 0.5
+      },
+      "instances_compared": 19,
+      "pass_count": 19,
+      "rows": [
+        {
+          "occ": "P001",
+          "ref": "ref#1",
+          "translation_mm": 0.0,
+          "translation_scored_mm": 0.0,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.0,
+          "per_axis_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_base": true,
+          "pass": true
+        },
+        {
+          "occ": "P002",
+          "ref": "ref#2",
+          "translation_mm": 0.0013,
+          "translation_scored_mm": 0.0013,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.001,
+          "per_axis_mm": [
+            0.001,
+            0.0009,
+            -0.0
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P003",
+          "ref": "ref#3",
+          "translation_mm": 0.0016,
+          "translation_scored_mm": 0.0016,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.001,
+          "per_axis_mm": [
+            0.0012,
+            0.0011,
+            -0.0004
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P004",
+          "ref": "ref#10",
+          "translation_mm": 0.0008,
+          "translation_scored_mm": 0.0008,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.002,
+          "per_axis_mm": [
+            0.0005,
+            0.0004,
+            -0.0004
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P005",
+          "ref": "ref#11",
+          "translation_mm": 0.0008,
+          "translation_scored_mm": 0.0008,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.005,
+          "per_axis_mm": [
+            0.0005,
+            0.0005,
+            -0.0004
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P006",
+          "ref": "ref#12",
+          "translation_mm": 0.0005,
+          "translation_scored_mm": 0.0005,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.001,
+          "per_axis_mm": [
+            -0.0001,
+            -0.0001,
+            -0.0004
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P007",
+          "ref": "ref#4",
+          "translation_mm": 0.0015,
+          "translation_scored_mm": 0.0015,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.003,
+          "per_axis_mm": [
+            0.0005,
+            0.0004,
+            0.0013
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P008",
+          "ref": "ref#5",
+          "translation_mm": 0.0015,
+          "translation_scored_mm": 0.0015,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.002,
+          "per_axis_mm": [
+            0.0005,
+            0.0005,
+            0.0013
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P009",
+          "ref": "ref#6",
+          "translation_mm": 0.0013,
+          "translation_scored_mm": 0.0013,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.003,
+          "per_axis_mm": [
+            -0.0001,
+            -0.0001,
+            0.0013
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P010",
+          "ref": "ref#13",
+          "translation_mm": 0.0015,
+          "translation_scored_mm": 0.0015,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.002,
+          "per_axis_mm": [
+            0.0005,
+            0.0004,
+            -0.0013
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P011",
+          "ref": "ref#14",
+          "translation_mm": 0.0015,
+          "translation_scored_mm": 0.0015,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.002,
+          "per_axis_mm": [
+            0.0005,
+            0.0005,
+            -0.0013
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P012",
+          "ref": "ref#15",
+          "translation_mm": 0.0013,
+          "translation_scored_mm": 0.0013,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.001,
+          "per_axis_mm": [
+            -0.0001,
+            -0.0001,
+            -0.0013
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P013",
+          "ref": "ref#7",
+          "translation_mm": 0.0008,
+          "translation_scored_mm": 0.0008,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.001,
+          "per_axis_mm": [
+            0.0005,
+            0.0004,
+            0.0004
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P014",
+          "ref": "ref#8",
+          "translation_mm": 0.0008,
+          "translation_scored_mm": 0.0008,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.001,
+          "per_axis_mm": [
+            0.0005,
+            0.0005,
+            0.0004
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P015",
+          "ref": "ref#9",
+          "translation_mm": 0.0005,
+          "translation_scored_mm": 0.0005,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.002,
+          "per_axis_mm": [
+            -0.0001,
+            -0.0001,
+            0.0004
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P016",
+          "ref": "ref#16",
+          "translation_mm": 0.0016,
+          "translation_scored_mm": 0.0016,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.001,
+          "per_axis_mm": [
+            0.0012,
+            0.001,
+            -0.0002
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P017",
+          "ref": "ref#17",
+          "translation_mm": 0.0011,
+          "translation_scored_mm": 0.0011,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.004,
+          "per_axis_mm": [
+            0.0008,
+            0.0008,
+            -0.0002
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P018",
+          "ref": "ref#18",
+          "translation_mm": 0.0017,
+          "translation_scored_mm": 0.0017,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.001,
+          "per_axis_mm": [
+            0.0012,
+            0.001,
+            -0.0006
+          ],
+          "is_base": false,
+          "pass": true
+        },
+        {
+          "occ": "P019",
+          "ref": "ref#19",
+          "translation_mm": 0.0013,
+          "translation_scored_mm": 0.0013,
+          "axial_assumption_excluded_mm": null,
+          "axis_angle_deg": 0.002,
+          "per_axis_mm": [
+            0.0008,
+            0.0008,
+            -0.0006
+          ],
+          "is_base": false,
+          "pass": true
+        }
+      ],
+      "max_translation_mm": 0.0017,
+      "rotation_note": "principal-axis angle; axisymmetric bodies carry no clocking and are compared on their symmetry axis only",
+      "explicit_dimension_checks": {
+        "count": 54,
+        "passed": 54,
+        "checks": [
+          {
+            "occ": "P002",
+            "axis": "X",
+            "delta_mm": 0.001,
+            "pass": true
+          },
+          {
+            "occ": "P002",
+            "axis": "Y",
+            "delta_mm": 0.0009,
+            "pass": true
+          },
+          {
+            "occ": "P002",
+            "axis": "Z",
+            "delta_mm": -0.0,
+            "pass": true
+          },
+          {
+            "occ": "P003",
+            "axis": "X",
+            "delta_mm": 0.0012,
+            "pass": true
+          },
+          {
+            "occ": "P003",
+            "axis": "Y",
+            "delta_mm": 0.0011,
+            "pass": true
+          },
+          {
+            "occ": "P003",
+            "axis": "Z",
+            "delta_mm": -0.0004,
+            "pass": true
+          },
+          {
+            "occ": "P004",
+            "axis": "X",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P004",
+            "axis": "Y",
+            "delta_mm": 0.0004,
+            "pass": true
+          },
+          {
+            "occ": "P004",
+            "axis": "Z",
+            "delta_mm": -0.0004,
+            "pass": true
+          },
+          {
+            "occ": "P005",
+            "axis": "X",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P005",
+            "axis": "Y",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P005",
+            "axis": "Z",
+            "delta_mm": -0.0004,
+            "pass": true
+          },
+          {
+            "occ": "P006",
+            "axis": "X",
+            "delta_mm": -0.0001,
+            "pass": true
+          },
+          {
+            "occ": "P006",
+            "axis": "Y",
+            "delta_mm": -0.0001,
+            "pass": true
+          },
+          {
+            "occ": "P006",
+            "axis": "Z",
+            "delta_mm": -0.0004,
+            "pass": true
+          },
+          {
+            "occ": "P007",
+            "axis": "X",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P007",
+            "axis": "Y",
+            "delta_mm": 0.0004,
+            "pass": true
+          },
+          {
+            "occ": "P007",
+            "axis": "Z",
+            "delta_mm": 0.0013,
+            "pass": true
+          },
+          {
+            "occ": "P008",
+            "axis": "X",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P008",
+            "axis": "Y",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P008",
+            "axis": "Z",
+            "delta_mm": 0.0013,
+            "pass": true
+          },
+          {
+            "occ": "P009",
+            "axis": "X",
+            "delta_mm": -0.0001,
+            "pass": true
+          },
+          {
+            "occ": "P009",
+            "axis": "Y",
+            "delta_mm": -0.0001,
+            "pass": true
+          },
+          {
+            "occ": "P009",
+            "axis": "Z",
+            "delta_mm": 0.0013,
+            "pass": true
+          },
+          {
+            "occ": "P010",
+            "axis": "X",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P010",
+            "axis": "Y",
+            "delta_mm": 0.0004,
+            "pass": true
+          },
+          {
+            "occ": "P010",
+            "axis": "Z",
+            "delta_mm": -0.0013,
+            "pass": true
+          },
+          {
+            "occ": "P011",
+            "axis": "X",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P011",
+            "axis": "Y",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P011",
+            "axis": "Z",
+            "delta_mm": -0.0013,
+            "pass": true
+          },
+          {
+            "occ": "P012",
+            "axis": "X",
+            "delta_mm": -0.0001,
+            "pass": true
+          },
+          {
+            "occ": "P012",
+            "axis": "Y",
+            "delta_mm": -0.0001,
+            "pass": true
+          },
+          {
+            "occ": "P012",
+            "axis": "Z",
+            "delta_mm": -0.0013,
+            "pass": true
+          },
+          {
+            "occ": "P013",
+            "axis": "X",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P013",
+            "axis": "Y",
+            "delta_mm": 0.0004,
+            "pass": true
+          },
+          {
+            "occ": "P013",
+            "axis": "Z",
+            "delta_mm": 0.0004,
+            "pass": true
+          },
+          {
+            "occ": "P014",
+            "axis": "X",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P014",
+            "axis": "Y",
+            "delta_mm": 0.0005,
+            "pass": true
+          },
+          {
+            "occ": "P014",
+            "axis": "Z",
+            "delta_mm": 0.0004,
+            "pass": true
+          },
+          {
+            "occ": "P015",
+            "axis": "X",
+            "delta_mm": -0.0001,
+            "pass": true
+          },
+          {
+            "occ": "P015",
+            "axis": "Y",
+            "delta_mm": -0.0001,
+            "pass": true
+          },
+          {
+            "occ": "P015",
+            "axis": "Z",
+            "delta_mm": 0.0004,
+            "pass": true
+          },
+          {
+            "occ": "P016",
+            "axis": "X",
+            "delta_mm": 0.0012,
+            "pass": true
+          },
+          {
+            "occ": "P016",
+            "axis": "Y",
+            "delta_mm": 0.001,
+            "pass": true
+          },
+          {
+            "occ": "P016",
+            "axis": "Z",
+            "delta_mm": -0.0002,
+            "pass": true
+          },
+          {
+            "occ": "P017",
+            "axis": "X",
+            "delta_mm": 0.0008,
+            "pass": true
+          },
+          {
+            "occ": "P017",
+            "axis": "Y",
+            "delta_mm": 0.0008,
+            "pass": true
+          },
+          {
+            "occ": "P017",
+            "axis": "Z",
+            "delta_mm": -0.0002,
+            "pass": true
+          },
+          {
+            "occ": "P018",
+            "axis": "X",
+            "delta_mm": 0.0012,
+            "pass": true
+          },
+          {
+            "occ": "P018",
+            "axis": "Y",
+            "delta_mm": 0.001,
+            "pass": true
+          },
+          {
+            "occ": "P018",
+            "axis": "Z",
+            "delta_mm": -0.0006,
+            "pass": true
+          },
+          {
+            "occ": "P019",
+            "axis": "X",
+            "delta_mm": 0.0008,
+            "pass": true
+          },
+          {
+            "occ": "P019",
+            "axis": "Y",
+            "delta_mm": 0.0008,
+            "pass": true
+          },
+          {
+            "occ": "P019",
+            "axis": "Z",
+            "delta_mm": -0.0006,
+            "pass": true
+          }
+        ]
+      },
+      "points": 20.0,
+      "max": 20
+    },
+    "mates": {
+      "fraction": 1.0,
+      "native_part": 1.0,
+      "relationship_f1": 1.0,
+      "contacts_ours": 27,
+      "contacts_reference": 27,
+      "contacts_agreeing": 27,
+      "missing_vs_reference": [],
+      "extra_vs_reference": [],
+      "points": 20.0,
+      "max": 20
+    },
+    "full_definition": {
+      "fraction": 1.0,
+      "under": [],
+      "over": [],
+      "fixed": [
+        "P001"
+      ],
+      "points": 15.0,
+      "max": 15
+    },
+    "interference": {
+      "fraction": 1.0,
+      "unintended_count": 0,
+      "pairs": [],
+      "points": 10.0,
+      "max": 10
+    },
+    "drawing_compliance": {
+      "fraction": 1.0,
+      "native_checks": 22,
+      "native_passed": 22,
+      "evaluator_matches": [],
+      "points": 10.0,
+      "max": 10
+    },
+    "exploded": {
+      "fraction": 1.0,
+      "report": {
+        "native": true,
+        "verified": true,
+        "name": "Automatic_Service_Exploded",
+        "steps": 8
+      },
+      "points": 5.0,
+      "max": 5
+    },
+    "exports": {
+      "fraction": 1.0,
+      "rows": [
+        {
+          "type": "step",
+          "required": 1,
+          "verified_present": 1
+        },
+        {
+          "type": "stl_assembled",
+          "required": 1,
+          "verified_present": 1
+        },
+        {
+          "type": "transforms",
+          "required": 1,
+          "verified_present": 1
+        },
+        {
+          "type": "mesh",
+          "required": 19,
+          "verified_present": 19
+        },
+        {
+          "type": "native_assembly",
+          "required": 1,
+          "verified_present": 1
+        },
+        {
+          "type": "pack_and_go",
+          "required": 1,
+          "verified_present": 1
+        },
+        {
+          "type": "stl_exploded",
+          "required": 1,
+          "verified_present": 1
+        }
+      ],
+      "points": 5.0,
+      "max": 5
+    },
+    "recording": {
+      "fraction": 1.0,
+      "applicable": true,
+      "files_ok": [
+        true,
+        true
+      ],
+      "points": 5.0,
+      "max": 5
+    }
+  },
+  "reference": {
+    "dir_files": [
+      "Reference_Assembly.step",
+      "geometry_qa.json"
+    ],
+    "step": [
+      "Reference_Assembly.step"
+    ],
+    "json": {
+      "geometry_qa.json": {
+        "keys": [
+          "instances",
+          "max_intersection_mm3",
+          "native_mates_verified",
+          "pair_checks"
+        ],
+        "loaded": true
+      }
+    }
+  },
+  "pose_source": "plan poses_design (NOT a native read-back)",
+  "total": 100.0,
+  "points": 100.0,
+  "points_applicable": 100.0,
+  "status": "PASS"
+}

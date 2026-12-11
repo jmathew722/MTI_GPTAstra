@@ -1,0 +1,3 @@
+# Mate Discovery
+
+Build candidate graph from compatible planes/cylinders/patterns. Compare diameters and clearance with drawing tolerances; identify seating shoulders, face normals, overlap lengths, hole pitch and handedness. Rank concentric+coincident, parallel, perpendicular, distance and angle relations. Disallow unsupported contact, cross-hole matches and redundant constraints. Infer base from structural role. Require source evidence on each mate candidate. Evaluate graph connectivity, assembly direction and multiple feasible solutions. Do not use any evaluator reference or precomputed transforms.

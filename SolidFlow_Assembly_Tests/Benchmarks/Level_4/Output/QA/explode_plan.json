@@ -1,0 +1,443 @@
+{
+  "clearance_mm": 10.0,
+  "sweep_step_mm": 1.5,
+  "base_stationary": "P001",
+  "preferred_axis_from_mates": {
+    "P004": "Z",
+    "P007": "Z",
+    "P010": "Z",
+    "P013": "Z",
+    "P002": "Z",
+    "P003": "Z",
+    "P005": "Z",
+    "P008": "Z",
+    "P011": "Z",
+    "P014": "Z",
+    "P006": "Z",
+    "P009": "Z",
+    "P012": "Z",
+    "P015": "Z",
+    "P017": "Z",
+    "P019": "Z",
+    "P016": "Z",
+    "P018": "Z"
+  },
+  "rounds": [
+    [
+      {
+        "part": "P006",
+        "axis": "Z",
+        "sign": -1,
+        "free_exit_mm": 6.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P009",
+        "axis": "Z",
+        "sign": -1,
+        "free_exit_mm": 6.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P012",
+        "axis": "Z",
+        "sign": -1,
+        "free_exit_mm": 6.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P015",
+        "axis": "Z",
+        "sign": -1,
+        "free_exit_mm": 6.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P016",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 28.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P018",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 28.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ],
+    [
+      {
+        "part": "P003",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P005",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 64.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P008",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 64.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P011",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 64.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P014",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 64.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P017",
+        "axis": "Y",
+        "sign": -1,
+        "free_exit_mm": 40.06,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P019",
+        "axis": "X",
+        "sign": 1,
+        "free_exit_mm": 30.5,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ],
+    [
+      {
+        "part": "P002",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ],
+    [
+      {
+        "part": "P004",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P007",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P010",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P013",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ]
+  ],
+  "depends_on": {
+    "P004": [],
+    "P007": [],
+    "P010": [],
+    "P013": [],
+    "P002": [
+      "P010",
+      "P013"
+    ],
+    "P003": [
+      "P002"
+    ],
+    "P005": [
+      "P002",
+      "P004"
+    ],
+    "P008": [
+      "P002",
+      "P007"
+    ],
+    "P011": [
+      "P002",
+      "P010"
+    ],
+    "P014": [
+      "P002",
+      "P013"
+    ],
+    "P006": [
+      "P005"
+    ],
+    "P009": [
+      "P008"
+    ],
+    "P012": [
+      "P011"
+    ],
+    "P015": [
+      "P014"
+    ],
+    "P017": [
+      "P002"
+    ],
+    "P019": [
+      "P002"
+    ],
+    "P016": [
+      "P003"
+    ],
+    "P018": [
+      "P003"
+    ]
+  },
+  "steps": [
+    {
+      "round": 0,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": -1,
+      "distance_mm": 16.0,
+      "components": [
+        "P006",
+        "P009",
+        "P012",
+        "P015"
+      ]
+    },
+    {
+      "round": 0,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 45.0,
+      "components": [
+        "P016",
+        "P018"
+      ]
+    },
+    {
+      "round": 1,
+      "axis": "X",
+      "axis_index_design": 0,
+      "sign": 1,
+      "distance_mm": 40.5,
+      "components": [
+        "P019"
+      ]
+    },
+    {
+      "round": 1,
+      "axis": "Y",
+      "axis_index_design": 1,
+      "sign": -1,
+      "distance_mm": 50.1,
+      "components": [
+        "P017"
+      ]
+    },
+    {
+      "round": 1,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 30.0,
+      "components": [
+        "P003"
+      ]
+    },
+    {
+      "round": 1,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 74.0,
+      "components": [
+        "P005",
+        "P008",
+        "P011",
+        "P014"
+      ]
+    },
+    {
+      "round": 2,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 20.0,
+      "components": [
+        "P002"
+      ]
+    },
+    {
+      "round": 3,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 10.0,
+      "components": [
+        "P004",
+        "P007",
+        "P010",
+        "P013"
+      ]
+    }
+  ],
+  "final_offsets_design_mm": {
+    "P001": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "P004": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "P007": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "P010": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "P013": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "P002": [
+      0.0,
+      0.0,
+      20.0
+    ],
+    "P003": [
+      0.0,
+      0.0,
+      30.0
+    ],
+    "P005": [
+      0.0,
+      0.0,
+      74.0
+    ],
+    "P008": [
+      0.0,
+      0.0,
+      74.0
+    ],
+    "P011": [
+      0.0,
+      0.0,
+      74.0
+    ],
+    "P014": [
+      0.0,
+      0.0,
+      74.0
+    ],
+    "P006": [
+      0.0,
+      0.0,
+      -16.0
+    ],
+    "P009": [
+      0.0,
+      0.0,
+      -16.0
+    ],
+    "P012": [
+      0.0,
+      0.0,
+      -16.0
+    ],
+    "P015": [
+      0.0,
+      0.0,
+      -16.0
+    ],
+    "P017": [
+      0.0,
+      -50.1,
+      0.0
+    ],
+    "P019": [
+      40.5,
+      0.0,
+      0.0
+    ],
+    "P016": [
+      0.0,
+      0.0,
+      45.0
+    ],
+    "P018": [
+      0.0,
+      0.0,
+      45.0
+    ]
+  },
+  "components_exploded": [
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010",
+    "P011",
+    "P012",
+    "P013",
+    "P014",
+    "P015",
+    "P016",
+    "P017",
+    "P018",
+    "P019"
+  ],
+  "all_components_covered": true,
+  "swept_path_collisions": [],
+  "endpoint_intersections": [],
+  "design_to_world": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ]
+}

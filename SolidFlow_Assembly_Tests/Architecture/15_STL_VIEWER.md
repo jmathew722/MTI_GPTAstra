@@ -1,0 +1,3 @@
+# Stl Viewer
+
+Export per-occurrence mesh in local coordinates plus assembled/exploded 4×4 transforms; validate matrix convention, handedness, units, IDs and bounding box. Viewer uses existing Three.js stack, component selection, orbit/pan/zoom, fit, reset isometric, shaded/edges, assembled/exploded switch, animation interpolation (label illustrative if not native path). Use per-component meshes for highlighting; combined STL is separate download and may contain disconnected solids. Export in mm and manifest units because STL has no units. Do not infer assembly correctness from STL alone. Dispose GPU resources and support job changes.

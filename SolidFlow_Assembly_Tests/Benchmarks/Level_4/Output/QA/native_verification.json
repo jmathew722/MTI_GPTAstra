@@ -1,0 +1,829 @@
+{
+  "ok": true,
+  "gates": {
+    "parts_imported": true,
+    "mates_applied_and_verified": true,
+    "pose_matches_plan": true,
+    "full_definition_after_build": true,
+    "full_definition_after_reopen": true,
+    "only_base_fixed": true,
+    "no_interference": true,
+    "saved": true,
+    "pack_and_go": true,
+    "recording": null
+  },
+  "blockers": [],
+  "solidworks_revision": "33.5.0",
+  "assembly": "Assembly/Parts_to_Assembly.SLDASM",
+  "mates_planned": 36,
+  "mates_verified": 36,
+  "after_build": {
+    "label": "after_build",
+    "mate_count": 36,
+    "expected_mates": 36,
+    "mates_with_error_or_suppressed": [],
+    "component_count": 19,
+    "expected_components": 19,
+    "fixed_components": [
+      "P001-1"
+    ],
+    "not_fully_constrained": [],
+    "pose_error_vs_plan": {
+      "max_position_mm": 0.0016573216926208322,
+      "max_rotation_deg": 0.004604376816289915,
+      "per_occurrence": {
+        "P001": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "P002": {
+          "position_mm": 0.0013028982170604352,
+          "rotation_deg": 0.001013565610639053
+        },
+        "P003": {
+          "position_mm": 0.0016437736077837657,
+          "rotation_deg": 0.0006685107621247821
+        },
+        "P004": {
+          "position_mm": 0.0008010909993487394,
+          "rotation_deg": 0.001779347032346404
+        },
+        "P005": {
+          "position_mm": 0.0008435268468644835,
+          "rotation_deg": 0.004604376816289915
+        },
+        "P006": {
+          "position_mm": 0.0004895195389068991,
+          "rotation_deg": 0.001331801508081214
+        },
+        "P007": {
+          "position_mm": 0.0014909929108310846,
+          "rotation_deg": 0.0027636633150241036
+        },
+        "P008": {
+          "position_mm": 0.0015142091374494339,
+          "rotation_deg": 0.0015860205368983357
+        },
+        "P009": {
+          "position_mm": 0.0013494370497280817,
+          "rotation_deg": 0.002658014703759842
+        },
+        "P010": {
+          "position_mm": 0.0014909992269031033,
+          "rotation_deg": 0.0020576911990822806
+        },
+        "P011": {
+          "position_mm": 0.0015142592492242458,
+          "rotation_deg": 0.0019093738546364712
+        },
+        "P012": {
+          "position_mm": 0.0013494364786667417,
+          "rotation_deg": 0.0008813921806374821
+        },
+        "P013": {
+          "position_mm": 0.0008010873235460141,
+          "rotation_deg": 0.000632488978229101
+        },
+        "P014": {
+          "position_mm": 0.0008435292296746674,
+          "rotation_deg": 0.0012439484956032391
+        },
+        "P015": {
+          "position_mm": 0.0004895193096842161,
+          "rotation_deg": 0.0015382726734973831
+        },
+        "P016": {
+          "position_mm": 0.0015598680983263504,
+          "rotation_deg": 0.000587200165778477
+        },
+        "P017": {
+          "position_mm": 0.0011472705664933287,
+          "rotation_deg": 0.004236475763830777
+        },
+        "P018": {
+          "position_mm": 0.0016573216926208322,
+          "rotation_deg": 0.0013420257175670658
+        },
+        "P019": {
+          "position_mm": 0.0012766131271548886,
+          "rotation_deg": 0.002344883063552305
+        }
+      }
+    },
+    "pass": true
+  },
+  "after_reopen": {
+    "label": "after_reopen",
+    "mate_count": 36,
+    "expected_mates": 36,
+    "mates_with_error_or_suppressed": [],
+    "component_count": 19,
+    "expected_components": 19,
+    "fixed_components": [
+      "P001-1"
+    ],
+    "not_fully_constrained": [],
+    "pose_error_vs_plan": {
+      "max_position_mm": 0.0016573216926208322,
+      "max_rotation_deg": 0.004604376816289915,
+      "per_occurrence": {
+        "P001": {
+          "position_mm": 0.0,
+          "rotation_deg": 0.0
+        },
+        "P002": {
+          "position_mm": 0.0013028982170604352,
+          "rotation_deg": 0.001013565610639053
+        },
+        "P003": {
+          "position_mm": 0.0016437736077837657,
+          "rotation_deg": 0.0006685107621247821
+        },
+        "P004": {
+          "position_mm": 0.0008010909993487394,
+          "rotation_deg": 0.001779347032346404
+        },
+        "P005": {
+          "position_mm": 0.0008435268468644835,
+          "rotation_deg": 0.004604376816289915
+        },
+        "P006": {
+          "position_mm": 0.0004895195389068991,
+          "rotation_deg": 0.001331801508081214
+        },
+        "P007": {
+          "position_mm": 0.0014909929108310846,
+          "rotation_deg": 0.0027636633150241036
+        },
+        "P008": {
+          "position_mm": 0.0015142091374494339,
+          "rotation_deg": 0.0015860205368983357
+        },
+        "P009": {
+          "position_mm": 0.0013494370497280817,
+          "rotation_deg": 0.002658014703759842
+        },
+        "P010": {
+          "position_mm": 0.0014909992269031033,
+          "rotation_deg": 0.0020576911990822806
+        },
+        "P011": {
+          "position_mm": 0.0015142592492242458,
+          "rotation_deg": 0.0019093738546364712
+        },
+        "P012": {
+          "position_mm": 0.0013494364786667417,
+          "rotation_deg": 0.0008813921806374821
+        },
+        "P013": {
+          "position_mm": 0.0008010873235460141,
+          "rotation_deg": 0.000632488978229101
+        },
+        "P014": {
+          "position_mm": 0.0008435292296746674,
+          "rotation_deg": 0.0012439484956032391
+        },
+        "P015": {
+          "position_mm": 0.0004895193096842161,
+          "rotation_deg": 0.0015382726734973831
+        },
+        "P016": {
+          "position_mm": 0.0015598680983263504,
+          "rotation_deg": 0.000587200165778477
+        },
+        "P017": {
+          "position_mm": 0.0011472705664933287,
+          "rotation_deg": 0.004236475763830777
+        },
+        "P018": {
+          "position_mm": 0.0016573216926208322,
+          "rotation_deg": 0.0013420257175670658
+        },
+        "P019": {
+          "position_mm": 0.0012766131271548886,
+          "rotation_deg": 0.002344883063552305
+        }
+      }
+    },
+    "pass": true
+  },
+  "pack_and_go": {
+    "method": "flat copy + ISldWorks.ReplaceReferencedDocument (Pack and Go API unavailable)",
+    "pass": true,
+    "api_error": "com_error: (-2147352561, 'Parameter not optional.', None, None)",
+    "reference_replacement": {
+      "P001": true,
+      "P002": true,
+      "P003": true,
+      "P004": true,
+      "P005": true,
+      "P006": true,
+      "P007": true,
+      "P008": true,
+      "P009": true,
+      "P010": true,
+      "P011": true,
+      "P012": true,
+      "P013": true,
+      "P014": true,
+      "P015": true,
+      "P016": true,
+      "P017": true,
+      "P018": true,
+      "P019": true
+    },
+    "folder": "PackAndGo",
+    "zip": "PackAndGo.zip",
+    "files": [
+      "P001.SLDPRT",
+      "P002.SLDPRT",
+      "P003.SLDPRT",
+      "P004.SLDPRT",
+      "P005.SLDPRT",
+      "P006.SLDPRT",
+      "P007.SLDPRT",
+      "P008.SLDPRT",
+      "P009.SLDPRT",
+      "P010.SLDPRT",
+      "P011.SLDPRT",
+      "P012.SLDPRT",
+      "P013.SLDPRT",
+      "P014.SLDPRT",
+      "P015.SLDPRT",
+      "P016.SLDPRT",
+      "P017.SLDPRT",
+      "P018.SLDPRT",
+      "P019.SLDPRT",
+      "Parts_to_Assembly.SLDASM"
+    ],
+    "zip_sha256": "f2aa7c6ccdc6801fab4e4b969f30369a2cd84a8538d118996b68d89c793369b0",
+    "assembly_copy": true,
+    "parts_copied": 19,
+    "expected_parts": 19,
+    "component_paths_in_copy": 19,
+    "components": 19,
+    "definition_check": {
+      "pass": true,
+      "mate_count": 36,
+      "not_fully_constrained": [],
+      "fixed_components": [
+        "P001-1"
+      ]
+    }
+  },
+  "parts_import": {
+    "P001": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P001.step",
+      "sldprt": "Native_Parts/P001.SLDPRT",
+      "expected_volume_mm3": 94631.52224008834,
+      "bodies": 1,
+      "volume_mm3": 94631.5222400858,
+      "volume_rel_error": 2.675676338917856e-14,
+      "sha256": "d6f25052d129fe362c27af344eeca6712ae861c2a72ad358ee5a071ab7eb0e60",
+      "face_match": {
+        "matched": 10,
+        "faces": 10,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 9.642703710870144e-12
+      },
+      "ok": true
+    },
+    "P002": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P002.step",
+      "sldprt": "Native_Parts/P002.SLDPRT",
+      "expected_volume_mm3": 59957.82668809546,
+      "bodies": 1,
+      "volume_mm3": 59957.826688097724,
+      "volume_rel_error": 3.774024081597216e-14,
+      "sha256": "32dfd2190d52521444ff5f3987c0bd15b4c67285bbdf9e1fec9d871b104e6f9f",
+      "face_match": {
+        "matched": 12,
+        "faces": 12,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 2.172304797949304e-11
+      },
+      "ok": true
+    },
+    "P003": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P003.step",
+      "sldprt": "Native_Parts/P003.SLDPRT",
+      "expected_volume_mm3": 11138.065568062082,
+      "bodies": 1,
+      "volume_mm3": 11138.065568062062,
+      "volume_rel_error": 1.796441520004966e-15,
+      "sha256": "ed4d7490a8de34698b2394f4bc36704e529444a2b1ec6cd1bb091814abc50be4",
+      "face_match": {
+        "matched": 8,
+        "faces": 8,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 9.074869067120406e-12
+      },
+      "ok": true
+    },
+    "P004": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P004.step",
+      "sldprt": "Native_Parts/P004.SLDPRT",
+      "expected_volume_mm3": 6673.99943328602,
+      "bodies": 1,
+      "volume_mm3": 6673.999433285873,
+      "volume_rel_error": 2.194016473168108e-14,
+      "sha256": "e302eb73405f30482a63bbcdc50de5e3465fea4dee740c1d69ecf1345e9a673f",
+      "face_match": {
+        "matched": 4,
+        "faces": 4,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 3.9968028886505635e-15
+      },
+      "ok": true
+    },
+    "P005": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P005.step",
+      "sldprt": "Native_Parts/P005.SLDPRT",
+      "expected_volume_mm3": 2189.690079551968,
+      "bodies": 1,
+      "volume_mm3": 2189.6900795519973,
+      "volume_rel_error": 1.3291301234140234e-14,
+      "sha256": "f2e1334f9581a83a65f58cbb3df3204c792c84f8dbf1c9af0b7aa0488960dcbf",
+      "face_match": {
+        "matched": 5,
+        "faces": 5,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 7.119291619286993e-15
+      },
+      "ok": true
+    },
+    "P006": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P006.step",
+      "sldprt": "Native_Parts/P006.SLDPRT",
+      "expected_volume_mm3": 246.83569866712756,
+      "bodies": 1,
+      "volume_mm3": 246.83569866710766,
+      "volume_rel_error": 8.060096942506135e-14,
+      "sha256": "3f6040d34c9c88feb91b08c3305c786b23a7a00cccda7fc7b03c115be28daf2c",
+      "face_match": {
+        "matched": 9,
+        "faces": 9,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 1.6852507371847143e-12
+      },
+      "ok": true
+    },
+    "P007": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P007.step",
+      "sldprt": "Native_Parts/P007.SLDPRT",
+      "expected_volume_mm3": 6673.999433285985,
+      "bodies": 1,
+      "volume_mm3": 6673.99943328584,
+      "volume_rel_error": 2.1803890416577583e-14,
+      "sha256": "133df14172beb90a8de0d7357cdce36f79735115e7319fe911c0be685f4df530",
+      "face_match": {
+        "matched": 4,
+        "faces": 4,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 3.794299872214038e-15
+      },
+      "ok": true
+    },
+    "P008": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P008.step",
+      "sldprt": "Native_Parts/P008.SLDPRT",
+      "expected_volume_mm3": 2189.6900795518877,
+      "bodies": 1,
+      "volume_mm3": 2189.6900795519177,
+      "volume_rel_error": 1.3706654397707621e-14,
+      "sha256": "c48c8a87060ffd89a95736e265042085153b1600daf56e3fab02b47a372f8277",
+      "face_match": {
+        "matched": 5,
+        "faces": 5,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 4.351167857633658e-15
+      },
+      "ok": true
+    },
+    "P009": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P009.step",
+      "sldprt": "Native_Parts/P009.SLDPRT",
+      "expected_volume_mm3": 246.83569866712674,
+      "bodies": 1,
+      "volume_mm3": 246.83569866712014,
+      "volume_rel_error": 2.6713464152306137e-14,
+      "sha256": "efab6b9943a2e341bc356cafef991b9060ed5592067fb88e803ef094a6b09281",
+      "face_match": {
+        "matched": 9,
+        "faces": 9,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 1.6772687133493098e-12
+      },
+      "ok": true
+    },
+    "P010": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P010.step",
+      "sldprt": "Native_Parts/P010.SLDPRT",
+      "expected_volume_mm3": 6673.999433285043,
+      "bodies": 1,
+      "volume_mm3": 6673.999433284896,
+      "volume_rel_error": 2.194016473168429e-14,
+      "sha256": "d6caa1626d6d0609bed933bee975a586577390018fe66785e1f1a13f27171d28",
+      "face_match": {
+        "matched": 4,
+        "faces": 4,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 1.9860273225978185e-15
+      },
+      "ok": true
+    },
+    "P011": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P011.step",
+      "sldprt": "Native_Parts/P011.SLDPRT",
+      "expected_volume_mm3": 2189.6900795519136,
+      "bodies": 1,
+      "volume_mm3": 2189.690079551943,
+      "volume_rel_error": 1.3498977815924013e-14,
+      "sha256": "4f3aceab424efda90737a433b5dc568a0ba4b0213571567770c195a3fa61e89c",
+      "face_match": {
+        "matched": 5,
+        "faces": 5,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 5.329070518200751e-15
+      },
+      "ok": true
+    },
+    "P012": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P012.step",
+      "sldprt": "Native_Parts/P012.SLDPRT",
+      "expected_volume_mm3": 246.835698667017,
+      "bodies": 1,
+      "volume_mm3": 246.83569866706165,
+      "volume_rel_error": 1.8089160423832585e-13,
+      "sha256": "0676f41624fd34e3f9f71deadb3d5e93c9524618a132015976f4d7c93f810a1c",
+      "face_match": {
+        "matched": 9,
+        "faces": 9,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 1.3949416798184366e-12
+      },
+      "ok": true
+    },
+    "P013": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P013.step",
+      "sldprt": "Native_Parts/P013.SLDPRT",
+      "expected_volume_mm3": 6673.999433285551,
+      "bodies": 1,
+      "volume_mm3": 6673.999433285404,
+      "volume_rel_error": 2.207643904678624e-14,
+      "sha256": "2c3313d8283faf7ff4807ea77610859636455b5178eb20e0abeed510aca66ce6",
+      "face_match": {
+        "matched": 4,
+        "faces": 4,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 1.7763568394002505e-15
+      },
+      "ok": true
+    },
+    "P014": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P014.step",
+      "sldprt": "Native_Parts/P014.SLDPRT",
+      "expected_volume_mm3": 2189.690079551894,
+      "bodies": 1,
+      "volume_mm3": 2189.690079551923,
+      "volume_rel_error": 1.3291301234140684e-14,
+      "sha256": "78b803c7d65efc666c534c7ca1d6463e66bef5db0de9fabc2a710ada22b958f7",
+      "face_match": {
+        "matched": 5,
+        "faces": 5,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 3.66205343881779e-15
+      },
+      "ok": true
+    },
+    "P015": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P015.step",
+      "sldprt": "Native_Parts/P015.SLDPRT",
+      "expected_volume_mm3": 246.83569866711468,
+      "bodies": 1,
+      "volume_mm3": 246.83569866709854,
+      "volume_rel_error": 6.540192947633891e-14,
+      "sha256": "861ffc52d5c718cc40a75fa9f13ee5240af9c2a36be9b3fa6e3f926817321492",
+      "face_match": {
+        "matched": 9,
+        "faces": 9,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 1.5539291285972206e-12
+      },
+      "ok": true
+    },
+    "P016": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P016.step",
+      "sldprt": "Native_Parts/P016.SLDPRT",
+      "expected_volume_mm3": 1171.814059788824,
+      "bodies": 1,
+      "volume_mm3": 1171.814059788834,
+      "volume_rel_error": 8.537567573907708e-15,
+      "sha256": "ee0b23745ddbb5096dd913eab5d746f9665ba1eead73adcb2bd90114a097b833",
+      "face_match": {
+        "matched": 5,
+        "faces": 5,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 1.831026719408895e-15
+      },
+      "ok": true
+    },
+    "P017": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P017.step",
+      "sldprt": "Native_Parts/P017.SLDPRT",
+      "expected_volume_mm3": 246.83569866708865,
+      "bodies": 1,
+      "volume_mm3": 246.83569866712554,
+      "volume_rel_error": 1.4945722616249447e-13,
+      "sha256": "e38c85df9698148556e6fece75ab24cb943a1ad1aee06b5666e7ce36f46d8d11",
+      "face_match": {
+        "matched": 9,
+        "faces": 9,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 1.3141594155011274e-12
+      },
+      "ok": true
+    },
+    "P018": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P018.step",
+      "sldprt": "Native_Parts/P018.SLDPRT",
+      "expected_volume_mm3": 1171.8140597887414,
+      "bodies": 1,
+      "volume_mm3": 1171.8140597887516,
+      "volume_rel_error": 8.731603200588043e-15,
+      "sha256": "387f98930a42c0addd77f0b36eee5486e6abf69da0668d7f8c01de32690743f2",
+      "face_match": {
+        "matched": 5,
+        "faces": 5,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 1.9860273225978185e-15
+      },
+      "ok": true
+    },
+    "P019": {
+      "step": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Input_Parts\\P019.step",
+      "sldprt": "Native_Parts/P019.SLDPRT",
+      "expected_volume_mm3": 246.83569866708385,
+      "bodies": 1,
+      "volume_mm3": 246.835698667086,
+      "volume_rel_error": 8.750962394722496e-15,
+      "sha256": "01ba72febb1c3734c8ece485adf5794405793b6c0393503cf4a5019a77bb5ad8",
+      "face_match": {
+        "matched": 9,
+        "faces": 9,
+        "unmatched": [],
+        "ambiguous": [],
+        "max_centre_mm": 8.747886766004716e-13
+      },
+      "ok": true
+    }
+  },
+  "recording": null,
+  "tolerances": {
+    "mm": 0.01,
+    "deg": 0.01
+  },
+  "interference": {
+    "interference_after_build": {
+      "label": "after_build",
+      "count_reported": 0,
+      "interferences": [],
+      "treat_coincidence_as_interference": false
+    },
+    "interference_after_reopen": {
+      "label": "after_reopen",
+      "count_reported": 0,
+      "interferences": [],
+      "treat_coincidence_as_interference": false
+    }
+  },
+  "seconds": 390.8,
+  "full_definition": {
+    "pass": true,
+    "fixed_components": [
+      "P001-1"
+    ],
+    "not_fully_constrained": [],
+    "overdefined": []
+  },
+  "mates_built": 36,
+  "mate_errors": [],
+  "dimension_checks": [
+    {
+      "id": "E001",
+      "text": "Base plate bottom Z = 0",
+      "expected": 0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E002",
+      "text": "Base plate top Z = 10",
+      "expected": 10,
+      "measured": 10.0,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E003",
+      "text": "Bridge plate bottom Z = 50",
+      "expected": 50,
+      "measured": 49.9988,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E004",
+      "text": "Bridge plate top Z = 58",
+      "expected": 58,
+      "measured": 58.0012,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E014",
+      "text": "Base plate center X = 0",
+      "expected": 0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E015",
+      "text": "Base plate center Y = 0",
+      "expected": 0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E016",
+      "text": "Bridge plate center X = 0",
+      "expected": 0,
+      "measured": 0.001,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E017",
+      "text": "Bridge plate center Y = 0",
+      "expected": 0,
+      "measured": 0.0009,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E019",
+      "text": "Sensor mounting block center X = 20",
+      "expected": 20,
+      "measured": 20.0012,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E020",
+      "text": "Sensor mounting block center Y = 0",
+      "expected": 0,
+      "measured": 0.0011,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E021",
+      "text": "Sensor mounting block bottom Z = 58",
+      "expected": 58,
+      "measured": 57.9994,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E023",
+      "text": "Sensor mounting block top Z = 72",
+      "expected": 72,
+      "measured": 71.9998,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E043",
+      "text": "Base plate bottom Z = 0.0",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E044",
+      "text": "Base plate top Z = 10.0",
+      "expected": 10.0,
+      "measured": 10.0,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E045",
+      "text": "Bridge plate bottom Z = 50.0",
+      "expected": 50.0,
+      "measured": 49.9988,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E046",
+      "text": "Bridge plate top Z = 58.0",
+      "expected": 58.0,
+      "measured": 58.0012,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E048",
+      "text": "Sensor mounting block center X = 20.0",
+      "expected": 20.0,
+      "measured": 20.0012,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E049",
+      "text": "Sensor mounting block center Y = 0.0",
+      "expected": 0.0,
+      "measured": 0.0011,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E050",
+      "text": "Sensor mounting block bottom Z = 58.0",
+      "expected": 58.0,
+      "measured": 57.9994,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E051",
+      "text": "Sensor mounting block top Z = 72.0",
+      "expected": 72.0,
+      "measured": 71.9998,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E005",
+      "text": "Base plate to Bridge plate: minimum distance = 40",
+      "expected": 40.0,
+      "measured": 39.9988,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E024",
+      "text": "Block bolt 1 to Block bolt 2: centre distance along X = 20",
+      "expected": 20.0,
+      "measured": 20.0003,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    }
+  ]
+}

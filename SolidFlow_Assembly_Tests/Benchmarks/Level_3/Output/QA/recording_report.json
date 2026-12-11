@@ -1,0 +1,44 @@
+{
+  "requested": true,
+  "status": "ready",
+  "code": "",
+  "reason": "",
+  "probe": {
+    "ok": true,
+    "frames": 8508,
+    "fps": 30.0,
+    "width": 1920,
+    "height": 1032,
+    "duration_s": 283.6,
+    "expected_s": 283.55,
+    "samples_read": 9,
+    "black_fraction": 0.0,
+    "distinct_samples": 9,
+    "dropped_frames": 0,
+    "reason": ""
+  },
+  "started": {
+    "started": true,
+    "status": "recording",
+    "code": "",
+    "reason": "",
+    "outputActive": true
+  },
+  "mkv": "Recordings/assembly.mkv",
+  "mp4": "Recordings/assembly.mp4",
+  "ffprobe": {
+    "ok": true,
+    "frames": 8508,
+    "fps": 30.0,
+    "width": 1920,
+    "height": 1032,
+    "duration_s": 283.6,
+    "expected_s": 0.0,
+    "samples_read": 9,
+    "black_fraction": 0.0,
+    "distinct_samples": 9,
+    "dropped_frames": 0,
+    "reason": ""
+  },
+  "verified": true
+}

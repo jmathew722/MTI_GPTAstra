@@ -1,0 +1,161 @@
+{
+  "view": "Automatic_Service_Exploded",
+  "steps": [
+    {
+      "index": 0,
+      "round": 0,
+      "design_axis": "Z",
+      "design_sign": -1,
+      "world_axis_index": 1,
+      "reverse": true,
+      "distance_mm": 30.0,
+      "components": [
+        "P006",
+        "P008",
+        "P010",
+        "P012"
+      ],
+      "auto_space_flag": true,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 3.552713678800501e-15,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Chain1",
+      "step_components": 4
+    },
+    {
+      "index": 1,
+      "round": 0,
+      "design_axis": "Z",
+      "design_sign": -1,
+      "world_axis_index": 1,
+      "reverse": true,
+      "distance_mm": 40.0,
+      "components": [
+        "P003"
+      ],
+      "auto_space_flag": false,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 3.552713678800501e-15,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Explode Step1",
+      "step_components": 1
+    },
+    {
+      "index": 2,
+      "round": 0,
+      "design_axis": "Z",
+      "design_sign": 1,
+      "world_axis_index": 1,
+      "reverse": false,
+      "distance_mm": 50.0,
+      "components": [
+        "P004"
+      ],
+      "auto_space_flag": false,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 1.4210854715202004e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Explode Step2",
+      "step_components": 1
+    },
+    {
+      "index": 3,
+      "round": 1,
+      "design_axis": "Z",
+      "design_sign": 1,
+      "world_axis_index": 1,
+      "reverse": false,
+      "distance_mm": 57.0,
+      "components": [
+        "P005",
+        "P007",
+        "P009",
+        "P011"
+      ],
+      "auto_space_flag": false,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 1.4210854715202004e-14,
+      "auto_space_rejected": {
+        "error_mm": 377.90999999999997,
+        "removed_step": "Chain2"
+      },
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Explode Step3",
+      "step_components": 4
+    },
+    {
+      "index": 4,
+      "round": 2,
+      "design_axis": "Z",
+      "design_sign": 1,
+      "world_axis_index": 1,
+      "reverse": false,
+      "distance_mm": 10.0,
+      "components": [
+        "P002"
+      ],
+      "auto_space_flag": false,
+      "api_error": 0,
+      "created": true,
+      "max_position_error_mm": 1.4210854715202004e-14,
+      "rotation_changed": false,
+      "readback_ok": true,
+      "step_name": "Explode Step4",
+      "step_components": 1
+    }
+  ],
+  "create_ok": true,
+  "default_steps_removed": [
+    "Chain1"
+  ],
+  "step_count": 5,
+  "tree_row_visible": true,
+  "rename_attempts": [
+    {
+      "edit_boxes_before": 56,
+      "edit_boxes_after": 57
+    }
+  ],
+  "names_after_rename": [
+    "Automatic_Service_Exploded"
+  ],
+  "renamed_ok": true,
+  "view_name_in_file": "Automatic_Service_Exploded",
+  "explode_sketch_opened": true,
+  "explode_lines": 11,
+  "screens": {
+    "exploded_isometric": "Screenshots/exploded_isometric.png",
+    "exploded_tree": "Screenshots/exploded_tree.png"
+  },
+  "animation": {
+    "Animate collapse": {
+      "exploded_before": true,
+      "exploded_after": false,
+      "seconds_observed": 12.5,
+      "max_component_travel_mm": 57.00000000000001,
+      "viewport_changed_fraction": 0.11687226694494136,
+      "state_changed": true
+    },
+    "Animate explode": {
+      "exploded_before": false,
+      "exploded_after": false,
+      "seconds_observed": 12.5,
+      "max_component_travel_mm": 0.0,
+      "viewport_changed_fraction": 0.11545811800172265,
+      "state_changed": true
+    }
+  },
+  "collapse_check": {
+    "max_position_diff_mm": 0.0,
+    "max_rotation_diff_deg": 1.7075472925031877e-06,
+    "exploded_flag": false
+  }
+}

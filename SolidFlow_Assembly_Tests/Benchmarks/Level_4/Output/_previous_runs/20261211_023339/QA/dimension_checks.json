@@ -1,0 +1,166 @@
+{
+  "checks": [
+    {
+      "id": "E001",
+      "text": "Base plate bottom Z = 0",
+      "expected": 0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E002",
+      "text": "Base plate top Z = 10",
+      "expected": 10,
+      "measured": 10.0,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E003",
+      "text": "Bridge plate bottom Z = 50",
+      "expected": 50,
+      "measured": 49.9988,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E004",
+      "text": "Bridge plate top Z = 58",
+      "expected": 58,
+      "measured": 58.0012,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E008",
+      "text": "Sensor mounting block center X = 20",
+      "expected": 20,
+      "measured": 20.0012,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E009",
+      "text": "Sensor mounting block center Y = 0",
+      "expected": 0,
+      "measured": 0.0011,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E010",
+      "text": "Sensor mounting block bottom Z = 58",
+      "expected": 58,
+      "measured": 57.9994,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E011",
+      "text": "Sensor mounting block top Z = 72",
+      "expected": 72,
+      "measured": 71.9998,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E031",
+      "text": "Base plate bottom Z = 0.0",
+      "expected": 0.0,
+      "measured": 0.0,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E032",
+      "text": "Base plate top Z = 10.0",
+      "expected": 10.0,
+      "measured": 10.0,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E033",
+      "text": "Bridge plate bottom Z = 50.0",
+      "expected": 50.0,
+      "measured": 49.9988,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E034",
+      "text": "Bridge plate top Z = 58.0",
+      "expected": 58.0,
+      "measured": 58.0012,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E036",
+      "text": "Sensor mounting block center X = 20.0",
+      "expected": 20.0,
+      "measured": 20.0012,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E037",
+      "text": "Sensor mounting block center Y = 0.0",
+      "expected": 0.0,
+      "measured": 0.0011,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E038",
+      "text": "Sensor mounting block bottom Z = 58.0",
+      "expected": 58.0,
+      "measured": 57.9994,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E039",
+      "text": "Sensor mounting block top Z = 72.0",
+      "expected": 72.0,
+      "measured": 71.9998,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E005",
+      "text": "Base plate to Bridge plate: minimum distance = 40",
+      "expected": 40.0,
+      "measured": 39.9988,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    },
+    {
+      "id": "E012",
+      "text": "Block bolt 1 to Block bolt 2: centre distance along X = 20",
+      "expected": 20.0,
+      "measured": 20.0003,
+      "unit": "mm",
+      "tolerance": 0.1,
+      "pass": true
+    }
+  ]
+}

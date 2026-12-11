@@ -1,0 +1,567 @@
+{
+  "job_id": "Output",
+  "level": 3,
+  "state": "VERIFIED",
+  "instances": [
+    {
+      "id": "P001",
+      "part_id": "P001",
+      "name": "Lower flanged hub",
+      "fixed": true
+    },
+    {
+      "id": "P002",
+      "part_id": "P002",
+      "name": "Upper flanged hub",
+      "fixed": false
+    },
+    {
+      "id": "P003",
+      "part_id": "P003",
+      "name": "Lower shaft",
+      "fixed": false
+    },
+    {
+      "id": "P004",
+      "part_id": "P004",
+      "name": "Upper shaft",
+      "fixed": false
+    },
+    {
+      "id": "P005",
+      "part_id": "P005",
+      "name": "Bolt 1",
+      "fixed": false
+    },
+    {
+      "id": "P006",
+      "part_id": "P006",
+      "name": "Nut 1",
+      "fixed": false
+    },
+    {
+      "id": "P007",
+      "part_id": "P007",
+      "name": "Bolt 2",
+      "fixed": false
+    },
+    {
+      "id": "P008",
+      "part_id": "P008",
+      "name": "Nut 2",
+      "fixed": false
+    },
+    {
+      "id": "P009",
+      "part_id": "P009",
+      "name": "Bolt 3",
+      "fixed": false
+    },
+    {
+      "id": "P010",
+      "part_id": "P010",
+      "name": "Nut 3",
+      "fixed": false
+    },
+    {
+      "id": "P011",
+      "part_id": "P011",
+      "name": "Bolt 4",
+      "fixed": false
+    },
+    {
+      "id": "P012",
+      "part_id": "P012",
+      "name": "Nut 4",
+      "fixed": false
+    }
+  ],
+  "full_definition": {
+    "pass": true,
+    "fixed_components": [
+      "P001-1"
+    ],
+    "not_fully_constrained": [],
+    "overdefined": []
+  },
+  "mate_errors": [],
+  "interference_count": 0,
+  "dimension_checks": [],
+  "corrections": [],
+  "assumptions": [],
+  "warnings": [],
+  "gates": {
+    "completeness": true,
+    "full_definition": true,
+    "interference": true,
+    "exploded_view": true,
+    "exports": true,
+    "recording": true
+  },
+  "recording": {
+    "status": "ready",
+    "code": "",
+    "reason": "",
+    "probe": {
+      "ok": true,
+      "frames": 8508,
+      "fps": 30.0,
+      "width": 1920,
+      "height": 1032,
+      "duration_s": 283.6,
+      "expected_s": 283.55,
+      "samples_read": 9,
+      "black_fraction": 0.0,
+      "distinct_samples": 9,
+      "dropped_frames": 0,
+      "reason": ""
+    },
+    "started": {
+      "started": true,
+      "status": "recording",
+      "code": "",
+      "reason": "",
+      "outputActive": true
+    },
+    "mkv": "Recordings/assembly.mkv",
+    "mp4": "Recordings/assembly.mp4",
+    "ffprobe": {
+      "ok": true,
+      "frames": 8508,
+      "fps": 30.0,
+      "width": 1920,
+      "height": 1032,
+      "duration_s": 283.6,
+      "expected_s": 0.0,
+      "samples_read": 9,
+      "black_fraction": 0.0,
+      "distinct_samples": 9,
+      "dropped_frames": 0,
+      "reason": ""
+    },
+    "verified": true
+  },
+  "exploded_view": {
+    "view": "Automatic_Service_Exploded",
+    "blockers": [],
+    "baseline": {
+      "pass": true,
+      "mate_count": 22,
+      "not_fully_constrained": [],
+      "fixed_components": [
+        "P001-1"
+      ]
+    },
+    "reopen": {
+      "exploded_view_names": [
+        "Automatic_Service_Exploded"
+      ],
+      "persists": true,
+      "steps_after_reopen": 5,
+      "explodes_after_reopen": true,
+      "collapses_again": true,
+      "max_exploded_position_error_vs_plan_mm": 0.0017748566512220448,
+      "collapsed_definition": {
+        "pass": true,
+        "mate_count": 22,
+        "not_fully_constrained": [],
+        "fixed_components": [
+          "P001-1"
+        ]
+      }
+    },
+    "ok": true,
+    "gates": {
+      "plan_covers_every_component": true,
+      "plan_no_swept_path_collision": true,
+      "plan_no_endpoint_intersection": true,
+      "every_step_readback": true,
+      "view_renamed": true,
+      "explode_lines": true,
+      "animation_native": true,
+      "collapsed_transforms_restored": true,
+      "persists_after_reopen": true,
+      "exploded_matches_plan_after_reopen": true,
+      "collapsed_fully_defined_after_reopen": true,
+      "screenshots": true
+    },
+    "seconds": 129.7,
+    "steps": 5,
+    "animation": {
+      "Animate collapse": {
+        "exploded_before": true,
+        "exploded_after": false,
+        "seconds_observed": 12.5,
+        "max_component_travel_mm": 57.00000000000001,
+        "viewport_changed_fraction": 0.11685880871927383,
+        "state_changed": true
+      },
+      "Animate explode": {
+        "exploded_before": false,
+        "exploded_after": false,
+        "seconds_observed": 12.5,
+        "max_component_travel_mm": 0.0,
+        "viewport_changed_fraction": 0.11543948353541376,
+        "state_changed": true
+      }
+    },
+    "auto_space_used": true,
+    "collapse_check": {
+      "max_position_diff_mm": 0.0,
+      "max_rotation_diff_deg": 1.7075472925031877e-06,
+      "exploded_flag": false
+    },
+    "exploded_view": {
+      "name": "Automatic_Service_Exploded",
+      "steps": 5,
+      "persisted": true
+    }
+  },
+  "artifacts": [
+    {
+      "id": "Exports/meshes/P001.stl",
+      "type": "mesh",
+      "label": "P001",
+      "path": "Exports/meshes/P001.stl",
+      "sha256": "d383b55fec0d6ed8c60a8359b758f59007754a2d9f9cae4a88124bfd1836afaf",
+      "size": 177284,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/meshes/P002.stl",
+      "type": "mesh",
+      "label": "P002",
+      "path": "Exports/meshes/P002.stl",
+      "sha256": "f8506b2411aee62fed675a1b24dd9b5a6cac6af421b2bd7ba57b0105919e8c50",
+      "size": 177284,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/meshes/P003.stl",
+      "type": "mesh",
+      "label": "P003",
+      "path": "Exports/meshes/P003.stl",
+      "sha256": "fec010c0c69e7c772faf00ca40352c5740a30a7bc7787f7b4441edaefd233249",
+      "size": 25084,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/meshes/P004.stl",
+      "type": "mesh",
+      "label": "P004",
+      "path": "Exports/meshes/P004.stl",
+      "sha256": "e21aedc51e79e3f6e9e55cb153b2eb9cb4863ccd2dfa88225c3093dcc5ebc23b",
+      "size": 25084,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/meshes/P005.stl",
+      "type": "mesh",
+      "label": "P005",
+      "path": "Exports/meshes/P005.stl",
+      "sha256": "1c908630e2092fa8f49db1c2f0e6b20cabd9ec6b7d672726293f8d2499034d3c",
+      "size": 50284,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/meshes/P006.stl",
+      "type": "mesh",
+      "label": "P006",
+      "path": "Exports/meshes/P006.stl",
+      "sha256": "5de2e13a700569711e08528419ba41521c53b846cd31afbd98daf2955b47d532",
+      "size": 26484,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/meshes/P007.stl",
+      "type": "mesh",
+      "label": "P007",
+      "path": "Exports/meshes/P007.stl",
+      "sha256": "aa4e7aad52e758772813a43a0f23152f67fdb2a84f0b53e3bcc86bbddf0e8250",
+      "size": 50284,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/meshes/P008.stl",
+      "type": "mesh",
+      "label": "P008",
+      "path": "Exports/meshes/P008.stl",
+      "sha256": "f70fdb81c22d41c9667f871238ddbd1472fcb68c730ec1dbece166d59ebcc8fc",
+      "size": 26484,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/meshes/P009.stl",
+      "type": "mesh",
+      "label": "P009",
+      "path": "Exports/meshes/P009.stl",
+      "sha256": "8914b79631d7b778ffcc2b18f8f920e06415d955bad354ac036ff6dacd31e9a6",
+      "size": 50284,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/meshes/P010.stl",
+      "type": "mesh",
+      "label": "P010",
+      "path": "Exports/meshes/P010.stl",
+      "sha256": "1f61b35d1c3a223c63397466bea968098e059272369ff3d113d51c8fdadb6aa3",
+      "size": 26484,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/meshes/P011.stl",
+      "type": "mesh",
+      "label": "P011",
+      "path": "Exports/meshes/P011.stl",
+      "sha256": "692da896dd4703d5b527f96627bf2db631a1376ef844bb81e92922603b855cd5",
+      "size": 50284,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/meshes/P012.stl",
+      "type": "mesh",
+      "label": "P012",
+      "path": "Exports/meshes/P012.stl",
+      "sha256": "a3d104407e2c49295c2abd680870c3ab15c8f52a4b0f702fc5cd53c895354d35",
+      "size": 26484,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/Assembly_assembled.stl",
+      "type": "stl_assembled",
+      "label": "Assembled STL",
+      "path": "Exports/Assembly_assembled.stl",
+      "sha256": "982f67275bf4d1d01e31e3995702f5b0625ee8a6a9981b153172ef72f0139e72",
+      "size": 710884,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/Assembly_exploded.stl",
+      "type": "stl_exploded",
+      "label": "Exploded STL",
+      "path": "Exports/Assembly_exploded.stl",
+      "sha256": "26f262128160baf5f5fd328b8a13ce8d702d9cf15b8ddd050cec5451b5d5073d",
+      "size": 710884,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/Assembly.step",
+      "type": "step",
+      "label": "Assembled STEP (solids, not a native assembly)",
+      "path": "Exports/Assembly.step",
+      "sha256": "1d4ce6069c581960630cdb04a73391c1d220e3ff3009df4af073ecc6c02743e5",
+      "size": 255160,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Exports/transforms.json",
+      "type": "transforms",
+      "label": "Viewer transforms",
+      "path": "Exports/transforms.json",
+      "sha256": "58bdf131217e36a0e61f03d9b330dcdd9f2dcaaf8b02c39c8a65fb4a37c03768",
+      "size": 12949,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P001.SLDPRT",
+      "type": "native_part",
+      "label": "P001",
+      "path": "Native_Parts/P001.SLDPRT",
+      "sha256": "8c289434cbe672ed95769531b818493230689c02a5ee8940312dc89ca0edbf9c",
+      "size": 82275,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P002.SLDPRT",
+      "type": "native_part",
+      "label": "P002",
+      "path": "Native_Parts/P002.SLDPRT",
+      "sha256": "5286af5089d3a24805100bb9605602333d1440dca984be5b9343f7a56f08c635",
+      "size": 84499,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P003.SLDPRT",
+      "type": "native_part",
+      "label": "P003",
+      "path": "Native_Parts/P003.SLDPRT",
+      "sha256": "3f2507eb27df1009fdca8e1acd3cd4f0cd0a122ad7397709bb964c7dac9ba09f",
+      "size": 57376,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P004.SLDPRT",
+      "type": "native_part",
+      "label": "P004",
+      "path": "Native_Parts/P004.SLDPRT",
+      "sha256": "032e231c795fd162c9564a24754485423dad23cab4f105163b4855bb3dbb36a2",
+      "size": 55397,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P005.SLDPRT",
+      "type": "native_part",
+      "label": "P005",
+      "path": "Native_Parts/P005.SLDPRT",
+      "sha256": "ca84e68ba18f2514f179091102463c17f8289a1bcf2ac02d12ad992cce204c59",
+      "size": 61964,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P006.SLDPRT",
+      "type": "native_part",
+      "label": "P006",
+      "path": "Native_Parts/P006.SLDPRT",
+      "sha256": "955530e09148b83bba9a39195718b88fdb3f138a4d6534301d1576c869e42530",
+      "size": 68618,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P007.SLDPRT",
+      "type": "native_part",
+      "label": "P007",
+      "path": "Native_Parts/P007.SLDPRT",
+      "sha256": "23c8b37305a212c29c12c2b99f17d3bf40987accb0b742c80967f3f9727ce19b",
+      "size": 56302,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P008.SLDPRT",
+      "type": "native_part",
+      "label": "P008",
+      "path": "Native_Parts/P008.SLDPRT",
+      "sha256": "18cff42cc4269d806205ceb92a1786d2d12e91b10fb97a2a05816cc8dd5c3945",
+      "size": 60800,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P009.SLDPRT",
+      "type": "native_part",
+      "label": "P009",
+      "path": "Native_Parts/P009.SLDPRT",
+      "sha256": "4fb64216f1eebe6665bfe87178d15a81e19b8b6f95360304cf1af23afa967156",
+      "size": 74142,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P010.SLDPRT",
+      "type": "native_part",
+      "label": "P010",
+      "path": "Native_Parts/P010.SLDPRT",
+      "sha256": "70982626f666d9ceac7d9655393967563482bfb664c6e1e60caa8f6180316eac",
+      "size": 65686,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P011.SLDPRT",
+      "type": "native_part",
+      "label": "P011",
+      "path": "Native_Parts/P011.SLDPRT",
+      "sha256": "f938d2fc8e76fbaf88ea75a145a3496f831d2f9bc78c78c37e28da1d2a5c3603",
+      "size": 57341,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Native_Parts/P012.SLDPRT",
+      "type": "native_part",
+      "label": "P012",
+      "path": "Native_Parts/P012.SLDPRT",
+      "sha256": "30af5f5aed30d3eb51813f77b820dcbf48b33fd8478f0160d6357bd7b2c538fa",
+      "size": 64842,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Assembly/Parts_to_Assembly.SLDASM",
+      "type": "native_assembly",
+      "label": "Parts_to_Assembly.SLDASM",
+      "path": "Assembly/Parts_to_Assembly.SLDASM",
+      "sha256": "69bab96b71a84be7382817e25026735b05ad17cde4a1112cd67256c8f55b09a0",
+      "size": 152209,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "PackAndGo.zip",
+      "type": "pack_and_go",
+      "label": "PackAndGo.zip",
+      "path": "PackAndGo.zip",
+      "sha256": "1950456af3efa0c56cafc0c84aeb6d8d3277e822fbd856e56239f29335b76efd",
+      "size": 880189,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Recordings/assembly.mkv",
+      "type": "recording_mkv",
+      "label": "assembly.mkv",
+      "path": "Recordings/assembly.mkv",
+      "sha256": "bbfa87f5d8a33bcb0c33952651843ef03633c1d847ae01f622b78fd15a07ac2a",
+      "size": 6228747,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "Recordings/assembly.mp4",
+      "type": "recording_mp4",
+      "label": "assembly.mp4",
+      "path": "Recordings/assembly.mp4",
+      "sha256": "246c310f52219c9ac916e87e9fbd705cc222c095ba1b668f70b1eba4855a95a5",
+      "size": 6161094,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "QA/native_verification.json",
+      "type": "qa_report",
+      "label": "native_verification.json",
+      "path": "QA/native_verification.json",
+      "sha256": "b8823930358e1591f9e18d97ff05160cd1aab6d20373f333826da1646efba245",
+      "size": 14039,
+      "verified": true,
+      "source_configuration": ""
+    },
+    {
+      "id": "QA/mate_log.json",
+      "type": "qa_report",
+      "label": "mate_log.json",
+      "path": "QA/mate_log.json",
+      "sha256": "3c345f49f21bde09b11cf328749ecd4a0d711d1667f7a844a06405ff99e11d15",
+      "size": 23002,
+      "verified": true,
+      "source_configuration": ""
+    }
+  ],
+  "run_cost": {
+    "usd": 0.068904
+  },
+  "elapsed_ms": 422306,
+  "scores": null
+}

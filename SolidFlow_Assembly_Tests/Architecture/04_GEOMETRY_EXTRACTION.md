@@ -1,0 +1,3 @@
+# Geometry Extraction
+
+Use OpenCascade/CadQuery for STEP and SolidWorks COM for SLDPRT or export copies to STEP. Enumerate solids, B-rep faces, edge loops, cylindrical axes, convex/concave surface classification, radii, axial extents, planes/normals/centroids, holes and countersinks, patterns, symmetry and bounding boxes. Render six orthographic views and isometric per part. Persist stable geometry fingerprints and native persistent references where supported; resolve references after import/rebuild and confirm surface signatures. Never rely on transient face indexes alone. Preserve actual source transform but do not assume source coordinates are assembly placements.

@@ -1,0 +1,3 @@
+# Export System
+
+Output native assembly and all native part dependencies, portable Pack and Go ZIP, assembled STEP and STL, exploded STL and per-instance meshes, transform manifest, screenshot evidence, recording when enabled, QA and logs. Atomic writes, verify existence/nonzero size/checksums and reopen native bundle. Never call a STEP compound a native fully defined assembly. Restrict downloads to job artifact allowlist; no path traversal. Output manifest lists artifact type, relative path, SHA256, size, verification state and source configuration. If stage fails publish only verified artifacts and clearly indicate incomplete status.

@@ -1,0 +1,972 @@
+{
+  "base": "P001",
+  "restarts": 0,
+  "log": [],
+  "steps": [
+    {
+      "occ": "P001",
+      "part_id": "P001",
+      "role": "base",
+      "pose": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "assumption": null,
+      "notes": [
+        "anchored base"
+      ]
+    },
+    {
+      "occ": "P002",
+      "part_id": "P002",
+      "pose": [
+        [
+          0.11373710758592974,
+          -0.11345032452290545,
+          0.987012104395703,
+          13.231464726713432
+        ],
+        [
+          0.4552397661839225,
+          0.8889793946312404,
+          0.04972314557508234,
+          3.7738110816532107
+        ],
+        [
+          -0.8830745300611914,
+          0.44367179286801717,
+          0.1527570442581458,
+          10.204535910502095
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "via": {
+        "b_cyl": "P002.F003",
+        "a_occ": "P001",
+        "a_cyl": "P001.F003",
+        "sign": 1
+      },
+      "shift_kind": "seat",
+      "frame_kind": "align",
+      "contacts": [
+        {
+          "with": "P001",
+          "a_face": "P001.F001",
+          "b_face": "P002.F001",
+          "area_mm2": 9521.821775907803
+        }
+      ],
+      "coax": [
+        {
+          "with": "P001",
+          "a_cyl": "P001.F003",
+          "b_cyl": "P002.F003",
+          "kind": "align"
+        },
+        {
+          "with": "P001",
+          "a_cyl": "P001.F005",
+          "b_cyl": "P002.F004",
+          "kind": "align"
+        },
+        {
+          "with": "P001",
+          "a_cyl": "P001.F004",
+          "b_cyl": "P002.F005",
+          "kind": "align"
+        },
+        {
+          "with": "P001",
+          "a_cyl": "P001.F007",
+          "b_cyl": "P002.F007",
+          "kind": "align"
+        },
+        {
+          "with": "P001",
+          "a_cyl": "P001.F006",
+          "b_cyl": "P002.F006",
+          "kind": "align"
+        }
+      ],
+      "signature": [
+        [
+          "P001",
+          "P001.F001"
+        ]
+      ],
+      "notes": [],
+      "clock_free": false,
+      "assumption": null
+    },
+    {
+      "occ": "P003",
+      "part_id": "P003",
+      "pose": [
+        [
+          -0.29691316054051353,
+          -0.7104846792281654,
+          -0.6380079119257804,
+          -14.239147490962681
+        ],
+        [
+          -0.6804882395575296,
+          -0.31130027128590454,
+          0.6633459858333483,
+          -4.061217234926277
+        ],
+        [
+          -0.6699091960271464,
+          0.6311130339957917,
+          -0.3910473211759533,
+          -10.981693630697361
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "via": {
+        "b_cyl": "P003.F000",
+        "a_occ": "P001",
+        "a_cyl": "P001.F006",
+        "sign": -1
+      },
+      "shift_kind": "seat",
+      "frame_kind": "insert",
+      "contacts": [
+        {
+          "with": "P002",
+          "a_face": "P002.F001",
+          "b_face": "P003.F001",
+          "area_mm2": 736.3799628044081
+        }
+      ],
+      "coax": [
+        {
+          "with": "P001",
+          "a_cyl": "P001.F006",
+          "b_cyl": "P003.F000",
+          "kind": "insert"
+        },
+        {
+          "with": "P002",
+          "a_cyl": "P002.F006",
+          "b_cyl": "P003.F000",
+          "kind": "insert"
+        }
+      ],
+      "signature": [
+        [
+          "P002",
+          "P002.F001"
+        ]
+      ],
+      "notes": [
+        "inside P003 -> P001 satisfied",
+        "inside Lower shaft -> Lower flanged hub satisfied"
+      ],
+      "clock_free": true,
+      "assumption": null
+    },
+    {
+      "occ": "P004",
+      "part_id": "P004",
+      "pose": [
+        [
+          0.632920536336778,
+          0.7741959093233259,
+          -0.0056823120465209764,
+          27.47061223669296
+        ],
+        [
+          -0.6306391499748873,
+          0.5112747173127339,
+          -0.5838599369332819,
+          7.835028321786039
+        ],
+        [
+          -0.449116752306254,
+          0.3731204328682802,
+          0.8118345184667071,
+          21.18622955644758
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "via": {
+        "b_cyl": "P004.F000",
+        "a_occ": "P001",
+        "a_cyl": "P001.F006",
+        "sign": 1
+      },
+      "shift_kind": "seat",
+      "frame_kind": "insert",
+      "contacts": [
+        {
+          "with": "P001",
+          "a_face": "P001.F001",
+          "b_face": "P004.F001",
+          "area_mm2": 711.9580724763457
+        },
+        {
+          "with": "P003",
+          "a_face": "P003.F001",
+          "b_face": "P004.F001",
+          "area_mm2": 711.9736788440238
+        }
+      ],
+      "coax": [
+        {
+          "with": "P001",
+          "a_cyl": "P001.F006",
+          "b_cyl": "P004.F000",
+          "kind": "insert"
+        },
+        {
+          "with": "P002",
+          "a_cyl": "P002.F006",
+          "b_cyl": "P004.F000",
+          "kind": "insert"
+        }
+      ],
+      "signature": [
+        [
+          "P001",
+          "P001.F001"
+        ],
+        [
+          "P003",
+          "P003.F001"
+        ]
+      ],
+      "notes": [
+        "inside P004 -> P002 satisfied",
+        "inside Upper shaft -> Upper flanged hub satisfied"
+      ],
+      "clock_free": true,
+      "assumption": null
+    },
+    {
+      "occ": "P005",
+      "part_id": "P005",
+      "pose": [
+        [
+          0.5752278485734079,
+          0.8142415238202956,
+          0.07825383768488081,
+          -4.996606694964386
+        ],
+        [
+          -0.6133887722463198,
+          0.49265882221343127,
+          -0.6172855894781824,
+          -15.206857574941226
+        ],
+        [
+          -0.541172002516539,
+          0.307079836169811,
+          0.7828376829906447,
+          30.325314834995673
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "via": {
+        "b_cyl": "P005.F003",
+        "a_occ": "P001",
+        "a_cyl": "P001.F003",
+        "sign": 1
+      },
+      "shift_kind": "seat",
+      "frame_kind": "insert",
+      "contacts": [
+        {
+          "with": "P002",
+          "a_face": "P002.F002",
+          "b_face": "P005.F001",
+          "area_mm2": 336.06025656051406
+        }
+      ],
+      "coax": [
+        {
+          "with": "P001",
+          "a_cyl": "P001.F003",
+          "b_cyl": "P005.F003",
+          "kind": "insert"
+        },
+        {
+          "with": "P002",
+          "a_cyl": "P002.F003",
+          "b_cyl": "P005.F003",
+          "kind": "insert"
+        }
+      ],
+      "signature": [
+        [
+          "P002",
+          "P002.F002"
+        ]
+      ],
+      "notes": [
+        "inside P005 -> P001 satisfied",
+        "inside P005 -> P002 satisfied"
+      ],
+      "clock_free": true,
+      "assumption": null
+    },
+    {
+      "occ": "P007",
+      "part_id": "P007",
+      "pose": [
+        [
+          0.8170439918002872,
+          0.5444224203209896,
+          -0.1898508459683228,
+          -7.354723088660647
+        ],
+        [
+          -0.5680208213230561,
+          0.7035251240465639,
+          -0.4270886867838433,
+          28.791302677467236
+        ],
+        [
+          -0.09895181659036373,
+          0.45678947895841765,
+          0.8840542460202113,
+          17.111640834346225
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "via": {
+        "b_cyl": "P007.F003",
+        "a_occ": "P001",
+        "a_cyl": "P001.F004",
+        "sign": 1
+      },
+      "shift_kind": "seat",
+      "frame_kind": "insert",
+      "contacts": [
+        {
+          "with": "P002",
+          "a_face": "P002.F002",
+          "b_face": "P007.F001",
+          "area_mm2": 374.8311922102377
+        }
+      ],
+      "coax": [
+        {
+          "with": "P001",
+          "a_cyl": "P001.F004",
+          "b_cyl": "P007.F003",
+          "kind": "insert"
+        },
+        {
+          "with": "P002",
+          "a_cyl": "P002.F005",
+          "b_cyl": "P007.F003",
+          "kind": "insert"
+        }
+      ],
+      "signature": [
+        [
+          "P002",
+          "P002.F002"
+        ]
+      ],
+      "notes": [
+        "inside P007 -> P001 satisfied",
+        "inside P007 -> P002 satisfied"
+      ],
+      "clock_free": true,
+      "assumption": null
+    },
+    {
+      "occ": "P009",
+      "part_id": "P009",
+      "pose": [
+        [
+          0.9343679615368593,
+          -0.17733895055791388,
+          0.30904273016602757,
+          24.124181258996636
+        ],
+        [
+          0.10861936565014342,
+          0.9678261007475707,
+          0.2269679980030524,
+          -24.008403098307014
+        ],
+        [
+          -0.33934988707706204,
+          -0.1785036003187917,
+          0.9235681451923374,
+          -4.178489316884185
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "via": {
+        "b_cyl": "P009.F003",
+        "a_occ": "P001",
+        "a_cyl": "P001.F005",
+        "sign": 1
+      },
+      "shift_kind": "seat",
+      "frame_kind": "insert",
+      "contacts": [
+        {
+          "with": "P002",
+          "a_face": "P002.F002",
+          "b_face": "P009.F001",
+          "area_mm2": 288.14597029627635
+        }
+      ],
+      "coax": [
+        {
+          "with": "P001",
+          "a_cyl": "P001.F005",
+          "b_cyl": "P009.F003",
+          "kind": "insert"
+        },
+        {
+          "with": "P002",
+          "a_cyl": "P002.F004",
+          "b_cyl": "P009.F003",
+          "kind": "insert"
+        }
+      ],
+      "signature": [
+        [
+          "P002",
+          "P002.F002"
+        ]
+      ],
+      "notes": [
+        "inside P009 -> P001 satisfied",
+        "inside P009 -> P002 satisfied"
+      ],
+      "clock_free": true,
+      "assumption": null
+    },
+    {
+      "occ": "P011",
+      "part_id": "P011",
+      "pose": [
+        [
+          0.8040720571601552,
+          0.5659508610646163,
+          -0.1821201519724153,
+          21.766064863354217
+        ],
+        [
+          -0.5812637355985456,
+          0.6839816310628051,
+          -0.44079654949499003,
+          19.98975715353294
+        ],
+        [
+          -0.12490234814550275,
+          0.46029202820479576,
+          0.8789372288160602,
+          -17.39216331903127
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "via": {
+        "b_cyl": "P011.F003",
+        "a_occ": "P001",
+        "a_cyl": "P001.F007",
+        "sign": 1
+      },
+      "shift_kind": "seat",
+      "frame_kind": "insert",
+      "contacts": [
+        {
+          "with": "P002",
+          "a_face": "P002.F002",
+          "b_face": "P011.F001",
+          "area_mm2": 374.1528589991501
+        }
+      ],
+      "coax": [
+        {
+          "with": "P001",
+          "a_cyl": "P001.F007",
+          "b_cyl": "P011.F003",
+          "kind": "insert"
+        },
+        {
+          "with": "P002",
+          "a_cyl": "P002.F007",
+          "b_cyl": "P011.F003",
+          "kind": "insert"
+        }
+      ],
+      "signature": [
+        [
+          "P002",
+          "P002.F002"
+        ]
+      ],
+      "notes": [
+        "inside P011 -> P001 satisfied",
+        "inside P011 -> P002 satisfied"
+      ],
+      "clock_free": true,
+      "assumption": null
+    },
+    {
+      "occ": "P006",
+      "part_id": "P006",
+      "pose": [
+        [
+          0.5592510271096632,
+          0.8225110049208569,
+          0.1035081420027856,
+          -16.806841860356656
+        ],
+        [
+          -0.6067546311190727,
+          0.49119877565462544,
+          -0.6249580629217892,
+          -18.575312788478197
+        ],
+        [
+          -0.5648779569892464,
+          0.28670439407075543,
+          0.7737657811819907,
+          21.216877382865928
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "via": {
+        "b_cyl": "P006.F006",
+        "a_occ": "P001",
+        "a_cyl": "P001.F003",
+        "sign": 1
+      },
+      "shift_kind": "seat",
+      "frame_kind": "align",
+      "contacts": [
+        {
+          "with": "P001",
+          "a_face": "P001.F002",
+          "b_face": "P006.F008",
+          "area_mm2": 297.945899495538
+        }
+      ],
+      "coax": [
+        {
+          "with": "P001",
+          "a_cyl": "P001.F003",
+          "b_cyl": "P006.F006",
+          "kind": "align"
+        },
+        {
+          "with": "P005",
+          "a_cyl": "P005.F003",
+          "b_cyl": "P006.F006",
+          "kind": "insert"
+        }
+      ],
+      "signature": [
+        [
+          "P001",
+          "P001.F002"
+        ]
+      ],
+      "notes": [
+        "contact P006 -> P001 satisfied",
+        "contact nuts -> Lower flanged hub satisfied"
+      ],
+      "clock_free": true,
+      "assumption": null
+    },
+    {
+      "occ": "P008",
+      "part_id": "P008",
+      "pose": [
+        [
+          -0.3542479792629747,
+          -0.3247426415944282,
+          -0.8769552929986637,
+          -19.16495825247609
+        ],
+        [
+          0.3200209016358727,
+          0.839050020327379,
+          -0.43997918803596614,
+          25.422847464372637
+        ],
+        [
+          0.8786893601861026,
+          -0.4365057618392886,
+          -0.19330734123886772,
+          8.003203383436695
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "via": {
+        "b_cyl": "P008.F006",
+        "a_occ": "P001",
+        "a_cyl": "P001.F004",
+        "sign": -1
+      },
+      "shift_kind": "seat",
+      "frame_kind": "align",
+      "contacts": [
+        {
+          "with": "P001",
+          "a_face": "P001.F002",
+          "b_face": "P008.F007",
+          "area_mm2": 223.93223317661258
+        }
+      ],
+      "coax": [
+        {
+          "with": "P001",
+          "a_cyl": "P001.F004",
+          "b_cyl": "P008.F006",
+          "kind": "align"
+        },
+        {
+          "with": "P007",
+          "a_cyl": "P007.F003",
+          "b_cyl": "P008.F006",
+          "kind": "insert"
+        }
+      ],
+      "signature": [
+        [
+          "P001",
+          "P001.F002"
+        ]
+      ],
+      "notes": [
+        "contact P008 -> P001 satisfied",
+        "contact nuts -> Lower flanged hub satisfied"
+      ],
+      "clock_free": true,
+      "assumption": null
+    },
+    {
+      "occ": "P010",
+      "part_id": "P010",
+      "pose": [
+        [
+          -0.22442737605790808,
+          -0.32937096715606784,
+          -0.9171407301338432,
+          12.313946096419109
+        ],
+        [
+          0.7735698924480032,
+          0.5121476223362156,
+          -0.373221696091406,
+          -27.3768583110438
+        ],
+        [
+          0.592639835291003,
+          -0.7932336219109964,
+          0.13985151660320083,
+          -13.286926766860274
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "via": {
+        "b_cyl": "P010.F006",
+        "a_occ": "P001",
+        "a_cyl": "P001.F005",
+        "sign": -1
+      },
+      "shift_kind": "seat",
+      "frame_kind": "align",
+      "contacts": [
+        {
+          "with": "P001",
+          "a_face": "P001.F002",
+          "b_face": "P010.F007",
+          "area_mm2": 317.83716495622195
+        }
+      ],
+      "coax": [
+        {
+          "with": "P001",
+          "a_cyl": "P001.F005",
+          "b_cyl": "P010.F006",
+          "kind": "align"
+        },
+        {
+          "with": "P009",
+          "a_cyl": "P009.F003",
+          "b_cyl": "P010.F006",
+          "kind": "insert"
+        }
+      ],
+      "signature": [
+        [
+          "P001",
+          "P001.F002"
+        ]
+      ],
+      "notes": [
+        "contact P010 -> P001 satisfied",
+        "contact nuts -> Lower flanged hub satisfied"
+      ],
+      "clock_free": true,
+      "assumption": null
+    },
+    {
+      "occ": "P012",
+      "part_id": "P012",
+      "pose": [
+        [
+          -0.24266401972622065,
+          -0.32476344464330575,
+          -0.9141350439370143,
+          9.955829696911888
+        ],
+        [
+          0.722241492897255,
+          0.5686267066625323,
+          -0.39373962768264364,
+          16.621301939697013
+        ],
+        [
+          0.6476738372575018,
+          -0.7557726996217426,
+          0.09657239273522344,
+          -26.50060077197971
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "via": {
+        "b_cyl": "P012.F006",
+        "a_occ": "P001",
+        "a_cyl": "P001.F007",
+        "sign": -1
+      },
+      "shift_kind": "seat",
+      "frame_kind": "align",
+      "contacts": [
+        {
+          "with": "P001",
+          "a_face": "P001.F002",
+          "b_face": "P012.F007",
+          "area_mm2": 315.1257014489185
+        }
+      ],
+      "coax": [
+        {
+          "with": "P001",
+          "a_cyl": "P001.F007",
+          "b_cyl": "P012.F006",
+          "kind": "align"
+        },
+        {
+          "with": "P011",
+          "a_cyl": "P011.F003",
+          "b_cyl": "P012.F006",
+          "kind": "insert"
+        }
+      ],
+      "signature": [
+        [
+          "P001",
+          "P001.F002"
+        ]
+      ],
+      "notes": [
+        "contact P012 -> P001 satisfied",
+        "contact nuts -> Lower flanged hub satisfied"
+      ],
+      "clock_free": true,
+      "assumption": null
+    }
+  ],
+  "assumptions": [],
+  "frame": {
+    "chosen": 0,
+    "candidates": [
+      {
+        "candidate": 0,
+        "coordinate_ok": 0,
+        "coordinate_total": 0,
+        "direction_ok": 8,
+        "direction_total": 8
+      },
+      {
+        "candidate": 1,
+        "coordinate_ok": 0,
+        "coordinate_total": 0,
+        "direction_ok": 8,
+        "direction_total": 8
+      },
+      {
+        "candidate": 2,
+        "coordinate_ok": 0,
+        "coordinate_total": 0,
+        "direction_ok": 0,
+        "direction_total": 8
+      },
+      {
+        "candidate": 3,
+        "coordinate_ok": 0,
+        "coordinate_total": 0,
+        "direction_ok": 0,
+        "direction_total": 8
+      }
+    ],
+    "F": [
+      [
+        -0.4838541226925431,
+        0.8116413613907519,
+        0.32729724782404807,
+        -1.9695356456850277e-12
+      ],
+      [
+        -0.41137903161538175,
+        -0.541034455517903,
+        0.7335182412794088,
+        -7.07711667047306e-13
+      ],
+      [
+        0.7724328322259614,
+        0.220272600252989,
+        0.5956739890889703,
+        6.434869192339249
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "coordinate_residuals": [],
+  "direction_checks": [
+    {
+      "kind": "component-name order",
+      "text": "Upper flanged hub above Lower flanged hub",
+      "ok": true,
+      "weight": 1
+    },
+    {
+      "kind": "component-name order",
+      "text": "Upper shaft above Lower flanged hub",
+      "ok": true,
+      "weight": 1
+    },
+    {
+      "kind": "component-name order",
+      "text": "Upper flanged hub above Lower shaft",
+      "ok": true,
+      "weight": 1
+    },
+    {
+      "kind": "component-name order",
+      "text": "Upper shaft above Lower shaft",
+      "ok": true,
+      "weight": 1
+    },
+    {
+      "kind": "seat direction",
+      "text": "Nut 1 seats below its mating part",
+      "ok": true,
+      "weight": 1
+    },
+    {
+      "kind": "seat direction",
+      "text": "Nut 4 seats below its mating part",
+      "ok": true,
+      "weight": 1
+    },
+    {
+      "kind": "seat direction",
+      "text": "Nut 2 seats below its mating part",
+      "ok": true,
+      "weight": 1
+    },
+    {
+      "kind": "seat direction",
+      "text": "Nut 3 seats below its mating part",
+      "ok": true,
+      "weight": 1
+    }
+  ],
+  "interference_in_plan": [],
+  "seconds": 24.6
+}

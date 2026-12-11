@@ -1,0 +1,37 @@
+{
+  "job_id": "Output",
+  "level": 3,
+  "state": "FAILED",
+  "error": "RuntimeError: native assembly did not pass its gates after the allowed attempts (see QA/native_verification.json)",
+  "corrections": [
+    {
+      "stage": "native",
+      "failure_class": "gate failed",
+      "attempt": 1,
+      "before": "gates not all passed",
+      "after": "retry from a clean assembly",
+      "evidence": "QA/native_verification.json",
+      "cost_usd": 0.0
+    },
+    {
+      "stage": "native",
+      "failure_class": "gate failed",
+      "attempt": 2,
+      "before": "['RuntimeError: OBS recording did not start; stopping before the first insertion']",
+      "after": "retry from a clean assembly",
+      "evidence": "QA/native_verification.json",
+      "cost_usd": 0.0
+    },
+    {
+      "stage": "native",
+      "failure_class": "gate failed",
+      "attempt": 3,
+      "before": "gates not all passed",
+      "after": "retry from a clean assembly",
+      "evidence": "QA/native_verification.json",
+      "cost_usd": 0.0
+    }
+  ],
+  "warnings": [],
+  "elapsed_ms": 680577
+}

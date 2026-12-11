@@ -1,0 +1,969 @@
+{
+  "base": "P001",
+  "order": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P007",
+    "P009",
+    "P011",
+    "P006",
+    "P008",
+    "P010",
+    "P012"
+  ],
+  "occurrences": {
+    "P001": {
+      "part_id": "P001",
+      "name": "Lower flanged hub",
+      "bom_index": 0,
+      "quantity_index": 0,
+      "class": "7974929a2d"
+    },
+    "P002": {
+      "part_id": "P002",
+      "name": "Upper flanged hub",
+      "bom_index": 1,
+      "quantity_index": 0,
+      "class": "7974929a2d"
+    },
+    "P003": {
+      "part_id": "P003",
+      "name": "Lower shaft",
+      "bom_index": 2,
+      "quantity_index": 0,
+      "class": "8f26b8e5b4"
+    },
+    "P004": {
+      "part_id": "P004",
+      "name": "Upper shaft",
+      "bom_index": 3,
+      "quantity_index": 0,
+      "class": "8f26b8e5b4"
+    },
+    "P005": {
+      "part_id": "P005",
+      "name": "Bolt 1",
+      "bom_index": 4,
+      "quantity_index": 0,
+      "class": "8b7cb9e8c4"
+    },
+    "P006": {
+      "part_id": "P006",
+      "name": "Nut 1",
+      "bom_index": 5,
+      "quantity_index": 0,
+      "class": "d0654e9c06"
+    },
+    "P007": {
+      "part_id": "P007",
+      "name": "Bolt 2",
+      "bom_index": 6,
+      "quantity_index": 0,
+      "class": "8b7cb9e8c4"
+    },
+    "P008": {
+      "part_id": "P008",
+      "name": "Nut 2",
+      "bom_index": 7,
+      "quantity_index": 0,
+      "class": "d0654e9c06"
+    },
+    "P009": {
+      "part_id": "P009",
+      "name": "Bolt 3",
+      "bom_index": 8,
+      "quantity_index": 0,
+      "class": "8b7cb9e8c4"
+    },
+    "P010": {
+      "part_id": "P010",
+      "name": "Nut 3",
+      "bom_index": 9,
+      "quantity_index": 0,
+      "class": "d0654e9c06"
+    },
+    "P011": {
+      "part_id": "P011",
+      "name": "Bolt 4",
+      "bom_index": 10,
+      "quantity_index": 0,
+      "class": "8b7cb9e8c4"
+    },
+    "P012": {
+      "part_id": "P012",
+      "name": "Nut 4",
+      "bom_index": 11,
+      "quantity_index": 0,
+      "class": "d0654e9c06"
+    }
+  },
+  "poses_design": {
+    "P001": [
+      [
+        -0.4838541226925431,
+        0.8116413613907519,
+        0.32729724782404807,
+        -1.9695356456850277e-12
+      ],
+      [
+        -0.41137903161538175,
+        -0.541034455517903,
+        0.7335182412794088,
+        -7.07711667047306e-13
+      ],
+      [
+        0.7724328322259614,
+        0.220272600252989,
+        0.5956739890889703,
+        6.434869192339249
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "P002": [
+      [
+        0.025431391863606486,
+        0.9216384100909044,
+        -0.3872155541206858,
+        0.000798925490293867
+      ],
+      [
+        -0.9408407364139757,
+        -0.10885604489243443,
+        -0.32088794024454054,
+        0.000304264225233275
+      ],
+      [
+        -0.33789340480673374,
+        0.3724687940425162,
+        0.8643465997229505,
+        23.56513075812214
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "P003": [
+      [
+        -0.6279091805073748,
+        0.29766832425934237,
+        0.7191130855207629,
+        -0.0008597701057682094
+      ],
+      [
+        -0.0010791826543719654,
+        0.9236355948412974,
+        -0.3832703005803622,
+        -0.00032743696003867395
+      ],
+      [
+        -0.7782858706152616,
+        -0.24143499471865637,
+        -0.5796380309519441,
+        -11.999999965068147
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "P004": [
+      [
+        -0.9650887060567613,
+        0.16249511589129126,
+        -0.2054242603811982,
+        0.0016586956092327076
+      ],
+      [
+        -0.24860805847357875,
+        -0.32141455805643177,
+        0.9137213553000643,
+        0.000631701729283618
+      ],
+      [
+        0.08244890965733948,
+        0.9328922870197098,
+        0.35059115521566064,
+        41.99999994044855
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "P005": [
+      [
+        -0.9533021712107023,
+        0.10639454423520397,
+        -0.2826573390555148,
+        0.0005062491210056086
+      ],
+      [
+        -0.3017317504068328,
+        -0.3762586258429125,
+        0.8760065052699276,
+        32.527104735743684
+      ],
+      [
+        -0.013149949102174456,
+        0.9203855971470798,
+        0.3907907770186289,
+        17.289673329860342
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "P007": [
+      [
+        -0.8887459538078957,
+        0.45709499619325833,
+        0.034565792992192014,
+        32.52741813989634
+      ],
+      [
+        -0.1013788928233826,
+        -0.26953188525253285,
+        0.9576402680141017,
+        0.00019278447172860202
+      ],
+      [
+        0.44704915801285083,
+        0.847594671577931,
+        0.28588515706958334,
+        17.28873406781672
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "P009": [
+      [
+        -0.4750061045814785,
+        0.8129101392306526,
+        0.3369663279117522,
+        -32.5264055877559
+      ],
+      [
+        -0.6920655388898294,
+        -0.581609388673657,
+        0.4275228752801249,
+        0.0001928383804997158
+      ],
+      [
+        0.5435204600486164,
+        -0.030126807707688285,
+        0.8388551036775567,
+        17.291768069218428
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "P011": [
+      [
+        -0.901711464281877,
+        0.4319624388613516,
+        0.018024610830378058,
+        0.0005063030094891174
+      ],
+      [
+        -0.10791282626502867,
+        -0.26524534750925144,
+        0.9581230231824044,
+        -32.526719112881814
+      ],
+      [
+        0.4186541019865052,
+        0.8620054274989514,
+        0.28578905831438556,
+        17.290828804654197
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "P006": [
+      [
+        -0.9479460705977286,
+        0.0945394614132671,
+        -0.30407324360097104,
+        -0.0002068614939696456
+      ],
+      [
+        -0.3161372700300648,
+        -0.39381633992883847,
+        0.8631140810478019,
+        32.526833152935396
+      ],
+      [
+        -0.03815067150475836,
+        0.9143144867280311,
+        0.4032040992140247,
+        1.9994222716027181
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "P008": [
+      [
+        0.7187391547803135,
+        0.6952686322136444,
+        0.003944166001675803,
+        32.526705029276826
+      ],
+      [
+        0.6171225305046345,
+        -0.6405475962094554,
+        0.4570104586700889,
+        -7.879832952606414e-05
+      ],
+      [
+        0.32027146255830724,
+        -0.3260372770866185,
+        -0.8894525755883258,
+        1.9984830116013805
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "P010": [
+      [
+        0.9304208188297259,
+        0.3154245124467257,
+        0.18661317433656166,
+        -32.52711869837846
+      ],
+      [
+        0.10850888075981016,
+        -0.7234445317524277,
+        0.6818019010488047,
+        -7.874443890082405e-05
+      ],
+      [
+        0.35006131275031793,
+        -0.6141134963711968,
+        -0.7073342144207845,
+        2.001517014594138
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "P012": [
+      [
+        0.9155969193437143,
+        0.37129676134246514,
+        0.15434052061884637,
+        -0.0002068076080122272
+      ],
+      [
+        0.18414993060857357,
+        -0.7284188307041943,
+        0.6599203058948798,
+        -32.52699069569692
+      ],
+      [
+        0.35745081388235456,
+        -0.5757992029276618,
+        -0.735312310221114,
+        2.0005777450319453
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "mates": [
+    {
+      "occ": "P002",
+      "type": "concentric",
+      "with": "P001",
+      "b_face": "P002.F003",
+      "a_face": "P001.F003",
+      "align": null,
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "overlap_mm": 0.0019894027822235927,
+      "area_mm2": null,
+      "dof_after_independent_model": 2
+    },
+    {
+      "occ": "P002",
+      "type": "coincident",
+      "with": "P001",
+      "b_face": "P002.F001",
+      "a_face": "P001.F001",
+      "align": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "overlap_mm": null,
+      "area_mm2": 7890.136864947939,
+      "dof_after_independent_model": 0
+    },
+    {
+      "occ": "P003",
+      "type": "concentric",
+      "with": "P001",
+      "b_face": "P003.F000",
+      "a_face": "P001.F006",
+      "align": null,
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "overlap_mm": 29.999391496804115,
+      "area_mm2": null,
+      "dof_after_independent_model": 2
+    },
+    {
+      "occ": "P003",
+      "type": "coincident",
+      "with": "P002",
+      "b_face": "P003.F001",
+      "a_face": "P002.F001",
+      "align": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "overlap_mm": null,
+      "area_mm2": 613.8885437565535,
+      "dof_after_independent_model": 0
+    },
+    {
+      "occ": "P004",
+      "type": "concentric",
+      "with": "P002",
+      "b_face": "P004.F000",
+      "a_face": "P002.F006",
+      "align": null,
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "overlap_mm": 29.999207178157413,
+      "area_mm2": null,
+      "dof_after_independent_model": 2
+    },
+    {
+      "occ": "P004",
+      "type": "coincident",
+      "with": "P001",
+      "b_face": "P004.F001",
+      "a_face": "P001.F001",
+      "align": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "overlap_mm": null,
+      "area_mm2": 591.4382954265539,
+      "dof_after_independent_model": 0
+    },
+    {
+      "occ": "P005",
+      "type": "concentric",
+      "with": "P001",
+      "b_face": "P005.F003",
+      "a_face": "P001.F003",
+      "align": null,
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "overlap_mm": 9.999961687472739,
+      "area_mm2": null,
+      "dof_after_independent_model": 2
+    },
+    {
+      "occ": "P005",
+      "type": "coincident",
+      "with": "P002",
+      "b_face": "P005.F001",
+      "a_face": "P002.F002",
+      "align": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "overlap_mm": null,
+      "area_mm2": 308.7478364285313,
+      "dof_after_independent_model": 0
+    },
+    {
+      "occ": "P007",
+      "type": "concentric",
+      "with": "P001",
+      "b_face": "P007.F003",
+      "a_face": "P001.F004",
+      "align": null,
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "overlap_mm": 9.99996168746811,
+      "area_mm2": null,
+      "dof_after_independent_model": 2
+    },
+    {
+      "occ": "P007",
+      "type": "coincident",
+      "with": "P002",
+      "b_face": "P007.F001",
+      "a_face": "P002.F002",
+      "align": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "overlap_mm": null,
+      "area_mm2": 241.62398677333098,
+      "dof_after_independent_model": 0
+    },
+    {
+      "occ": "P009",
+      "type": "concentric",
+      "with": "P001",
+      "b_face": "P009.F003",
+      "a_face": "P001.F005",
+      "align": null,
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "overlap_mm": 9.999961687472432,
+      "area_mm2": null,
+      "dof_after_independent_model": 2
+    },
+    {
+      "occ": "P009",
+      "type": "coincident",
+      "with": "P002",
+      "b_face": "P009.F001",
+      "a_face": "P002.F002",
+      "align": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "overlap_mm": null,
+      "area_mm2": 381.33149961444786,
+      "dof_after_independent_model": 0
+    },
+    {
+      "occ": "P011",
+      "type": "concentric",
+      "with": "P001",
+      "b_face": "P011.F003",
+      "a_face": "P001.F007",
+      "align": null,
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "overlap_mm": 9.99996168747768,
+      "area_mm2": null,
+      "dof_after_independent_model": 2
+    },
+    {
+      "occ": "P011",
+      "type": "coincident",
+      "with": "P002",
+      "b_face": "P011.F001",
+      "a_face": "P002.F002",
+      "align": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "overlap_mm": null,
+      "area_mm2": 237.95500877494504,
+      "dof_after_independent_model": 0
+    },
+    {
+      "occ": "P006",
+      "type": "concentric",
+      "with": "P005",
+      "b_face": "P006.F006",
+      "a_face": "P005.F003",
+      "align": null,
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "overlap_mm": 5.99992190606558,
+      "area_mm2": null,
+      "dof_after_independent_model": 2
+    },
+    {
+      "occ": "P006",
+      "type": "coincident",
+      "with": "P001",
+      "b_face": "P006.F008",
+      "a_face": "P001.F002",
+      "align": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "overlap_mm": null,
+      "area_mm2": 281.6713243508055,
+      "dof_after_independent_model": 0
+    },
+    {
+      "occ": "P008",
+      "type": "concentric",
+      "with": "P007",
+      "b_face": "P008.F006",
+      "a_face": "P007.F003",
+      "align": null,
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "overlap_mm": 5.999701337200641,
+      "area_mm2": null,
+      "dof_after_independent_model": 2
+    },
+    {
+      "occ": "P008",
+      "type": "coincident",
+      "with": "P001",
+      "b_face": "P008.F007",
+      "a_face": "P001.F002",
+      "align": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "overlap_mm": null,
+      "area_mm2": 348.03448696737803,
+      "dof_after_independent_model": 0
+    },
+    {
+      "occ": "P010",
+      "type": "concentric",
+      "with": "P009",
+      "b_face": "P010.F006",
+      "a_face": "P009.F003",
+      "align": null,
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "overlap_mm": 5.999886311096908,
+      "area_mm2": null,
+      "dof_after_independent_model": 2
+    },
+    {
+      "occ": "P010",
+      "type": "coincident",
+      "with": "P001",
+      "b_face": "P010.F007",
+      "a_face": "P001.F002",
+      "align": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "overlap_mm": null,
+      "area_mm2": 251.88259887254472,
+      "dof_after_independent_model": 0
+    },
+    {
+      "occ": "P012",
+      "type": "concentric",
+      "with": "P011",
+      "b_face": "P012.F006",
+      "a_face": "P011.F003",
+      "align": null,
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "overlap_mm": 6.000053939111716,
+      "area_mm2": null,
+      "dof_after_independent_model": 2
+    },
+    {
+      "occ": "P012",
+      "type": "coincident",
+      "with": "P001",
+      "b_face": "P012.F007",
+      "a_face": "P001.F002",
+      "align": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "overlap_mm": null,
+      "area_mm2": 276.2774627089737,
+      "dof_after_independent_model": 0
+    }
+  ],
+  "summary": [
+    {
+      "occ": "P002",
+      "name": "Upper flanged hub",
+      "mates": 2,
+      "rank": 5,
+      "lock_rotation": true,
+      "status": "fully_defined",
+      "remaining_dof": 0
+    },
+    {
+      "occ": "P003",
+      "name": "Lower shaft",
+      "mates": 2,
+      "rank": 5,
+      "lock_rotation": true,
+      "status": "fully_defined",
+      "remaining_dof": 0
+    },
+    {
+      "occ": "P004",
+      "name": "Upper shaft",
+      "mates": 2,
+      "rank": 5,
+      "lock_rotation": true,
+      "status": "fully_defined",
+      "remaining_dof": 0
+    },
+    {
+      "occ": "P005",
+      "name": "Bolt 1",
+      "mates": 2,
+      "rank": 5,
+      "lock_rotation": true,
+      "status": "fully_defined",
+      "remaining_dof": 0
+    },
+    {
+      "occ": "P007",
+      "name": "Bolt 2",
+      "mates": 2,
+      "rank": 5,
+      "lock_rotation": true,
+      "status": "fully_defined",
+      "remaining_dof": 0
+    },
+    {
+      "occ": "P009",
+      "name": "Bolt 3",
+      "mates": 2,
+      "rank": 5,
+      "lock_rotation": true,
+      "status": "fully_defined",
+      "remaining_dof": 0
+    },
+    {
+      "occ": "P011",
+      "name": "Bolt 4",
+      "mates": 2,
+      "rank": 5,
+      "lock_rotation": true,
+      "status": "fully_defined",
+      "remaining_dof": 0
+    },
+    {
+      "occ": "P006",
+      "name": "Nut 1",
+      "mates": 2,
+      "rank": 5,
+      "lock_rotation": true,
+      "status": "fully_defined",
+      "remaining_dof": 0
+    },
+    {
+      "occ": "P008",
+      "name": "Nut 2",
+      "mates": 2,
+      "rank": 5,
+      "lock_rotation": true,
+      "status": "fully_defined",
+      "remaining_dof": 0
+    },
+    {
+      "occ": "P010",
+      "name": "Nut 3",
+      "mates": 2,
+      "rank": 5,
+      "lock_rotation": true,
+      "status": "fully_defined",
+      "remaining_dof": 0
+    },
+    {
+      "occ": "P012",
+      "name": "Nut 4",
+      "mates": 2,
+      "rank": 5,
+      "lock_rotation": true,
+      "status": "fully_defined",
+      "remaining_dof": 0
+    }
+  ],
+  "relations": [
+    {
+      "kind": "inside",
+      "subject": "P003",
+      "target": "P001",
+      "value": null,
+      "evidence": "E001",
+      "rid": "R001"
+    },
+    {
+      "kind": "inside",
+      "subject": "P004",
+      "target": "P002",
+      "value": null,
+      "evidence": "E002",
+      "rid": "R002"
+    },
+    {
+      "kind": "contact",
+      "subject": "P001",
+      "target": "P002",
+      "value": null,
+      "evidence": "E003",
+      "rid": "R003"
+    },
+    {
+      "kind": "inside",
+      "subject": "P005",
+      "target": "P001",
+      "value": null,
+      "evidence": "E004",
+      "rid": "R004"
+    },
+    {
+      "kind": "inside",
+      "subject": "P005",
+      "target": "P002",
+      "value": null,
+      "evidence": "E005",
+      "rid": "R005"
+    },
+    {
+      "kind": "inside",
+      "subject": "P007",
+      "target": "P001",
+      "value": null,
+      "evidence": "E006",
+      "rid": "R006"
+    },
+    {
+      "kind": "inside",
+      "subject": "P007",
+      "target": "P002",
+      "value": null,
+      "evidence": "E007",
+      "rid": "R007"
+    },
+    {
+      "kind": "inside",
+      "subject": "P009",
+      "target": "P001",
+      "value": null,
+      "evidence": "E008",
+      "rid": "R008"
+    },
+    {
+      "kind": "inside",
+      "subject": "P009",
+      "target": "P002",
+      "value": null,
+      "evidence": "E009",
+      "rid": "R009"
+    },
+    {
+      "kind": "inside",
+      "subject": "P011",
+      "target": "P001",
+      "value": null,
+      "evidence": "E010",
+      "rid": "R010"
+    },
+    {
+      "kind": "inside",
+      "subject": "P011",
+      "target": "P002",
+      "value": null,
+      "evidence": "E011",
+      "rid": "R011"
+    },
+    {
+      "kind": "contact",
+      "subject": "P006",
+      "target": "P001",
+      "value": null,
+      "evidence": "E012",
+      "rid": "R012"
+    },
+    {
+      "kind": "contact",
+      "subject": "P008",
+      "target": "P001",
+      "value": null,
+      "evidence": "E013",
+      "rid": "R013"
+    },
+    {
+      "kind": "contact",
+      "subject": "P010",
+      "target": "P001",
+      "value": null,
+      "evidence": "E014",
+      "rid": "R014"
+    },
+    {
+      "kind": "contact",
+      "subject": "P012",
+      "target": "P001",
+      "value": null,
+      "evidence": "E015",
+      "rid": "R015"
+    },
+    {
+      "kind": "contact",
+      "subject": "nuts",
+      "target": "Lower flanged hub",
+      "value": null,
+      "evidence": "E021",
+      "rid": "R016"
+    },
+    {
+      "kind": "inside",
+      "subject": "Lower shaft",
+      "target": "Lower flanged hub",
+      "value": null,
+      "evidence": "names share 'lower'",
+      "rid": "R901"
+    },
+    {
+      "kind": "inside",
+      "subject": "Upper shaft",
+      "target": "Upper flanged hub",
+      "value": null,
+      "evidence": "names share 'upper'",
+      "rid": "R902"
+    }
+  ],
+  "assumptions": [],
+  "notes": [
+    {
+      "type": "assumption",
+      "text": "'nuts seat below' names no target: 'Lower flanged hub' was chosen from the BOM qualifier (below -> lower/upper)",
+      "record": "E021"
+    },
+    {
+      "type": "inference",
+      "text": "'Lower shaft' is expected inside 'Lower flanged hub': both descriptions carry the qualifier 'lower' and the first has a boss that fits a bore of the second"
+    },
+    {
+      "type": "inference",
+      "text": "'Upper shaft' is expected inside 'Upper flanged hub': both descriptions carry the qualifier 'upper' and the first has a boss that fits a bore of the second"
+    }
+  ],
+  "dimension_checks": []
+}

@@ -1,0 +1,3 @@
+# Job Contract
+
+Adapt existing backend route conventions; example endpoints POST /assembly/jobs, GET /assembly/jobs/{id}, POST /assembly/jobs/{id}/cancel, GET /assembly/jobs/{id}/artifacts/{artifactId}. Job request: level, parts[], drawing, bom, recording, exploded, model, max_cost; enforce limits server side. Job state: QUEUED, RUNNING, REVIEW_REQUIRED, FAILED, CANCELLED, VERIFIED; stage status and event sequence monotonic. Result includes instances, full_definition evidence, mate_errors, interference count, dimension_checks, artifact manifest, warnings, run_cost and elapsed_ms. Stream progress via existing SSE/websocket/polling. Use idempotent job creation, safe file handling and one COM worker. Do not mark VERIFIED until all selected gates pass.

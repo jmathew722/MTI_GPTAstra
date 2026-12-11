@@ -1,0 +1,3 @@
+# Component Recognition
+
+Use configured OpenAI model (verify supported model ID locally, never assume Astra is public API). Feed compact geometry descriptors, rendered views and drawing crops; require schema-constrained outputs mapping candidate part IDs to BOM roles, candidate interfaces, evidence IDs, uncertainty. Model recommends discrete hypotheses; deterministic solver handles dimensions and transforms. Retry malformed responses within budget; reject hallucinated face IDs. Do not send secret keys, reference CAD, or full raw STEP when descriptors suffice. Log token and cost data using actual configured pricing or mark unknown.

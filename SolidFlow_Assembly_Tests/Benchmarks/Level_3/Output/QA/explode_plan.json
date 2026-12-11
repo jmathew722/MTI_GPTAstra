@@ -1,0 +1,289 @@
+{
+  "clearance_mm": 10.0,
+  "sweep_step_mm": 1.5,
+  "base_stationary": "P001",
+  "preferred_axis_from_mates": {
+    "P002": "Z",
+    "P003": "Z",
+    "P004": "Z",
+    "P005": "Z",
+    "P007": "Z",
+    "P009": "Z",
+    "P011": "Z",
+    "P006": "Z",
+    "P008": "Z",
+    "P010": "Z",
+    "P012": "Z"
+  },
+  "rounds": [
+    [
+      {
+        "part": "P003",
+        "axis": "Z",
+        "sign": -1,
+        "free_exit_mm": 30.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P004",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 30.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P006",
+        "axis": "Z",
+        "sign": -1,
+        "free_exit_mm": 20.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P008",
+        "axis": "Z",
+        "sign": -1,
+        "free_exit_mm": 20.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P010",
+        "axis": "Z",
+        "sign": -1,
+        "free_exit_mm": 20.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P012",
+        "axis": "Z",
+        "sign": -1,
+        "free_exit_mm": 20.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ],
+    [
+      {
+        "part": "P005",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 47.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P007",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 47.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P009",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 47.0,
+        "why": "leaf: every component located by it is already removed"
+      },
+      {
+        "part": "P011",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 47.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ],
+    [
+      {
+        "part": "P002",
+        "axis": "Z",
+        "sign": 1,
+        "free_exit_mm": 0.0,
+        "why": "leaf: every component located by it is already removed"
+      }
+    ]
+  ],
+  "depends_on": {
+    "P002": [],
+    "P003": [
+      "P002"
+    ],
+    "P004": [
+      "P002"
+    ],
+    "P005": [
+      "P002"
+    ],
+    "P007": [
+      "P002"
+    ],
+    "P009": [
+      "P002"
+    ],
+    "P011": [
+      "P002"
+    ],
+    "P006": [
+      "P005"
+    ],
+    "P008": [
+      "P007"
+    ],
+    "P010": [
+      "P009"
+    ],
+    "P012": [
+      "P011"
+    ]
+  },
+  "steps": [
+    {
+      "round": 0,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": -1,
+      "distance_mm": 30.0,
+      "components": [
+        "P006",
+        "P008",
+        "P010",
+        "P012"
+      ]
+    },
+    {
+      "round": 0,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": -1,
+      "distance_mm": 40.0,
+      "components": [
+        "P003"
+      ]
+    },
+    {
+      "round": 0,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 50.0,
+      "components": [
+        "P004"
+      ]
+    },
+    {
+      "round": 1,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 57.0,
+      "components": [
+        "P005",
+        "P007",
+        "P009",
+        "P011"
+      ]
+    },
+    {
+      "round": 2,
+      "axis": "Z",
+      "axis_index_design": 2,
+      "sign": 1,
+      "distance_mm": 10.0,
+      "components": [
+        "P002"
+      ]
+    }
+  ],
+  "final_offsets_design_mm": {
+    "P001": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "P002": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "P003": [
+      0.0,
+      0.0,
+      -40.0
+    ],
+    "P004": [
+      0.0,
+      0.0,
+      50.0
+    ],
+    "P005": [
+      0.0,
+      0.0,
+      57.0
+    ],
+    "P007": [
+      0.0,
+      0.0,
+      57.0
+    ],
+    "P009": [
+      0.0,
+      0.0,
+      57.0
+    ],
+    "P011": [
+      0.0,
+      0.0,
+      57.0
+    ],
+    "P006": [
+      0.0,
+      0.0,
+      -30.0
+    ],
+    "P008": [
+      0.0,
+      0.0,
+      -30.0
+    ],
+    "P010": [
+      0.0,
+      0.0,
+      -30.0
+    ],
+    "P012": [
+      0.0,
+      0.0,
+      -30.0
+    ]
+  },
+  "components_exploded": [
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010",
+    "P011",
+    "P012"
+  ],
+  "all_components_covered": true,
+  "swept_path_collisions": [],
+  "endpoint_intersections": [],
+  "design_to_world": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ]
+}

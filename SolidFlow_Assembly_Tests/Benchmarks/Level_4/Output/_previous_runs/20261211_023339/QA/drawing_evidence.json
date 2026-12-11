@@ -1,0 +1,1050 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "width": 1190.551025390625,
+      "height": 841.8897705078125,
+      "image": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Output\\Screenshots\\drawing\\drawing_page_1.png",
+      "text_chars": 726
+    },
+    {
+      "page": 2,
+      "width": 1190.551025390625,
+      "height": 841.8897705078125,
+      "image": "C:\\Users\\joeka\\OneDrive\\Desktop\\UI_Astra\\SolidFlow_Assembly_Tests\\Benchmarks\\Level_4\\Output\\Screenshots\\drawing\\drawing_page_2.png",
+      "text_chars": 516
+    }
+  ],
+  "model": {
+    "used": true,
+    "model": "gpt-6.2-astra",
+    "latency_ms": 16368,
+    "cost_usd": 0.0,
+    "records": 31,
+    "reused_from_previous_run": true
+  },
+  "records": [
+    {
+      "kind": "coordinate",
+      "subject": "P001",
+      "face": "bottom",
+      "axis": "Z",
+      "value": 0,
+      "unit": "mm",
+      "page": 1,
+      "text": "Base bottom datum Z = 0; base top Z = 10.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        494.0,
+        843.8,
+        510.5
+      ],
+      "id": "E001"
+    },
+    {
+      "kind": "coordinate",
+      "subject": "P001",
+      "face": "top",
+      "axis": "Z",
+      "value": 10,
+      "unit": "mm",
+      "page": 1,
+      "text": "Base bottom datum Z = 0; base top Z = 10.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        494.0,
+        843.8,
+        510.5
+      ],
+      "id": "E002"
+    },
+    {
+      "kind": "coordinate",
+      "subject": "P002",
+      "face": "bottom",
+      "axis": "Z",
+      "value": 50,
+      "unit": "mm",
+      "page": 1,
+      "text": "Bridge underside Z = 50; bridge top Z = 58.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        515.0,
+        844.5,
+        531.5
+      ],
+      "id": "E003"
+    },
+    {
+      "kind": "coordinate",
+      "subject": "P002",
+      "face": "top",
+      "axis": "Z",
+      "value": 58,
+      "unit": "mm",
+      "page": 1,
+      "text": "Bridge underside Z = 50; bridge top Z = 58.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        515.0,
+        844.5,
+        531.5
+      ],
+      "id": "E004"
+    },
+    {
+      "kind": "distance",
+      "subject": "P001",
+      "target": "P002",
+      "axis": "Z",
+      "value": 40,
+      "unit": "mm",
+      "page": 1,
+      "text": "Four standoffs span 40 between plate faces.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        536.0,
+        851.1,
+        552.5
+      ],
+      "id": "E005"
+    },
+    {
+      "kind": "note",
+      "subject": "P001",
+      "target": "P002",
+      "page": 1,
+      "text": "Both plates centered on common X/Y datums.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        557.0,
+        859.8,
+        573.5
+      ],
+      "id": "E006"
+    },
+    {
+      "kind": "note",
+      "page": 1,
+      "text": "Standoff grid: 90 x 50, centered on datums.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        578.0,
+        845.1,
+        594.5
+      ],
+      "id": "E007"
+    },
+    {
+      "kind": "coordinate",
+      "subject": "P003",
+      "face": "center",
+      "axis": "X",
+      "value": 20,
+      "unit": "mm",
+      "page": 1,
+      "text": "Block center X = +20, Y = 0; underside Z = 58.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        599.0,
+        861.8,
+        615.5
+      ],
+      "id": "E008"
+    },
+    {
+      "kind": "coordinate",
+      "subject": "P003",
+      "face": "center",
+      "axis": "Y",
+      "value": 0,
+      "unit": "mm",
+      "page": 1,
+      "text": "Block center X = +20, Y = 0; underside Z = 58.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        599.0,
+        861.8,
+        615.5
+      ],
+      "id": "E009"
+    },
+    {
+      "kind": "coordinate",
+      "subject": "P003",
+      "face": "bottom",
+      "axis": "Z",
+      "value": 58,
+      "unit": "mm",
+      "page": 1,
+      "text": "Block center X = +20, Y = 0; underside Z = 58.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        599.0,
+        861.8,
+        615.5
+      ],
+      "id": "E010"
+    },
+    {
+      "kind": "coordinate",
+      "subject": "P003",
+      "face": "top",
+      "axis": "Z",
+      "value": 72,
+      "unit": "mm",
+      "page": 1,
+      "text": "Block top Z = 72; block fastener pitch = 20 along X.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        620.0,
+        871.8,
+        636.5
+      ],
+      "id": "E011"
+    },
+    {
+      "kind": "distance",
+      "subject": "P016",
+      "target": "P018",
+      "axis": "X",
+      "face": "center",
+      "value": 20,
+      "unit": "mm",
+      "page": 1,
+      "text": "Block top Z = 72; block fastener pitch = 20 along X.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        620.0,
+        871.8,
+        636.5
+      ],
+      "id": "E012"
+    },
+    {
+      "kind": "contact",
+      "subject": "P005",
+      "target": "P002",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E013"
+    },
+    {
+      "kind": "contact",
+      "subject": "P008",
+      "target": "P002",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E014"
+    },
+    {
+      "kind": "contact",
+      "subject": "P011",
+      "target": "P002",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E015"
+    },
+    {
+      "kind": "contact",
+      "subject": "P014",
+      "target": "P002",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E016"
+    },
+    {
+      "kind": "contact",
+      "subject": "P006",
+      "target": "P001",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E017"
+    },
+    {
+      "kind": "contact",
+      "subject": "P009",
+      "target": "P001",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E018"
+    },
+    {
+      "kind": "contact",
+      "subject": "P012",
+      "target": "P001",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E019"
+    },
+    {
+      "kind": "contact",
+      "subject": "P015",
+      "target": "P001",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E020"
+    },
+    {
+      "kind": "direction",
+      "subject": "P006",
+      "target": "P001",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E021"
+    },
+    {
+      "kind": "direction",
+      "subject": "P009",
+      "target": "P001",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E022"
+    },
+    {
+      "kind": "direction",
+      "subject": "P012",
+      "target": "P001",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E023"
+    },
+    {
+      "kind": "direction",
+      "subject": "P015",
+      "target": "P001",
+      "page": 1,
+      "text": "Tie-bolt heads seat on bridge; nuts seat below base.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        641.0,
+        883.1,
+        657.5
+      ],
+      "id": "E024"
+    },
+    {
+      "kind": "contact",
+      "subject": "P016",
+      "target": "P003",
+      "page": 1,
+      "text": "Block-bolt heads seat on block; nuts seat below bridge.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        662.0,
+        881.8,
+        678.5
+      ],
+      "id": "E025"
+    },
+    {
+      "kind": "contact",
+      "subject": "P018",
+      "target": "P003",
+      "page": 1,
+      "text": "Block-bolt heads seat on block; nuts seat below bridge.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        662.0,
+        881.8,
+        678.5
+      ],
+      "id": "E026"
+    },
+    {
+      "kind": "contact",
+      "subject": "P017",
+      "target": "P002",
+      "page": 1,
+      "text": "Block-bolt heads seat on block; nuts seat below bridge.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        662.0,
+        881.8,
+        678.5
+      ],
+      "id": "E027"
+    },
+    {
+      "kind": "contact",
+      "subject": "P019",
+      "target": "P002",
+      "page": 1,
+      "text": "Block-bolt heads seat on block; nuts seat below bridge.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        662.0,
+        881.8,
+        678.5
+      ],
+      "id": "E028"
+    },
+    {
+      "kind": "direction",
+      "subject": "P017",
+      "target": "P002",
+      "page": 1,
+      "text": "Block-bolt heads seat on block; nuts seat below bridge.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        662.0,
+        881.8,
+        678.5
+      ],
+      "id": "E029"
+    },
+    {
+      "kind": "direction",
+      "subject": "P019",
+      "target": "P002",
+      "page": 1,
+      "text": "Block-bolt heads seat on block; nuts seat below bridge.",
+      "source": "openai",
+      "bbox": [
+        615.0,
+        662.0,
+        881.8,
+        678.5
+      ],
+      "id": "E030"
+    },
+    {
+      "page": 1,
+      "kind": "coordinate",
+      "subject": "Base",
+      "face": "bottom",
+      "axis": "Z",
+      "value": 0.0,
+      "unit": "mm",
+      "text": "Base bottom datum Z = 0",
+      "confidence": 0.9,
+      "source": "text-parser",
+      "id": "E031",
+      "bbox": [
+        615.0,
+        494.0,
+        750.1,
+        510.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "coordinate",
+      "subject": "base",
+      "face": "top",
+      "axis": "Z",
+      "value": 10.0,
+      "unit": "mm",
+      "text": "base top Z = 10",
+      "confidence": 0.9,
+      "source": "text-parser",
+      "id": "E032",
+      "bbox": [
+        756.7,
+        494.0,
+        840.5,
+        510.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "coordinate",
+      "subject": "Bridge",
+      "face": "bottom",
+      "axis": "Z",
+      "value": 50.0,
+      "unit": "mm",
+      "text": "Bridge underside Z = 50",
+      "confidence": 0.9,
+      "source": "text-parser",
+      "id": "E033",
+      "bbox": [
+        615.0,
+        515.0,
+        743.4,
+        531.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "coordinate",
+      "subject": "bridge",
+      "face": "top",
+      "axis": "Z",
+      "value": 58.0,
+      "unit": "mm",
+      "text": "bridge top Z = 58",
+      "confidence": 0.9,
+      "source": "text-parser",
+      "id": "E034",
+      "bbox": [
+        750.1,
+        515.0,
+        841.1,
+        531.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "gap",
+      "subject": "standoff",
+      "value": 40.0,
+      "unit": "mm",
+      "text": "Four standoffs span 40 between plate faces",
+      "confidence": 0.85,
+      "source": "text-parser",
+      "id": "E035",
+      "bbox": [
+        615.0,
+        536.0,
+        847.8,
+        552.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "coordinate",
+      "subject": "Block",
+      "face": "center",
+      "axis": "X",
+      "value": 20.0,
+      "unit": "mm",
+      "text": "Block center X = +20, Y = 0",
+      "confidence": 0.9,
+      "source": "text-parser",
+      "id": "E036",
+      "bbox": [
+        615.0,
+        599.0,
+        761.4,
+        615.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "coordinate",
+      "subject": "Block",
+      "face": "center",
+      "axis": "Y",
+      "value": 0.0,
+      "unit": "mm",
+      "text": "Block center X = +20, Y = 0",
+      "confidence": 0.9,
+      "source": "text-parser",
+      "id": "E037",
+      "bbox": [
+        615.0,
+        599.0,
+        761.4,
+        615.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "coordinate",
+      "subject": "Block",
+      "face": "bottom",
+      "axis": "Z",
+      "value": 58.0,
+      "unit": "mm",
+      "text": "underside Z = 58",
+      "confidence": 0.9,
+      "source": "text-parser",
+      "id": "E038",
+      "bbox": [
+        768.1,
+        599.0,
+        858.5,
+        615.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "coordinate",
+      "subject": "Block",
+      "face": "top",
+      "axis": "Z",
+      "value": 72.0,
+      "unit": "mm",
+      "text": "Block top Z = 72",
+      "confidence": 0.9,
+      "source": "text-parser",
+      "id": "E039",
+      "bbox": [
+        615.0,
+        620.0,
+        702.0,
+        636.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "contact",
+      "subject": "Tie bolt",
+      "target": "bridge",
+      "relation": "on",
+      "text": "Tie-bolt heads seat on bridge",
+      "confidence": 0.8,
+      "source": "text-parser",
+      "id": "E040",
+      "bbox": [
+        615.0,
+        641.0,
+        770.4,
+        657.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "contact",
+      "subject": "Tie nut",
+      "target": "base",
+      "relation": "below",
+      "text": "nuts seat below base",
+      "confidence": 0.8,
+      "source": "text-parser",
+      "id": "E041",
+      "bbox": [
+        777.1,
+        641.0,
+        889.8,
+        657.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "contact",
+      "subject": "Block bolt",
+      "target": "block",
+      "relation": "on",
+      "text": "Block-bolt heads seat on block",
+      "confidence": 0.8,
+      "source": "text-parser",
+      "id": "E042",
+      "bbox": [
+        615.0,
+        662.0,
+        777.7,
+        678.5
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "contact",
+      "subject": "Block nut",
+      "target": "bridge",
+      "relation": "below",
+      "text": "nuts seat below bridge",
+      "confidence": 0.8,
+      "source": "text-parser",
+      "id": "E043",
+      "bbox": [
+        784.4,
+        662.0,
+        904.5,
+        678.5
+      ]
+    }
+  ],
+  "rejected": [],
+  "relations": [
+    {
+      "kind": "distance",
+      "subject": "P001",
+      "target": "P002",
+      "value": 40.0,
+      "evidence": "E005",
+      "rid": "R001"
+    },
+    {
+      "kind": "contact",
+      "subject": "P005",
+      "target": "P002",
+      "value": null,
+      "evidence": "E013",
+      "rid": "R002"
+    },
+    {
+      "kind": "contact",
+      "subject": "P008",
+      "target": "P002",
+      "value": null,
+      "evidence": "E014",
+      "rid": "R003"
+    },
+    {
+      "kind": "contact",
+      "subject": "P011",
+      "target": "P002",
+      "value": null,
+      "evidence": "E015",
+      "rid": "R004"
+    },
+    {
+      "kind": "contact",
+      "subject": "P014",
+      "target": "P002",
+      "value": null,
+      "evidence": "E016",
+      "rid": "R005"
+    },
+    {
+      "kind": "contact",
+      "subject": "P006",
+      "target": "P001",
+      "value": null,
+      "evidence": "E017",
+      "rid": "R006"
+    },
+    {
+      "kind": "contact",
+      "subject": "P009",
+      "target": "P001",
+      "value": null,
+      "evidence": "E018",
+      "rid": "R007"
+    },
+    {
+      "kind": "contact",
+      "subject": "P012",
+      "target": "P001",
+      "value": null,
+      "evidence": "E019",
+      "rid": "R008"
+    },
+    {
+      "kind": "contact",
+      "subject": "P015",
+      "target": "P001",
+      "value": null,
+      "evidence": "E020",
+      "rid": "R009"
+    },
+    {
+      "kind": "contact",
+      "subject": "P016",
+      "target": "P003",
+      "value": null,
+      "evidence": "E025",
+      "rid": "R010"
+    },
+    {
+      "kind": "contact",
+      "subject": "P018",
+      "target": "P003",
+      "value": null,
+      "evidence": "E026",
+      "rid": "R011"
+    },
+    {
+      "kind": "contact",
+      "subject": "P017",
+      "target": "P002",
+      "value": null,
+      "evidence": "E027",
+      "rid": "R012"
+    },
+    {
+      "kind": "contact",
+      "subject": "P019",
+      "target": "P002",
+      "value": null,
+      "evidence": "E028",
+      "rid": "R013"
+    },
+    {
+      "kind": "contact",
+      "subject": "Tie bolt",
+      "target": "bridge",
+      "value": null,
+      "evidence": "E040",
+      "rid": "R014"
+    },
+    {
+      "kind": "contact",
+      "subject": "Tie nut",
+      "target": "base",
+      "value": null,
+      "evidence": "E041",
+      "rid": "R015"
+    },
+    {
+      "kind": "contact",
+      "subject": "Block bolt",
+      "target": "block",
+      "value": null,
+      "evidence": "E042",
+      "rid": "R016"
+    },
+    {
+      "kind": "contact",
+      "subject": "Block nut",
+      "target": "bridge",
+      "value": null,
+      "evidence": "E043",
+      "rid": "R017"
+    },
+    {
+      "kind": "distance",
+      "subject": "P001",
+      "target": "P002",
+      "value": 40,
+      "evidence": "E002+E003",
+      "rid": "R018"
+    },
+    {
+      "kind": "contact",
+      "subject": "standoff",
+      "target": "P001",
+      "value": null,
+      "evidence": "E035 (spans the gap)",
+      "rid": "R019"
+    },
+    {
+      "kind": "contact",
+      "subject": "standoff",
+      "target": "P002",
+      "value": null,
+      "evidence": "E035 (spans the gap)",
+      "rid": "R020"
+    },
+    {
+      "kind": "distance",
+      "subject": "P001",
+      "target": "P003",
+      "value": 48,
+      "evidence": "E002+E010",
+      "rid": "R021"
+    },
+    {
+      "kind": "distance",
+      "subject": "P001",
+      "target": "Bridge",
+      "value": 40.0,
+      "evidence": "E002+E033",
+      "rid": "R022"
+    },
+    {
+      "kind": "contact",
+      "subject": "standoff",
+      "target": "P001",
+      "value": null,
+      "evidence": "E035 (spans the gap)",
+      "rid": "R023"
+    },
+    {
+      "kind": "contact",
+      "subject": "standoff",
+      "target": "Bridge",
+      "value": null,
+      "evidence": "E035 (spans the gap)",
+      "rid": "R024"
+    },
+    {
+      "kind": "distance",
+      "subject": "P001",
+      "target": "Block",
+      "value": 48.0,
+      "evidence": "E002+E038",
+      "rid": "R025"
+    },
+    {
+      "kind": "contact",
+      "subject": "P003",
+      "target": "P002",
+      "value": null,
+      "evidence": "E004+E010 (equal faces)",
+      "rid": "R026"
+    },
+    {
+      "kind": "contact",
+      "subject": "Block",
+      "target": "P002",
+      "value": null,
+      "evidence": "E004+E038 (equal faces)",
+      "rid": "R027"
+    },
+    {
+      "kind": "distance",
+      "subject": "base",
+      "target": "P002",
+      "value": 40.0,
+      "evidence": "E032+E003",
+      "rid": "R028"
+    },
+    {
+      "kind": "contact",
+      "subject": "standoff",
+      "target": "base",
+      "value": null,
+      "evidence": "E035 (spans the gap)",
+      "rid": "R029"
+    },
+    {
+      "kind": "contact",
+      "subject": "standoff",
+      "target": "P002",
+      "value": null,
+      "evidence": "E035 (spans the gap)",
+      "rid": "R030"
+    },
+    {
+      "kind": "distance",
+      "subject": "base",
+      "target": "P003",
+      "value": 48.0,
+      "evidence": "E032+E010",
+      "rid": "R031"
+    },
+    {
+      "kind": "distance",
+      "subject": "base",
+      "target": "Bridge",
+      "value": 40.0,
+      "evidence": "E032+E033",
+      "rid": "R032"
+    },
+    {
+      "kind": "contact",
+      "subject": "standoff",
+      "target": "base",
+      "value": null,
+      "evidence": "E035 (spans the gap)",
+      "rid": "R033"
+    },
+    {
+      "kind": "contact",
+      "subject": "standoff",
+      "target": "Bridge",
+      "value": null,
+      "evidence": "E035 (spans the gap)",
+      "rid": "R034"
+    },
+    {
+      "kind": "distance",
+      "subject": "base",
+      "target": "Block",
+      "value": 48.0,
+      "evidence": "E032+E038",
+      "rid": "R035"
+    },
+    {
+      "kind": "contact",
+      "subject": "P003",
+      "target": "bridge",
+      "value": null,
+      "evidence": "E034+E010 (equal faces)",
+      "rid": "R036"
+    },
+    {
+      "kind": "contact",
+      "subject": "Block",
+      "target": "bridge",
+      "value": null,
+      "evidence": "E034+E038 (equal faces)",
+      "rid": "R037"
+    }
+  ],
+  "notes": [
+    {
+      "type": "dimension",
+      "text": "'Block top Z = 72; block fastener pitch = 20 along X.': centre/pitch distance 20 mm is checked after solving, not used as a minimum-gap constraint",
+      "record": "E012"
+    }
+  ]
+}

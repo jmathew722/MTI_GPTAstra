@@ -46,6 +46,7 @@ import estimates as _est  # noqa: E402  run time / cost estimates from finished 
 import scoring_hub as _sh  # noqa: E402  Scoring tab: methodology, persisted evaluations
 import materials_api as _materials  # noqa: E402  Phase 1 materials: library, review, batch totals
 import assembly_api as _assembly  # noqa: E402  Assembly workspace: own run type/store (flag MCAGENT_ASSEMBLY, default OFF); weldment profile/analyze routes always on
+import parts_assembly_api as _parts_assembly  # noqa: E402  Parts -> Assembly: job API over pipeline/parts_to_assembly (flag MCAGENT_PARTS_ASSEMBLY, default on)
 import weldments_api as _weldments  # noqa: E402  Weldments: separate run type, store and routes (flag MCAGENT_WELDMENTS, default on)
 
 # FINAL_UI/server/app.py. The pipeline repo (main.py + pipeline/ + samples) is
@@ -116,6 +117,7 @@ app = FastAPI(title="Solid Flow UI")
 _materials.install(app, sys.modules[__name__])      # Phase 1 materials routes (flat routes: tests that list app.routes keep working)
 _weldments.install(app, sys.modules[__name__])      # Weldments routes (/api/weldments/*); no-op when MCAGENT_WELDMENTS=0
 _assembly.install(app, sys.modules[__name__])       # Assembly routes (/api/assemblies/*, flag MCAGENT_ASSEMBLY) + /api/weldments/profiles and /analyze
+_parts_assembly.install(app, sys.modules[__name__])  # Parts -> Assembly routes (/api/parts-assembly/*)
 import reverse_api as _reverse; _reverse.install(app, sys.modules[__name__])  # 3D->2D drawing generation routes + service start/stop hooks
 
 # Static assets: the verbatim photo app (Tab 1) and the vendored 3D-viewer libs.

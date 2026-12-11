@@ -1,0 +1,1440 @@
+{
+  "mates": [
+    {
+      "occ": "P004",
+      "component": "P004-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P004.F001",
+      "a_face": "P001.F006",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 1.6366437657502232e-13,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P004",
+      "component": "P004-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P004.F002",
+      "a_face": "P001.F003",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": 1.2727666143241963e-14,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P007",
+      "component": "P007-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P007.F001",
+      "a_face": "P001.F007",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 1.748936894943362e-12,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P007",
+      "component": "P007-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P007.F003",
+      "a_face": "P001.F003",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": 1.4831885719598105e-15,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P010",
+      "component": "P010-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P010.F001",
+      "a_face": "P001.F008",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 1.7560422037041462e-12,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P010",
+      "component": "P010-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P010.F003",
+      "a_face": "P001.F003",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": -1.4831885719598531e-15,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P013",
+      "component": "P013-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P013.F001",
+      "a_face": "P001.F009",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 1.7489224412154239e-12,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P013",
+      "component": "P013-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P013.F003",
+      "a_face": "P001.F003",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": -1.2727666143241901e-14,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P002",
+      "component": "P002-1",
+      "with": "P013",
+      "with_component": "P013-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P002.F006",
+      "a_face": "P013.F001",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 9.057448899298647e-13,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P002",
+      "component": "P002-1",
+      "with": "P010",
+      "with_component": "P010-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P002.F004",
+      "a_face": "P010.F002",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": 1.373273022876801e-12,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P003",
+      "component": "P003-1",
+      "with": "P002",
+      "with_component": "P002-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P003.F007",
+      "a_face": "P002.F009",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 3.6563904732741746e-13,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P003",
+      "component": "P003-1",
+      "with": "P002",
+      "with_component": "P002-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P003.F004",
+      "a_face": "P002.F003",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": 1.789679515693039e-12,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P005",
+      "component": "P005-1",
+      "with": "P004",
+      "with_component": "P004-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P005.F003",
+      "a_face": "P004.F001",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 6.601149653166953e-13,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P005",
+      "component": "P005-1",
+      "with": "P002",
+      "with_component": "P002-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P005.F001",
+      "a_face": "P002.F003",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": 6.32827154325233e-15,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P008",
+      "component": "P008-1",
+      "with": "P007",
+      "with_component": "P007-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P008.F003",
+      "a_face": "P007.F001",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 7.72117796399764e-12,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P008",
+      "component": "P008-1",
+      "with": "P002",
+      "with_component": "P002-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P008.F001",
+      "a_face": "P002.F003",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": -3.885780283759057e-15,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P011",
+      "component": "P011-1",
+      "with": "P010",
+      "with_component": "P010-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P011.F003",
+      "a_face": "P010.F001",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 5.142794115125389e-13,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P011",
+      "component": "P011-1",
+      "with": "P002",
+      "with_component": "P002-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P011.F001",
+      "a_face": "P002.F003",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": 3.885780888001947e-15,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P014",
+      "component": "P014-1",
+      "with": "P013",
+      "with_component": "P013-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P014.F003",
+      "a_face": "P013.F001",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 3.902820798534584e-12,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P014",
+      "component": "P014-1",
+      "with": "P002",
+      "with_component": "P002-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P014.F001",
+      "a_face": "P002.F003",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": -6.328270938761028e-15,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P006",
+      "component": "P006-1",
+      "with": "P005",
+      "with_component": "P005-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P006.F006",
+      "a_face": "P005.F003",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 5.506635696284287e-12,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P006",
+      "component": "P006-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P006.F007",
+      "a_face": "P001.F004",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": -1.2283576933391926e-14,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P009",
+      "component": "P009-1",
+      "with": "P008",
+      "with_component": "P008-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P009.F006",
+      "a_face": "P008.F003",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 1.1190150458252598e-12,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P009",
+      "component": "P009-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P009.F007",
+      "a_face": "P001.F004",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": -1.9272777818100907e-15,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P012",
+      "component": "P012-1",
+      "with": "P011",
+      "with_component": "P011-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P012.F006",
+      "a_face": "P011.F003",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 2.9385175953690807e-12,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P012",
+      "component": "P012-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P012.F008",
+      "a_face": "P001.F004",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": 1.0390993621099645e-15,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P015",
+      "component": "P015-1",
+      "with": "P014",
+      "with_component": "P014-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P015.F006",
+      "a_face": "P014.F003",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 1.1737973883795297e-12,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P015",
+      "component": "P015-1",
+      "with": "P001",
+      "with_component": "P001-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P015.F008",
+      "a_face": "P001.F004",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": 1.1839487723541708e-14,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P017",
+      "component": "P017-1",
+      "with": "P002",
+      "with_component": "P002-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P017.F006",
+      "a_face": "P002.F008",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 1.8301492416634973e-13,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P017",
+      "component": "P017-1",
+      "with": "P002",
+      "with_component": "P002-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P017.F008",
+      "a_face": "P002.F004",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": -6.661338146800252e-15,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P019",
+      "component": "P019-1",
+      "with": "P002",
+      "with_component": "P002-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P019.F006",
+      "a_face": "P002.F009",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 7.801605877982626e-14,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P019",
+      "component": "P019-1",
+      "with": "P002",
+      "with_component": "P002-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P019.F007",
+      "a_face": "P002.F004",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": -1.2878587083610604e-14,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P016",
+      "component": "P016-1",
+      "with": "P003",
+      "with_component": "P003-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P016.F003",
+      "a_face": "P003.F006",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 3.857712894138023e-12,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P016",
+      "component": "P016-1",
+      "with": "P003",
+      "with_component": "P003-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P016.F001",
+      "a_face": "P003.F003",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": 1.2212453269492148e-14,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P018",
+      "component": "P018-1",
+      "with": "P003",
+      "with_component": "P003-1",
+      "mate_index": 0,
+      "type": "concentric",
+      "b_face": "P018.F003",
+      "a_face": "P003.F007",
+      "planned_align": null,
+      "align_tried": "closest",
+      "lock_rotation": true,
+      "intent": "coaxial alignment",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 2,
+      "readback": {
+        "axis_offset_mm": 3.852435556994521e-12,
+        "axis_angle_deg": 0.0,
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 2,
+        "constrained_text": "underconstrained",
+        "fixed": false
+      }
+    },
+    {
+      "occ": "P018",
+      "component": "P018-1",
+      "with": "P003",
+      "with_component": "P003-1",
+      "mate_index": 1,
+      "type": "coincident",
+      "b_face": "P018.F001",
+      "a_face": "P003.F003",
+      "planned_align": "anti",
+      "align_tried": "anti",
+      "lock_rotation": false,
+      "intent": "seat (opposed faces coincident)",
+      "selected": [
+        true,
+        true
+      ],
+      "api_error": 1,
+      "api_added": true,
+      "planned_dof_after": 0,
+      "readback": {
+        "signed_offset_mm": 1.9984014434769617e-15,
+        "relation": "anti",
+        "expected_relation": "anti",
+        "ok": true
+      },
+      "ok": true,
+      "status_after": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      }
+    }
+  ],
+  "steps": [
+    {
+      "occ": "P001",
+      "component": "P001-1",
+      "fixed": true,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": true
+      },
+      "screenshot": "Screenshots/step_00_P001.png"
+    },
+    {
+      "occ": "P004",
+      "component": "P004-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0008010909993487394,
+      "pose_error_deg": 0.001779347032346404,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_01_P004.png",
+      "seconds": 9.08
+    },
+    {
+      "occ": "P007",
+      "component": "P007-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0014909929108310846,
+      "pose_error_deg": 0.0027636633150241036,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_02_P007.png",
+      "seconds": 6.47
+    },
+    {
+      "occ": "P010",
+      "component": "P010-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0014909992269031033,
+      "pose_error_deg": 0.0020576911990822806,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_03_P010.png",
+      "seconds": 7.09
+    },
+    {
+      "occ": "P013",
+      "component": "P013-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0008010873235460141,
+      "pose_error_deg": 0.000632488978229101,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_04_P013.png",
+      "seconds": 6.6
+    },
+    {
+      "occ": "P002",
+      "component": "P002-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0013028982170604352,
+      "pose_error_deg": 0.001013565610639053,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_05_P002.png",
+      "seconds": 8.36
+    },
+    {
+      "occ": "P003",
+      "component": "P003-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0016437736077837657,
+      "pose_error_deg": 0.0006685107621247821,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_06_P003.png",
+      "seconds": 6.19
+    },
+    {
+      "occ": "P005",
+      "component": "P005-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0008435268468644835,
+      "pose_error_deg": 0.004604376816289915,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_07_P005.png",
+      "seconds": 6.53
+    },
+    {
+      "occ": "P008",
+      "component": "P008-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0015142091374494339,
+      "pose_error_deg": 0.0015860205368983357,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_08_P008.png",
+      "seconds": 6.04
+    },
+    {
+      "occ": "P011",
+      "component": "P011-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0015142592492242458,
+      "pose_error_deg": 0.0019093738546364712,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_09_P011.png",
+      "seconds": 6.4
+    },
+    {
+      "occ": "P014",
+      "component": "P014-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0008435292296746674,
+      "pose_error_deg": 0.0012439484956032391,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_10_P014.png",
+      "seconds": 6.18
+    },
+    {
+      "occ": "P006",
+      "component": "P006-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0004895195389068991,
+      "pose_error_deg": 0.001331801508081214,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_11_P006.png",
+      "seconds": 7.5
+    },
+    {
+      "occ": "P009",
+      "component": "P009-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0013494370497280817,
+      "pose_error_deg": 0.002658014703759842,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_12_P009.png",
+      "seconds": 7.07
+    },
+    {
+      "occ": "P012",
+      "component": "P012-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0013494364786667417,
+      "pose_error_deg": 0.0008813921806374821,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_13_P012.png",
+      "seconds": 6.89
+    },
+    {
+      "occ": "P015",
+      "component": "P015-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0004895193096842161,
+      "pose_error_deg": 0.0015382726734973831,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_14_P015.png",
+      "seconds": 6.82
+    },
+    {
+      "occ": "P017",
+      "component": "P017-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0011472705664933287,
+      "pose_error_deg": 0.004236475763830777,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_15_P017.png",
+      "seconds": 7.49
+    },
+    {
+      "occ": "P019",
+      "component": "P019-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0012766131271548886,
+      "pose_error_deg": 0.002344883063552305,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_16_P019.png",
+      "seconds": 6.38
+    },
+    {
+      "occ": "P016",
+      "component": "P016-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0015598680983263504,
+      "pose_error_deg": 0.000587200165778477,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_17_P016.png",
+      "seconds": 6.73
+    },
+    {
+      "occ": "P018",
+      "component": "P018-1",
+      "mates_ok": true,
+      "pose_error_mm": 0.0016573216926208322,
+      "pose_error_deg": 0.0013420257175670658,
+      "status": {
+        "constrained_status": 3,
+        "constrained_text": "fully constrained",
+        "fixed": false
+      },
+      "screenshot": "Screenshots/step_18_P018.png",
+      "seconds": 6.08
+    }
+  ],
+  "convention": "b_face belongs to occ, a_face to with"
+}
