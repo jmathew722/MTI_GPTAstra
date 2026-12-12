@@ -26,23 +26,46 @@
     <div class="sb-names"><span class="sb-title">Solid Flow</span><span class="sb-sub">2D&rarr;3D <span class="sb-gold">SolidWorks Pipeline</span></span></div>
     <button id="sb-toggle" class="ibtn sb-toggle" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Collapse sidebar"><span data-icon="chevrons-left" data-size="18"></span></button>
   </div>
-  <ul class="sb-nav">
+  <ul class="sb-nav sb-main" aria-label="Pipelines and library">
     <li><a class="sb-item" href="#/home" data-page="home" data-tip="Home"><span data-icon="home"></span><span class="sb-label">Home</span></a></li>
-    <li><a class="sb-item" href="#/workspace" data-page="workspace" data-tip="Workspace"><span data-icon="workspace"></span><span class="sb-label">Workspace</span><span class="sb-run" hidden aria-hidden="true"></span></a></li>
-    <li><a class="sb-item" href="#/reverse" data-page="reverse" data-tip="3D to 2D drawings"><span data-icon="files"></span><span class="sb-label">3D &rarr; 2D</span></a></li>
-    <li><a class="sb-item" href="#/projects" data-page="projects" data-tip="Projects"><span data-icon="projects"></span><span class="sb-label">Projects</span></a></li>
-    <li><a class="sb-item" href="#/results" data-page="results" data-tip="Pipeline Results"><span data-icon="results"></span><span class="sb-label">Pipeline Results</span></a></li>
-    <li class="sb-group" id="sb-asm-group">
-      <button id="sb-asm-btn" class="sb-item sb-group-btn" type="button" aria-expanded="false" aria-controls="sb-asm-list" data-tip="Assembly"><span data-icon="layers"></span><span class="sb-label">Assembly</span><span class="sb-caret" aria-hidden="true" data-icon="chevron-down" data-size="16"></span></button>
-      <ul id="sb-asm-list" class="sb-sublist" aria-label="Assembly modes" hidden>
-        <li><a class="sb-item sb-subitem" href="#/assembly?mode=design" data-page="assembly" data-mode="design" data-tip="Assembly Design"><span data-icon="cube"></span><span class="sb-label">Assembly Design</span></a></li>
-        <li><a class="sb-item sb-subitem" href="#/assembly?mode=weldments" data-page="assembly" data-mode="weldments" data-tip="Weldments"><span data-icon="layers"></span><span class="sb-label">Weldments</span></a></li>
+    <li class="sb-section"><span class="sb-section-label">Pipelines</span></li>
+    <li class="sb-group sb-split" data-group="workspace">
+      <div class="sb-row">
+        <a class="sb-item sb-parent" href="#/workspace" data-page="workspace" data-tip="Workspace: 2D drawing to 3D part"><span data-icon="workspace"></span><span class="sb-label">Workspace</span><span class="sb-run" hidden aria-hidden="true"></span></a>
+        <button class="sb-twirl" type="button" aria-expanded="false" aria-controls="sb-list-workspace" aria-label="Workspace submenu" data-tip="Workspace submenu"><span class="sb-caret" data-icon="chevron-down" data-size="16"></span></button>
+      </div>
+      <ul id="sb-list-workspace" class="sb-sublist" aria-label="Workspace" hidden>
+        <li><a class="sb-item sb-subitem" href="#/results" data-page="results" data-tip="Pipeline Results"><span data-icon="results"></span><span class="sb-label">Pipeline Results</span></a></li>
       </ul>
     </li>
-    <li><a class="sb-item" href="#/parts-assembly" data-page="parts-assembly" data-tip="Parts → Assembly"><span data-icon="files"></span><span class="sb-label">Parts &rarr; Assembly</span><span class="sb-run" hidden aria-hidden="true"></span></a></li>
-    <li><a class="sb-item" href="#/weldresults" data-page="weldresults" data-tip="Weldment Pipeline Results"><span data-icon="files"></span><span class="sb-label">Weldment Pipeline Results</span></a></li>
+    <li><a class="sb-item" href="#/reverse" data-page="reverse" data-tip="3D to 2D drawings"><span data-icon="files"></span><span class="sb-label">3D &rarr; 2D</span></a></li>
+    <li class="sb-group" id="sb-asm-group" data-group="assembly" data-default-open="true">
+      <button id="sb-asm-btn" class="sb-item sb-group-btn" type="button" aria-expanded="false" aria-controls="sb-asm-list" data-tip="Assembly"><span data-icon="layers"></span><span class="sb-label">Assembly</span><span class="sb-caret" aria-hidden="true" data-icon="chevron-down" data-size="16"></span></button>
+      <ul id="sb-asm-list" class="sb-sublist" aria-label="Assembly pipelines" hidden>
+        <li><a class="sb-item sb-subitem" href="#/parts-assembly" data-page="parts-assembly" data-tip="Parts to Assembly"><span data-icon="files"></span><span class="sb-label">Parts &rarr; Assembly</span><span class="sb-run" hidden aria-hidden="true"></span></a></li>
+        <li><a class="sb-item sb-subitem" href="#/assembly?mode=design" data-page="assembly" data-mode="design" data-tip="Assembly Design"><span data-icon="cube"></span><span class="sb-label">Assembly Design</span></a></li>
+        <li class="sb-group sb-split" data-group="weldments">
+          <div class="sb-row">
+            <a class="sb-item sb-subitem sb-parent" href="#/assembly?mode=weldments" data-page="assembly" data-mode="weldments" data-tip="Weldments"><span data-icon="layers"></span><span class="sb-label">Weldments</span></a>
+            <button class="sb-twirl" type="button" aria-expanded="false" aria-controls="sb-list-weldments" aria-label="Weldments submenu" data-tip="Weldments submenu"><span class="sb-caret" data-icon="chevron-down" data-size="16"></span></button>
+          </div>
+          <ul id="sb-list-weldments" class="sb-sublist sb-sublist-2" aria-label="Weldments" hidden>
+            <li><a class="sb-item sb-subitem" href="#/weldresults" data-page="weldresults" data-tip="Weldment Pipeline Results"><span data-icon="results"></span><span class="sb-label">Weldment Pipeline Results</span></a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li class="sb-section"><span class="sb-section-label">Library</span></li>
+    <li class="sb-group sb-split" data-group="projects">
+      <div class="sb-row">
+        <a class="sb-item sb-parent" href="#/projects" data-page="projects" data-tip="Projects"><span data-icon="projects"></span><span class="sb-label">Projects</span></a>
+        <button class="sb-twirl" type="button" aria-expanded="false" aria-controls="sb-list-projects" aria-label="Projects submenu" data-tip="Projects submenu"><span class="sb-caret" data-icon="chevron-down" data-size="16"></span></button>
+      </div>
+      <ul id="sb-list-projects" class="sb-sublist" aria-label="Projects" hidden>
+        <li><a class="sb-item sb-subitem" href="#/recent" data-page="recent" data-tip="Recent Files"><span data-icon="recent"></span><span class="sb-label">Recent Files</span></a></li>
+      </ul>
+    </li>
     <li><a class="sb-item" href="#/scoring" data-page="scoring" data-tip="Scoring"><span data-icon="scoring"></span><span class="sb-label">Scoring</span></a></li>
-    <li><a class="sb-item" href="#/recent" data-page="recent" data-tip="Recent Files"><span data-icon="recent"></span><span class="sb-label">Recent Files</span></a></li>
   </ul>
   <ul class="sb-nav sb-bottom">
     <li><a class="sb-item" href="#/help" data-page="help" data-tip="Help"><span data-icon="help"></span><span class="sb-label">Help</span></a></li>

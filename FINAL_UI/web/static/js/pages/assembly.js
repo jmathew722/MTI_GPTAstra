@@ -474,6 +474,7 @@
     R.designPanel.hidden = mode !== 'design'; R.weldPanel.hidden = mode !== 'weldments';
     Object.keys(R.modeLinks).forEach(function (k) { if (k === mode) R.modeLinks[k].setAttribute('aria-current', 'page'); else R.modeLinks[k].removeAttribute('aria-current'); });
     document.querySelectorAll('.sb-item[data-mode]').forEach(function (a) { if (a.getAttribute('data-mode') === mode) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (McA.sidebar && McA.sidebar.syncRoute) McA.sidebar.syncRoute();          // the Weldments group opens when its mode becomes current
     document.title = (mode === 'weldments' ? 'Assembly · Weldments' : 'Assembly · Design') + ' · Solid Flow';
   }
 

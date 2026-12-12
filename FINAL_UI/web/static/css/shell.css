@@ -37,6 +37,41 @@ body.app[data-sb="rail"][data-sb-overlay="true"] { --sb-vis: 264px; }
 .sidebar.is-collapsed .sb-run { position: absolute; top: 8px; right: 10px; margin: 0; }
 .sidebar.is-collapsed .sb-toggle svg { transform: rotate(180deg); }
 .sidebar.is-collapsed [data-tip]:hover::after, .sidebar.is-collapsed [data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-strong); padding: 4px 10px; border-radius: var(--r-md); font-size: var(--fs-small); white-space: nowrap; pointer-events: none; z-index: 70; }
+/* Navigation structure: a scrolling main list (Home, Pipelines, Library) with Help / Settings pinned below. Groups are disclosures (see ui/sidebar.js). */
+.sb-main { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; margin-right: -4px; padding-right: 4px; }
+.sb-section { list-style: none; padding: 12px 10px 2px; }
+.sb-section-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+.sb-group { display: flex; flex-direction: column; gap: 4px; list-style: none; }
+.sb-row { display: flex; align-items: stretch; gap: 4px; }
+.sb-row > .sb-parent { flex: 1 1 auto; min-width: 0; }
+.sb-twirl { flex: none; width: 36px; display: grid; place-items: center; background: transparent; border: 1px solid transparent; border-radius: 10px; color: var(--ink-2); cursor: pointer; }
+.sb-twirl:hover { background: var(--surface-2); color: var(--ink); }
+.sb-twirl svg.icon-chevron-down { display: block; transition: transform .15s; }
+.sb-group.is-open > .sb-row > .sb-twirl svg.icon-chevron-down, .sb-group.is-open > .sb-group-btn svg.icon-chevron-down { transform: rotate(180deg); }
+.sb-group-btn { width: 100%; cursor: pointer; background: transparent; font: inherit; text-align: left; }
+.sb-group-btn .sb-label { flex: 1 1 auto; }
+.sb-group-btn { padding-right: 18px; }
+.sb-group-btn svg.icon-chevron-down { margin-left: auto; flex: none; transition: transform .15s; }
+.sb-group-btn.has-current:not([aria-expanded="true"]), .sb-twirl.has-current:not([aria-expanded="true"]) { background: var(--accent-dim); color: var(--ink); }
+/* children are indented under a thin guide line so the hierarchy reads at a glance */
+.sb-sublist { list-style: none; margin: 0 0 2px 18px; padding: 0 0 0 10px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.sb-sublist[hidden] { display: none; }
+.sb-sublist-2 { margin-left: 14px; }
+.sb-subitem { height: 38px; font-size: 14px; }
+.sb-subitem.sb-parent + .sb-twirl { width: 32px; }
+.sb-sublist-2 .sb-subitem { height: auto; min-height: 38px; padding-top: 6px; padding-bottom: 6px; }
+.sb-sublist-2 .sb-subitem .sb-label { white-space: normal; line-height: 1.2; }        /* the longest label wraps instead of clipping */
+.sidebar.is-collapsed .sb-sublist-2 .sb-subitem { height: 40px; min-height: 0; padding: 0; }
+@media (prefers-reduced-motion: reduce) { .sb-twirl svg.icon-chevron-down, .sb-group-btn svg.icon-chevron-down { transition: none; } }
+/* icon rail: labels hide, children stay reachable as icons with tooltips (split-group lists always show; the Assembly button still toggles) */
+.sidebar.is-collapsed .sb-section { padding: 6px 0 2px; border-top: 1px solid var(--line); margin-top: 4px; }
+.sidebar.is-collapsed .sb-section-label, .sidebar.is-collapsed .sb-group-btn svg.icon-chevron-down { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sidebar.is-collapsed .sb-twirl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); padding: 0; border: 0; }
+.sidebar.is-collapsed .sb-sublist { margin-left: 0; padding-left: 0; border-left: 0; }
+.sidebar.is-collapsed .sb-split > .sb-sublist[hidden] { display: flex !important; }    /* base.css forces [hidden] to display:none !important */
+.sidebar.is-collapsed .sb-group-btn { justify-content: center; padding-right: 0; }
+.sidebar.is-collapsed .sb-subitem { height: 40px; }
+
 .sb-scrim { position: fixed; inset: 0; z-index: 55; background: color-mix(in srgb, var(--well) 60%, transparent); }
 
 /* ── Page header ───────────────────────────────────────────────────────── */

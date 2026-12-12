@@ -1,19 +1,7 @@
 /* Assembly (Assembly Design + Weldments modes) and the sidebar Assembly group. Tokens only (design-tokens.css); the look follows weldments.css.
    Gold stays on the one Run action and the current stage. Breakpoints: >=1440 full, 1100-1439 narrower columns, <1100 one panel at a time. */
 
-/* sidebar group */
-.sb-group { display: flex; flex-direction: column; gap: 6px; }
-.sb-group-btn { width: 100%; cursor: pointer; background: transparent; font: inherit; text-align: left; }
-.sb-group-btn.has-current:not([aria-expanded="true"]) { background: var(--accent-dim); color: var(--ink); }
-.sb-group-btn .sb-caret { margin-left: auto; display: grid; place-items: center; transition: transform .15s; }
-.sb-group.is-open .sb-caret { transform: rotate(180deg); }
-.sb-sublist { list-style: none; margin: 0; padding: 0 0 0 14px; display: flex; flex-direction: column; gap: 6px; }
-.sb-sublist[hidden] { display: none; }
-.sb-subitem { height: 40px; font-size: 14px; }
-.sidebar.is-collapsed .sb-sublist { padding-left: 0; }
-.sidebar.is-collapsed .sb-caret { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.sidebar.is-collapsed .sb-group-btn { justify-content: center; }
-@media (prefers-reduced-motion: reduce) { .sb-group-btn .sb-caret { transition: none; } }
+/* the sidebar disclosure groups live in shell.css */
 
 /* page frame */
 .page-asm { display: flex; flex-direction: column; gap: 12px; min-width: 0; }

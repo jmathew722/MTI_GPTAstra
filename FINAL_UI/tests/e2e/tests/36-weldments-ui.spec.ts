@@ -32,12 +32,12 @@ async function setPhase(page: Page, m: WeldMock, phase: WeldMock['phase'], expec
 }
 
 test.describe('Weldments: navigation and isolation', () => {
-  test('36a sidebar has the Assembly group (Assembly Design, Weldments) and Weldment Pipeline Results after Pipeline Results; existing items are unchanged; Run demo stays on Home', async ({ page }) => {
+  test('36a sidebar groups: Workspace > Pipeline Results, Assembly > Parts to Assembly / Assembly Design / Weldments > Weldment Pipeline Results, Projects > Recent Files; existing items are unchanged; Run demo stays on Home', async ({ page }) => {
     const bad = watchConsole(page);
     await installWeldMock(page);
     await boot(page, '#/home');
     const labels = await page.locator('#sidebar .sb-nav .sb-item .sb-label').allTextContents();
-    expect(labels).toEqual(['Home', 'Workspace', '3D → 2D', 'Projects', 'Pipeline Results', 'Assembly', 'Assembly Design', 'Weldments', 'Parts → Assembly', 'Weldment Pipeline Results', 'Scoring', 'Recent Files', 'Help', 'Settings']);
+    expect(labels).toEqual(['Home', 'Workspace', 'Pipeline Results', '3D → 2D', 'Assembly', 'Parts → Assembly', 'Assembly Design', 'Weldments', 'Weldment Pipeline Results', 'Projects', 'Recent Files', 'Scoring', 'Help', 'Settings']);
     await expect(page.locator('#home-demo')).toBeVisible();
     for (const hash of ['#/weldments', '#/weldresults', '#/workspace', '#/results']) {
       await page.goto('/' + hash);
@@ -343,6 +343,7 @@ test.describe('Weldment Pipeline Results', () => {
     await expect(page.locator('.wfr-sum')).toContainText('Completed');
     // sidebar link without params restores the remembered run (not a part run)
     await page.goto('/#/home');
+    if ((await page.locator('#sidebar a[data-page="weldresults"]').isHidden())) { if ((await page.locator('#sb-asm-btn').getAttribute('aria-expanded')) !== 'true') await page.click('#sb-asm-btn'); await page.click('#sidebar [aria-controls="sb-list-weldments"]'); }
     await page.click('#sidebar a[data-page="weldresults"]');
     await expect(page.locator('#wfr-run')).toHaveValue('wrun00000001');
     // Extraction: pages, files, evidence panel

@@ -81,3 +81,18 @@ def test_run_job_initialises_com_on_the_calling_thread(monkeypatch, tmp_path):
     monkeypatch.setattr(engine, "_run_job", lambda *a, **k: {"state": "VERIFIED"})
     assert engine.run_job(tmp_path, {}, None) == {"state": "VERIFIED"}
     assert calls == ["init", "uninit"]
+
+
+def test_orphaned_jobs_are_failed_on_manager_start(tmp_path):
+    """A job left RUNNING by a dead server process must not block an identical resubmission or show as running forever."""
+    from pipeline.parts_to_assembly import contract as C
+    jid = "20261211-000000-abcdef"
+    d = tmp_path / jid; d.mkdir()
+    C.write_json_atomic(d / "job.json", {"request": {}, "state": "RUNNING", "created": C.now_iso(), "idempotency_key": "k"})
+    done = tmp_path / "20261211-000001-ffffff"; done.mkdir()
+    C.write_json_atomic(done / "job.json", {"request": {}, "state": "VERIFIED", "created": C.now_iso()})
+    m = job.JobManager(tmp_path)
+    assert C.read_json(d / "job.json")["state"] == "FAILED"
+    assert "restarted" in C.read_json(d / "result.json")["error"]
+    assert C.read_json(done / "job.json")["state"] == "VERIFIED"            # terminal jobs are untouched
+    assert m.get(jid)["state"] == "FAILED"

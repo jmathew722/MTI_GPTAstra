@@ -19,9 +19,9 @@ test.describe('Assembly: navigation, design workspace, weldments migration', () 
   test('42a sidebar group opens Assembly Design and Weldments; legacy #/weldments redirects', async ({ page }) => {
     const bad = watchConsole(page);
     await boot(page, '#/home');
-    await page.locator('#sb-asm-btn').click();
+    if ((await page.locator('#sb-asm-btn').getAttribute('aria-expanded')) !== 'true') await page.locator('#sb-asm-btn').click();   // open by default
     await expect(page.locator('#sb-asm-list')).toBeVisible();
-    await page.locator('#sb-asm-list a, #sb-asm-list button').first().click();
+    await page.locator('#sb-asm-list a[data-mode="design"]').click();
     await expect(page.locator('#page-assembly')).toBeVisible();
     await expect(page.locator('#asm-mode-design')).toBeVisible();
     await shot(page, 'assembly-design-1440x900');

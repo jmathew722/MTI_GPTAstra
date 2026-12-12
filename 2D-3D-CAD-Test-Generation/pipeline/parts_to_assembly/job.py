@@ -51,6 +51,23 @@ class JobManager:
         self._lock = threading.Lock(); self._com = threading.Lock()
         self._threads: dict[str, threading.Thread] = {}; self._cancel: dict[str, threading.Event] = {}
         self._runner = runner; self._mock = mock_runner or mock_runner_default
+        self._reconcile_orphans()
+
+    def _reconcile_orphans(self) -> None:
+        """A job left QUEUED/RUNNING by a previous server process has no worker any more. Mark it FAILED (with an event and a result) so it neither blocks an
+        identical resubmission as 'already active' nor shows as running forever. Never touches a terminal job."""
+        for d in sorted(self.root.iterdir()) if self.root.is_dir() else []:
+            j = C.read_json(d / "job.json")
+            if not j or j.get("state") not in ("QUEUED", "RUNNING") or d.name in self._threads:
+                continue
+            msg = "The server restarted while this job was running; it did not complete. Submit it again."
+            try:
+                C.EventLog(d).emit("failed", "failed", msg)
+            except Exception:      # noqa: BLE001 - the state change below is what matters
+                pass
+            if not (d / "result.json").is_file():
+                C.write_json_atomic(d / "result.json", {"job_id": d.name, "state": "FAILED", "error": msg, "warnings": [], "artifacts": []})
+            self._set(d, "FAILED", finished=C.now_iso())
 
     def _dir(self, job_id: str) -> Path:
         if not re.fullmatch(r"[A-Za-z0-9_\-]{1,64}", job_id or ""):
@@ -63,7 +80,7 @@ class JobManager:
         with self._lock:
             for d in self.root.iterdir() if self.root.is_dir() else []:
                 j = C.read_json(d / "job.json")
-                if j and j.get("idempotency_key") == key and j.get("state") in ("QUEUED", "RUNNING"):
+                if j and j.get("idempotency_key") == key and j.get("state") in ("QUEUED", "RUNNING") and d.name in self._threads and self._threads[d.name].is_alive():
                     return {"job_id": d.name, "state": j["state"], "idempotent": True}
             jid = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]; out = self._dir(jid); out.mkdir(parents=True)
             C.write_json_atomic(out / "job.json", {"request": req, "state": "QUEUED", "created": C.now_iso(), "idempotency_key": key})
