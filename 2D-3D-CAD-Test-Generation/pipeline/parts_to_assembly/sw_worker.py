@@ -363,6 +363,39 @@ class Native:
         except Exception:      # noqa: BLE001
             pass
 
+    def configure_import(self) -> dict:
+        """Make STEP import deterministic: turn the user preference 3D Interconnect OFF for this build (read back), so imports are plain parts that save
+        immediately. A fresh SolidWorks session defaults it ON and the linked import hung at SaveAs3 (and crashed SolidWorks in mfc140u.dll) on the first
+        runs after a restart. The constant is looked up BY NAME in the installed type library (swMultiCAD_Enable3DInterconnect), never hard-coded; the
+        user's previous value is restored in ``restore_import``."""
+        info: dict = {"toggle": "swMultiCAD_Enable3DInterconnect"}
+        self._ic = None
+        try:
+            from win32com.client import constants, gencache
+            from pipeline import solidworks_builder as B
+            B._ensure_constants_typelib(gencache)
+            tog = int(getattr(constants, info["toggle"]))
+            before = bool(self.sw.GetUserPreferenceToggle(tog))
+            self.sw.SetUserPreferenceToggle(tog, False)
+            after = bool(self.sw.GetUserPreferenceToggle(tog))
+            self._ic = (tog, before)
+            info.update(value=tog, before=before, after=after, ok=after is False)
+        except Exception as e:      # noqa: BLE001 - reported, never silent; the import proceeds with whatever the session has
+            info.update(ok=False, error=f"{type(e).__name__}: {e}")
+        self.say("running", "STEP import setting: 3D Interconnect " + ("off (read back)" if info.get("ok") else "could not be set: " + str(info.get("error", "not off"))), None)
+        return info
+
+    def restore_import(self) -> Optional[bool]:
+        """Put the user's 3D Interconnect preference back; True when read back equal to the original, None when nothing was changed."""
+        ic = getattr(self, "_ic", None)
+        if not ic or self.sw is None:
+            return None
+        try:
+            self.sw.SetUserPreferenceToggle(ic[0], bool(ic[1]))
+            return bool(self.sw.GetUserPreferenceToggle(ic[0])) == bool(ic[1])
+        except Exception:      # noqa: BLE001
+            return False
+
     def import_parts(self) -> dict:
         self.parts_dir.mkdir(parents=True, exist_ok=True)
         files = self.manifest.get("files") or {}
@@ -887,6 +920,7 @@ class Native:
             self.say("running", "Connecting to SolidWorks and importing STEP solids", 0.02)
             self.connect_sw()
             v["solidworks_revision"] = str(self.sw.RevisionNumber())
+            v["import_settings"] = self.configure_import()
             v["parts_import"] = self.import_parts()
             if not all(p.get("ok") for p in v["parts_import"].values()):
                 raise RuntimeError("STEP import failed for: " + ", ".join(k for k, p in v["parts_import"].items() if not p.get("ok")))
@@ -925,6 +959,7 @@ class Native:
             v["traceback"] = traceback.format_exc()
             self.say("failed", f"native build stopped: {type(e).__name__}: {e}")
         finally:
+            v["import_settings_restored"] = self.restore_import()
             v["interference_ok"] = bool(v.get("interference_after_build") and v.get("interference_after_reopen")
                                         and v["interference_after_build"]["count_reported"] == 0 and v["interference_after_reopen"]["count_reported"] == 0)
             if self.app is not None and self.mdoc is not None and v.get("pack_and_go") and v["pack_and_go"].get("folder"):

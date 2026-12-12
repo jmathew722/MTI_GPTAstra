@@ -129,6 +129,14 @@
     return (i >= 0 ? String(transformsId).slice(0, i + 1) : '') + mesh;
   }
 
+  /** A running job with no new event for this long is shown as stalled (a likely cause is SolidWorks waiting on a dialog). Null below the threshold. */
+  var STALL_S = 180;
+  function stallNote(state, stalledS) {
+    if (state !== 'RUNNING' || typeof stalledS !== 'number' || stalledS < STALL_S) return '';
+    var m = Math.floor(stalledS / 60);
+    return 'No progress for ' + m + ' min. SolidWorks may be waiting on a dialog or busy: check its window, or cancel this job.';
+  }
+
   function validateTransforms(doc) {
     var errors = [];
     if (!doc || typeof doc !== 'object') return { ok: false, errors: ['transforms.json is missing or not an object'], occurrences: [] };
@@ -235,6 +243,6 @@
 
   return { MIN_OCC: MIN_OCC, MAX_OCC: MAX_OCC, PREF_OCC: PREF_OCC, BOM_COLUMNS: BOM_COLUMNS, PART_EXT: PART_EXT, parseCsv: parseCsv, parseBom: parseBom, occurrenceRule: occurrenceRule,
     validateBom: validateBom, classifyFiles: classifyFiles, dedupe: dedupe, fmtBytes: fmtBytes, baseName: baseName, extOf: extOf, validateMatrix: validateMatrix,
-    resolveMesh: resolveMesh, validateTransforms: validateTransforms, interpolate: interpolate, chipFor: chipFor, isActive: isActive, isTerminal: isTerminal, stageTone: stageTone, fmtElapsed: fmtElapsed,
+    stallNote: stallNote, resolveMesh: resolveMesh, validateTransforms: validateTransforms, interpolate: interpolate, chipFor: chipFor, isActive: isActive, isTerminal: isTerminal, stageTone: stageTone, fmtElapsed: fmtElapsed,
     fmtCost: fmtCost, estimate: estimate, exportSlots: exportSlots, EXPORT_SLOTS: EXPORT_SLOTS };
 });

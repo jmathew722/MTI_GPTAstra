@@ -37,7 +37,7 @@ test.describe('Weldments: navigation and isolation', () => {
     await installWeldMock(page);
     await boot(page, '#/home');
     const labels = await page.locator('#sidebar .sb-nav .sb-item .sb-label').allTextContents();
-    expect(labels).toEqual(['Home', 'Workspace', 'Pipeline Results', '3D → 2D', 'Assembly', 'Parts → Assembly', 'Assembly Design', 'Weldments', 'Weldment Pipeline Results', 'Projects', 'Recent Files', 'Scoring', 'Help', 'Settings']);
+    expect(labels).toEqual(['Home', '2D → 3D Workspace', 'Pipeline Results', '3D → 2D Workspace', 'Assembly', 'Parts → Assembly', 'Assembly Design', 'Weldments', 'Weldment Pipeline Results', 'Projects', 'Recent Files', 'Scoring', 'Help', 'Settings']);
     await expect(page.locator('#home-demo')).toBeVisible();
     for (const hash of ['#/weldments', '#/weldresults', '#/workspace', '#/results']) {
       await page.goto('/' + hash);

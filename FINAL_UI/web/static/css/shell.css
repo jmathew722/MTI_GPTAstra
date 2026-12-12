@@ -63,6 +63,9 @@ body.app[data-sb="rail"][data-sb-overlay="true"] { --sb-vis: 264px; }
 .sb-sublist-2 .sb-subitem .sb-label { white-space: normal; line-height: 1.2; }        /* the longest label wraps instead of clipping */
 .sidebar.is-collapsed .sb-sublist-2 .sb-subitem { height: 40px; min-height: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) { .sb-twirl svg.icon-chevron-down, .sb-group-btn svg.icon-chevron-down { transition: none; } }
+/* a running job stays visible when its group is collapsed: the group row shows the same gold dot */
+.sb-group:not(.is-open):has(.sb-subitem .sb-run:not([hidden])) > .sb-group-btn::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: pulse 1.4s ease-in-out infinite; margin-left: 6px; flex: none; }
+.sidebar.is-collapsed .sb-group:not(.is-open):has(.sb-subitem .sb-run:not([hidden])) > .sb-group-btn::after { position: absolute; top: 8px; right: 10px; margin: 0; }
 /* icon rail: labels hide, children stay reachable as icons with tooltips (split-group lists always show; the Assembly button still toggles) */
 .sidebar.is-collapsed .sb-section { padding: 6px 0 2px; border-top: 1px solid var(--line); margin-top: 4px; }
 .sidebar.is-collapsed .sb-section-label, .sidebar.is-collapsed .sb-group-btn svg.icon-chevron-down { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

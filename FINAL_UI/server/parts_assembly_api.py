@@ -334,6 +334,8 @@ def make_router(app_module) -> APIRouter:
                "result": g.get("result") if full else None, "active": g["state"] in ("QUEUED", "RUNNING")}
         if g["state"] == "QUEUED":
             out["queue"] = queue_info(jid)
+        if g["state"] == "RUNNING":
+            out["stalled_s"] = J.idle_seconds(g.get("last_event"))          # seconds since the last event; the page warns after a few minutes
         return clean(out)
 
     def stage_rows(C, evs: list[dict], req: dict) -> list[dict]:

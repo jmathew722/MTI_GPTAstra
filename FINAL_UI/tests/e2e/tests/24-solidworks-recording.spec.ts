@@ -37,7 +37,7 @@ test.describe('Record Pipeline Run', () => {
     expect(yRec).toBeGreaterThan(yForce);                                                   // directly beneath it
     await expect(rec).toBeEnabled({ timeout: 10_000 });                                    // the capability check finished
     await expect(rec).not.toBeChecked();                                                    // off by default
-    await expect(page.locator('#record-hint')).toContainText('only the SolidWorks window');
+    await expect(page.locator('#record-hint')).toContainText(/Records the SolidWorks build window/);      // the hint was shortened on purpose in 15844eb
     expect(await rec.getAttribute('aria-describedby')).toBe('record-hint');
 
     const bodies: string[] = [];

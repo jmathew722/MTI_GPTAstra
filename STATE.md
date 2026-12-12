@@ -253,6 +253,11 @@
 
 ---
 
+## v16.2 / v16.3 update (2026-12-12): navigation and operability
+- Left navigation reorganised by pipeline (`FINAL_UI/docs/NAVIGATION.md`): 2D -> 3D Workspace > Pipeline Results, 3D -> 2D Workspace, Assembly > Parts -> Assembly / Assembly Design / Weldments > Weldment Pipeline Results, Library > Projects > Recent Files, Scoring; brand line "Universal SolidWorks Pipeline". Improvement plan and what it closed: `FINAL_UI/docs/IMPROVEMENT_PLAN_v16_3.md`.
+- Added: stalled-job reporting (`stalled_s`), orphaned-job reconciliation on server start, `tools/parts_assembly_ui_smoke.py`, running-job dot on a collapsed group.
+- Open: native Animate Explode motion not observed; Pack and Go API fails on this install; the live UI run depends on a working SolidWorks Student licence on the host.
+
 ## v16 / v16.1 update (2026-12-11): Parts to Assembly
 - Universal parts + drawing PDF + BOM -> native fully defined SolidWorks assembly (`pipeline/parts_to_assembly/`, UI tab Parts to Assembly). Live OBS-recorded benchmarks: Level 3 and Level 4 VERIFIED, only base fixed, all other components `swFullyConstrained` after build / reopen / Pack-and-Go reopen, 0 interference, native `Automatic_Service_Exploded` verified. Evaluator scores and limits: `docs/test-reports/2026-12-11-parts-to-assembly-test-report.md`; next-phase plan and what it closed: `docs/parts-to-assembly/NEXT_PHASE_PLAN.md`.
 - Open: Pack and Go API fails on this install (fallback verified); native Animate Explode motion not observed (limitation recorded in `QA/explode_report.json`); generality beyond the synthetic CC0 set is untested.

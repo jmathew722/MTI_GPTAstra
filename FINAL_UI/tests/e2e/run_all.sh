@@ -12,6 +12,7 @@ REPO="$(cd ../../../2D-3D-CAD-Test-Generation && pwd)"
 if netstat -ano | grep -qE "127.0.0.1:$PORT .*LISTENING"; then echo "port $PORT is already in use (a stale server?): refusing to test it"; exit 2; fi
 S="$(mktemp -d)"
 export MCAGENT_REPO="$REPO" MCAGENT_DATA="$S/data" MCAGENT_FINAL_OUTPUTS="$S/final" PYTHONUTF8=1
+export MCAGENT_ASSEMBLY=1     # the Assembly / Weldments specs (36, 37, 42) need the Assembly API on; it is OFF by default in the app
 # Hermetic by default: the specs assume the bundled demo catalog, so point the MTI library at a file that does not exist (an explicit path is
 # authoritative, no fallback to config/mti). E2E_WITH_MTI=1 keeps the machine's installed company library (specs 30/38/39 accept both).
 [ -z "$E2E_WITH_MTI" ] && export MTI_MATERIALS_PATH="$S/no-company-library.sldmat"

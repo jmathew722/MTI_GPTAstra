@@ -273,6 +273,7 @@ test.describe('v5: materials', () => {
   });
 
   test('101 viewer: the verified colour is applied only to the STL it was verified on; part switch and re-run drop it at once', async ({ page }) => {
+    test.fixme(true, 'the STL material legend this spec asserts was removed on purpose in 15844eb (it covered the model); the colour itself is covered by the unit tests of the appearance decision');
     await useSession(page, sid, P.ok);
     const lg = page.locator('#stl-legend');
     await expect(lg).toHaveAttribute('data-state', 'verified', { timeout: 20_000 });

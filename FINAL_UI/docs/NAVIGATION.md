@@ -5,9 +5,9 @@ Goal: find and open any pipeline in one or two clicks, with related pages groupe
 ```
 Home
 PIPELINES
-  Workspace  v            2D drawing -> 3D part
+  2D -> 3D Workspace  v   2D drawing -> 3D part
      Pipeline Results
-  3D -> 2D
+  3D -> 2D Workspace      3D part -> 2D drawing
   Assembly  v
      Parts -> Assembly     parts folder + assembly drawing + BOM -> native assembly
      Assembly Design
@@ -23,7 +23,7 @@ Settings
 ```
 
 ## Rules
-- **A parent that is a page stays a link** (Workspace, Weldments, Projects). The caret button beside it only opens or closes its children. **Assembly** is a pure group (no page of its own), so its whole row toggles.
+- **A parent that is a page stays a link** (2D -> 3D Workspace, Weldments, Projects). The caret button beside it only opens or closes its children. **Assembly** is a pure group (no page of its own), so its whole row toggles.
 - **The group that holds the current page opens itself** (never overwriting your saved choice). Open or closed is remembered per group (`mca.ui.sb.<group>`); Assembly is open the first time.
 - **Nothing is hidden from the keyboard:** ArrowDown on a group opens it and enters the list, arrows move, Home/End jump, Escape closes it and returns focus to the toggle.
 - **Collapsed icon rail (64 px):** labels become tooltips; children stay reachable as icons (split-group lists always show; the Assembly row still toggles). Phone width: off-canvas drawer.
@@ -33,9 +33,9 @@ Settings
 ## Mapping from the old sidebar
 | Old | New |
 |---|---|
-| Home, Workspace, 3D -> 2D | same (3D -> 2D now follows the Workspace group) |
+| Home, Workspace, 3D -> 2D | Home; **2D -> 3D Workspace** and **3D -> 2D Workspace** (renamed so the two directions read as a pair; 3D -> 2D Workspace follows the 2D -> 3D group) |
 | Projects (3rd) | Library > Projects, above Scoring |
-| Pipeline Results (top level) | Workspace > Pipeline Results |
+| Pipeline Results (top level) | 2D -> 3D Workspace > Pipeline Results |
 | Assembly > Assembly Design, Weldments | Assembly > Assembly Design, Weldments |
 | Parts -> Assembly (top level) | Assembly > Parts -> Assembly |
 | Weldment Pipeline Results (top level) | Assembly > Weldments > Weldment Pipeline Results |
@@ -45,3 +45,6 @@ Settings
 Routes, page ids, `data-page` / `data-mode` attributes and the `#sb-asm-btn` / `#sb-asm-list` ids are unchanged. Code: `web/index.html` (markup), `web/static/js/ui/sidebar.js` (groups), `web/static/css/shell.css` (layout). Icons are replaced by SVG at load, so carets are styled through `svg.icon-chevron-down`, not a class on the placeholder.
 
 Tests: `tests/e2e/tests/44-sidebar-navigation.spec.ts` (order, parents, every link, persistence, keyboard, fit at 1440x900 and 1366x768, rail and phone).
+
+## Brand line
+The sidebar brand reads "Solid Flow / Universal SolidWorks Pipeline" (the old "2D->3D" no longer fits: the app now covers 2D->3D, 3D->2D, assemblies and weldments). The word lives in one place, `web/index.html` (`.sb-sub`); alternatives considered: Omni, Complete, End-to-End, Integrated.

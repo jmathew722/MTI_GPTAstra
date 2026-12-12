@@ -43,6 +43,21 @@ def request_key(req: dict) -> str:
     return hashlib.sha256(json.dumps(req, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
 
+def idle_seconds(last_event, now=None):
+    """Seconds since the last progress event of a job (None when there is no parseable event). Used to show a stalled job (for example SolidWorks waiting
+    on a dialog) instead of a normal RUNNING state forever."""
+    import datetime as _dt
+    ts = (last_event or {}).get("ts")
+    if not ts:
+        return None
+    try:
+        t = _dt.datetime.strptime(str(ts), "%Y-%m-%dT%H:%M:%S%z")
+    except ValueError:
+        return None
+    n = now or _dt.datetime.now(_dt.timezone.utc)
+    return max(0, int((n - t).total_seconds()))
+
+
 class JobManager:
     """``root/<job_id>/`` per job. ``runner(out_dir, request, events, cancel)`` does the work and returns the result dict (also written to result.json)."""
 

@@ -324,8 +324,9 @@
     R.elapsed.textContent = j ? P().fmtElapsed(j.elapsed_ms) : '--:--';
     R.cost.textContent = j ? (j.mock ? 'No API cost (mock)' : P().fmtCost(j.cost_usd)) : 'not measured';
     var q = j && j.state === 'QUEUED' ? (j.queue && j.queue.waiting_for_running_job ? 'Queued: another CAD job is running. This one starts when it finishes.' : 'Queued: starting.') : '';
-    R.jobLine.textContent = S.jobErr || q || (j && j.last_event ? clean(j.last_event.message || '') : '');
-    R.jobLine.setAttribute('data-tone', S.jobErr ? 'err' : '');
+    var stall = j ? P().stallNote(j.state, j.stalled_s) : '';
+    R.jobLine.textContent = S.jobErr || q || stall || (j && j.last_event ? clean(j.last_event.message || '') : '');
+    R.jobLine.setAttribute('data-tone', S.jobErr ? 'err' : (stall ? 'warn' : ''));
     document.querySelectorAll('.sb-item[data-page="parts-assembly"] .sb-run').forEach(function (n) { n.hidden = !(j && P().isActive(j.state)); });
   }
   function renderStages() {

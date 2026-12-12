@@ -96,3 +96,45 @@ def test_orphaned_jobs_are_failed_on_manager_start(tmp_path):
     assert "restarted" in C.read_json(d / "result.json")["error"]
     assert C.read_json(done / "job.json")["state"] == "VERIFIED"            # terminal jobs are untouched
     assert m.get(jid)["state"] == "FAILED"
+
+
+def test_ui_smoke_evaluate_is_strict():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("smoke", Path(__file__).resolve().parents[1] / "tools" / "parts_assembly_ui_smoke.py")
+    smoke = importlib.util.module_from_spec(spec); spec.loader.exec_module(smoke)
+    good = {"state": "VERIFIED", "result": {"gates": {g: True for g in smoke.REQUIRED_GATES} | {"recording": True}, "interference_count": 0,
+                                            "full_definition": {"pass": True, "fixed_components": ["P001-1"], "not_fully_constrained": []}}}
+    ok = [{"id": "a", "ok": True, "detail": ""}]
+    assert all(c[1] for c in smoke.evaluate(good, ok))
+    bad_dl = smoke.evaluate(good, ok + [{"id": "b", "ok": False, "detail": "size"}])
+    assert not all(c[1] for c in bad_dl)
+    two_fixed = {**good, "result": {**good["result"], "full_definition": {"pass": True, "fixed_components": ["P001-1", "P002-1"], "not_fully_constrained": []}}}
+    assert not all(c[1] for c in smoke.evaluate(two_fixed, ok))
+    assert not all(c[1] for c in smoke.evaluate({**good, "state": "FAILED"}, ok))
+    assert not all(c[1] for c in smoke.evaluate(good, []))                         # nothing downloaded is not a pass
+
+
+def test_idle_seconds():
+    import datetime as dt
+    now = dt.datetime(2026, 12, 12, 1, 0, 0, tzinfo=dt.timezone.utc)
+    assert job.idle_seconds({"ts": "2026-12-12T00:55:00+0000"}, now) == 300
+    assert job.idle_seconds({"ts": "garbage"}, now) is None and job.idle_seconds(None, now) is None
+
+
+def test_import_setting_is_turned_off_read_back_and_restored():
+    """STEP import must not depend on the session's 3D Interconnect preference: off for the build (read back), the user's value restored after."""
+    from pipeline.parts_to_assembly import sw_worker
+
+    class FakeSw:
+        def __init__(self, v): self.v = {}; self.initial = v
+        def GetUserPreferenceToggle(self, k): return self.v.get(k, self.initial)
+        def SetUserPreferenceToggle(self, k, val): self.v[k] = bool(val); return True
+    n = sw_worker.Native.__new__(sw_worker.Native)
+    n.say = lambda *a, **k: None
+    n.sw = FakeSw(True)
+    info = n.configure_import()
+    assert info["toggle"] == "swMultiCAD_Enable3DInterconnect" and info["before"] is True and info["after"] is False and info["ok"] is True
+    assert n.restore_import() is True and n.sw.v[info["value"]] is True          # the user's setting is back
+    n2 = sw_worker.Native.__new__(sw_worker.Native); n2.say = lambda *a, **k: None; n2.sw = None
+    assert n2.configure_import()["ok"] is False and n2.restore_import() is None  # reported, never silent, nothing to restore

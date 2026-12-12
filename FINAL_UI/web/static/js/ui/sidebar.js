@@ -97,7 +97,7 @@
         dot.hidden = !on; item.classList.toggle('is-running', on);
         dot.setAttribute('aria-hidden', 'true');
         var lbl = item.querySelector('.sb-label'); lbl.setAttribute('data-running', on ? 'true' : 'false');
-        item.setAttribute('aria-label', on ? 'Workspace, pipeline running' : 'Workspace');
+        item.setAttribute('aria-label', on ? '2D → 3D Workspace, pipeline running' : '2D → 3D Workspace');
       });
       apply();
     },

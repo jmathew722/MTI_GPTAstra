@@ -47,7 +47,7 @@ test.describe('v5: 3D -> 2D', () => {
     const bad = watchConsole(page);
     await page.goto('/#/home'); await page.waitForFunction(() => !!(window as any).McA);
     const labels = await page.locator('#sidebar .sb-nav:not(.sb-bottom) .sb-item').evaluateAll((els) => els.map((e) => (e.querySelector('.sb-label')!.textContent || '').trim()));
-    expect(labels.slice(0, 4)).toEqual(['Home', 'Workspace', 'Pipeline Results', '3D → 2D']);   // 3D -> 2D follows the Workspace group (Workspace > Pipeline Results)
+    expect(labels.slice(0, 4)).toEqual(['Home', '2D → 3D Workspace', 'Pipeline Results', '3D → 2D Workspace']);   // 3D -> 2D follows the Workspace group (Workspace > Pipeline Results)
     const item = page.locator('#sidebar .sb-item[data-page="reverse"]');
     await expect(item).toHaveAttribute('data-tip', /3D to 2D/);
     await item.click();
